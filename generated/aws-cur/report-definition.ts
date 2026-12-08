@@ -1,91 +1,92 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cur_report_definition
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cur_report_definition
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcReportDefinitionProps extends cdktn.TerraformMetaArguments {
     /**
     * A list of manifests that you want Amazon Web Services to create for this report.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cur_report_definition#additional_artifacts CcReportDefinition#additional_artifacts}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cur_report_definition#additional_artifacts CcReportDefinition#additional_artifacts}
     */
     readonly additionalArtifacts?: string[];
     /**
     * A list of strings that indicate additional content that Amazon Web Services includes in the report, such as individual resource IDs.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cur_report_definition#additional_schema_elements CcReportDefinition#additional_schema_elements}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cur_report_definition#additional_schema_elements CcReportDefinition#additional_schema_elements}
     */
     readonly additionalSchemaElements?: string[];
     /**
     * The Amazon resource name of the billing view. You can get this value by using the billing view service public APIs.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cur_report_definition#billing_view_arn CcReportDefinition#billing_view_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cur_report_definition#billing_view_arn CcReportDefinition#billing_view_arn}
     */
     readonly billingViewArn?: string;
     /**
     * The compression format that AWS uses for the report.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cur_report_definition#compression CcReportDefinition#compression}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cur_report_definition#compression CcReportDefinition#compression}
     */
     readonly compression: string;
     /**
     * The format that AWS saves the report in.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cur_report_definition#format CcReportDefinition#format}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cur_report_definition#format CcReportDefinition#format}
     */
     readonly format: string;
     /**
     * Whether you want Amazon Web Services to update your reports after they have been finalized if Amazon Web Services detects charges related to previous months. These charges can include refunds, credits, or support fees.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cur_report_definition#refresh_closed_reports CcReportDefinition#refresh_closed_reports}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cur_report_definition#refresh_closed_reports CcReportDefinition#refresh_closed_reports}
     */
     readonly refreshClosedReports: boolean | cdktn.IResolvable;
     /**
     * The name of the report that you want to create. The name must be unique, is case sensitive, and can't include spaces.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cur_report_definition#report_name CcReportDefinition#report_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cur_report_definition#report_name CcReportDefinition#report_name}
     */
     readonly reportName: string;
     /**
     * Whether you want Amazon Web Services to overwrite the previous version of each report or to deliver the report in addition to the previous versions.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cur_report_definition#report_versioning CcReportDefinition#report_versioning}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cur_report_definition#report_versioning CcReportDefinition#report_versioning}
     */
     readonly reportVersioning: string;
     /**
     * The S3 bucket where AWS delivers the report.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cur_report_definition#s3_bucket CcReportDefinition#s3_bucket}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cur_report_definition#s3_bucket CcReportDefinition#s3_bucket}
     */
     readonly s3Bucket: string;
     /**
     * The prefix that AWS adds to the report name when AWS delivers the report. Your prefix can't include spaces.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cur_report_definition#s3_prefix CcReportDefinition#s3_prefix}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cur_report_definition#s3_prefix CcReportDefinition#s3_prefix}
     */
     readonly s3Prefix: string;
     /**
     * The region of the S3 bucket that AWS delivers the report into.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cur_report_definition#s3_region CcReportDefinition#s3_region}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cur_report_definition#s3_region CcReportDefinition#s3_region}
     */
     readonly s3Region: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cur_report_definition#tags CcReportDefinition#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cur_report_definition#tags CcReportDefinition#tags}
     */
     readonly tags?: CcReportDefinition.TagProperty[] | cdktn.IResolvable;
     /**
     * The granularity of the line items in the report.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cur_report_definition#time_unit CcReportDefinition#time_unit}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cur_report_definition#time_unit CcReportDefinition#time_unit}
     */
     readonly timeUnit: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cur_report_definition awscc_cur_report_definition}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cur_report_definition awscc_cur_report_definition}
 */
 export class CcReportDefinition extends cdktn.TerraformResource {
 
@@ -101,19 +102,27 @@ export class CcReportDefinition extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcReportDefinition resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcReportDefinition to import
-    * @param importFromId The id of the existing CcReportDefinition that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cur_report_definition#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcReportDefinition that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cur_report_definition#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcReportDefinition to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_cur_report_definition", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::CUR::ReportDefinition",l:[
+        {AdditionalArtifacts:"[s]",AdditionalSchemaElements:"[s]",BillingViewArn:1,Compression:1,Format:1,RefreshClosedReports:"b",ReportName:1,ReportVersioning:1,S3Bucket:1,S3Prefix:1,S3Region:1,Tags:"[@1]",TimeUnit:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcReportDefinition { return cfnRuntime.fromCfn(CcReportDefinition, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cur_report_definition awscc_cur_report_definition} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cur_report_definition awscc_cur_report_definition} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -124,7 +133,7 @@ export class CcReportDefinition extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_cur_report_definition',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -134,20 +143,28 @@ export class CcReportDefinition extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._additionalArtifacts = config.additionalArtifacts;
-        this._additionalSchemaElements = config.additionalSchemaElements;
-        this._billingViewArn = config.billingViewArn;
-        this._compression = config.compression;
-        this._format = config.format;
-        this._refreshClosedReports = config.refreshClosedReports;
-        this._reportName = config.reportName;
-        this._reportVersioning = config.reportVersioning;
-        this._s3Bucket = config.s3Bucket;
-        this._s3Prefix = config.s3Prefix;
-        this._s3Region = config.s3Region;
-        this._tags.internalValue = config.tags;
-        this._timeUnit = config.timeUnit;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcReportDefinitionProps) {
+        if (config.additionalArtifacts !== undefined) { this._additionalArtifacts = config.additionalArtifacts; }
+        if (config.additionalSchemaElements !== undefined) { this._additionalSchemaElements = config.additionalSchemaElements; }
+        if (config.billingViewArn !== undefined) { this._billingViewArn = config.billingViewArn; }
+        if (config.compression !== undefined) { this._compression = config.compression; }
+        if (config.format !== undefined) { this._format = config.format; }
+        if (config.refreshClosedReports !== undefined) { this._refreshClosedReports = config.refreshClosedReports; }
+        if (config.reportName !== undefined) { this._reportName = config.reportName; }
+        if (config.reportVersioning !== undefined) { this._reportVersioning = config.reportVersioning; }
+        if (config.s3Bucket !== undefined) { this._s3Bucket = config.s3Bucket; }
+        if (config.s3Prefix !== undefined) { this._s3Prefix = config.s3Prefix; }
+        if (config.s3Region !== undefined) { this._s3Region = config.s3Region; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.timeUnit !== undefined) { this._timeUnit = config.timeUnit; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -488,11 +505,11 @@ export function ccReportDefinitionTagPropertyToHclTerraform(struct?: CcReportDef
 export namespace CcReportDefinition {
 export interface TagProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cur_report_definition#key CcReportDefinition#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cur_report_definition#key CcReportDefinition#key}
     */
     readonly key?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cur_report_definition#value CcReportDefinition#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cur_report_definition#value CcReportDefinition#value}
     */
     readonly value?: string;
 }

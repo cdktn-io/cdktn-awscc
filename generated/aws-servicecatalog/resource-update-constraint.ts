@@ -1,45 +1,46 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/servicecatalog_resource_update_constraint
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/servicecatalog_resource_update_constraint
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcResourceUpdateConstraintProps extends cdktn.TerraformMetaArguments {
     /**
     * The language code
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/servicecatalog_resource_update_constraint#accept_language CcResourceUpdateConstraint#accept_language}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/servicecatalog_resource_update_constraint#accept_language CcResourceUpdateConstraint#accept_language}
     */
     readonly acceptLanguage?: string;
     /**
     * The description of the constraint
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/servicecatalog_resource_update_constraint#description CcResourceUpdateConstraint#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/servicecatalog_resource_update_constraint#description CcResourceUpdateConstraint#description}
     */
     readonly description?: string;
     /**
     * The portfolio identifier
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/servicecatalog_resource_update_constraint#portfolio_id CcResourceUpdateConstraint#portfolio_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/servicecatalog_resource_update_constraint#portfolio_id CcResourceUpdateConstraint#portfolio_id}
     */
     readonly portfolioId: string;
     /**
     * The product identifier
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/servicecatalog_resource_update_constraint#product_id CcResourceUpdateConstraint#product_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/servicecatalog_resource_update_constraint#product_id CcResourceUpdateConstraint#product_id}
     */
     readonly productId: string;
     /**
     * ALLOWED or NOT_ALLOWED, to permit or prevent changes to the tags on provisioned instances of the specified portfolio / product combination
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/servicecatalog_resource_update_constraint#tag_update_on_provisioned_product CcResourceUpdateConstraint#tag_update_on_provisioned_product}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/servicecatalog_resource_update_constraint#tag_update_on_provisioned_product CcResourceUpdateConstraint#tag_update_on_provisioned_product}
     */
     readonly tagUpdateOnProvisionedProduct: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/servicecatalog_resource_update_constraint awscc_servicecatalog_resource_update_constraint}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/servicecatalog_resource_update_constraint awscc_servicecatalog_resource_update_constraint}
 */
 export class CcResourceUpdateConstraint extends cdktn.TerraformResource {
 
@@ -55,19 +56,26 @@ export class CcResourceUpdateConstraint extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcResourceUpdateConstraint resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcResourceUpdateConstraint to import
-    * @param importFromId The id of the existing CcResourceUpdateConstraint that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/servicecatalog_resource_update_constraint#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcResourceUpdateConstraint that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/servicecatalog_resource_update_constraint#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcResourceUpdateConstraint to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_servicecatalog_resource_update_constraint", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::ServiceCatalog::ResourceUpdateConstraint",l:[
+        {AcceptLanguage:1,Description:1,PortfolioId:1,ProductId:1,TagUpdateOnProvisionedProduct:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcResourceUpdateConstraint { return cfnRuntime.fromCfn(CcResourceUpdateConstraint, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/servicecatalog_resource_update_constraint awscc_servicecatalog_resource_update_constraint} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/servicecatalog_resource_update_constraint awscc_servicecatalog_resource_update_constraint} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -78,7 +86,7 @@ export class CcResourceUpdateConstraint extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_servicecatalog_resource_update_constraint',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -88,12 +96,20 @@ export class CcResourceUpdateConstraint extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._acceptLanguage = config.acceptLanguage;
-        this._description = config.description;
-        this._portfolioId = config.portfolioId;
-        this._productId = config.productId;
-        this._tagUpdateOnProvisionedProduct = config.tagUpdateOnProvisionedProduct;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcResourceUpdateConstraintProps) {
+        if (config.acceptLanguage !== undefined) { this._acceptLanguage = config.acceptLanguage; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.portfolioId !== undefined) { this._portfolioId = config.portfolioId; }
+        if (config.productId !== undefined) { this._productId = config.productId; }
+        if (config.tagUpdateOnProvisionedProduct !== undefined) { this._tagUpdateOnProvisionedProduct = config.tagUpdateOnProvisionedProduct; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

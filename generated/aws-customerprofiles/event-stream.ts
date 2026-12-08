@@ -1,39 +1,40 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/customerprofiles_event_stream
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/customerprofiles_event_stream
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcEventStreamProps extends cdktn.TerraformMetaArguments {
     /**
     * The unique name of the domain.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/customerprofiles_event_stream#domain_name CcEventStream#domain_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/customerprofiles_event_stream#domain_name CcEventStream#domain_name}
     */
     readonly domainName: string;
     /**
     * The name of the event stream.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/customerprofiles_event_stream#event_stream_name CcEventStream#event_stream_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/customerprofiles_event_stream#event_stream_name CcEventStream#event_stream_name}
     */
     readonly eventStreamName: string;
     /**
     * The tags used to organize, track, or control access for this resource.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/customerprofiles_event_stream#tags CcEventStream#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/customerprofiles_event_stream#tags CcEventStream#tags}
     */
     readonly tags?: CcEventStream.TagProperty[] | cdktn.IResolvable;
     /**
     * The StreamARN of the destination to deliver profile events to. For example, arn:aws:kinesis:region:account-id:stream/stream-name
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/customerprofiles_event_stream#uri CcEventStream#uri}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/customerprofiles_event_stream#uri CcEventStream#uri}
     */
     readonly uri: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/customerprofiles_event_stream awscc_customerprofiles_event_stream}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/customerprofiles_event_stream awscc_customerprofiles_event_stream}
 */
 export class CcEventStream extends cdktn.TerraformResource {
 
@@ -49,19 +50,27 @@ export class CcEventStream extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcEventStream resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcEventStream to import
-    * @param importFromId The id of the existing CcEventStream that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/customerprofiles_event_stream#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcEventStream that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/customerprofiles_event_stream#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcEventStream to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_customerprofiles_event_stream", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::CustomerProfiles::EventStream",l:[
+        {DomainName:1,EventStreamName:1,Tags:"(@1)",Uri:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcEventStream { return cfnRuntime.fromCfn(CcEventStream, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/customerprofiles_event_stream awscc_customerprofiles_event_stream} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/customerprofiles_event_stream awscc_customerprofiles_event_stream} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -72,7 +81,7 @@ export class CcEventStream extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_customerprofiles_event_stream',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -82,11 +91,19 @@ export class CcEventStream extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._domainName = config.domainName;
-        this._eventStreamName = config.eventStreamName;
-        this._tags.internalValue = config.tags;
-        this._uri = config.uri;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcEventStreamProps) {
+        if (config.domainName !== undefined) { this._domainName = config.domainName; }
+        if (config.eventStreamName !== undefined) { this._eventStreamName = config.eventStreamName; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.uri !== undefined) { this._uri = config.uri; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -320,13 +337,13 @@ export interface TagProperty {
     /**
     * The key name of the tag. You can specify a value that is 1 to 128 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/customerprofiles_event_stream#key CcEventStream#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/customerprofiles_event_stream#key CcEventStream#key}
     */
     readonly key?: string;
     /**
     * The value for the tag. You can specify a value that is 0 to 256 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/customerprofiles_event_stream#value CcEventStream#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/customerprofiles_event_stream#value CcEventStream#value}
     */
     readonly value?: string;
 }

@@ -1,67 +1,68 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/directoryservice_simple_ad
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/directoryservice_simple_ad
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcSimpleADProps extends cdktn.TerraformMetaArguments {
     /**
     * The name of the configuration set.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/directoryservice_simple_ad#create_alias CcSimpleAD#create_alias}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/directoryservice_simple_ad#create_alias CcSimpleAD#create_alias}
     */
     readonly createAlias?: boolean | cdktn.IResolvable;
     /**
     * Description for the directory.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/directoryservice_simple_ad#description CcSimpleAD#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/directoryservice_simple_ad#description CcSimpleAD#description}
     */
     readonly description?: string;
     /**
     * Whether to enable single sign-on for a Simple Active Directory in AWS.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/directoryservice_simple_ad#enable_sso CcSimpleAD#enable_sso}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/directoryservice_simple_ad#enable_sso CcSimpleAD#enable_sso}
     */
     readonly enableSso?: boolean | cdktn.IResolvable;
     /**
     * The fully qualified domain name for the AWS Managed Simple AD directory.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/directoryservice_simple_ad#name CcSimpleAD#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/directoryservice_simple_ad#name CcSimpleAD#name}
     */
     readonly name: string;
     /**
     * The password for the default administrative user named Admin.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/directoryservice_simple_ad#password CcSimpleAD#password}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/directoryservice_simple_ad#password CcSimpleAD#password}
     */
     readonly password?: string;
     /**
     * The NetBIOS name for your domain.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/directoryservice_simple_ad#short_name CcSimpleAD#short_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/directoryservice_simple_ad#short_name CcSimpleAD#short_name}
     */
     readonly shortName?: string;
     /**
     * The size of the directory.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/directoryservice_simple_ad#size CcSimpleAD#size}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/directoryservice_simple_ad#size CcSimpleAD#size}
     */
     readonly size: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/directoryservice_simple_ad#tags CcSimpleAD#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/directoryservice_simple_ad#tags CcSimpleAD#tags}
     */
     readonly tags?: CcSimpleAD.TagProperty[] | cdktn.IResolvable;
     /**
     * VPC settings of the Simple AD directory server in AWS.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/directoryservice_simple_ad#vpc_settings CcSimpleAD#vpc_settings}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/directoryservice_simple_ad#vpc_settings CcSimpleAD#vpc_settings}
     */
     readonly vpcSettings: CcSimpleAD.VpcSettingsProperty;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/directoryservice_simple_ad awscc_directoryservice_simple_ad}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/directoryservice_simple_ad awscc_directoryservice_simple_ad}
 */
 export class CcSimpleAD extends cdktn.TerraformResource {
 
@@ -77,19 +78,28 @@ export class CcSimpleAD extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcSimpleAD resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcSimpleAD to import
-    * @param importFromId The id of the existing CcSimpleAD that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/directoryservice_simple_ad#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcSimpleAD that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/directoryservice_simple_ad#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcSimpleAD to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_directoryservice_simple_ad", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::DirectoryService::SimpleAD",l:[
+        {CreateAlias:"b",Description:1,EnableSso:"b",Name:1,Password:1,ShortName:1,Size:1,Tags:"[@1]",VpcSettings:"@2"},
+        {Key:1,Value:1},
+        {SubnetIds:"(s)",VpcId:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcSimpleAD { return cfnRuntime.fromCfn(CcSimpleAD, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/directoryservice_simple_ad awscc_directoryservice_simple_ad} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/directoryservice_simple_ad awscc_directoryservice_simple_ad} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -100,7 +110,7 @@ export class CcSimpleAD extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_directoryservice_simple_ad',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -110,16 +120,24 @@ export class CcSimpleAD extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._createAlias = config.createAlias;
-        this._description = config.description;
-        this._enableSso = config.enableSso;
-        this._name = config.name;
-        this._password = config.password;
-        this._shortName = config.shortName;
-        this._size = config.size;
-        this._tags.internalValue = config.tags;
-        this._vpcSettings.internalValue = config.vpcSettings;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcSimpleADProps) {
+        if (config.createAlias !== undefined) { this._createAlias = config.createAlias; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.enableSso !== undefined) { this._enableSso = config.enableSso; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.password !== undefined) { this._password = config.password; }
+        if (config.shortName !== undefined) { this._shortName = config.shortName; }
+        if (config.size !== undefined) { this._size = config.size; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.vpcSettings !== undefined) { this._vpcSettings.internalValue = config.vpcSettings; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -440,13 +458,13 @@ export interface TagProperty {
     /**
     * The key name of the tag
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/directoryservice_simple_ad#key CcSimpleAD#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/directoryservice_simple_ad#key CcSimpleAD#key}
     */
     readonly key?: string;
     /**
     * The value for the tag.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/directoryservice_simple_ad#value CcSimpleAD#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/directoryservice_simple_ad#value CcSimpleAD#value}
     */
     readonly value?: string;
 }
@@ -556,13 +574,13 @@ export interface VpcSettingsProperty {
     /**
     * The identifiers of the subnets for the directory servers. The two subnets must be in different Availability Zones. AWS Directory Service specifies a directory server and a DNS server in each of these subnets.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/directoryservice_simple_ad#subnet_ids CcSimpleAD#subnet_ids}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/directoryservice_simple_ad#subnet_ids CcSimpleAD#subnet_ids}
     */
     readonly subnetIds: string[];
     /**
     * The identifier of the VPC in which to create the directory.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/directoryservice_simple_ad#vpc_id CcSimpleAD#vpc_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/directoryservice_simple_ad#vpc_id CcSimpleAD#vpc_id}
     */
     readonly vpcId: string;
 }

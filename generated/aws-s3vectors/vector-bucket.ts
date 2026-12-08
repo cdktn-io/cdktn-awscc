@@ -1,33 +1,34 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/s3vectors_vector_bucket
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/s3vectors_vector_bucket
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcVectorBucketProps extends cdktn.TerraformMetaArguments {
     /**
     * The encryption configuration for the vector bucket.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/s3vectors_vector_bucket#encryption_configuration CcVectorBucket#encryption_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/s3vectors_vector_bucket#encryption_configuration CcVectorBucket#encryption_configuration}
     */
     readonly encryptionConfiguration?: CcVectorBucket.EncryptionConfigurationProperty;
     /**
     * User tags (key-value pairs) to associate with the vector bucket.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/s3vectors_vector_bucket#tags CcVectorBucket#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/s3vectors_vector_bucket#tags CcVectorBucket#tags}
     */
     readonly tags?: CcVectorBucket.TagProperty[] | cdktn.IResolvable;
     /**
     * The name of the vector bucket.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/s3vectors_vector_bucket#vector_bucket_name CcVectorBucket#vector_bucket_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/s3vectors_vector_bucket#vector_bucket_name CcVectorBucket#vector_bucket_name}
     */
     readonly vectorBucketName?: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/s3vectors_vector_bucket awscc_s3vectors_vector_bucket}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/s3vectors_vector_bucket awscc_s3vectors_vector_bucket}
 */
 export class CcVectorBucket extends cdktn.TerraformResource {
 
@@ -43,19 +44,28 @@ export class CcVectorBucket extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcVectorBucket resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcVectorBucket to import
-    * @param importFromId The id of the existing CcVectorBucket that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/s3vectors_vector_bucket#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcVectorBucket that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/s3vectors_vector_bucket#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcVectorBucket to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_s3vectors_vector_bucket", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::S3Vectors::VectorBucket",l:[
+        {EncryptionConfiguration:"@1",Tags:"(@2)",VectorBucketName:1},
+        {KmsKeyArn:1,SseType:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcVectorBucket { return cfnRuntime.fromCfn(CcVectorBucket, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/s3vectors_vector_bucket awscc_s3vectors_vector_bucket} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/s3vectors_vector_bucket awscc_s3vectors_vector_bucket} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -66,7 +76,7 @@ export class CcVectorBucket extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_s3vectors_vector_bucket',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -76,10 +86,18 @@ export class CcVectorBucket extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._encryptionConfiguration.internalValue = config.encryptionConfiguration;
-        this._tags.internalValue = config.tags;
-        this._vectorBucketName = config.vectorBucketName;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcVectorBucketProps = {}) {
+        if (config.encryptionConfiguration !== undefined) { this._encryptionConfiguration.internalValue = config.encryptionConfiguration; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.vectorBucketName !== undefined) { this._vectorBucketName = config.vectorBucketName; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -266,13 +284,13 @@ export interface EncryptionConfigurationProperty {
     /**
     * AWS Key Management Service (KMS) customer managed key ID to use for the encryption configuration. This parameter is allowed if and only if sseType is set to aws:kms
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/s3vectors_vector_bucket#kms_key_arn CcVectorBucket#kms_key_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/s3vectors_vector_bucket#kms_key_arn CcVectorBucket#kms_key_arn}
     */
     readonly kmsKeyArn?: string;
     /**
     * The server-side encryption type to use for the encryption configuration of the vector bucket. By default, if you don't specify, all new vectors in Amazon S3 vector buckets use server-side encryption with Amazon S3 managed keys (SSE-S3), specifically AES256.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/s3vectors_vector_bucket#sse_type CcVectorBucket#sse_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/s3vectors_vector_bucket#sse_type CcVectorBucket#sse_type}
     */
     readonly sseType?: string;
 }
@@ -360,13 +378,13 @@ export interface TagProperty {
     /**
     * Tag key must be between 1 to 128 characters in length. Tag key cannot start with 'aws:' and can only contain alphanumeric characters, spaces, _, ., /, =, +, -, and @.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/s3vectors_vector_bucket#key CcVectorBucket#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/s3vectors_vector_bucket#key CcVectorBucket#key}
     */
     readonly key?: string;
     /**
     * Tag value must be between 0 to 256 characters in length. Tag value can only contain alphanumeric characters, spaces, _, ., /, =, +, -, and @.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/s3vectors_vector_bucket#value CcVectorBucket#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/s3vectors_vector_bucket#value CcVectorBucket#value}
     */
     readonly value?: string;
 }

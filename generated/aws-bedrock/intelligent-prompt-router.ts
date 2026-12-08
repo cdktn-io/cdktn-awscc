@@ -1,51 +1,52 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrock_intelligent_prompt_router
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrock_intelligent_prompt_router
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcIntelligentPromptRouterProps extends cdktn.TerraformMetaArguments {
     /**
     * Description of the Prompt Router.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrock_intelligent_prompt_router#description CcIntelligentPromptRouter#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrock_intelligent_prompt_router#description CcIntelligentPromptRouter#description}
     */
     readonly description?: string;
     /**
     * Model configuration
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrock_intelligent_prompt_router#fallback_model CcIntelligentPromptRouter#fallback_model}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrock_intelligent_prompt_router#fallback_model CcIntelligentPromptRouter#fallback_model}
     */
     readonly fallbackModel: CcIntelligentPromptRouter.PromptRouterTargetModelProperty;
     /**
     * List of model configuration
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrock_intelligent_prompt_router#models CcIntelligentPromptRouter#models}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrock_intelligent_prompt_router#models CcIntelligentPromptRouter#models}
     */
     readonly models: CcIntelligentPromptRouter.ModelsProperty[] | cdktn.IResolvable;
     /**
     * Name of the Prompt Router.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrock_intelligent_prompt_router#prompt_router_name CcIntelligentPromptRouter#prompt_router_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrock_intelligent_prompt_router#prompt_router_name CcIntelligentPromptRouter#prompt_router_name}
     */
     readonly promptRouterName: string;
     /**
     * Represents the criteria used for routing requests.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrock_intelligent_prompt_router#routing_criteria CcIntelligentPromptRouter#routing_criteria}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrock_intelligent_prompt_router#routing_criteria CcIntelligentPromptRouter#routing_criteria}
     */
     readonly routingCriteria: CcIntelligentPromptRouter.RoutingCriteriaProperty;
     /**
     * List of Tags
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrock_intelligent_prompt_router#tags CcIntelligentPromptRouter#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrock_intelligent_prompt_router#tags CcIntelligentPromptRouter#tags}
     */
     readonly tags?: CcIntelligentPromptRouter.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrock_intelligent_prompt_router awscc_bedrock_intelligent_prompt_router}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrock_intelligent_prompt_router awscc_bedrock_intelligent_prompt_router}
 */
 export class CcIntelligentPromptRouter extends cdktn.TerraformResource {
 
@@ -61,19 +62,29 @@ export class CcIntelligentPromptRouter extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcIntelligentPromptRouter resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcIntelligentPromptRouter to import
-    * @param importFromId The id of the existing CcIntelligentPromptRouter that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrock_intelligent_prompt_router#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcIntelligentPromptRouter that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrock_intelligent_prompt_router#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcIntelligentPromptRouter to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_bedrock_intelligent_prompt_router", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Bedrock::IntelligentPromptRouter",l:[
+        {Description:1,FallbackModel:"@1",Models:"[@1]",PromptRouterName:1,RoutingCriteria:"@2",Tags:"[@3]"},
+        {ModelArn:1},
+        {ResponseQualityDifference:"n"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcIntelligentPromptRouter { return cfnRuntime.fromCfn(CcIntelligentPromptRouter, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrock_intelligent_prompt_router awscc_bedrock_intelligent_prompt_router} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrock_intelligent_prompt_router awscc_bedrock_intelligent_prompt_router} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -84,7 +95,7 @@ export class CcIntelligentPromptRouter extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_bedrock_intelligent_prompt_router',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -94,13 +105,21 @@ export class CcIntelligentPromptRouter extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._description = config.description;
-        this._fallbackModel.internalValue = config.fallbackModel;
-        this._models.internalValue = config.models;
-        this._promptRouterName = config.promptRouterName;
-        this._routingCriteria.internalValue = config.routingCriteria;
-        this._tags.internalValue = config.tags;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcIntelligentPromptRouterProps) {
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.fallbackModel !== undefined) { this._fallbackModel.internalValue = config.fallbackModel; }
+        if (config.models !== undefined) { this._models.internalValue = config.models; }
+        if (config.promptRouterName !== undefined) { this._promptRouterName = config.promptRouterName; }
+        if (config.routingCriteria !== undefined) { this._routingCriteria.internalValue = config.routingCriteria; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -412,7 +431,7 @@ export interface PromptRouterTargetModelProperty {
     /**
     * Arn of underlying model which are added in the Prompt Router.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrock_intelligent_prompt_router#model_arn CcIntelligentPromptRouter#model_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrock_intelligent_prompt_router#model_arn CcIntelligentPromptRouter#model_arn}
     */
     readonly modelArn: string;
 }
@@ -475,7 +494,7 @@ export interface ModelsProperty {
     /**
     * Arn of underlying model which are added in the Prompt Router.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrock_intelligent_prompt_router#model_arn CcIntelligentPromptRouter#model_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrock_intelligent_prompt_router#model_arn CcIntelligentPromptRouter#model_arn}
     */
     readonly modelArn: string;
 }
@@ -558,7 +577,7 @@ export class ModelsPropertyList extends cdktn.ComplexList {
 }
 export interface RoutingCriteriaProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrock_intelligent_prompt_router#response_quality_difference CcIntelligentPromptRouter#response_quality_difference}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrock_intelligent_prompt_router#response_quality_difference CcIntelligentPromptRouter#response_quality_difference}
     */
     readonly responseQualityDifference: number;
 }
@@ -621,13 +640,13 @@ export interface TagProperty {
     /**
     * Tag Key
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrock_intelligent_prompt_router#key CcIntelligentPromptRouter#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrock_intelligent_prompt_router#key CcIntelligentPromptRouter#key}
     */
     readonly key?: string;
     /**
     * Tag Value
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrock_intelligent_prompt_router#value CcIntelligentPromptRouter#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrock_intelligent_prompt_router#value CcIntelligentPromptRouter#value}
     */
     readonly value?: string;
 }

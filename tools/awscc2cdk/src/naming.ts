@@ -152,7 +152,13 @@ export function dedupeDefinitionNames(
     (a, b) =>
       Number(!atRisk(a)) - Number(!atRisk(b)) || cmpKey(a.path.join("."), b.path.join(".")),
   );
-  const claimed = new Set<string>();
+  // An unrecovered at-risk entry already owns the name it collides with (it cannot fall back
+  // further), so no occurrence of that definition name may keep it (awscc_mediatailor_program).
+  const claimed = new Set<string>(
+    entries
+      .filter((e) => e.definitionName === undefined && atRisk(e))
+      .map((e) => collisionKey(fullPathBase(e.path))),
+  );
   const kept = new Map<string, string | undefined>();
   for (const e of order) {
     const key = e.definitionName === undefined ? undefined : collisionKey(e.definitionName);
@@ -297,6 +303,8 @@ export const NAME_GRAMMAR = {
   propertyInterface: /^[A-Z][A-Za-z0-9]*Property$/,
   propertyOutputReference: /^[A-Z][A-Za-z0-9]*PropertyOutputReference$/,
   propertyList: /^[A-Z][A-Za-z0-9]*PropertyList$/,
+  /** the stored class of a list of lists of structs (awscc CodeBuild Triggers.FilterGroups) */
+  propertyListList: /^[A-Z][A-Za-z0-9]*PropertyListList$/,
   propertyMap: /^[A-Z][A-Za-z0-9]*PropertyMap$/,
   mapperFunction: /^[a-z][A-Za-z0-9]*To(Hcl)?Terraform$/,
 } as const;

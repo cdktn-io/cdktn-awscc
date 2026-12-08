@@ -1,87 +1,88 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/amplify_app
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/amplify_app
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcAppProps extends cdktn.TerraformMetaArguments {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/amplify_app#access_token CcApp#access_token}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/amplify_app#access_token CcApp#access_token}
     */
     readonly accessToken?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/amplify_app#auto_branch_creation_config CcApp#auto_branch_creation_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/amplify_app#auto_branch_creation_config CcApp#auto_branch_creation_config}
     */
     readonly autoBranchCreationConfig?: CcApp.AutoBranchCreationConfigProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/amplify_app#basic_auth_config CcApp#basic_auth_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/amplify_app#basic_auth_config CcApp#basic_auth_config}
     */
     readonly basicAuthConfig?: CcApp.BasicAuthConfigProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/amplify_app#build_spec CcApp#build_spec}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/amplify_app#build_spec CcApp#build_spec}
     */
     readonly buildSpec?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/amplify_app#cache_config CcApp#cache_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/amplify_app#cache_config CcApp#cache_config}
     */
     readonly cacheConfig?: CcApp.CacheConfigProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/amplify_app#compute_role_arn CcApp#compute_role_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/amplify_app#compute_role_arn CcApp#compute_role_arn}
     */
     readonly computeRoleArn?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/amplify_app#custom_headers CcApp#custom_headers}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/amplify_app#custom_headers CcApp#custom_headers}
     */
     readonly customHeaders?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/amplify_app#custom_rules CcApp#custom_rules}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/amplify_app#custom_rules CcApp#custom_rules}
     */
     readonly customRules?: CcApp.CustomRuleProperty[] | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/amplify_app#description CcApp#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/amplify_app#description CcApp#description}
     */
     readonly description?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/amplify_app#enable_branch_auto_deletion CcApp#enable_branch_auto_deletion}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/amplify_app#enable_branch_auto_deletion CcApp#enable_branch_auto_deletion}
     */
     readonly enableBranchAutoDeletion?: boolean | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/amplify_app#environment_variables CcApp#environment_variables}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/amplify_app#environment_variables CcApp#environment_variables}
     */
     readonly environmentVariables?: CcApp.EnvironmentVariablesProperty[] | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/amplify_app#iam_service_role CcApp#iam_service_role}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/amplify_app#iam_service_role CcApp#iam_service_role}
     */
     readonly iamServiceRole?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/amplify_app#job_config CcApp#job_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/amplify_app#job_config CcApp#job_config}
     */
     readonly jobConfig?: CcApp.JobConfigProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/amplify_app#name CcApp#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/amplify_app#name CcApp#name}
     */
     readonly name: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/amplify_app#oauth_token CcApp#oauth_token}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/amplify_app#oauth_token CcApp#oauth_token}
     */
     readonly oauthToken?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/amplify_app#platform CcApp#platform}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/amplify_app#platform CcApp#platform}
     */
     readonly platform?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/amplify_app#repository CcApp#repository}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/amplify_app#repository CcApp#repository}
     */
     readonly repository?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/amplify_app#tags CcApp#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/amplify_app#tags CcApp#tags}
     */
     readonly tags?: CcApp.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/amplify_app awscc_amplify_app}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/amplify_app awscc_amplify_app}
 */
 export class CcApp extends cdktn.TerraformResource {
 
@@ -97,19 +98,33 @@ export class CcApp extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcApp resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcApp to import
-    * @param importFromId The id of the existing CcApp that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/amplify_app#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcApp that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/amplify_app#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcApp to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_amplify_app", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Amplify::App",l:[
+        {AccessToken:1,AutoBranchCreationConfig:"@1",BasicAuthConfig:"@2",BuildSpec:1,CacheConfig:"@4",ComputeRoleArn:1,CustomHeaders:1,CustomRules:"[@5]",Description:1,EnableBranchAutoDeletion:"b",EnvironmentVariables:"[@3]",IAMServiceRole:1,JobConfig:"@6",Name:1,OauthToken:1,Platform:1,Repository:1,Tags:"[@7]"},
+        {AutoBranchCreationPatterns:"[s]",BasicAuthConfig:"@2",BuildSpec:1,EnableAutoBranchCreation:"b",EnableAutoBuild:"b",EnablePerformanceMode:"b",EnablePullRequestPreview:"b",EnvironmentVariables:"[@3]",Framework:1,PullRequestEnvironmentName:1,Stage:1},
+        {EnableBasicAuth:"b",Password:1,Username:1},
+        {Name:1,Value:1},
+        {Type:1},
+        {Condition:1,Source:1,Status:1,Target:1},
+        {BuildComputeType:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcApp { return cfnRuntime.fromCfn(CcApp, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/amplify_app awscc_amplify_app} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/amplify_app awscc_amplify_app} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -120,7 +135,7 @@ export class CcApp extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_amplify_app',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -130,25 +145,33 @@ export class CcApp extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._accessToken = config.accessToken;
-        this._autoBranchCreationConfig.internalValue = config.autoBranchCreationConfig;
-        this._basicAuthConfig.internalValue = config.basicAuthConfig;
-        this._buildSpec = config.buildSpec;
-        this._cacheConfig.internalValue = config.cacheConfig;
-        this._computeRoleArn = config.computeRoleArn;
-        this._customHeaders = config.customHeaders;
-        this._customRules.internalValue = config.customRules;
-        this._description = config.description;
-        this._enableBranchAutoDeletion = config.enableBranchAutoDeletion;
-        this._environmentVariables.internalValue = config.environmentVariables;
-        this._iamServiceRole = config.iamServiceRole;
-        this._jobConfig.internalValue = config.jobConfig;
-        this._name = config.name;
-        this._oauthToken = config.oauthToken;
-        this._platform = config.platform;
-        this._repository = config.repository;
-        this._tags.internalValue = config.tags;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcAppProps) {
+        if (config.accessToken !== undefined) { this._accessToken = config.accessToken; }
+        if (config.autoBranchCreationConfig !== undefined) { this._autoBranchCreationConfig.internalValue = config.autoBranchCreationConfig; }
+        if (config.basicAuthConfig !== undefined) { this._basicAuthConfig.internalValue = config.basicAuthConfig; }
+        if (config.buildSpec !== undefined) { this._buildSpec = config.buildSpec; }
+        if (config.cacheConfig !== undefined) { this._cacheConfig.internalValue = config.cacheConfig; }
+        if (config.computeRoleArn !== undefined) { this._computeRoleArn = config.computeRoleArn; }
+        if (config.customHeaders !== undefined) { this._customHeaders = config.customHeaders; }
+        if (config.customRules !== undefined) { this._customRules.internalValue = config.customRules; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.enableBranchAutoDeletion !== undefined) { this._enableBranchAutoDeletion = config.enableBranchAutoDeletion; }
+        if (config.environmentVariables !== undefined) { this._environmentVariables.internalValue = config.environmentVariables; }
+        if (config.iamServiceRole !== undefined) { this._iamServiceRole = config.iamServiceRole; }
+        if (config.jobConfig !== undefined) { this._jobConfig.internalValue = config.jobConfig; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.oauthToken !== undefined) { this._oauthToken = config.oauthToken; }
+        if (config.platform !== undefined) { this._platform = config.platform; }
+        if (config.repository !== undefined) { this._repository = config.repository; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -1021,15 +1044,15 @@ export function ccAppTagPropertyToHclTerraform(struct?: CcApp.TagProperty | cdkt
 export namespace CcApp {
 export interface AutoBranchCreationConfigBasicAuthConfigProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/amplify_app#enable_basic_auth CcApp#enable_basic_auth}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/amplify_app#enable_basic_auth CcApp#enable_basic_auth}
     */
     readonly enableBasicAuth?: boolean | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/amplify_app#password CcApp#password}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/amplify_app#password CcApp#password}
     */
     readonly password?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/amplify_app#username CcApp#username}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/amplify_app#username CcApp#username}
     */
     readonly username?: string;
 }
@@ -1137,11 +1160,11 @@ export class AutoBranchCreationConfigBasicAuthConfigPropertyOutputReference exte
 }
 export interface EnvironmentVariableProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/amplify_app#name CcApp#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/amplify_app#name CcApp#name}
     */
     readonly name?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/amplify_app#value CcApp#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/amplify_app#value CcApp#value}
     */
     readonly value?: string;
 }
@@ -1249,47 +1272,47 @@ export class EnvironmentVariablePropertyList extends cdktn.ComplexList {
 }
 export interface AutoBranchCreationConfigProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/amplify_app#auto_branch_creation_patterns CcApp#auto_branch_creation_patterns}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/amplify_app#auto_branch_creation_patterns CcApp#auto_branch_creation_patterns}
     */
     readonly autoBranchCreationPatterns?: string[];
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/amplify_app#basic_auth_config CcApp#basic_auth_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/amplify_app#basic_auth_config CcApp#basic_auth_config}
     */
     readonly basicAuthConfig?: AutoBranchCreationConfigBasicAuthConfigProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/amplify_app#build_spec CcApp#build_spec}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/amplify_app#build_spec CcApp#build_spec}
     */
     readonly buildSpec?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/amplify_app#enable_auto_branch_creation CcApp#enable_auto_branch_creation}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/amplify_app#enable_auto_branch_creation CcApp#enable_auto_branch_creation}
     */
     readonly enableAutoBranchCreation?: boolean | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/amplify_app#enable_auto_build CcApp#enable_auto_build}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/amplify_app#enable_auto_build CcApp#enable_auto_build}
     */
     readonly enableAutoBuild?: boolean | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/amplify_app#enable_performance_mode CcApp#enable_performance_mode}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/amplify_app#enable_performance_mode CcApp#enable_performance_mode}
     */
     readonly enablePerformanceMode?: boolean | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/amplify_app#enable_pull_request_preview CcApp#enable_pull_request_preview}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/amplify_app#enable_pull_request_preview CcApp#enable_pull_request_preview}
     */
     readonly enablePullRequestPreview?: boolean | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/amplify_app#environment_variables CcApp#environment_variables}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/amplify_app#environment_variables CcApp#environment_variables}
     */
     readonly environmentVariables?: EnvironmentVariableProperty[] | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/amplify_app#framework CcApp#framework}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/amplify_app#framework CcApp#framework}
     */
     readonly framework?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/amplify_app#pull_request_environment_name CcApp#pull_request_environment_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/amplify_app#pull_request_environment_name CcApp#pull_request_environment_name}
     */
     readonly pullRequestEnvironmentName?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/amplify_app#stage CcApp#stage}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/amplify_app#stage CcApp#stage}
     */
     readonly stage?: string;
 }
@@ -1573,15 +1596,15 @@ export class AutoBranchCreationConfigPropertyOutputReference extends cdktn.Compl
 }
 export interface BasicAuthConfigProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/amplify_app#enable_basic_auth CcApp#enable_basic_auth}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/amplify_app#enable_basic_auth CcApp#enable_basic_auth}
     */
     readonly enableBasicAuth?: boolean | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/amplify_app#password CcApp#password}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/amplify_app#password CcApp#password}
     */
     readonly password?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/amplify_app#username CcApp#username}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/amplify_app#username CcApp#username}
     */
     readonly username?: string;
 }
@@ -1689,7 +1712,7 @@ export class BasicAuthConfigPropertyOutputReference extends cdktn.ComplexObject 
 }
 export interface CacheConfigProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/amplify_app#type CcApp#type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/amplify_app#type CcApp#type}
     */
     readonly type?: string;
 }
@@ -1753,19 +1776,19 @@ export class CacheConfigPropertyOutputReference extends cdktn.ComplexObject {
 }
 export interface CustomRuleProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/amplify_app#condition CcApp#condition}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/amplify_app#condition CcApp#condition}
     */
     readonly condition?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/amplify_app#source CcApp#source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/amplify_app#source CcApp#source}
     */
     readonly source?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/amplify_app#status CcApp#status}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/amplify_app#status CcApp#status}
     */
     readonly status?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/amplify_app#target CcApp#target}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/amplify_app#target CcApp#target}
     */
     readonly target?: string;
 }
@@ -1917,11 +1940,11 @@ export class CustomRulePropertyList extends cdktn.ComplexList {
 }
 export interface EnvironmentVariablesProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/amplify_app#name CcApp#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/amplify_app#name CcApp#name}
     */
     readonly name?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/amplify_app#value CcApp#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/amplify_app#value CcApp#value}
     */
     readonly value?: string;
 }
@@ -2029,7 +2052,7 @@ export class EnvironmentVariablesPropertyList extends cdktn.ComplexList {
 }
 export interface JobConfigProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/amplify_app#build_compute_type CcApp#build_compute_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/amplify_app#build_compute_type CcApp#build_compute_type}
     */
     readonly buildComputeType?: string;
 }
@@ -2093,11 +2116,11 @@ export class JobConfigPropertyOutputReference extends cdktn.ComplexObject {
 }
 export interface TagProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/amplify_app#key CcApp#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/amplify_app#key CcApp#key}
     */
     readonly key?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/amplify_app#value CcApp#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/amplify_app#value CcApp#value}
     */
     readonly value?: string;
 }

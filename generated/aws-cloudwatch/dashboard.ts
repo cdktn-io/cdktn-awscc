@@ -1,33 +1,34 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cloudwatch_dashboard
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_dashboard
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcDashboardProps extends cdktn.TerraformMetaArguments {
     /**
     * The detailed information about the dashboard in JSON format, including the widgets to include and their location on the dashboard
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cloudwatch_dashboard#dashboard_body CcDashboard#dashboard_body}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_dashboard#dashboard_body CcDashboard#dashboard_body}
     */
     readonly dashboardBody: string;
     /**
     * The name of the dashboard. The name must be between 1 and 255 characters. If you do not specify a name, one will be generated automatically.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cloudwatch_dashboard#dashboard_name CcDashboard#dashboard_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_dashboard#dashboard_name CcDashboard#dashboard_name}
     */
     readonly dashboardName?: string;
     /**
     * A list of key-value pairs to associate with the cloudwatch dashboard. You can associate up to 50 tags with a dashboard
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cloudwatch_dashboard#tags CcDashboard#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_dashboard#tags CcDashboard#tags}
     */
     readonly tags?: CcDashboard.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cloudwatch_dashboard awscc_cloudwatch_dashboard}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_dashboard awscc_cloudwatch_dashboard}
 */
 export class CcDashboard extends cdktn.TerraformResource {
 
@@ -43,19 +44,27 @@ export class CcDashboard extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcDashboard resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcDashboard to import
-    * @param importFromId The id of the existing CcDashboard that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cloudwatch_dashboard#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcDashboard that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_dashboard#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcDashboard to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_cloudwatch_dashboard", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::CloudWatch::Dashboard",l:[
+        {DashboardBody:1,DashboardName:1,Tags:"(@1)"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcDashboard { return cfnRuntime.fromCfn(CcDashboard, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cloudwatch_dashboard awscc_cloudwatch_dashboard} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_dashboard awscc_cloudwatch_dashboard} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -66,7 +75,7 @@ export class CcDashboard extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_cloudwatch_dashboard',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -76,10 +85,18 @@ export class CcDashboard extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._dashboardBody = config.dashboardBody;
-        this._dashboardName = config.dashboardName;
-        this._tags.internalValue = config.tags;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcDashboardProps) {
+        if (config.dashboardBody !== undefined) { this._dashboardBody = config.dashboardBody; }
+        if (config.dashboardName !== undefined) { this._dashboardName = config.dashboardName; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -216,13 +233,13 @@ export interface TagProperty {
     /**
     * A unique identifier for the tag. The combination of tag keys and values can help you organize and categorize your resources.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cloudwatch_dashboard#key CcDashboard#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_dashboard#key CcDashboard#key}
     */
     readonly key?: string;
     /**
     * The value for the specified tag key.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cloudwatch_dashboard#value CcDashboard#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_dashboard#value CcDashboard#value}
     */
     readonly value?: string;
 }

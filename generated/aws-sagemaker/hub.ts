@@ -1,51 +1,52 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/sagemaker_hub
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_hub
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcHubProps extends cdktn.TerraformMetaArguments {
     /**
     * A description of the hub.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/sagemaker_hub#hub_description CcHub#hub_description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_hub#hub_description CcHub#hub_description}
     */
     readonly hubDescription: string;
     /**
     * The display name of the hub.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/sagemaker_hub#hub_display_name CcHub#hub_display_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_hub#hub_display_name CcHub#hub_display_name}
     */
     readonly hubDisplayName?: string;
     /**
     * The name of the hub.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/sagemaker_hub#hub_name CcHub#hub_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_hub#hub_name CcHub#hub_name}
     */
     readonly hubName: string;
     /**
     * The searchable keywords for the hub.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/sagemaker_hub#hub_search_keywords CcHub#hub_search_keywords}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_hub#hub_search_keywords CcHub#hub_search_keywords}
     */
     readonly hubSearchKeywords?: string[];
     /**
     * The Amazon S3 storage configuration for the hub.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/sagemaker_hub#s3_storage_config CcHub#s3_storage_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_hub#s3_storage_config CcHub#s3_storage_config}
     */
     readonly s3StorageConfig?: CcHub.S3StorageConfigProperty;
     /**
     * Tags to associate with the hub.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/sagemaker_hub#tags CcHub#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_hub#tags CcHub#tags}
     */
     readonly tags?: CcHub.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/sagemaker_hub awscc_sagemaker_hub}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_hub awscc_sagemaker_hub}
 */
 export class CcHub extends cdktn.TerraformResource {
 
@@ -61,19 +62,28 @@ export class CcHub extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcHub resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcHub to import
-    * @param importFromId The id of the existing CcHub that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/sagemaker_hub#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcHub that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_hub#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcHub to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_sagemaker_hub", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::SageMaker::Hub",l:[
+        {HubDescription:1,HubDisplayName:1,HubName:1,HubSearchKeywords:"[s]",S3StorageConfig:"@1",Tags:"[@2]"},
+        {S3OutputPath:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcHub { return cfnRuntime.fromCfn(CcHub, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/sagemaker_hub awscc_sagemaker_hub} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_hub awscc_sagemaker_hub} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -84,7 +94,7 @@ export class CcHub extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_sagemaker_hub',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -94,13 +104,21 @@ export class CcHub extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._hubDescription = config.hubDescription;
-        this._hubDisplayName = config.hubDisplayName;
-        this._hubName = config.hubName;
-        this._hubSearchKeywords = config.hubSearchKeywords;
-        this._s3StorageConfig.internalValue = config.s3StorageConfig;
-        this._tags.internalValue = config.tags;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcHubProps) {
+        if (config.hubDescription !== undefined) { this._hubDescription = config.hubDescription; }
+        if (config.hubDisplayName !== undefined) { this._hubDisplayName = config.hubDisplayName; }
+        if (config.hubName !== undefined) { this._hubName = config.hubName; }
+        if (config.hubSearchKeywords !== undefined) { this._hubSearchKeywords = config.hubSearchKeywords; }
+        if (config.s3StorageConfig !== undefined) { this._s3StorageConfig.internalValue = config.s3StorageConfig; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -353,7 +371,7 @@ export interface S3StorageConfigProperty {
     /**
     * The Amazon S3 bucket prefix for hosting hub content.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/sagemaker_hub#s3_output_path CcHub#s3_output_path}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_hub#s3_output_path CcHub#s3_output_path}
     */
     readonly s3OutputPath?: string;
 }
@@ -417,11 +435,11 @@ export class S3StorageConfigPropertyOutputReference extends cdktn.ComplexObject 
 }
 export interface TagProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/sagemaker_hub#key CcHub#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_hub#key CcHub#key}
     */
     readonly key?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/sagemaker_hub#value CcHub#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_hub#value CcHub#value}
     */
     readonly value?: string;
 }

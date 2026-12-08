@@ -1,51 +1,52 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/datasync_agent
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/datasync_agent
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcAgentProps extends cdktn.TerraformMetaArguments {
     /**
     * Activation key of the Agent.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/datasync_agent#activation_key CcAgent#activation_key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/datasync_agent#activation_key CcAgent#activation_key}
     */
     readonly activationKey?: string;
     /**
     * The name configured for the agent. Text reference used to identify the agent in the console.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/datasync_agent#agent_name CcAgent#agent_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/datasync_agent#agent_name CcAgent#agent_name}
     */
     readonly agentName?: string;
     /**
     * The ARNs of the security group used to protect your data transfer task subnets.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/datasync_agent#security_group_arns CcAgent#security_group_arns}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/datasync_agent#security_group_arns CcAgent#security_group_arns}
     */
     readonly securityGroupArns?: string[];
     /**
     * The ARNs of the subnets in which DataSync will create elastic network interfaces for each data transfer task.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/datasync_agent#subnet_arns CcAgent#subnet_arns}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/datasync_agent#subnet_arns CcAgent#subnet_arns}
     */
     readonly subnetArns?: string[];
     /**
     * An array of key-value pairs to apply to this resource.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/datasync_agent#tags CcAgent#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/datasync_agent#tags CcAgent#tags}
     */
     readonly tags?: CcAgent.TagProperty[] | cdktn.IResolvable;
     /**
     * The ID of the VPC endpoint that the agent has access to.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/datasync_agent#vpc_endpoint_id CcAgent#vpc_endpoint_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/datasync_agent#vpc_endpoint_id CcAgent#vpc_endpoint_id}
     */
     readonly vpcEndpointId?: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/datasync_agent awscc_datasync_agent}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/datasync_agent awscc_datasync_agent}
 */
 export class CcAgent extends cdktn.TerraformResource {
 
@@ -61,19 +62,27 @@ export class CcAgent extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcAgent resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcAgent to import
-    * @param importFromId The id of the existing CcAgent that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/datasync_agent#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcAgent that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/datasync_agent#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcAgent to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_datasync_agent", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::DataSync::Agent",l:[
+        {ActivationKey:1,AgentName:1,SecurityGroupArns:"[s]",SubnetArns:"[s]",Tags:"(@1)",VpcEndpointId:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcAgent { return cfnRuntime.fromCfn(CcAgent, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/datasync_agent awscc_datasync_agent} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/datasync_agent awscc_datasync_agent} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -84,7 +93,7 @@ export class CcAgent extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_datasync_agent',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -94,13 +103,21 @@ export class CcAgent extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._activationKey = config.activationKey;
-        this._agentName = config.agentName;
-        this._securityGroupArns = config.securityGroupArns;
-        this._subnetArns = config.subnetArns;
-        this._tags.internalValue = config.tags;
-        this._vpcEndpointId = config.vpcEndpointId;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcAgentProps = {}) {
+        if (config.activationKey !== undefined) { this._activationKey = config.activationKey; }
+        if (config.agentName !== undefined) { this._agentName = config.agentName; }
+        if (config.securityGroupArns !== undefined) { this._securityGroupArns = config.securityGroupArns; }
+        if (config.subnetArns !== undefined) { this._subnetArns = config.subnetArns; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.vpcEndpointId !== undefined) { this._vpcEndpointId = config.vpcEndpointId; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -319,13 +336,13 @@ export interface TagProperty {
     /**
     * The key for an AWS resource tag.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/datasync_agent#key CcAgent#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/datasync_agent#key CcAgent#key}
     */
     readonly key?: string;
     /**
     * The value for an AWS resource tag.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/datasync_agent#value CcAgent#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/datasync_agent#value CcAgent#value}
     */
     readonly value?: string;
 }

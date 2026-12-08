@@ -1,50 +1,51 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/apigateway_api_key
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apigateway_api_key
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcApiKeyProps extends cdktn.TerraformMetaArguments {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/apigateway_api_key#customer_id CcApiKey#customer_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apigateway_api_key#customer_id CcApiKey#customer_id}
     */
     readonly customerId?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/apigateway_api_key#description CcApiKey#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apigateway_api_key#description CcApiKey#description}
     */
     readonly description?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/apigateway_api_key#enabled CcApiKey#enabled}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apigateway_api_key#enabled CcApiKey#enabled}
     */
     readonly enabled?: boolean | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/apigateway_api_key#generate_distinct_id CcApiKey#generate_distinct_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apigateway_api_key#generate_distinct_id CcApiKey#generate_distinct_id}
     */
     readonly generateDistinctId?: boolean | cdktn.IResolvable;
     /**
     * A name for the API key. If you don't specify a name, CFN generates a unique physical ID and uses that ID for the API key name. For more information, see [Name Type](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-name.html).
     *   If you specify a name, you cannot perform updates that require replacement of this resource. You can perform updates that require no or some interruption. If you must replace the resource, specify a new name.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/apigateway_api_key#name CcApiKey#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apigateway_api_key#name CcApiKey#name}
     */
     readonly name?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/apigateway_api_key#stage_keys CcApiKey#stage_keys}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apigateway_api_key#stage_keys CcApiKey#stage_keys}
     */
     readonly stageKeys?: CcApiKey.StageKeyProperty[] | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/apigateway_api_key#tags CcApiKey#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apigateway_api_key#tags CcApiKey#tags}
     */
     readonly tags?: CcApiKey.TagProperty[] | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/apigateway_api_key#value CcApiKey#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apigateway_api_key#value CcApiKey#value}
     */
     readonly value?: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/apigateway_api_key awscc_apigateway_api_key}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apigateway_api_key awscc_apigateway_api_key}
 */
 export class CcApiKey extends cdktn.TerraformResource {
 
@@ -60,19 +61,28 @@ export class CcApiKey extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcApiKey resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcApiKey to import
-    * @param importFromId The id of the existing CcApiKey that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/apigateway_api_key#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcApiKey that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apigateway_api_key#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcApiKey to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_apigateway_api_key", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::ApiGateway::ApiKey",l:[
+        {CustomerId:1,Description:1,Enabled:"b",GenerateDistinctId:"b",Name:1,StageKeys:"[@1]",Tags:"[@2]",Value:1},
+        {RestApiId:1,StageName:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcApiKey { return cfnRuntime.fromCfn(CcApiKey, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/apigateway_api_key awscc_apigateway_api_key} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apigateway_api_key awscc_apigateway_api_key} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -83,7 +93,7 @@ export class CcApiKey extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_apigateway_api_key',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -93,15 +103,23 @@ export class CcApiKey extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._customerId = config.customerId;
-        this._description = config.description;
-        this._enabled = config.enabled;
-        this._generateDistinctId = config.generateDistinctId;
-        this._name = config.name;
-        this._stageKeys.internalValue = config.stageKeys;
-        this._tags.internalValue = config.tags;
-        this._value = config.value;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcApiKeyProps = {}) {
+        if (config.customerId !== undefined) { this._customerId = config.customerId; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.enabled !== undefined) { this._enabled = config.enabled; }
+        if (config.generateDistinctId !== undefined) { this._generateDistinctId = config.generateDistinctId; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.stageKeys !== undefined) { this._stageKeys.internalValue = config.stageKeys; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.value !== undefined) { this._value = config.value; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -396,11 +414,11 @@ export function ccApiKeyTagPropertyToHclTerraform(struct?: CcApiKey.TagProperty 
 export namespace CcApiKey {
 export interface StageKeyProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/apigateway_api_key#rest_api_id CcApiKey#rest_api_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apigateway_api_key#rest_api_id CcApiKey#rest_api_id}
     */
     readonly restApiId?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/apigateway_api_key#stage_name CcApiKey#stage_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apigateway_api_key#stage_name CcApiKey#stage_name}
     */
     readonly stageName?: string;
 }
@@ -510,13 +528,13 @@ export interface TagProperty {
     /**
     * A string you can use to assign a value. The combination of tag keys and values can help you organize and categorize your resources.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/apigateway_api_key#key CcApiKey#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apigateway_api_key#key CcApiKey#key}
     */
     readonly key?: string;
     /**
     * The value for the specified tag key.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/apigateway_api_key#value CcApiKey#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apigateway_api_key#value CcApiKey#value}
     */
     readonly value?: string;
 }

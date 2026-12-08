@@ -1,29 +1,30 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/notificationscontacts_email_contact
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/notificationscontacts_email_contact
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcEmailContactProps extends cdktn.TerraformMetaArguments {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/notificationscontacts_email_contact#email_address CcEmailContact#email_address}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/notificationscontacts_email_contact#email_address CcEmailContact#email_address}
     */
     readonly emailAddress: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/notificationscontacts_email_contact#name CcEmailContact#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/notificationscontacts_email_contact#name CcEmailContact#name}
     */
     readonly name: string;
     /**
     * A list of tags that are attached to the role.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/notificationscontacts_email_contact#tags CcEmailContact#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/notificationscontacts_email_contact#tags CcEmailContact#tags}
     */
     readonly tags?: CcEmailContact.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/notificationscontacts_email_contact awscc_notificationscontacts_email_contact}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/notificationscontacts_email_contact awscc_notificationscontacts_email_contact}
 */
 export class CcEmailContact extends cdktn.TerraformResource {
 
@@ -39,19 +40,27 @@ export class CcEmailContact extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcEmailContact resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcEmailContact to import
-    * @param importFromId The id of the existing CcEmailContact that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/notificationscontacts_email_contact#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcEmailContact that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/notificationscontacts_email_contact#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcEmailContact to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_notificationscontacts_email_contact", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::NotificationsContacts::EmailContact",l:[
+        {EmailAddress:1,Name:1,Tags:"[@1]"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcEmailContact { return cfnRuntime.fromCfn(CcEmailContact, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/notificationscontacts_email_contact awscc_notificationscontacts_email_contact} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/notificationscontacts_email_contact awscc_notificationscontacts_email_contact} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -62,7 +71,7 @@ export class CcEmailContact extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_notificationscontacts_email_contact',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -72,10 +81,18 @@ export class CcEmailContact extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._emailAddress = config.emailAddress;
-        this._name = config.name;
-        this._tags.internalValue = config.tags;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcEmailContactProps) {
+        if (config.emailAddress !== undefined) { this._emailAddress = config.emailAddress; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -297,11 +314,11 @@ export class EmailContactPropertyOutputReference extends cdktn.ComplexObject {
 }
 export interface TagProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/notificationscontacts_email_contact#key CcEmailContact#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/notificationscontacts_email_contact#key CcEmailContact#key}
     */
     readonly key?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/notificationscontacts_email_contact#value CcEmailContact#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/notificationscontacts_email_contact#value CcEmailContact#value}
     */
     readonly value?: string;
 }

@@ -1,27 +1,28 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/lightsail_contact_method
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/lightsail_contact_method
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcContactMethodProps extends cdktn.TerraformMetaArguments {
     /**
     * The destination of the contact method, such as an email address or a mobile phone number.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/lightsail_contact_method#contact_endpoint CcContactMethod#contact_endpoint}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/lightsail_contact_method#contact_endpoint CcContactMethod#contact_endpoint}
     */
     readonly contactEndpoint: string;
     /**
     * The protocol of the contact method, such as Email or SMS (text messaging).
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/lightsail_contact_method#protocol CcContactMethod#protocol}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/lightsail_contact_method#protocol CcContactMethod#protocol}
     */
     readonly protocol: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/lightsail_contact_method awscc_lightsail_contact_method}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/lightsail_contact_method awscc_lightsail_contact_method}
 */
 export class CcContactMethod extends cdktn.TerraformResource {
 
@@ -37,19 +38,26 @@ export class CcContactMethod extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcContactMethod resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcContactMethod to import
-    * @param importFromId The id of the existing CcContactMethod that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/lightsail_contact_method#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcContactMethod that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/lightsail_contact_method#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcContactMethod to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_lightsail_contact_method", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Lightsail::ContactMethod",l:[
+        {ContactEndpoint:1,Protocol:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcContactMethod { return cfnRuntime.fromCfn(CcContactMethod, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/lightsail_contact_method awscc_lightsail_contact_method} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/lightsail_contact_method awscc_lightsail_contact_method} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -60,7 +68,7 @@ export class CcContactMethod extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_lightsail_contact_method',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -70,9 +78,17 @@ export class CcContactMethod extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._contactEndpoint = config.contactEndpoint;
-        this._protocol = config.protocol;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcContactMethodProps) {
+        if (config.contactEndpoint !== undefined) { this._contactEndpoint = config.contactEndpoint; }
+        if (config.protocol !== undefined) { this._protocol = config.protocol; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

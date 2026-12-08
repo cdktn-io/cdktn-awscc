@@ -159,7 +159,11 @@ class Parser {
         const objAttributes = type as { [name: string]: AttributeType };
         const attributes: { [name: string]: Attribute } = {};
         for (const [name, t] of Object.entries(objAttributes)) attributes[name] = { type: t };
-        const struct = this.addAnonymousStruct(scope, path, attributes, parentKind ?? kind);
+        // The holder is an attribute with a `type`, so its object fields take the holder's flags,
+        // even when the holder itself sits inside a nested_type (awscc CodeBuild Triggers.FilterGroups).
+        const holderScope = [...scope.slice(0, -1), new Scope({ ...parent, isProvider: false, isNestedType: false })];
+        const struct = this.addAnonymousStruct(holderScope, path, attributes, parentKind ?? kind);
+        struct.isObjectType = true;
         return new StructAttributeTypeModel(struct);
       }
     }

@@ -1,39 +1,40 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_volume_attachment
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_volume_attachment
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcVolumeAttachmentProps extends cdktn.TerraformMetaArguments {
     /**
     * The device name (for example, ``/dev/sdh`` or ``xvdh``).
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_volume_attachment#device CcVolumeAttachment#device}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_volume_attachment#device CcVolumeAttachment#device}
     */
     readonly device?: string;
     /**
     * The index of the EBS card. Some instance types support multiple EBS cards. The default EBS card index is 0.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_volume_attachment#ebs_card_index CcVolumeAttachment#ebs_card_index}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_volume_attachment#ebs_card_index CcVolumeAttachment#ebs_card_index}
     */
     readonly ebsCardIndex?: number;
     /**
     * The ID of the instance to which the volume attaches. This value can be a reference to an [AWS::EC2::Instance](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ec2-instance.html) resource, or it can be the physical ID of an existing EC2 instance.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_volume_attachment#instance_id CcVolumeAttachment#instance_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_volume_attachment#instance_id CcVolumeAttachment#instance_id}
     */
     readonly instanceId: string;
     /**
     * The ID of the Amazon EBS volume. The volume and instance must be within the same Availability Zone. This value can be a reference to an [AWS::EC2::Volume](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ec2-ebs-volume.html) resource, or it can be the volume ID of an existing Amazon EBS volume.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_volume_attachment#volume_id CcVolumeAttachment#volume_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_volume_attachment#volume_id CcVolumeAttachment#volume_id}
     */
     readonly volumeId: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_volume_attachment awscc_ec2_volume_attachment}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_volume_attachment awscc_ec2_volume_attachment}
 */
 export class CcVolumeAttachment extends cdktn.TerraformResource {
 
@@ -49,19 +50,26 @@ export class CcVolumeAttachment extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcVolumeAttachment resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcVolumeAttachment to import
-    * @param importFromId The id of the existing CcVolumeAttachment that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_volume_attachment#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcVolumeAttachment that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_volume_attachment#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcVolumeAttachment to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_ec2_volume_attachment", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::EC2::VolumeAttachment",l:[
+        {Device:1,EbsCardIndex:"n",InstanceId:1,VolumeId:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcVolumeAttachment { return cfnRuntime.fromCfn(CcVolumeAttachment, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_volume_attachment awscc_ec2_volume_attachment} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_volume_attachment awscc_ec2_volume_attachment} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -72,7 +80,7 @@ export class CcVolumeAttachment extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_ec2_volume_attachment',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -82,11 +90,19 @@ export class CcVolumeAttachment extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._device = config.device;
-        this._ebsCardIndex = config.ebsCardIndex;
-        this._instanceId = config.instanceId;
-        this._volumeId = config.volumeId;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcVolumeAttachmentProps) {
+        if (config.device !== undefined) { this._device = config.device; }
+        if (config.ebsCardIndex !== undefined) { this._ebsCardIndex = config.ebsCardIndex; }
+        if (config.instanceId !== undefined) { this._instanceId = config.instanceId; }
+        if (config.volumeId !== undefined) { this._volumeId = config.volumeId; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

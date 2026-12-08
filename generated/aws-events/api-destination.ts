@@ -1,45 +1,46 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/events_api_destination
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/events_api_destination
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcApiDestinationProps extends cdktn.TerraformMetaArguments {
     /**
     * The arn of the connection.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/events_api_destination#connection_arn CcApiDestination#connection_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/events_api_destination#connection_arn CcApiDestination#connection_arn}
     */
     readonly connectionArn: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/events_api_destination#description CcApiDestination#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/events_api_destination#description CcApiDestination#description}
     */
     readonly description?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/events_api_destination#http_method CcApiDestination#http_method}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/events_api_destination#http_method CcApiDestination#http_method}
     */
     readonly httpMethod: string;
     /**
     * Url endpoint to invoke.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/events_api_destination#invocation_endpoint CcApiDestination#invocation_endpoint}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/events_api_destination#invocation_endpoint CcApiDestination#invocation_endpoint}
     */
     readonly invocationEndpoint: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/events_api_destination#invocation_rate_limit_per_second CcApiDestination#invocation_rate_limit_per_second}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/events_api_destination#invocation_rate_limit_per_second CcApiDestination#invocation_rate_limit_per_second}
     */
     readonly invocationRateLimitPerSecond?: number;
     /**
     * Name of the apiDestination.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/events_api_destination#name CcApiDestination#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/events_api_destination#name CcApiDestination#name}
     */
     readonly name?: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/events_api_destination awscc_events_api_destination}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/events_api_destination awscc_events_api_destination}
 */
 export class CcApiDestination extends cdktn.TerraformResource {
 
@@ -55,19 +56,26 @@ export class CcApiDestination extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcApiDestination resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcApiDestination to import
-    * @param importFromId The id of the existing CcApiDestination that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/events_api_destination#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcApiDestination that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/events_api_destination#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcApiDestination to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_events_api_destination", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Events::ApiDestination",l:[
+        {ConnectionArn:1,Description:1,HttpMethod:1,InvocationEndpoint:1,InvocationRateLimitPerSecond:"n",Name:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcApiDestination { return cfnRuntime.fromCfn(CcApiDestination, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/events_api_destination awscc_events_api_destination} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/events_api_destination awscc_events_api_destination} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -78,7 +86,7 @@ export class CcApiDestination extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_events_api_destination',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -88,13 +96,21 @@ export class CcApiDestination extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._connectionArn = config.connectionArn;
-        this._description = config.description;
-        this._httpMethod = config.httpMethod;
-        this._invocationEndpoint = config.invocationEndpoint;
-        this._invocationRateLimitPerSecond = config.invocationRateLimitPerSecond;
-        this._name = config.name;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcApiDestinationProps) {
+        if (config.connectionArn !== undefined) { this._connectionArn = config.connectionArn; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.httpMethod !== undefined) { this._httpMethod = config.httpMethod; }
+        if (config.invocationEndpoint !== undefined) { this._invocationEndpoint = config.invocationEndpoint; }
+        if (config.invocationRateLimitPerSecond !== undefined) { this._invocationRateLimitPerSecond = config.invocationRateLimitPerSecond; }
+        if (config.name !== undefined) { this._name = config.name; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

@@ -1,10 +1,11 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/logs_delivery_destination
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/logs_delivery_destination
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcDeliveryDestinationProps extends cdktn.TerraformMetaArguments {
     /**
     * IAM policy that grants permissions to CloudWatch Logs to deliver logs cross-account to a specified destination in this account.
@@ -13,43 +14,43 @@ export interface CcDeliveryDestinationProps extends cdktn.TerraformMetaArguments
     * 
     * Length Constraints: Maximum length of 51200
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/logs_delivery_destination#delivery_destination_policy CcDeliveryDestination#delivery_destination_policy}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/logs_delivery_destination#delivery_destination_policy CcDeliveryDestination#delivery_destination_policy}
     */
     readonly deliveryDestinationPolicy?: CcDeliveryDestination.DestinationPolicyProperty;
     /**
     * Displays whether this delivery destination is CloudWatch Logs, Amazon S3, Kinesis Data Firehose, or XRay.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/logs_delivery_destination#delivery_destination_type CcDeliveryDestination#delivery_destination_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/logs_delivery_destination#delivery_destination_type CcDeliveryDestination#delivery_destination_type}
     */
     readonly deliveryDestinationType?: string;
     /**
     * The ARN of the Amazon Web Services destination that this delivery destination represents. That Amazon Web Services destination can be a log group in CloudWatch Logs, an Amazon S3 bucket, or a delivery stream in Firehose.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/logs_delivery_destination#destination_resource_arn CcDeliveryDestination#destination_resource_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/logs_delivery_destination#destination_resource_arn CcDeliveryDestination#destination_resource_arn}
     */
     readonly destinationResourceArn?: string;
     /**
     * The name of this delivery destination.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/logs_delivery_destination#name CcDeliveryDestination#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/logs_delivery_destination#name CcDeliveryDestination#name}
     */
     readonly name: string;
     /**
     * The format of the logs that are sent to this delivery destination.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/logs_delivery_destination#output_format CcDeliveryDestination#output_format}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/logs_delivery_destination#output_format CcDeliveryDestination#output_format}
     */
     readonly outputFormat?: string;
     /**
     * The tags that have been assigned to this delivery destination.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/logs_delivery_destination#tags CcDeliveryDestination#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/logs_delivery_destination#tags CcDeliveryDestination#tags}
     */
     readonly tags?: CcDeliveryDestination.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/logs_delivery_destination awscc_logs_delivery_destination}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/logs_delivery_destination awscc_logs_delivery_destination}
 */
 export class CcDeliveryDestination extends cdktn.TerraformResource {
 
@@ -65,19 +66,28 @@ export class CcDeliveryDestination extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcDeliveryDestination resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcDeliveryDestination to import
-    * @param importFromId The id of the existing CcDeliveryDestination that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/logs_delivery_destination#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcDeliveryDestination that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/logs_delivery_destination#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcDeliveryDestination to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_logs_delivery_destination", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Logs::DeliveryDestination",l:[
+        {DeliveryDestinationPolicy:"@1",DeliveryDestinationType:1,DestinationResourceArn:1,Name:1,OutputFormat:1,Tags:"(@2)"},
+        {DeliveryDestinationName:1,DeliveryDestinationPolicy:"j"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcDeliveryDestination { return cfnRuntime.fromCfn(CcDeliveryDestination, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/logs_delivery_destination awscc_logs_delivery_destination} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/logs_delivery_destination awscc_logs_delivery_destination} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -88,7 +98,7 @@ export class CcDeliveryDestination extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_logs_delivery_destination',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -98,13 +108,21 @@ export class CcDeliveryDestination extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._deliveryDestinationPolicy.internalValue = config.deliveryDestinationPolicy;
-        this._deliveryDestinationType = config.deliveryDestinationType;
-        this._destinationResourceArn = config.destinationResourceArn;
-        this._name = config.name;
-        this._outputFormat = config.outputFormat;
-        this._tags.internalValue = config.tags;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcDeliveryDestinationProps) {
+        if (config.deliveryDestinationPolicy !== undefined) { this._deliveryDestinationPolicy.internalValue = config.deliveryDestinationPolicy; }
+        if (config.deliveryDestinationType !== undefined) { this._deliveryDestinationType = config.deliveryDestinationType; }
+        if (config.destinationResourceArn !== undefined) { this._destinationResourceArn = config.destinationResourceArn; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.outputFormat !== undefined) { this._outputFormat = config.outputFormat; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -352,13 +370,13 @@ export interface DestinationPolicyProperty {
     /**
     * The name of the delivery destination to assign this policy to
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/logs_delivery_destination#delivery_destination_name CcDeliveryDestination#delivery_destination_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/logs_delivery_destination#delivery_destination_name CcDeliveryDestination#delivery_destination_name}
     */
     readonly deliveryDestinationName?: string;
     /**
     * The contents of the policy attached to the delivery destination
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/logs_delivery_destination#delivery_destination_policy CcDeliveryDestination#delivery_destination_policy}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/logs_delivery_destination#delivery_destination_policy CcDeliveryDestination#delivery_destination_policy}
     */
     readonly deliveryDestinationPolicy?: string;
 }
@@ -446,13 +464,13 @@ export interface TagProperty {
     /**
     * The key name of the tag. You can specify a value that is 1 to 128 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/logs_delivery_destination#key CcDeliveryDestination#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/logs_delivery_destination#key CcDeliveryDestination#key}
     */
     readonly key?: string;
     /**
     * The value for the tag. You can specify a value that is 0 to 256 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/logs_delivery_destination#value CcDeliveryDestination#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/logs_delivery_destination#value CcDeliveryDestination#value}
     */
     readonly value?: string;
 }

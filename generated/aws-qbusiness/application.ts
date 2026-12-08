@@ -1,71 +1,72 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/qbusiness_application
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/qbusiness_application
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcApplicationProps extends cdktn.TerraformMetaArguments {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/qbusiness_application#attachments_configuration CcApplication#attachments_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/qbusiness_application#attachments_configuration CcApplication#attachments_configuration}
     */
     readonly attachmentsConfiguration?: CcApplication.AttachmentsConfigurationProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/qbusiness_application#auto_subscription_configuration CcApplication#auto_subscription_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/qbusiness_application#auto_subscription_configuration CcApplication#auto_subscription_configuration}
     */
     readonly autoSubscriptionConfiguration?: CcApplication.AutoSubscriptionConfigurationProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/qbusiness_application#client_ids_for_oidc CcApplication#client_ids_for_oidc}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/qbusiness_application#client_ids_for_oidc CcApplication#client_ids_for_oidc}
     */
     readonly clientIdsForOidc?: string[];
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/qbusiness_application#description CcApplication#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/qbusiness_application#description CcApplication#description}
     */
     readonly description?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/qbusiness_application#display_name CcApplication#display_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/qbusiness_application#display_name CcApplication#display_name}
     */
     readonly displayName: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/qbusiness_application#encryption_configuration CcApplication#encryption_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/qbusiness_application#encryption_configuration CcApplication#encryption_configuration}
     */
     readonly encryptionConfiguration?: CcApplication.EncryptionConfigurationProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/qbusiness_application#iam_identity_provider_arn CcApplication#iam_identity_provider_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/qbusiness_application#iam_identity_provider_arn CcApplication#iam_identity_provider_arn}
     */
     readonly iamIdentityProviderArn?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/qbusiness_application#identity_center_instance_arn CcApplication#identity_center_instance_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/qbusiness_application#identity_center_instance_arn CcApplication#identity_center_instance_arn}
     */
     readonly identityCenterInstanceArn?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/qbusiness_application#identity_type CcApplication#identity_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/qbusiness_application#identity_type CcApplication#identity_type}
     */
     readonly identityType?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/qbusiness_application#personalization_configuration CcApplication#personalization_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/qbusiness_application#personalization_configuration CcApplication#personalization_configuration}
     */
     readonly personalizationConfiguration?: CcApplication.PersonalizationConfigurationProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/qbusiness_application#q_apps_configuration CcApplication#q_apps_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/qbusiness_application#q_apps_configuration CcApplication#q_apps_configuration}
     */
     readonly qAppsConfiguration?: CcApplication.QAppsConfigurationProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/qbusiness_application#quick_sight_configuration CcApplication#quick_sight_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/qbusiness_application#quick_sight_configuration CcApplication#quick_sight_configuration}
     */
     readonly quickSightConfiguration?: CcApplication.QuickSightConfigurationProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/qbusiness_application#role_arn CcApplication#role_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/qbusiness_application#role_arn CcApplication#role_arn}
     */
     readonly roleArn?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/qbusiness_application#tags CcApplication#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/qbusiness_application#tags CcApplication#tags}
     */
     readonly tags?: CcApplication.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/qbusiness_application awscc_qbusiness_application}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/qbusiness_application awscc_qbusiness_application}
 */
 export class CcApplication extends cdktn.TerraformResource {
 
@@ -81,19 +82,33 @@ export class CcApplication extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcApplication resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcApplication to import
-    * @param importFromId The id of the existing CcApplication that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/qbusiness_application#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcApplication that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/qbusiness_application#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcApplication to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_qbusiness_application", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::QBusiness::Application",l:[
+        {AttachmentsConfiguration:"@1",AutoSubscriptionConfiguration:"@2",ClientIdsForOIDC:"[s]",Description:1,DisplayName:1,EncryptionConfiguration:"@3",IamIdentityProviderArn:1,IdentityCenterInstanceArn:1,IdentityType:1,PersonalizationConfiguration:"@4",QAppsConfiguration:"@5",QuickSightConfiguration:"@6",RoleArn:1,Tags:"[@7]"},
+        {AttachmentsControlMode:1},
+        {AutoSubscribe:1,DefaultSubscriptionType:1},
+        {KmsKeyId:1},
+        {PersonalizationControlMode:1},
+        {QAppsControlMode:1},
+        {ClientNamespace:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcApplication { return cfnRuntime.fromCfn(CcApplication, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/qbusiness_application awscc_qbusiness_application} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/qbusiness_application awscc_qbusiness_application} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -104,7 +119,7 @@ export class CcApplication extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_qbusiness_application',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -114,21 +129,29 @@ export class CcApplication extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._attachmentsConfiguration.internalValue = config.attachmentsConfiguration;
-        this._autoSubscriptionConfiguration.internalValue = config.autoSubscriptionConfiguration;
-        this._clientIdsForOidc = config.clientIdsForOidc;
-        this._description = config.description;
-        this._displayName = config.displayName;
-        this._encryptionConfiguration.internalValue = config.encryptionConfiguration;
-        this._iamIdentityProviderArn = config.iamIdentityProviderArn;
-        this._identityCenterInstanceArn = config.identityCenterInstanceArn;
-        this._identityType = config.identityType;
-        this._personalizationConfiguration.internalValue = config.personalizationConfiguration;
-        this._qAppsConfiguration.internalValue = config.qAppsConfiguration;
-        this._quickSightConfiguration.internalValue = config.quickSightConfiguration;
-        this._roleArn = config.roleArn;
-        this._tags.internalValue = config.tags;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcApplicationProps) {
+        if (config.attachmentsConfiguration !== undefined) { this._attachmentsConfiguration.internalValue = config.attachmentsConfiguration; }
+        if (config.autoSubscriptionConfiguration !== undefined) { this._autoSubscriptionConfiguration.internalValue = config.autoSubscriptionConfiguration; }
+        if (config.clientIdsForOidc !== undefined) { this._clientIdsForOidc = config.clientIdsForOidc; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.displayName !== undefined) { this._displayName = config.displayName; }
+        if (config.encryptionConfiguration !== undefined) { this._encryptionConfiguration.internalValue = config.encryptionConfiguration; }
+        if (config.iamIdentityProviderArn !== undefined) { this._iamIdentityProviderArn = config.iamIdentityProviderArn; }
+        if (config.identityCenterInstanceArn !== undefined) { this._identityCenterInstanceArn = config.identityCenterInstanceArn; }
+        if (config.identityType !== undefined) { this._identityType = config.identityType; }
+        if (config.personalizationConfiguration !== undefined) { this._personalizationConfiguration.internalValue = config.personalizationConfiguration; }
+        if (config.qAppsConfiguration !== undefined) { this._qAppsConfiguration.internalValue = config.qAppsConfiguration; }
+        if (config.quickSightConfiguration !== undefined) { this._quickSightConfiguration.internalValue = config.quickSightConfiguration; }
+        if (config.roleArn !== undefined) { this._roleArn = config.roleArn; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -733,7 +756,7 @@ export function ccApplicationTagPropertyToHclTerraform(struct?: CcApplication.Ta
 export namespace CcApplication {
 export interface AttachmentsConfigurationProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/qbusiness_application#attachments_control_mode CcApplication#attachments_control_mode}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/qbusiness_application#attachments_control_mode CcApplication#attachments_control_mode}
     */
     readonly attachmentsControlMode?: string;
 }
@@ -797,11 +820,11 @@ export class AttachmentsConfigurationPropertyOutputReference extends cdktn.Compl
 }
 export interface AutoSubscriptionConfigurationProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/qbusiness_application#auto_subscribe CcApplication#auto_subscribe}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/qbusiness_application#auto_subscribe CcApplication#auto_subscribe}
     */
     readonly autoSubscribe?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/qbusiness_application#default_subscription_type CcApplication#default_subscription_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/qbusiness_application#default_subscription_type CcApplication#default_subscription_type}
     */
     readonly defaultSubscriptionType?: string;
 }
@@ -887,7 +910,7 @@ export class AutoSubscriptionConfigurationPropertyOutputReference extends cdktn.
 }
 export interface EncryptionConfigurationProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/qbusiness_application#kms_key_id CcApplication#kms_key_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/qbusiness_application#kms_key_id CcApplication#kms_key_id}
     */
     readonly kmsKeyId?: string;
 }
@@ -951,7 +974,7 @@ export class EncryptionConfigurationPropertyOutputReference extends cdktn.Comple
 }
 export interface PersonalizationConfigurationProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/qbusiness_application#personalization_control_mode CcApplication#personalization_control_mode}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/qbusiness_application#personalization_control_mode CcApplication#personalization_control_mode}
     */
     readonly personalizationControlMode?: string;
 }
@@ -1015,7 +1038,7 @@ export class PersonalizationConfigurationPropertyOutputReference extends cdktn.C
 }
 export interface QAppsConfigurationProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/qbusiness_application#q_apps_control_mode CcApplication#q_apps_control_mode}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/qbusiness_application#q_apps_control_mode CcApplication#q_apps_control_mode}
     */
     readonly qAppsControlMode?: string;
 }
@@ -1079,7 +1102,7 @@ export class QAppsConfigurationPropertyOutputReference extends cdktn.ComplexObje
 }
 export interface QuickSightConfigurationProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/qbusiness_application#client_namespace CcApplication#client_namespace}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/qbusiness_application#client_namespace CcApplication#client_namespace}
     */
     readonly clientNamespace?: string;
 }
@@ -1143,11 +1166,11 @@ export class QuickSightConfigurationPropertyOutputReference extends cdktn.Comple
 }
 export interface TagProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/qbusiness_application#key CcApplication#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/qbusiness_application#key CcApplication#key}
     */
     readonly key?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/qbusiness_application#value CcApplication#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/qbusiness_application#value CcApplication#value}
     */
     readonly value?: string;
 }

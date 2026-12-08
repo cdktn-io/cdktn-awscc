@@ -1,51 +1,52 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_capacity_reservation_fleet
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_capacity_reservation_fleet
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcCapacityReservationFleetProps extends cdktn.TerraformMetaArguments {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_capacity_reservation_fleet#allocation_strategy CcCapacityReservationFleet#allocation_strategy}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_capacity_reservation_fleet#allocation_strategy CcCapacityReservationFleet#allocation_strategy}
     */
     readonly allocationStrategy?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_capacity_reservation_fleet#end_date CcCapacityReservationFleet#end_date}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_capacity_reservation_fleet#end_date CcCapacityReservationFleet#end_date}
     */
     readonly endDate?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_capacity_reservation_fleet#instance_match_criteria CcCapacityReservationFleet#instance_match_criteria}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_capacity_reservation_fleet#instance_match_criteria CcCapacityReservationFleet#instance_match_criteria}
     */
     readonly instanceMatchCriteria?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_capacity_reservation_fleet#instance_type_specifications CcCapacityReservationFleet#instance_type_specifications}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_capacity_reservation_fleet#instance_type_specifications CcCapacityReservationFleet#instance_type_specifications}
     */
     readonly instanceTypeSpecifications?: CcCapacityReservationFleet.InstanceTypeSpecificationProperty[] | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_capacity_reservation_fleet#no_remove_end_date CcCapacityReservationFleet#no_remove_end_date}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_capacity_reservation_fleet#no_remove_end_date CcCapacityReservationFleet#no_remove_end_date}
     */
     readonly noRemoveEndDate?: boolean | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_capacity_reservation_fleet#remove_end_date CcCapacityReservationFleet#remove_end_date}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_capacity_reservation_fleet#remove_end_date CcCapacityReservationFleet#remove_end_date}
     */
     readonly removeEndDate?: boolean | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_capacity_reservation_fleet#tag_specifications CcCapacityReservationFleet#tag_specifications}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_capacity_reservation_fleet#tag_specifications CcCapacityReservationFleet#tag_specifications}
     */
     readonly tagSpecifications?: CcCapacityReservationFleet.TagSpecificationProperty[] | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_capacity_reservation_fleet#tenancy CcCapacityReservationFleet#tenancy}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_capacity_reservation_fleet#tenancy CcCapacityReservationFleet#tenancy}
     */
     readonly tenancy?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_capacity_reservation_fleet#total_target_capacity CcCapacityReservationFleet#total_target_capacity}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_capacity_reservation_fleet#total_target_capacity CcCapacityReservationFleet#total_target_capacity}
     */
     readonly totalTargetCapacity?: number;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_capacity_reservation_fleet awscc_ec2_capacity_reservation_fleet}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_capacity_reservation_fleet awscc_ec2_capacity_reservation_fleet}
 */
 export class CcCapacityReservationFleet extends cdktn.TerraformResource {
 
@@ -61,19 +62,29 @@ export class CcCapacityReservationFleet extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcCapacityReservationFleet resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcCapacityReservationFleet to import
-    * @param importFromId The id of the existing CcCapacityReservationFleet that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_capacity_reservation_fleet#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcCapacityReservationFleet that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_capacity_reservation_fleet#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcCapacityReservationFleet to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_ec2_capacity_reservation_fleet", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::EC2::CapacityReservationFleet",l:[
+        {AllocationStrategy:1,EndDate:1,InstanceMatchCriteria:1,InstanceTypeSpecifications:"(@1)",NoRemoveEndDate:"b",RemoveEndDate:"b",TagSpecifications:"[@2]",Tenancy:1,TotalTargetCapacity:"n"},
+        {AvailabilityZone:1,AvailabilityZoneId:1,EbsOptimized:"b",InstancePlatform:1,InstanceType:1,Priority:"n",Weight:"n"},
+        {ResourceType:1,Tags:"[@3]"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcCapacityReservationFleet { return cfnRuntime.fromCfn(CcCapacityReservationFleet, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_capacity_reservation_fleet awscc_ec2_capacity_reservation_fleet} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_capacity_reservation_fleet awscc_ec2_capacity_reservation_fleet} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -84,7 +95,7 @@ export class CcCapacityReservationFleet extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_ec2_capacity_reservation_fleet',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -94,16 +105,24 @@ export class CcCapacityReservationFleet extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._allocationStrategy = config.allocationStrategy;
-        this._endDate = config.endDate;
-        this._instanceMatchCriteria = config.instanceMatchCriteria;
-        this._instanceTypeSpecifications.internalValue = config.instanceTypeSpecifications;
-        this._noRemoveEndDate = config.noRemoveEndDate;
-        this._removeEndDate = config.removeEndDate;
-        this._tagSpecifications.internalValue = config.tagSpecifications;
-        this._tenancy = config.tenancy;
-        this._totalTargetCapacity = config.totalTargetCapacity;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcCapacityReservationFleetProps = {}) {
+        if (config.allocationStrategy !== undefined) { this._allocationStrategy = config.allocationStrategy; }
+        if (config.endDate !== undefined) { this._endDate = config.endDate; }
+        if (config.instanceMatchCriteria !== undefined) { this._instanceMatchCriteria = config.instanceMatchCriteria; }
+        if (config.instanceTypeSpecifications !== undefined) { this._instanceTypeSpecifications.internalValue = config.instanceTypeSpecifications; }
+        if (config.noRemoveEndDate !== undefined) { this._noRemoveEndDate = config.noRemoveEndDate; }
+        if (config.removeEndDate !== undefined) { this._removeEndDate = config.removeEndDate; }
+        if (config.tagSpecifications !== undefined) { this._tagSpecifications.internalValue = config.tagSpecifications; }
+        if (config.tenancy !== undefined) { this._tenancy = config.tenancy; }
+        if (config.totalTargetCapacity !== undefined) { this._totalTargetCapacity = config.totalTargetCapacity; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -493,31 +512,31 @@ export function ccCapacityReservationFleetTagSpecificationPropertyToHclTerraform
 export namespace CcCapacityReservationFleet {
 export interface InstanceTypeSpecificationProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_capacity_reservation_fleet#availability_zone CcCapacityReservationFleet#availability_zone}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_capacity_reservation_fleet#availability_zone CcCapacityReservationFleet#availability_zone}
     */
     readonly availabilityZone?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_capacity_reservation_fleet#availability_zone_id CcCapacityReservationFleet#availability_zone_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_capacity_reservation_fleet#availability_zone_id CcCapacityReservationFleet#availability_zone_id}
     */
     readonly availabilityZoneId?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_capacity_reservation_fleet#ebs_optimized CcCapacityReservationFleet#ebs_optimized}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_capacity_reservation_fleet#ebs_optimized CcCapacityReservationFleet#ebs_optimized}
     */
     readonly ebsOptimized?: boolean | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_capacity_reservation_fleet#instance_platform CcCapacityReservationFleet#instance_platform}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_capacity_reservation_fleet#instance_platform CcCapacityReservationFleet#instance_platform}
     */
     readonly instancePlatform?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_capacity_reservation_fleet#instance_type CcCapacityReservationFleet#instance_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_capacity_reservation_fleet#instance_type CcCapacityReservationFleet#instance_type}
     */
     readonly instanceType?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_capacity_reservation_fleet#priority CcCapacityReservationFleet#priority}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_capacity_reservation_fleet#priority CcCapacityReservationFleet#priority}
     */
     readonly priority?: number;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_capacity_reservation_fleet#weight CcCapacityReservationFleet#weight}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_capacity_reservation_fleet#weight CcCapacityReservationFleet#weight}
     */
     readonly weight?: number;
 }
@@ -735,11 +754,11 @@ export class InstanceTypeSpecificationPropertyList extends cdktn.ComplexList {
 }
 export interface TagProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_capacity_reservation_fleet#key CcCapacityReservationFleet#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_capacity_reservation_fleet#key CcCapacityReservationFleet#key}
     */
     readonly key?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_capacity_reservation_fleet#value CcCapacityReservationFleet#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_capacity_reservation_fleet#value CcCapacityReservationFleet#value}
     */
     readonly value?: string;
 }
@@ -847,11 +866,11 @@ export class TagPropertyList extends cdktn.ComplexList {
 }
 export interface TagSpecificationProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_capacity_reservation_fleet#resource_type CcCapacityReservationFleet#resource_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_capacity_reservation_fleet#resource_type CcCapacityReservationFleet#resource_type}
     */
     readonly resourceType?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_capacity_reservation_fleet#tags CcCapacityReservationFleet#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_capacity_reservation_fleet#tags CcCapacityReservationFleet#tags}
     */
     readonly tags?: TagProperty[] | cdktn.IResolvable;
 }

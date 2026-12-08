@@ -1,21 +1,22 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/securityhub_product_subscription
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/securityhub_product_subscription
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcProductSubscriptionProps extends cdktn.TerraformMetaArguments {
     /**
     * The generic ARN of the product being subscribed to
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/securityhub_product_subscription#product_arn CcProductSubscription#product_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/securityhub_product_subscription#product_arn CcProductSubscription#product_arn}
     */
     readonly productArn: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/securityhub_product_subscription awscc_securityhub_product_subscription}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/securityhub_product_subscription awscc_securityhub_product_subscription}
 */
 export class CcProductSubscription extends cdktn.TerraformResource {
 
@@ -31,19 +32,26 @@ export class CcProductSubscription extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcProductSubscription resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcProductSubscription to import
-    * @param importFromId The id of the existing CcProductSubscription that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/securityhub_product_subscription#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcProductSubscription that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/securityhub_product_subscription#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcProductSubscription to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_securityhub_product_subscription", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::SecurityHub::ProductSubscription",l:[
+        {ProductArn:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcProductSubscription { return cfnRuntime.fromCfn(CcProductSubscription, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/securityhub_product_subscription awscc_securityhub_product_subscription} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/securityhub_product_subscription awscc_securityhub_product_subscription} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -54,7 +62,7 @@ export class CcProductSubscription extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_securityhub_product_subscription',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -64,8 +72,16 @@ export class CcProductSubscription extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._productArn = config.productArn;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcProductSubscriptionProps) {
+        if (config.productArn !== undefined) { this._productArn = config.productArn; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

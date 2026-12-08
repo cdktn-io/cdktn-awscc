@@ -1,45 +1,46 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/networkflowmonitor_monitor
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkflowmonitor_monitor
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcMonitorProps extends cdktn.TerraformMetaArguments {
     /**
     * The local resources to monitor.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/networkflowmonitor_monitor#local_resources CcMonitor#local_resources}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkflowmonitor_monitor#local_resources CcMonitor#local_resources}
     */
     readonly localResources: CcMonitor.MonitorLocalResourceProperty[] | cdktn.IResolvable;
     /**
     * The name of the monitor.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/networkflowmonitor_monitor#monitor_name CcMonitor#monitor_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkflowmonitor_monitor#monitor_name CcMonitor#monitor_name}
     */
     readonly monitorName: string;
     /**
     * The remote resources to monitor.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/networkflowmonitor_monitor#remote_resources CcMonitor#remote_resources}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkflowmonitor_monitor#remote_resources CcMonitor#remote_resources}
     */
     readonly remoteResources?: CcMonitor.MonitorRemoteResourceProperty[] | cdktn.IResolvable;
     /**
     * The Amazon Resource Name (ARN) of the scope for the monitor.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/networkflowmonitor_monitor#scope_arn CcMonitor#scope_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkflowmonitor_monitor#scope_arn CcMonitor#scope_arn}
     */
     readonly scopeArn?: string;
     /**
     * The tags for the monitor.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/networkflowmonitor_monitor#tags CcMonitor#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkflowmonitor_monitor#tags CcMonitor#tags}
     */
     readonly tags?: CcMonitor.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/networkflowmonitor_monitor awscc_networkflowmonitor_monitor}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkflowmonitor_monitor awscc_networkflowmonitor_monitor}
 */
 export class CcMonitor extends cdktn.TerraformResource {
 
@@ -55,19 +56,28 @@ export class CcMonitor extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcMonitor resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcMonitor to import
-    * @param importFromId The id of the existing CcMonitor that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/networkflowmonitor_monitor#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcMonitor that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkflowmonitor_monitor#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcMonitor to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_networkflowmonitor_monitor", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::NetworkFlowMonitor::Monitor",l:[
+        {LocalResources:"[@1]",MonitorName:1,RemoteResources:"[@1]",ScopeArn:1,Tags:"[@2]"},
+        {Identifier:1,Type:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcMonitor { return cfnRuntime.fromCfn(CcMonitor, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/networkflowmonitor_monitor awscc_networkflowmonitor_monitor} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkflowmonitor_monitor awscc_networkflowmonitor_monitor} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -78,7 +88,7 @@ export class CcMonitor extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_networkflowmonitor_monitor',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -88,12 +98,20 @@ export class CcMonitor extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._localResources.internalValue = config.localResources;
-        this._monitorName = config.monitorName;
-        this._remoteResources.internalValue = config.remoteResources;
-        this._scopeArn = config.scopeArn;
-        this._tags.internalValue = config.tags;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcMonitorProps) {
+        if (config.localResources !== undefined) { this._localResources.internalValue = config.localResources; }
+        if (config.monitorName !== undefined) { this._monitorName = config.monitorName; }
+        if (config.remoteResources !== undefined) { this._remoteResources.internalValue = config.remoteResources; }
+        if (config.scopeArn !== undefined) { this._scopeArn = config.scopeArn; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -367,13 +385,13 @@ export interface MonitorLocalResourceProperty {
     /**
     * The identifier of the local resource.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/networkflowmonitor_monitor#identifier CcMonitor#identifier}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkflowmonitor_monitor#identifier CcMonitor#identifier}
     */
     readonly identifier: string;
     /**
     * The type of the local resource.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/networkflowmonitor_monitor#type CcMonitor#type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkflowmonitor_monitor#type CcMonitor#type}
     */
     readonly type: string;
 }
@@ -477,13 +495,13 @@ export interface MonitorRemoteResourceProperty {
     /**
     * The identifier of the remote resource.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/networkflowmonitor_monitor#identifier CcMonitor#identifier}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkflowmonitor_monitor#identifier CcMonitor#identifier}
     */
     readonly identifier?: string;
     /**
     * The type of the remote resource.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/networkflowmonitor_monitor#type CcMonitor#type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkflowmonitor_monitor#type CcMonitor#type}
     */
     readonly type?: string;
 }
@@ -591,11 +609,11 @@ export class MonitorRemoteResourcePropertyList extends cdktn.ComplexList {
 }
 export interface TagProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/networkflowmonitor_monitor#key CcMonitor#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkflowmonitor_monitor#key CcMonitor#key}
     */
     readonly key?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/networkflowmonitor_monitor#value CcMonitor#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkflowmonitor_monitor#value CcMonitor#value}
     */
     readonly value?: string;
 }

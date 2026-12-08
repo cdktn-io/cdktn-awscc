@@ -1,27 +1,28 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/logs_log_stream
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/logs_log_stream
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcLogStreamProps extends cdktn.TerraformMetaArguments {
     /**
     * The name of the log group where the log stream is created.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/logs_log_stream#log_group_name CcLogStream#log_group_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/logs_log_stream#log_group_name CcLogStream#log_group_name}
     */
     readonly logGroupName: string;
     /**
     * The name of the log stream. The name must be unique wihtin the log group.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/logs_log_stream#log_stream_name CcLogStream#log_stream_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/logs_log_stream#log_stream_name CcLogStream#log_stream_name}
     */
     readonly logStreamName?: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/logs_log_stream awscc_logs_log_stream}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/logs_log_stream awscc_logs_log_stream}
 */
 export class CcLogStream extends cdktn.TerraformResource {
 
@@ -37,19 +38,26 @@ export class CcLogStream extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcLogStream resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcLogStream to import
-    * @param importFromId The id of the existing CcLogStream that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/logs_log_stream#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcLogStream that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/logs_log_stream#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcLogStream to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_logs_log_stream", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Logs::LogStream",l:[
+        {LogGroupName:1,LogStreamName:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcLogStream { return cfnRuntime.fromCfn(CcLogStream, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/logs_log_stream awscc_logs_log_stream} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/logs_log_stream awscc_logs_log_stream} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -60,7 +68,7 @@ export class CcLogStream extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_logs_log_stream',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -70,9 +78,17 @@ export class CcLogStream extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._logGroupName = config.logGroupName;
-        this._logStreamName = config.logStreamName;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcLogStreamProps) {
+        if (config.logGroupName !== undefined) { this._logGroupName = config.logGroupName; }
+        if (config.logStreamName !== undefined) { this._logStreamName = config.logStreamName; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

@@ -1,39 +1,40 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/route53profiles_profile_resource_association
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/route53profiles_profile_resource_association
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcProfileResourceAssociationProps extends cdktn.TerraformMetaArguments {
     /**
     * The name of an association between the  Profile and resource.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/route53profiles_profile_resource_association#name CcProfileResourceAssociation#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/route53profiles_profile_resource_association#name CcProfileResourceAssociation#name}
     */
     readonly name: string;
     /**
     * The ID of the  profile that you associated the resource to that is specified by ResourceArn.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/route53profiles_profile_resource_association#profile_id CcProfileResourceAssociation#profile_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/route53profiles_profile_resource_association#profile_id CcProfileResourceAssociation#profile_id}
     */
     readonly profileId: string;
     /**
     * The arn of the resource that you associated to the  Profile.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/route53profiles_profile_resource_association#resource_arn CcProfileResourceAssociation#resource_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/route53profiles_profile_resource_association#resource_arn CcProfileResourceAssociation#resource_arn}
     */
     readonly resourceArn: string;
     /**
     * A JSON-formatted string with key-value pairs specifying the properties of the associated resource.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/route53profiles_profile_resource_association#resource_properties CcProfileResourceAssociation#resource_properties}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/route53profiles_profile_resource_association#resource_properties CcProfileResourceAssociation#resource_properties}
     */
     readonly resourceProperties?: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/route53profiles_profile_resource_association awscc_route53profiles_profile_resource_association}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/route53profiles_profile_resource_association awscc_route53profiles_profile_resource_association}
 */
 export class CcProfileResourceAssociation extends cdktn.TerraformResource {
 
@@ -49,19 +50,26 @@ export class CcProfileResourceAssociation extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcProfileResourceAssociation resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcProfileResourceAssociation to import
-    * @param importFromId The id of the existing CcProfileResourceAssociation that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/route53profiles_profile_resource_association#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcProfileResourceAssociation that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/route53profiles_profile_resource_association#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcProfileResourceAssociation to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_route53profiles_profile_resource_association", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Route53Profiles::ProfileResourceAssociation",l:[
+        {Name:1,ProfileId:1,ResourceArn:1,ResourceProperties:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcProfileResourceAssociation { return cfnRuntime.fromCfn(CcProfileResourceAssociation, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/route53profiles_profile_resource_association awscc_route53profiles_profile_resource_association} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/route53profiles_profile_resource_association awscc_route53profiles_profile_resource_association} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -72,7 +80,7 @@ export class CcProfileResourceAssociation extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_route53profiles_profile_resource_association',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -82,11 +90,19 @@ export class CcProfileResourceAssociation extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._name = config.name;
-        this._profileId = config.profileId;
-        this._resourceArn = config.resourceArn;
-        this._resourceProperties = config.resourceProperties;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcProfileResourceAssociationProps) {
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.profileId !== undefined) { this._profileId = config.profileId; }
+        if (config.resourceArn !== undefined) { this._resourceArn = config.resourceArn; }
+        if (config.resourceProperties !== undefined) { this._resourceProperties = config.resourceProperties; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

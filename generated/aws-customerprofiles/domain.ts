@@ -1,45 +1,46 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/customerprofiles_domain
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/customerprofiles_domain
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcDomainProps extends cdktn.TerraformMetaArguments {
     /**
     * The URL of the SQS dead letter queue
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/customerprofiles_domain#dead_letter_queue_url CcDomain#dead_letter_queue_url}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/customerprofiles_domain#dead_letter_queue_url CcDomain#dead_letter_queue_url}
     */
     readonly deadLetterQueueUrl?: string;
     /**
     * The default encryption key
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/customerprofiles_domain#default_encryption_key CcDomain#default_encryption_key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/customerprofiles_domain#default_encryption_key CcDomain#default_encryption_key}
     */
     readonly defaultEncryptionKey?: string;
     /**
     * The default number of days until the data within the domain expires.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/customerprofiles_domain#default_expiration_days CcDomain#default_expiration_days}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/customerprofiles_domain#default_expiration_days CcDomain#default_expiration_days}
     */
     readonly defaultExpirationDays?: number;
     /**
     * The unique name of the domain.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/customerprofiles_domain#domain_name CcDomain#domain_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/customerprofiles_domain#domain_name CcDomain#domain_name}
     */
     readonly domainName: string;
     /**
     * The tags (keys and values) associated with the domain
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/customerprofiles_domain#tags CcDomain#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/customerprofiles_domain#tags CcDomain#tags}
     */
     readonly tags?: CcDomain.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/customerprofiles_domain awscc_customerprofiles_domain}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/customerprofiles_domain awscc_customerprofiles_domain}
 */
 export class CcDomain extends cdktn.TerraformResource {
 
@@ -55,19 +56,27 @@ export class CcDomain extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcDomain resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcDomain to import
-    * @param importFromId The id of the existing CcDomain that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/customerprofiles_domain#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcDomain that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/customerprofiles_domain#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcDomain to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_customerprofiles_domain", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::CustomerProfiles::Domain",l:[
+        {DataStore:0,DeadLetterQueueUrl:1,DefaultEncryptionKey:1,DefaultExpirationDays:"n",DomainName:1,Matching:0,RuleBasedMatching:0,Tags:"[@1]"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcDomain { return cfnRuntime.fromCfn(CcDomain, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/customerprofiles_domain awscc_customerprofiles_domain} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/customerprofiles_domain awscc_customerprofiles_domain} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -78,7 +87,7 @@ export class CcDomain extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_customerprofiles_domain',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -88,12 +97,20 @@ export class CcDomain extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._deadLetterQueueUrl = config.deadLetterQueueUrl;
-        this._defaultEncryptionKey = config.defaultEncryptionKey;
-        this._defaultExpirationDays = config.defaultExpirationDays;
-        this._domainName = config.domainName;
-        this._tags.internalValue = config.tags;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcDomainProps) {
+        if (config.deadLetterQueueUrl !== undefined) { this._deadLetterQueueUrl = config.deadLetterQueueUrl; }
+        if (config.defaultEncryptionKey !== undefined) { this._defaultEncryptionKey = config.defaultEncryptionKey; }
+        if (config.defaultExpirationDays !== undefined) { this._defaultExpirationDays = config.defaultExpirationDays; }
+        if (config.domainName !== undefined) { this._domainName = config.domainName; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -284,11 +301,11 @@ export function ccDomainTagPropertyToHclTerraform(struct?: CcDomain.TagProperty 
 export namespace CcDomain {
 export interface TagProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/customerprofiles_domain#key CcDomain#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/customerprofiles_domain#key CcDomain#key}
     */
     readonly key?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/customerprofiles_domain#value CcDomain#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/customerprofiles_domain#value CcDomain#value}
     */
     readonly value?: string;
 }

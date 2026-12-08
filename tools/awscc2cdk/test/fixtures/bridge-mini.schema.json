@@ -1,0 +1,833 @@
+{
+ "format_version": "1.0",
+ "provider_schemas": {
+  "registry.terraform.io/cdktn-io/awscc": {
+   "resource_schemas": {
+    "awscc_apigateway_resource": {
+     "block": {
+      "attributes": {
+       "id": {
+        "computed": true,
+        "type": "string"
+       },
+       "parent_id": {
+        "required": true,
+        "type": "string"
+       },
+       "path_part": {
+        "required": true,
+        "type": "string"
+       },
+       "resource_id": {
+        "computed": true,
+        "type": "string"
+       },
+       "rest_api_id": {
+        "required": true,
+        "type": "string"
+       }
+      }
+     },
+     "version": 1
+    },
+    "awscc_codepipeline_custom_action_type": {
+     "block": {
+      "attributes": {
+       "category": {
+        "required": true,
+        "type": "string"
+       },
+       "custom_action_type_id": {
+        "computed": true,
+        "type": "string"
+       },
+       "id": {
+        "computed": true,
+        "type": "string"
+       },
+       "provider_name": {
+        "required": true,
+        "type": "string"
+       },
+       "version": {
+        "required": true,
+        "type": "string"
+       }
+      }
+     },
+     "version": 1
+    },
+    "awscc_ec2_eip": {
+     "block": {
+      "attributes": {
+       "address": {
+        "computed": true,
+        "optional": true,
+        "type": "string"
+       },
+       "allocation_id": {
+        "computed": true,
+        "type": "string"
+       },
+       "domain": {
+        "computed": true,
+        "optional": true,
+        "type": "string"
+       },
+       "id": {
+        "computed": true,
+        "type": "string"
+       },
+       "instance_id": {
+        "computed": true,
+        "optional": true,
+        "type": "string"
+       },
+       "ipam_pool_id": {
+        "computed": true,
+        "optional": true,
+        "type": "string"
+       },
+       "network_border_group": {
+        "computed": true,
+        "optional": true,
+        "type": "string"
+       },
+       "public_ip": {
+        "computed": true,
+        "type": "string"
+       },
+       "public_ipv_4_pool": {
+        "computed": true,
+        "optional": true,
+        "type": "string"
+       },
+       "tags": {
+        "computed": true,
+        "nested_type": {
+         "attributes": {
+          "key": {
+           "computed": true,
+           "optional": true,
+           "type": "string"
+          },
+          "value": {
+           "computed": true,
+           "optional": true,
+           "type": "string"
+          }
+         },
+         "nesting_mode": "list"
+        },
+        "optional": true
+       },
+       "transfer_address": {
+        "computed": true,
+        "optional": true,
+        "type": "string"
+       }
+      }
+     },
+     "version": 1
+    },
+    "awscc_ec2_vpc_cidr_block": {
+     "block": {
+      "attributes": {
+       "cidr_block": {
+        "computed": true,
+        "optional": true,
+        "type": "string"
+       },
+       "id": {
+        "computed": true,
+        "type": "string"
+       },
+       "vpc_cidr_block_id": {
+        "computed": true,
+        "type": "string"
+       },
+       "vpc_id": {
+        "required": true,
+        "type": "string"
+       }
+      }
+     },
+     "version": 1
+    },
+    "awscc_events_rule": {
+     "block": {
+      "attributes": {
+       "arn": {
+        "computed": true,
+        "type": "string"
+       },
+       "event_bus_name": {
+        "computed": true,
+        "optional": true,
+        "type": "string"
+       },
+       "id": {
+        "computed": true,
+        "type": "string"
+       },
+       "name": {
+        "computed": true,
+        "optional": true,
+        "type": "string"
+       }
+      }
+     },
+     "version": 1
+    },
+    "awscc_glue_connection": {
+     "block": {
+      "attributes": {
+       "catalog_id": {
+        "required": true,
+        "type": "string"
+       },
+       "connection_input": {
+        "nested_type": {
+         "attributes": {
+          "athena_properties": {
+           "computed": true,
+           "optional": true,
+           "type": "string"
+          },
+          "authentication_configuration": {
+           "computed": true,
+           "nested_type": {
+            "attributes": {
+             "authentication_type": {
+              "computed": true,
+              "optional": true,
+              "type": "string"
+             },
+             "basic_authentication_credentials": {
+              "computed": true,
+              "nested_type": {
+               "attributes": {
+                "password": {
+                 "computed": true,
+                 "optional": true,
+                 "type": "string"
+                },
+                "username": {
+                 "computed": true,
+                 "optional": true,
+                 "type": "string"
+                }
+               },
+               "nesting_mode": "single"
+              },
+              "optional": true
+             },
+             "custom_authentication_credentials": {
+              "computed": true,
+              "optional": true,
+              "type": "string"
+             },
+             "kms_key_arn": {
+              "computed": true,
+              "optional": true,
+              "type": "string"
+             },
+             "o_auth_2_properties": {
+              "computed": true,
+              "nested_type": {
+               "attributes": {
+                "authorization_code_properties": {
+                 "computed": true,
+                 "nested_type": {
+                  "attributes": {
+                   "authorization_code": {
+                    "computed": true,
+                    "optional": true,
+                    "type": "string"
+                   },
+                   "redirect_uri": {
+                    "computed": true,
+                    "optional": true,
+                    "type": "string"
+                   }
+                  },
+                  "nesting_mode": "single"
+                 },
+                 "optional": true
+                },
+                "o_auth_2_client_application": {
+                 "computed": true,
+                 "nested_type": {
+                  "attributes": {
+                   "aws_managed_client_application_reference": {
+                    "computed": true,
+                    "optional": true,
+                    "type": "string"
+                   },
+                   "user_managed_client_application_client_id": {
+                    "computed": true,
+                    "optional": true,
+                    "type": "string"
+                   }
+                  },
+                  "nesting_mode": "single"
+                 },
+                 "optional": true
+                },
+                "o_auth_2_credentials": {
+                 "computed": true,
+                 "nested_type": {
+                  "attributes": {
+                   "access_token": {
+                    "computed": true,
+                    "optional": true,
+                    "type": "string"
+                   },
+                   "jwt_token": {
+                    "computed": true,
+                    "optional": true,
+                    "type": "string"
+                   },
+                   "refresh_token": {
+                    "computed": true,
+                    "optional": true,
+                    "type": "string"
+                   },
+                   "user_managed_client_application_client_secret": {
+                    "computed": true,
+                    "optional": true,
+                    "type": "string"
+                   }
+                  },
+                  "nesting_mode": "single"
+                 },
+                 "optional": true
+                },
+                "o_auth_2_grant_type": {
+                 "computed": true,
+                 "optional": true,
+                 "type": "string"
+                },
+                "token_url": {
+                 "computed": true,
+                 "optional": true,
+                 "type": "string"
+                },
+                "token_url_parameters_map": {
+                 "computed": true,
+                 "optional": true,
+                 "type": "string"
+                }
+               },
+               "nesting_mode": "single"
+              },
+              "optional": true
+             },
+             "secret_arn": {
+              "computed": true,
+              "optional": true,
+              "type": "string"
+             }
+            },
+            "nesting_mode": "single"
+           },
+           "optional": true
+          },
+          "connection_properties": {
+           "computed": true,
+           "optional": true,
+           "type": "string"
+          },
+          "connection_type": {
+           "required": true,
+           "type": "string"
+          },
+          "match_criteria": {
+           "computed": true,
+           "optional": true,
+           "type": [
+            "list",
+            "string"
+           ]
+          },
+          "name": {
+           "computed": true,
+           "optional": true,
+           "type": "string"
+          },
+          "physical_connection_requirements": {
+           "computed": true,
+           "nested_type": {
+            "attributes": {
+             "availability_zone": {
+              "computed": true,
+              "optional": true,
+              "type": "string"
+             },
+             "security_group_id_list": {
+              "computed": true,
+              "optional": true,
+              "type": [
+               "list",
+               "string"
+              ]
+             },
+             "subnet_id": {
+              "computed": true,
+              "optional": true,
+              "type": "string"
+             }
+            },
+            "nesting_mode": "single"
+           },
+           "optional": true
+          },
+          "python_properties": {
+           "computed": true,
+           "optional": true,
+           "type": "string"
+          },
+          "spark_properties": {
+           "computed": true,
+           "optional": true,
+           "type": "string"
+          },
+          "validate_credentials": {
+           "computed": true,
+           "optional": true,
+           "type": "bool"
+          },
+          "validate_for_compute_environments": {
+           "computed": true,
+           "optional": true,
+           "type": [
+            "list",
+            "string"
+           ]
+          }
+         },
+         "nesting_mode": "single"
+        },
+        "required": true
+       },
+       "id": {
+        "computed": true,
+        "type": "string"
+       },
+       "name": {
+        "computed": true,
+        "type": "string"
+       }
+      }
+     },
+     "version": 1
+    },
+    "awscc_glue_session": {
+     "block": {
+      "attributes": {
+       "arn": {
+        "computed": true,
+        "type": "string"
+       },
+       "connections": {
+        "computed": true,
+        "nested_type": {
+         "attributes": {
+          "connections": {
+           "computed": true,
+           "optional": true,
+           "type": [
+            "list",
+            "string"
+           ]
+          }
+         },
+         "nesting_mode": "single"
+        },
+        "optional": true
+       },
+       "id": {
+        "computed": true,
+        "type": "string"
+       },
+       "role": {
+        "required": true,
+        "type": "string"
+       },
+       "session_id": {
+        "required": true,
+        "type": "string"
+       },
+       "tags": {
+        "computed": true,
+        "nested_type": {
+         "attributes": {
+          "key": {
+           "computed": true,
+           "optional": true,
+           "type": "string"
+          },
+          "value": {
+           "computed": true,
+           "optional": true,
+           "type": "string"
+          }
+         },
+         "nesting_mode": "list"
+        },
+        "optional": true
+       }
+      }
+     },
+     "version": 1
+    },
+    "awscc_iam_group_policy": {
+     "block": {
+      "attributes": {
+       "group_name": {
+        "required": true,
+        "type": "string"
+       },
+       "id": {
+        "computed": true,
+        "type": "string"
+       },
+       "policy_document": {
+        "computed": true,
+        "optional": true,
+        "type": "string"
+       },
+       "policy_name": {
+        "required": true,
+        "type": "string"
+       }
+      }
+     },
+     "version": 1
+    },
+    "awscc_iam_instance_profile": {
+     "block": {
+      "attributes": {
+       "arn": {
+        "computed": true,
+        "type": "string"
+       },
+       "id": {
+        "computed": true,
+        "type": "string"
+       },
+       "instance_profile_name": {
+        "computed": true,
+        "optional": true,
+        "type": "string"
+       },
+       "roles": {
+        "required": true,
+        "type": [
+         "set",
+         "string"
+        ]
+       }
+      }
+     },
+     "version": 1
+    },
+    "awscc_iam_managed_policy": {
+     "block": {
+      "attributes": {
+       "attachment_count": {
+        "computed": true,
+        "type": "number"
+       },
+       "groups": {
+        "computed": true,
+        "optional": true,
+        "type": [
+         "set",
+         "string"
+        ]
+       },
+       "id": {
+        "computed": true,
+        "type": "string"
+       },
+       "managed_policy_name": {
+        "computed": true,
+        "optional": true,
+        "type": "string"
+       },
+       "policy_arn": {
+        "computed": true,
+        "type": "string"
+       },
+       "policy_document": {
+        "required": true,
+        "type": "string"
+       },
+       "roles": {
+        "computed": true,
+        "optional": true,
+        "type": [
+         "set",
+         "string"
+        ]
+       },
+       "users": {
+        "computed": true,
+        "optional": true,
+        "type": [
+         "set",
+         "string"
+        ]
+       }
+      }
+     },
+     "version": 1
+    },
+    "awscc_iam_oidc_provider": {
+     "block": {
+      "attributes": {
+       "arn": {
+        "computed": true,
+        "type": "string"
+       },
+       "client_id_list": {
+        "computed": true,
+        "optional": true,
+        "type": [
+         "list",
+         "string"
+        ]
+       },
+       "id": {
+        "computed": true,
+        "type": "string"
+       },
+       "url": {
+        "computed": true,
+        "optional": true,
+        "type": "string"
+       }
+      }
+     },
+     "version": 1
+    },
+    "awscc_iam_role": {
+     "block": {
+      "attributes": {
+       "arn": {
+        "computed": true,
+        "type": "string"
+       },
+       "assume_role_policy_document": {
+        "required": true,
+        "type": "string"
+       },
+       "id": {
+        "computed": true,
+        "type": "string"
+       },
+       "managed_policy_arns": {
+        "computed": true,
+        "optional": true,
+        "type": [
+         "set",
+         "string"
+        ]
+       },
+       "policies": {
+        "computed": true,
+        "nested_type": {
+         "attributes": {
+          "policy_document": {
+           "computed": true,
+           "optional": true,
+           "type": "string"
+          },
+          "policy_name": {
+           "computed": true,
+           "optional": true,
+           "type": "string"
+          }
+         },
+         "nesting_mode": "list"
+        },
+        "optional": true
+       },
+       "role_id": {
+        "computed": true,
+        "type": "string"
+       },
+       "role_name": {
+        "computed": true,
+        "optional": true,
+        "type": "string"
+       },
+       "tags": {
+        "computed": true,
+        "nested_type": {
+         "attributes": {
+          "key": {
+           "computed": true,
+           "optional": true,
+           "type": "string"
+          },
+          "value": {
+           "computed": true,
+           "optional": true,
+           "type": "string"
+          }
+         },
+         "nesting_mode": "list"
+        },
+        "optional": true
+       }
+      }
+     },
+     "version": 1
+    },
+    "awscc_iam_role_policy": {
+     "block": {
+      "attributes": {
+       "id": {
+        "computed": true,
+        "type": "string"
+       },
+       "policy_document": {
+        "computed": true,
+        "optional": true,
+        "type": "string"
+       },
+       "policy_name": {
+        "required": true,
+        "type": "string"
+       },
+       "role_name": {
+        "required": true,
+        "type": "string"
+       }
+      }
+     },
+     "version": 1
+    },
+    "awscc_iam_user_policy": {
+     "block": {
+      "attributes": {
+       "id": {
+        "computed": true,
+        "type": "string"
+       },
+       "policy_document": {
+        "computed": true,
+        "optional": true,
+        "type": "string"
+       },
+       "policy_name": {
+        "required": true,
+        "type": "string"
+       },
+       "user_name": {
+        "required": true,
+        "type": "string"
+       }
+      }
+     },
+     "version": 1
+    },
+    "awscc_iotevents_alarm_model": {
+     "block": {
+      "attributes": {
+       "alarm_model_name": {
+        "computed": true,
+        "optional": true,
+        "type": "string"
+       },
+       "alarm_rule": {
+        "nested_type": {
+         "attributes": {
+          "simple_rule": {
+           "computed": true,
+           "nested_type": {
+            "attributes": {
+             "comparison_operator": {
+              "computed": true,
+              "optional": true,
+              "type": "string"
+             },
+             "input_property": {
+              "computed": true,
+              "optional": true,
+              "type": "string"
+             },
+             "threshold": {
+              "computed": true,
+              "optional": true,
+              "type": "string"
+             }
+            },
+            "nesting_mode": "single"
+           },
+           "optional": true
+          }
+         },
+         "nesting_mode": "single"
+        },
+        "required": true
+       },
+       "id": {
+        "computed": true,
+        "type": "string"
+       },
+       "role_arn": {
+        "required": true,
+        "type": "string"
+       }
+      }
+     },
+     "version": 1
+    },
+    "awscc_sns_topic_inline_policy": {
+     "block": {
+      "attributes": {
+       "id": {
+        "computed": true,
+        "type": "string"
+       },
+       "policy_document": {
+        "required": true,
+        "type": "string"
+       },
+       "topic_arn": {
+        "required": true,
+        "type": "string"
+       }
+      }
+     },
+     "version": 1
+    },
+    "awscc_sqs_queue_inline_policy": {
+     "block": {
+      "attributes": {
+       "id": {
+        "computed": true,
+        "type": "string"
+       },
+       "policy_document": {
+        "required": true,
+        "type": "string"
+       },
+       "queue": {
+        "required": true,
+        "type": "string"
+       }
+      }
+     },
+     "version": 1
+    }
+   }
+  }
+ },
+ "provider_versions": {
+  "registry.terraform.io/cdktn-io/awscc": "1.111.0"
+ }
+}

@@ -1,37 +1,38 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/elasticache_subnet_group
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/elasticache_subnet_group
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcSubnetGroupProps extends cdktn.TerraformMetaArguments {
     /**
     * The name for the cache subnet group. This value is stored as a lowercase string.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/elasticache_subnet_group#cache_subnet_group_name CcSubnetGroup#cache_subnet_group_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/elasticache_subnet_group#cache_subnet_group_name CcSubnetGroup#cache_subnet_group_name}
     */
     readonly cacheSubnetGroupName?: string;
     /**
     * The description for the cache subnet group.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/elasticache_subnet_group#description CcSubnetGroup#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/elasticache_subnet_group#description CcSubnetGroup#description}
     */
     readonly description: string;
     /**
     * The EC2 subnet IDs for the cache subnet group.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/elasticache_subnet_group#subnet_ids CcSubnetGroup#subnet_ids}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/elasticache_subnet_group#subnet_ids CcSubnetGroup#subnet_ids}
     */
     readonly subnetIds: string[];
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/elasticache_subnet_group#tags CcSubnetGroup#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/elasticache_subnet_group#tags CcSubnetGroup#tags}
     */
     readonly tags?: CcSubnetGroup.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/elasticache_subnet_group awscc_elasticache_subnet_group}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/elasticache_subnet_group awscc_elasticache_subnet_group}
 */
 export class CcSubnetGroup extends cdktn.TerraformResource {
 
@@ -47,19 +48,27 @@ export class CcSubnetGroup extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcSubnetGroup resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcSubnetGroup to import
-    * @param importFromId The id of the existing CcSubnetGroup that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/elasticache_subnet_group#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcSubnetGroup that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/elasticache_subnet_group#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcSubnetGroup to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_elasticache_subnet_group", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::ElastiCache::SubnetGroup",l:[
+        {CacheSubnetGroupName:1,Description:1,SubnetIds:"[s]",Tags:"[@1]"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcSubnetGroup { return cfnRuntime.fromCfn(CcSubnetGroup, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/elasticache_subnet_group awscc_elasticache_subnet_group} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/elasticache_subnet_group awscc_elasticache_subnet_group} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -70,7 +79,7 @@ export class CcSubnetGroup extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_elasticache_subnet_group',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -80,11 +89,19 @@ export class CcSubnetGroup extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._cacheSubnetGroupName = config.cacheSubnetGroupName;
-        this._description = config.description;
-        this._subnetIds = config.subnetIds;
-        this._tags.internalValue = config.tags;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcSubnetGroupProps) {
+        if (config.cacheSubnetGroupName !== undefined) { this._cacheSubnetGroupName = config.cacheSubnetGroupName; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.subnetIds !== undefined) { this._subnetIds = config.subnetIds; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -239,11 +256,11 @@ export function ccSubnetGroupTagPropertyToHclTerraform(struct?: CcSubnetGroup.Ta
 export namespace CcSubnetGroup {
 export interface TagProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/elasticache_subnet_group#key CcSubnetGroup#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/elasticache_subnet_group#key CcSubnetGroup#key}
     */
     readonly key?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/elasticache_subnet_group#value CcSubnetGroup#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/elasticache_subnet_group#value CcSubnetGroup#value}
     */
     readonly value?: string;
 }

@@ -1,121 +1,122 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/gamelift_container_fleet
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/gamelift_container_fleet
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcContainerFleetProps extends cdktn.TerraformMetaArguments {
     /**
     * Indicates whether to use On-Demand instances or Spot instances for this fleet. If empty, the default is ON_DEMAND. Both categories of instances use identical hardware and configurations based on the instance type selected for this fleet.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/gamelift_container_fleet#billing_type CcContainerFleet#billing_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/gamelift_container_fleet#billing_type CcContainerFleet#billing_type}
     */
     readonly billingType?: string;
     /**
     * Provides details about how to drain old tasks and replace them with new updated tasks.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/gamelift_container_fleet#deployment_configuration CcContainerFleet#deployment_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/gamelift_container_fleet#deployment_configuration CcContainerFleet#deployment_configuration}
     */
     readonly deploymentConfiguration?: CcContainerFleet.DeploymentConfigurationProperty;
     /**
     * A human-readable description of a fleet.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/gamelift_container_fleet#description CcContainerFleet#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/gamelift_container_fleet#description CcContainerFleet#description}
     */
     readonly description?: string;
     /**
     * A unique identifier for an AWS IAM role that manages access to your AWS services. Create a role or look up a role's ARN from the IAM dashboard in the AWS Management Console.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/gamelift_container_fleet#fleet_role_arn CcContainerFleet#fleet_role_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/gamelift_container_fleet#fleet_role_arn CcContainerFleet#fleet_role_arn}
     */
     readonly fleetRoleArn: string;
     /**
     * The name of the container group definition that will be created per game server. You must specify GAME_SERVER container group. You have the option to also specify one PER_INSTANCE container group.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/gamelift_container_fleet#game_server_container_group_definition_name CcContainerFleet#game_server_container_group_definition_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/gamelift_container_fleet#game_server_container_group_definition_name CcContainerFleet#game_server_container_group_definition_name}
     */
     readonly gameServerContainerGroupDefinitionName?: string;
     /**
     * The number of desired game server container groups per instance, a number between 1-5000.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/gamelift_container_fleet#game_server_container_groups_per_instance CcContainerFleet#game_server_container_groups_per_instance}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/gamelift_container_fleet#game_server_container_groups_per_instance CcContainerFleet#game_server_container_groups_per_instance}
     */
     readonly gameServerContainerGroupsPerInstance?: number;
     /**
     * A policy that limits the number of game sessions an individual player can create over a span of time for this fleet.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/gamelift_container_fleet#game_session_creation_limit_policy CcContainerFleet#game_session_creation_limit_policy}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/gamelift_container_fleet#game_session_creation_limit_policy CcContainerFleet#game_session_creation_limit_policy}
     */
     readonly gameSessionCreationLimitPolicy?: CcContainerFleet.GameSessionCreationLimitPolicyProperty;
     /**
     * Defines the range of ports on the instance that allow inbound traffic to connect with containers in a fleet.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/gamelift_container_fleet#instance_connection_port_range CcContainerFleet#instance_connection_port_range}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/gamelift_container_fleet#instance_connection_port_range CcContainerFleet#instance_connection_port_range}
     */
     readonly instanceConnectionPortRange?: CcContainerFleet.ConnectionPortRangeProperty;
     /**
     * A range of IP addresses and port settings that allow inbound traffic to connect to server processes on an Amazon GameLift server.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/gamelift_container_fleet#instance_inbound_permissions CcContainerFleet#instance_inbound_permissions}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/gamelift_container_fleet#instance_inbound_permissions CcContainerFleet#instance_inbound_permissions}
     */
     readonly instanceInboundPermissions?: CcContainerFleet.IpPermissionProperty[] | cdktn.IResolvable;
     /**
     * The name of an EC2 instance type that is supported in Amazon GameLift. A fleet instance type determines the computing resources of each instance in the fleet, including CPU, memory, storage, and networking capacity. Amazon GameLift supports the following EC2 instance types. See Amazon EC2 Instance Types for detailed descriptions.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/gamelift_container_fleet#instance_type CcContainerFleet#instance_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/gamelift_container_fleet#instance_type CcContainerFleet#instance_type}
     */
     readonly instanceType?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/gamelift_container_fleet#locations CcContainerFleet#locations}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/gamelift_container_fleet#locations CcContainerFleet#locations}
     */
     readonly locations?: CcContainerFleet.LocationConfigurationProperty[] | cdktn.IResolvable;
     /**
     * A policy the location and provider of logs from the fleet.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/gamelift_container_fleet#log_configuration CcContainerFleet#log_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/gamelift_container_fleet#log_configuration CcContainerFleet#log_configuration}
     */
     readonly logConfiguration?: CcContainerFleet.LogConfigurationProperty;
     /**
     * The name of an Amazon CloudWatch metric group. A metric group aggregates the metrics for all fleets in the group. Specify a string containing the metric group name. You can use an existing name or use a new name to create a new metric group. Currently, this parameter can have only one string.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/gamelift_container_fleet#metric_groups CcContainerFleet#metric_groups}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/gamelift_container_fleet#metric_groups CcContainerFleet#metric_groups}
     */
     readonly metricGroups?: string[];
     /**
     * A game session protection policy to apply to all game sessions hosted on instances in this fleet. When protected, active game sessions cannot be terminated during a scale-down event. If this parameter is not set, instances in this fleet default to no protection. You can change a fleet's protection policy to affect future game sessions on the fleet. You can also set protection for individual game sessions.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/gamelift_container_fleet#new_game_session_protection_policy CcContainerFleet#new_game_session_protection_policy}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/gamelift_container_fleet#new_game_session_protection_policy CcContainerFleet#new_game_session_protection_policy}
     */
     readonly newGameSessionProtectionPolicy?: string;
     /**
     * The name of the container group definition that will be created per instance. This field is optional if you specify GameServerContainerGroupDefinitionName.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/gamelift_container_fleet#per_instance_container_group_definition_name CcContainerFleet#per_instance_container_group_definition_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/gamelift_container_fleet#per_instance_container_group_definition_name CcContainerFleet#per_instance_container_group_definition_name}
     */
     readonly perInstanceContainerGroupDefinitionName?: string;
     /**
     * The player gateway mode for the container fleet.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/gamelift_container_fleet#player_gateway_mode CcContainerFleet#player_gateway_mode}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/gamelift_container_fleet#player_gateway_mode CcContainerFleet#player_gateway_mode}
     */
     readonly playerGatewayMode?: string;
     /**
     * A list of rules that control how a fleet is scaled.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/gamelift_container_fleet#scaling_policies CcContainerFleet#scaling_policies}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/gamelift_container_fleet#scaling_policies CcContainerFleet#scaling_policies}
     */
     readonly scalingPolicies?: CcContainerFleet.ScalingPolicyProperty[] | cdktn.IResolvable;
     /**
     * An array of key-value pairs to apply to this resource.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/gamelift_container_fleet#tags CcContainerFleet#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/gamelift_container_fleet#tags CcContainerFleet#tags}
     */
     readonly tags?: CcContainerFleet.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/gamelift_container_fleet awscc_gamelift_container_fleet}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/gamelift_container_fleet awscc_gamelift_container_fleet}
 */
 export class CcContainerFleet extends cdktn.TerraformResource {
 
@@ -131,19 +132,37 @@ export class CcContainerFleet extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcContainerFleet resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcContainerFleet to import
-    * @param importFromId The id of the existing CcContainerFleet that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/gamelift_container_fleet#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcContainerFleet that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/gamelift_container_fleet#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcContainerFleet to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_gamelift_container_fleet", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::GameLift::ContainerFleet",l:[
+        {BillingType:1,DeploymentConfiguration:"@1",Description:1,FleetRoleArn:1,GameServerContainerGroupDefinitionName:1,GameServerContainerGroupsPerInstance:"n",GameSessionCreationLimitPolicy:"@2",InstanceConnectionPortRange:"@3",InstanceInboundPermissions:"[@4]",InstanceType:1,Locations:"[@5]",LogConfiguration:"@8",MetricGroups:"[s]",NewGameSessionProtectionPolicy:1,PerInstanceContainerGroupDefinitionName:1,PlayerGatewayMode:1,ScalingPolicies:"[@9]",Tags:"(@11)"},
+        {ImpairmentStrategy:1,MinimumHealthyPercentage:"n",ProtectionStrategy:1},
+        {NewGameSessionsPerCreator:"n",PolicyPeriodInMinutes:"n"},
+        {FromPort:"n",ToPort:"n"},
+        {FromPort:"n",IpRange:1,Protocol:1,ToPort:"n"},
+        {Location:1,LocationCapacity:"@6",PlayerGatewayStatus:1,StoppedActions:"[s]"},
+        {DesiredEC2Instances:"n",ManagedCapacityConfiguration:"@7",MaxSize:"n",MinSize:"n"},
+        {ScaleInAfterInactivityMinutes:"n",ZeroCapacityStrategy:1},
+        {LogDestination:1,LogGroupArn:1,S3BucketName:1},
+        {ComparisonOperator:1,EvaluationPeriods:"n",MetricName:1,Name:1,PolicyType:1,ScalingAdjustment:"n",ScalingAdjustmentType:1,TargetConfiguration:"@10",Threshold:"n"},
+        {TargetValue:"n"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcContainerFleet { return cfnRuntime.fromCfn(CcContainerFleet, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/gamelift_container_fleet awscc_gamelift_container_fleet} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/gamelift_container_fleet awscc_gamelift_container_fleet} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -154,7 +173,7 @@ export class CcContainerFleet extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_gamelift_container_fleet',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -164,25 +183,33 @@ export class CcContainerFleet extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._billingType = config.billingType;
-        this._deploymentConfiguration.internalValue = config.deploymentConfiguration;
-        this._description = config.description;
-        this._fleetRoleArn = config.fleetRoleArn;
-        this._gameServerContainerGroupDefinitionName = config.gameServerContainerGroupDefinitionName;
-        this._gameServerContainerGroupsPerInstance = config.gameServerContainerGroupsPerInstance;
-        this._gameSessionCreationLimitPolicy.internalValue = config.gameSessionCreationLimitPolicy;
-        this._instanceConnectionPortRange.internalValue = config.instanceConnectionPortRange;
-        this._instanceInboundPermissions.internalValue = config.instanceInboundPermissions;
-        this._instanceType = config.instanceType;
-        this._locations.internalValue = config.locations;
-        this._logConfiguration.internalValue = config.logConfiguration;
-        this._metricGroups = config.metricGroups;
-        this._newGameSessionProtectionPolicy = config.newGameSessionProtectionPolicy;
-        this._perInstanceContainerGroupDefinitionName = config.perInstanceContainerGroupDefinitionName;
-        this._playerGatewayMode = config.playerGatewayMode;
-        this._scalingPolicies.internalValue = config.scalingPolicies;
-        this._tags.internalValue = config.tags;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcContainerFleetProps) {
+        if (config.billingType !== undefined) { this._billingType = config.billingType; }
+        if (config.deploymentConfiguration !== undefined) { this._deploymentConfiguration.internalValue = config.deploymentConfiguration; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.fleetRoleArn !== undefined) { this._fleetRoleArn = config.fleetRoleArn; }
+        if (config.gameServerContainerGroupDefinitionName !== undefined) { this._gameServerContainerGroupDefinitionName = config.gameServerContainerGroupDefinitionName; }
+        if (config.gameServerContainerGroupsPerInstance !== undefined) { this._gameServerContainerGroupsPerInstance = config.gameServerContainerGroupsPerInstance; }
+        if (config.gameSessionCreationLimitPolicy !== undefined) { this._gameSessionCreationLimitPolicy.internalValue = config.gameSessionCreationLimitPolicy; }
+        if (config.instanceConnectionPortRange !== undefined) { this._instanceConnectionPortRange.internalValue = config.instanceConnectionPortRange; }
+        if (config.instanceInboundPermissions !== undefined) { this._instanceInboundPermissions.internalValue = config.instanceInboundPermissions; }
+        if (config.instanceType !== undefined) { this._instanceType = config.instanceType; }
+        if (config.locations !== undefined) { this._locations.internalValue = config.locations; }
+        if (config.logConfiguration !== undefined) { this._logConfiguration.internalValue = config.logConfiguration; }
+        if (config.metricGroups !== undefined) { this._metricGroups = config.metricGroups; }
+        if (config.newGameSessionProtectionPolicy !== undefined) { this._newGameSessionProtectionPolicy = config.newGameSessionProtectionPolicy; }
+        if (config.perInstanceContainerGroupDefinitionName !== undefined) { this._perInstanceContainerGroupDefinitionName = config.perInstanceContainerGroupDefinitionName; }
+        if (config.playerGatewayMode !== undefined) { this._playerGatewayMode = config.playerGatewayMode; }
+        if (config.scalingPolicies !== undefined) { this._scalingPolicies.internalValue = config.scalingPolicies; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -1194,19 +1221,19 @@ export interface DeploymentConfigurationProperty {
     /**
     * The strategy to apply in case of impairment; defaults to MAINTAIN.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/gamelift_container_fleet#impairment_strategy CcContainerFleet#impairment_strategy}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/gamelift_container_fleet#impairment_strategy CcContainerFleet#impairment_strategy}
     */
     readonly impairmentStrategy?: string;
     /**
     * The minimum percentage of healthy required; defaults to 75.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/gamelift_container_fleet#minimum_healthy_percentage CcContainerFleet#minimum_healthy_percentage}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/gamelift_container_fleet#minimum_healthy_percentage CcContainerFleet#minimum_healthy_percentage}
     */
     readonly minimumHealthyPercentage?: number;
     /**
     * The protection strategy for deployment on the container fleet; defaults to WITH_PROTECTION.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/gamelift_container_fleet#protection_strategy CcContainerFleet#protection_strategy}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/gamelift_container_fleet#protection_strategy CcContainerFleet#protection_strategy}
     */
     readonly protectionStrategy?: string;
 }
@@ -1349,13 +1376,13 @@ export interface GameSessionCreationLimitPolicyProperty {
     /**
     * The maximum number of game sessions that an individual can create during the policy period.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/gamelift_container_fleet#new_game_sessions_per_creator CcContainerFleet#new_game_sessions_per_creator}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/gamelift_container_fleet#new_game_sessions_per_creator CcContainerFleet#new_game_sessions_per_creator}
     */
     readonly newGameSessionsPerCreator?: number;
     /**
     * The time span used in evaluating the resource creation limit policy.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/gamelift_container_fleet#policy_period_in_minutes CcContainerFleet#policy_period_in_minutes}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/gamelift_container_fleet#policy_period_in_minutes CcContainerFleet#policy_period_in_minutes}
     */
     readonly policyPeriodInMinutes?: number;
 }
@@ -1443,13 +1470,13 @@ export interface ConnectionPortRangeProperty {
     /**
     * A starting value for a range of allowed port numbers.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/gamelift_container_fleet#from_port CcContainerFleet#from_port}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/gamelift_container_fleet#from_port CcContainerFleet#from_port}
     */
     readonly fromPort?: number;
     /**
     * An ending value for a range of allowed port numbers. Port numbers are end-inclusive. This value must be higher than FromPort.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/gamelift_container_fleet#to_port CcContainerFleet#to_port}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/gamelift_container_fleet#to_port CcContainerFleet#to_port}
     */
     readonly toPort?: number;
 }
@@ -1537,25 +1564,25 @@ export interface IpPermissionProperty {
     /**
     * A starting value for a range of allowed port numbers.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/gamelift_container_fleet#from_port CcContainerFleet#from_port}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/gamelift_container_fleet#from_port CcContainerFleet#from_port}
     */
     readonly fromPort?: number;
     /**
     * A range of allowed IP addresses. This value must be expressed in CIDR notation. Example: "000.000.000.000/[subnet mask]" or optionally the shortened version "0.0.0.0/[subnet mask]".
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/gamelift_container_fleet#ip_range CcContainerFleet#ip_range}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/gamelift_container_fleet#ip_range CcContainerFleet#ip_range}
     */
     readonly ipRange?: string;
     /**
     * The network communication protocol used by the fleet.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/gamelift_container_fleet#protocol CcContainerFleet#protocol}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/gamelift_container_fleet#protocol CcContainerFleet#protocol}
     */
     readonly protocol?: string;
     /**
     * An ending value for a range of allowed port numbers. Port numbers are end-inclusive. This value must be higher than FromPort.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/gamelift_container_fleet#to_port CcContainerFleet#to_port}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/gamelift_container_fleet#to_port CcContainerFleet#to_port}
     */
     readonly toPort?: number;
 }
@@ -1709,13 +1736,13 @@ export interface ManagedCapacityConfigurationProperty {
     /**
     * Length of time, in minutes, that Amazon GameLift Servers will wait before scaling in your MinSize and DesiredInstances to 0 after a period with no game session activity.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/gamelift_container_fleet#scale_in_after_inactivity_minutes CcContainerFleet#scale_in_after_inactivity_minutes}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/gamelift_container_fleet#scale_in_after_inactivity_minutes CcContainerFleet#scale_in_after_inactivity_minutes}
     */
     readonly scaleInAfterInactivityMinutes?: number;
     /**
     * The strategy Amazon GameLift Servers will use to automatically scale your capacity to and from zero in response to game session activity. Game session activity refers to any active running sessions or game session requests. When set to SCALE_TO_AND_FROM_ZERO, MinSize must not be specified and will be managed automatically. When set to MANUAL, MinSize is required.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/gamelift_container_fleet#zero_capacity_strategy CcContainerFleet#zero_capacity_strategy}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/gamelift_container_fleet#zero_capacity_strategy CcContainerFleet#zero_capacity_strategy}
     */
     readonly zeroCapacityStrategy?: string;
 }
@@ -1803,25 +1830,25 @@ export interface LocationCapacityProperty {
     /**
     * Defaults to MinSize if not defined. The number of EC2 instances you want to maintain in the specified fleet location. This value must fall between the minimum and maximum size limits. If any auto-scaling policy is defined for the container fleet, the desired instance will only be applied once during fleet creation and will be ignored in updates to avoid conflicts with auto-scaling. During updates with any auto-scaling policy defined, if current desired instance is lower than the new MinSize, it will be increased to the new MinSize; if current desired instance is larger than the new MaxSize, it will be decreased to the new MaxSize.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/gamelift_container_fleet#desired_ec2_instances CcContainerFleet#desired_ec2_instances}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/gamelift_container_fleet#desired_ec2_instances CcContainerFleet#desired_ec2_instances}
     */
     readonly desiredEc2Instances?: number;
     /**
     * Configuration options for Amazon GameLift Servers-managed capacity behavior.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/gamelift_container_fleet#managed_capacity_configuration CcContainerFleet#managed_capacity_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/gamelift_container_fleet#managed_capacity_configuration CcContainerFleet#managed_capacity_configuration}
     */
     readonly managedCapacityConfiguration?: ManagedCapacityConfigurationProperty;
     /**
     * The maximum value that is allowed for the fleet's instance count for a location.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/gamelift_container_fleet#max_size CcContainerFleet#max_size}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/gamelift_container_fleet#max_size CcContainerFleet#max_size}
     */
     readonly maxSize?: number;
     /**
     * The minimum value allowed for the fleet's instance count for a location.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/gamelift_container_fleet#min_size CcContainerFleet#min_size}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/gamelift_container_fleet#min_size CcContainerFleet#min_size}
     */
     readonly minSize?: number;
 }
@@ -1951,25 +1978,25 @@ export class LocationCapacityPropertyOutputReference extends cdktn.ComplexObject
 }
 export interface LocationConfigurationProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/gamelift_container_fleet#location CcContainerFleet#location}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/gamelift_container_fleet#location CcContainerFleet#location}
     */
     readonly location?: string;
     /**
     * Current resource capacity settings in a specified fleet or location. The location value might refer to a fleet's remote location or its home Region.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/gamelift_container_fleet#location_capacity CcContainerFleet#location_capacity}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/gamelift_container_fleet#location_capacity CcContainerFleet#location_capacity}
     */
     readonly locationCapacity?: LocationCapacityProperty;
     /**
     * The player gateway status for the location.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/gamelift_container_fleet#player_gateway_status CcContainerFleet#player_gateway_status}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/gamelift_container_fleet#player_gateway_status CcContainerFleet#player_gateway_status}
     */
     readonly playerGatewayStatus?: string;
     /**
     * A list of fleet actions that have been suspended in the fleet location.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/gamelift_container_fleet#stopped_actions CcContainerFleet#stopped_actions}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/gamelift_container_fleet#stopped_actions CcContainerFleet#stopped_actions}
     */
     readonly stoppedActions?: string[];
 }
@@ -2123,19 +2150,19 @@ export interface LogConfigurationProperty {
     /**
     * Configures the service that provides logs.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/gamelift_container_fleet#log_destination CcContainerFleet#log_destination}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/gamelift_container_fleet#log_destination CcContainerFleet#log_destination}
     */
     readonly logDestination?: string;
     /**
     * If log destination is CLOUDWATCH, logs are sent to the specified log group in Amazon CloudWatch.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/gamelift_container_fleet#log_group_arn CcContainerFleet#log_group_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/gamelift_container_fleet#log_group_arn CcContainerFleet#log_group_arn}
     */
     readonly logGroupArn?: string;
     /**
     * The name of the S3 bucket to pull logs from if S3 is the LogDestination
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/gamelift_container_fleet#s3_bucket_name CcContainerFleet#s3_bucket_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/gamelift_container_fleet#s3_bucket_name CcContainerFleet#s3_bucket_name}
     */
     readonly s3BucketName?: string;
 }
@@ -2245,7 +2272,7 @@ export interface TargetConfigurationProperty {
     /**
     * Desired value to use with a target-based scaling policy. The value must be relevant for whatever metric the scaling policy is using. For example, in a policy using the metric PercentAvailableGameSessions, the target value should be the preferred size of the fleet's buffer (the percent of capacity that should be idle and ready for new game sessions).
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/gamelift_container_fleet#target_value CcContainerFleet#target_value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/gamelift_container_fleet#target_value CcContainerFleet#target_value}
     */
     readonly targetValue?: number;
 }
@@ -2311,55 +2338,55 @@ export interface ScalingPolicyProperty {
     /**
     * Comparison operator to use when measuring a metric against the threshold value.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/gamelift_container_fleet#comparison_operator CcContainerFleet#comparison_operator}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/gamelift_container_fleet#comparison_operator CcContainerFleet#comparison_operator}
     */
     readonly comparisonOperator?: string;
     /**
     * Length of time (in minutes) the metric must be at or beyond the threshold before a scaling event is triggered.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/gamelift_container_fleet#evaluation_periods CcContainerFleet#evaluation_periods}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/gamelift_container_fleet#evaluation_periods CcContainerFleet#evaluation_periods}
     */
     readonly evaluationPeriods?: number;
     /**
     * Name of the Amazon GameLift-defined metric that is used to trigger a scaling adjustment. This is required for RuleBased and TargetBased policies.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/gamelift_container_fleet#metric_name CcContainerFleet#metric_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/gamelift_container_fleet#metric_name CcContainerFleet#metric_name}
     */
     readonly metricName?: string;
     /**
     * A descriptive label that is associated with a fleet's scaling policy. Policy names do not need to be unique.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/gamelift_container_fleet#name CcContainerFleet#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/gamelift_container_fleet#name CcContainerFleet#name}
     */
     readonly name?: string;
     /**
     * The type of scaling policy to create. For a target-based policy, set the parameter MetricName to 'PercentAvailableGameSessions' and specify a TargetConfiguration. For a rule-based policy set the following parameters: MetricName, ComparisonOperator, Threshold, EvaluationPeriods, ScalingAdjustmentType, and ScalingAdjustment.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/gamelift_container_fleet#policy_type CcContainerFleet#policy_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/gamelift_container_fleet#policy_type CcContainerFleet#policy_type}
     */
     readonly policyType?: string;
     /**
     * Amount of adjustment to make, based on the scaling adjustment type.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/gamelift_container_fleet#scaling_adjustment CcContainerFleet#scaling_adjustment}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/gamelift_container_fleet#scaling_adjustment CcContainerFleet#scaling_adjustment}
     */
     readonly scalingAdjustment?: number;
     /**
     * The type of adjustment to make to a fleet's instance count.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/gamelift_container_fleet#scaling_adjustment_type CcContainerFleet#scaling_adjustment_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/gamelift_container_fleet#scaling_adjustment_type CcContainerFleet#scaling_adjustment_type}
     */
     readonly scalingAdjustmentType?: string;
     /**
     * An object that contains settings for a target-based scaling policy.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/gamelift_container_fleet#target_configuration CcContainerFleet#target_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/gamelift_container_fleet#target_configuration CcContainerFleet#target_configuration}
     */
     readonly targetConfiguration?: TargetConfigurationProperty;
     /**
     * Metric value used to trigger a scaling event.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/gamelift_container_fleet#threshold CcContainerFleet#threshold}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/gamelift_container_fleet#threshold CcContainerFleet#threshold}
     */
     readonly threshold?: number;
 }
@@ -2623,13 +2650,13 @@ export interface TagProperty {
     /**
     * The key name of the tag. You can specify a value that is 1 to 128 Unicode characters in length.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/gamelift_container_fleet#key CcContainerFleet#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/gamelift_container_fleet#key CcContainerFleet#key}
     */
     readonly key?: string;
     /**
     * The value for the tag. You can specify a value that is 0 to 256 Unicode characters in length.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/gamelift_container_fleet#value CcContainerFleet#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/gamelift_container_fleet#value CcContainerFleet#value}
     */
     readonly value?: string;
 }

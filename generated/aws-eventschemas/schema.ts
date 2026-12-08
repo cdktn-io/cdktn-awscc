@@ -1,51 +1,52 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/eventschemas_schema
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventschemas_schema
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcSchemaProps extends cdktn.TerraformMetaArguments {
     /**
     * The source of the schema definition.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/eventschemas_schema#content CcSchema#content}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventschemas_schema#content CcSchema#content}
     */
     readonly content: string;
     /**
     * A description of the schema.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/eventschemas_schema#description CcSchema#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventschemas_schema#description CcSchema#description}
     */
     readonly description?: string;
     /**
     * The name of the schema registry.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/eventschemas_schema#registry_name CcSchema#registry_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventschemas_schema#registry_name CcSchema#registry_name}
     */
     readonly registryName: string;
     /**
     * The name of the schema.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/eventschemas_schema#schema_name CcSchema#schema_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventschemas_schema#schema_name CcSchema#schema_name}
     */
     readonly schemaName?: string;
     /**
     * Tags associated with the resource.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/eventschemas_schema#tags CcSchema#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventschemas_schema#tags CcSchema#tags}
     */
     readonly tags?: CcSchema.TagsEntryProperty[] | cdktn.IResolvable;
     /**
     * The type of schema. Valid types include OpenApi3 and JSONSchemaDraft4.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/eventschemas_schema#type CcSchema#type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventschemas_schema#type CcSchema#type}
     */
     readonly type: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/eventschemas_schema awscc_eventschemas_schema}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventschemas_schema awscc_eventschemas_schema}
 */
 export class CcSchema extends cdktn.TerraformResource {
 
@@ -61,19 +62,27 @@ export class CcSchema extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcSchema resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcSchema to import
-    * @param importFromId The id of the existing CcSchema that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/eventschemas_schema#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcSchema that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventschemas_schema#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcSchema to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_eventschemas_schema", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::EventSchemas::Schema",l:[
+        {Content:1,Description:1,RegistryName:1,SchemaName:1,Tags:"[@1]",Type:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcSchema { return cfnRuntime.fromCfn(CcSchema, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/eventschemas_schema awscc_eventschemas_schema} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventschemas_schema awscc_eventschemas_schema} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -84,7 +93,7 @@ export class CcSchema extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_eventschemas_schema',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -94,13 +103,21 @@ export class CcSchema extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._content = config.content;
-        this._description = config.description;
-        this._registryName = config.registryName;
-        this._schemaName = config.schemaName;
-        this._tags.internalValue = config.tags;
-        this._type = config.type;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcSchemaProps) {
+        if (config.content !== undefined) { this._content = config.content; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.registryName !== undefined) { this._registryName = config.registryName; }
+        if (config.schemaName !== undefined) { this._schemaName = config.schemaName; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.type !== undefined) { this._type = config.type; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -318,11 +335,11 @@ export function ccSchemaTagsEntryPropertyToHclTerraform(struct?: CcSchema.TagsEn
 export namespace CcSchema {
 export interface TagsEntryProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/eventschemas_schema#key CcSchema#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventschemas_schema#key CcSchema#key}
     */
     readonly key?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/eventschemas_schema#value CcSchema#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventschemas_schema#value CcSchema#value}
     */
     readonly value?: string;
 }

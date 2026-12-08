@@ -1,39 +1,40 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/resourcegroups_tag_sync_task
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/resourcegroups_tag_sync_task
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcTagSyncTaskProps extends cdktn.TerraformMetaArguments {
     /**
     * The Amazon resource name (ARN) or name of the application group for which you want to create a tag-sync task
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/resourcegroups_tag_sync_task#group CcTagSyncTask#group}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/resourcegroups_tag_sync_task#group CcTagSyncTask#group}
     */
     readonly group: string;
     /**
     * The Amazon resource name (ARN) of the role assumed by the service to tag and untag resources on your behalf.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/resourcegroups_tag_sync_task#role_arn CcTagSyncTask#role_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/resourcegroups_tag_sync_task#role_arn CcTagSyncTask#role_arn}
     */
     readonly roleArn: string;
     /**
     * The tag key. Resources tagged with this tag key-value pair will be added to the application. If a resource with this tag is later untagged, the tag-sync task removes the resource from the application.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/resourcegroups_tag_sync_task#tag_key CcTagSyncTask#tag_key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/resourcegroups_tag_sync_task#tag_key CcTagSyncTask#tag_key}
     */
     readonly tagKey: string;
     /**
     * The tag value. Resources tagged with this tag key-value pair will be added to the application. If a resource with this tag is later untagged, the tag-sync task removes the resource from the application.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/resourcegroups_tag_sync_task#tag_value CcTagSyncTask#tag_value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/resourcegroups_tag_sync_task#tag_value CcTagSyncTask#tag_value}
     */
     readonly tagValue: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/resourcegroups_tag_sync_task awscc_resourcegroups_tag_sync_task}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/resourcegroups_tag_sync_task awscc_resourcegroups_tag_sync_task}
 */
 export class CcTagSyncTask extends cdktn.TerraformResource {
 
@@ -49,19 +50,26 @@ export class CcTagSyncTask extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcTagSyncTask resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcTagSyncTask to import
-    * @param importFromId The id of the existing CcTagSyncTask that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/resourcegroups_tag_sync_task#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcTagSyncTask that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/resourcegroups_tag_sync_task#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcTagSyncTask to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_resourcegroups_tag_sync_task", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::ResourceGroups::TagSyncTask",l:[
+        {Group:1,RoleArn:1,TagKey:1,TagValue:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcTagSyncTask { return cfnRuntime.fromCfn(CcTagSyncTask, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/resourcegroups_tag_sync_task awscc_resourcegroups_tag_sync_task} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/resourcegroups_tag_sync_task awscc_resourcegroups_tag_sync_task} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -72,7 +80,7 @@ export class CcTagSyncTask extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_resourcegroups_tag_sync_task',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -82,11 +90,19 @@ export class CcTagSyncTask extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._group = config.group;
-        this._roleArn = config.roleArn;
-        this._tagKey = config.tagKey;
-        this._tagValue = config.tagValue;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcTagSyncTaskProps) {
+        if (config.group !== undefined) { this._group = config.group; }
+        if (config.roleArn !== undefined) { this._roleArn = config.roleArn; }
+        if (config.tagKey !== undefined) { this._tagKey = config.tagKey; }
+        if (config.tagValue !== undefined) { this._tagValue = config.tagValue; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

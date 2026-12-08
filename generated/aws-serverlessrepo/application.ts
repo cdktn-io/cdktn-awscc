@@ -1,81 +1,82 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/serverlessrepo_application
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/serverlessrepo_application
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcApplicationProps extends cdktn.TerraformMetaArguments {
     /**
     * The name of the author publishing the app.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/serverlessrepo_application#author CcApplication#author}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/serverlessrepo_application#author CcApplication#author}
     */
     readonly author: string;
     /**
     * The description of the application.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/serverlessrepo_application#description CcApplication#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/serverlessrepo_application#description CcApplication#description}
     */
     readonly description: string;
     /**
     * A URL with more information about the application.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/serverlessrepo_application#home_page_url CcApplication#home_page_url}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/serverlessrepo_application#home_page_url CcApplication#home_page_url}
     */
     readonly homePageUrl?: string;
     /**
     * Labels to improve discovery of apps in search results.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/serverlessrepo_application#labels CcApplication#labels}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/serverlessrepo_application#labels CcApplication#labels}
     */
     readonly labels?: string[];
     /**
     * A local text file that contains the license of the app.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/serverlessrepo_application#license_body CcApplication#license_body}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/serverlessrepo_application#license_body CcApplication#license_body}
     */
     readonly licenseBody?: string;
     /**
     * The name of the application.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/serverlessrepo_application#name CcApplication#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/serverlessrepo_application#name CcApplication#name}
     */
     readonly name: string;
     /**
     * A text readme file in Markdown language that contains a more detailed description of the application.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/serverlessrepo_application#readme_body CcApplication#readme_body}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/serverlessrepo_application#readme_body CcApplication#readme_body}
     */
     readonly readmeBody?: string;
     /**
     * The semantic version of the application.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/serverlessrepo_application#semantic_version CcApplication#semantic_version}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/serverlessrepo_application#semantic_version CcApplication#semantic_version}
     */
     readonly semanticVersion?: string;
     /**
     * A link to a public repository for the source code of your application.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/serverlessrepo_application#source_code_url CcApplication#source_code_url}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/serverlessrepo_application#source_code_url CcApplication#source_code_url}
     */
     readonly sourceCodeUrl?: string;
     /**
     * A valid identifier from https://spdx.org/licenses/.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/serverlessrepo_application#spdx_license_id CcApplication#spdx_license_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/serverlessrepo_application#spdx_license_id CcApplication#spdx_license_id}
     */
     readonly spdxLicenseId?: string;
     /**
     * The local raw packaged AWS SAM template file of your application.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/serverlessrepo_application#template_body CcApplication#template_body}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/serverlessrepo_application#template_body CcApplication#template_body}
     */
     readonly templateBody?: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/serverlessrepo_application awscc_serverlessrepo_application}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/serverlessrepo_application awscc_serverlessrepo_application}
 */
 export class CcApplication extends cdktn.TerraformResource {
 
@@ -91,19 +92,26 @@ export class CcApplication extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcApplication resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcApplication to import
-    * @param importFromId The id of the existing CcApplication that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/serverlessrepo_application#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcApplication that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/serverlessrepo_application#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcApplication to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_serverlessrepo_application", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::ServerlessRepo::Application",l:[
+        {Author:1,Description:1,HomePageUrl:1,Labels:"[s]",LicenseBody:1,Name:1,ReadmeBody:1,SemanticVersion:1,SourceCodeUrl:1,SpdxLicenseId:1,TemplateBody:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcApplication { return cfnRuntime.fromCfn(CcApplication, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/serverlessrepo_application awscc_serverlessrepo_application} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/serverlessrepo_application awscc_serverlessrepo_application} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -114,7 +122,7 @@ export class CcApplication extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_serverlessrepo_application',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -124,18 +132,26 @@ export class CcApplication extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._author = config.author;
-        this._description = config.description;
-        this._homePageUrl = config.homePageUrl;
-        this._labels = config.labels;
-        this._licenseBody = config.licenseBody;
-        this._name = config.name;
-        this._readmeBody = config.readmeBody;
-        this._semanticVersion = config.semanticVersion;
-        this._sourceCodeUrl = config.sourceCodeUrl;
-        this._spdxLicenseId = config.spdxLicenseId;
-        this._templateBody = config.templateBody;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcApplicationProps) {
+        if (config.author !== undefined) { this._author = config.author; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.homePageUrl !== undefined) { this._homePageUrl = config.homePageUrl; }
+        if (config.labels !== undefined) { this._labels = config.labels; }
+        if (config.licenseBody !== undefined) { this._licenseBody = config.licenseBody; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.readmeBody !== undefined) { this._readmeBody = config.readmeBody; }
+        if (config.semanticVersion !== undefined) { this._semanticVersion = config.semanticVersion; }
+        if (config.sourceCodeUrl !== undefined) { this._sourceCodeUrl = config.sourceCodeUrl; }
+        if (config.spdxLicenseId !== undefined) { this._spdxLicenseId = config.spdxLicenseId; }
+        if (config.templateBody !== undefined) { this._templateBody = config.templateBody; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

@@ -13,7 +13,7 @@ concurrency:
 permissions: {}
 
 env:
-  # jsii compiling all 276 submodules / 1,494 resources at once peaks in the multi-gigabyte range
+  # jsii compiling all 300 submodules / 1,772 resources at once peaks in the multi-gigabyte range
   # (measured 5.3-6.5 GB RSS — see docs/phase1-results.md); depot-ubuntu-24.04-8 is the 8 core /
   # 32 GB runner the fleet's other heap-heavy providers (e.g. aws, datadog) use for the same reason.
   NODE_OPTIONS: --max-old-space-size=16384
@@ -62,7 +62,7 @@ jobs:
         uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
         with:
           path: schemas/schema.json
-          key: awscc-schema-${{ hashFiles('schemas/PROVIDER_VERSION') }}
+          key: awscc-schema-cdktn-io-${{ hashFiles('schemas/PROVIDER_VERSION') }}
 
       - name: Fetch awscc provider schema (pinned version)
         if: steps.cache-schema.outputs.cache-hit != 'true'

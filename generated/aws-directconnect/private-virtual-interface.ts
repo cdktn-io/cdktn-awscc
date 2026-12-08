@@ -1,81 +1,82 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/directconnect_private_virtual_interface
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/directconnect_private_virtual_interface
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcPrivateVirtualInterfaceProps extends cdktn.TerraformMetaArguments {
     /**
     * The Amazon Resource Name (ARN) of the role to allocate the private virtual interface. Needs directconnect:AllocatePrivateVirtualInterface permissions and tag permissions if applicable.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/directconnect_private_virtual_interface#allocate_private_virtual_interface_role_arn CcPrivateVirtualInterface#allocate_private_virtual_interface_role_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/directconnect_private_virtual_interface#allocate_private_virtual_interface_role_arn CcPrivateVirtualInterface#allocate_private_virtual_interface_role_arn}
     */
     readonly allocatePrivateVirtualInterfaceRoleArn?: string;
     /**
     * The BGP peers configured on this virtual interface.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/directconnect_private_virtual_interface#bgp_peers CcPrivateVirtualInterface#bgp_peers}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/directconnect_private_virtual_interface#bgp_peers CcPrivateVirtualInterface#bgp_peers}
     */
     readonly bgpPeers: CcPrivateVirtualInterface.BgpPeerProperty[] | cdktn.IResolvable;
     /**
     * The ID or ARN of the connection or LAG.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/directconnect_private_virtual_interface#connection_id CcPrivateVirtualInterface#connection_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/directconnect_private_virtual_interface#connection_id CcPrivateVirtualInterface#connection_id}
     */
     readonly connectionId: string;
     /**
     * The ID or ARN of the Direct Connect gateway.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/directconnect_private_virtual_interface#direct_connect_gateway_id CcPrivateVirtualInterface#direct_connect_gateway_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/directconnect_private_virtual_interface#direct_connect_gateway_id CcPrivateVirtualInterface#direct_connect_gateway_id}
     */
     readonly directConnectGatewayId?: string;
     /**
     * Indicates whether to enable or disable SiteLink.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/directconnect_private_virtual_interface#enable_site_link CcPrivateVirtualInterface#enable_site_link}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/directconnect_private_virtual_interface#enable_site_link CcPrivateVirtualInterface#enable_site_link}
     */
     readonly enableSiteLink?: boolean | cdktn.IResolvable;
     /**
     * The maximum transmission unit (MTU), in bytes. The supported values are 1500 and 9001. The default value is 1500.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/directconnect_private_virtual_interface#mtu CcPrivateVirtualInterface#mtu}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/directconnect_private_virtual_interface#mtu CcPrivateVirtualInterface#mtu}
     */
     readonly mtu?: number;
     /**
     * The rate limit (bandwidth allocation) for the virtual interface. The value must be one of the supported bandwidth values (e.g., 50Mbps, 1Gbps, 10Gbps) and cannot exceed the bandwidth of the parent connection or LAG.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/directconnect_private_virtual_interface#rate_limit CcPrivateVirtualInterface#rate_limit}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/directconnect_private_virtual_interface#rate_limit CcPrivateVirtualInterface#rate_limit}
     */
     readonly rateLimit?: string;
     /**
     * The tags associated with the private virtual interface.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/directconnect_private_virtual_interface#tags CcPrivateVirtualInterface#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/directconnect_private_virtual_interface#tags CcPrivateVirtualInterface#tags}
     */
     readonly tags?: CcPrivateVirtualInterface.TagProperty[] | cdktn.IResolvable;
     /**
     * The ID or ARN of the virtual private gateway.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/directconnect_private_virtual_interface#virtual_gateway_id CcPrivateVirtualInterface#virtual_gateway_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/directconnect_private_virtual_interface#virtual_gateway_id CcPrivateVirtualInterface#virtual_gateway_id}
     */
     readonly virtualGatewayId?: string;
     /**
     * The name of the virtual interface assigned by the customer network. The name has a maximum of 100 characters. The following are valid characters: a-z, 0-9 and a hyphen (-).
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/directconnect_private_virtual_interface#virtual_interface_name CcPrivateVirtualInterface#virtual_interface_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/directconnect_private_virtual_interface#virtual_interface_name CcPrivateVirtualInterface#virtual_interface_name}
     */
     readonly virtualInterfaceName: string;
     /**
     * The ID of the VLAN.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/directconnect_private_virtual_interface#vlan CcPrivateVirtualInterface#vlan}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/directconnect_private_virtual_interface#vlan CcPrivateVirtualInterface#vlan}
     */
     readonly vlan: number;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/directconnect_private_virtual_interface awscc_directconnect_private_virtual_interface}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/directconnect_private_virtual_interface awscc_directconnect_private_virtual_interface}
 */
 export class CcPrivateVirtualInterface extends cdktn.TerraformResource {
 
@@ -91,19 +92,28 @@ export class CcPrivateVirtualInterface extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcPrivateVirtualInterface resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcPrivateVirtualInterface to import
-    * @param importFromId The id of the existing CcPrivateVirtualInterface that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/directconnect_private_virtual_interface#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcPrivateVirtualInterface that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/directconnect_private_virtual_interface#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcPrivateVirtualInterface to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_directconnect_private_virtual_interface", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::DirectConnect::PrivateVirtualInterface",l:[
+        {AllocatePrivateVirtualInterfaceRoleArn:1,BgpPeers:"(@1)",ConnectionId:1,DirectConnectGatewayId:1,EnableSiteLink:"b",Mtu:"n",RateLimit:1,Tags:"(@2)",VirtualGatewayId:1,VirtualInterfaceName:1,Vlan:"n"},
+        {AddressFamily:1,AmazonAddress:1,Asn:1,AuthKey:1,BgpPeerId:1,CustomerAddress:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcPrivateVirtualInterface { return cfnRuntime.fromCfn(CcPrivateVirtualInterface, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/directconnect_private_virtual_interface awscc_directconnect_private_virtual_interface} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/directconnect_private_virtual_interface awscc_directconnect_private_virtual_interface} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -114,7 +124,7 @@ export class CcPrivateVirtualInterface extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_directconnect_private_virtual_interface',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -124,18 +134,26 @@ export class CcPrivateVirtualInterface extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._allocatePrivateVirtualInterfaceRoleArn = config.allocatePrivateVirtualInterfaceRoleArn;
-        this._bgpPeers.internalValue = config.bgpPeers;
-        this._connectionId = config.connectionId;
-        this._directConnectGatewayId = config.directConnectGatewayId;
-        this._enableSiteLink = config.enableSiteLink;
-        this._mtu = config.mtu;
-        this._rateLimit = config.rateLimit;
-        this._tags.internalValue = config.tags;
-        this._virtualGatewayId = config.virtualGatewayId;
-        this._virtualInterfaceName = config.virtualInterfaceName;
-        this._vlan = config.vlan;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcPrivateVirtualInterfaceProps) {
+        if (config.allocatePrivateVirtualInterfaceRoleArn !== undefined) { this._allocatePrivateVirtualInterfaceRoleArn = config.allocatePrivateVirtualInterfaceRoleArn; }
+        if (config.bgpPeers !== undefined) { this._bgpPeers.internalValue = config.bgpPeers; }
+        if (config.connectionId !== undefined) { this._connectionId = config.connectionId; }
+        if (config.directConnectGatewayId !== undefined) { this._directConnectGatewayId = config.directConnectGatewayId; }
+        if (config.enableSiteLink !== undefined) { this._enableSiteLink = config.enableSiteLink; }
+        if (config.mtu !== undefined) { this._mtu = config.mtu; }
+        if (config.rateLimit !== undefined) { this._rateLimit = config.rateLimit; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.virtualGatewayId !== undefined) { this._virtualGatewayId = config.virtualGatewayId; }
+        if (config.virtualInterfaceName !== undefined) { this._virtualInterfaceName = config.virtualInterfaceName; }
+        if (config.vlan !== undefined) { this._vlan = config.vlan; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -522,35 +540,35 @@ export interface BgpPeerProperty {
     /**
     * The address family for the BGP peer.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/directconnect_private_virtual_interface#address_family CcPrivateVirtualInterface#address_family}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/directconnect_private_virtual_interface#address_family CcPrivateVirtualInterface#address_family}
     */
     readonly addressFamily: string;
     /**
     * The IP address assigned to the Amazon interface.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/directconnect_private_virtual_interface#amazon_address CcPrivateVirtualInterface#amazon_address}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/directconnect_private_virtual_interface#amazon_address CcPrivateVirtualInterface#amazon_address}
     */
     readonly amazonAddress?: string;
     /**
     * The autonomous system (AS) number for Border Gateway Protocol (BGP) configuration.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/directconnect_private_virtual_interface#asn CcPrivateVirtualInterface#asn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/directconnect_private_virtual_interface#asn CcPrivateVirtualInterface#asn}
     */
     readonly asn: string;
     /**
     * The authentication key for BGP configuration. This string has a minimum length of 6 characters and and a maximum length of 80 characters.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/directconnect_private_virtual_interface#auth_key CcPrivateVirtualInterface#auth_key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/directconnect_private_virtual_interface#auth_key CcPrivateVirtualInterface#auth_key}
     */
     readonly authKey?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/directconnect_private_virtual_interface#bgp_peer_id CcPrivateVirtualInterface#bgp_peer_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/directconnect_private_virtual_interface#bgp_peer_id CcPrivateVirtualInterface#bgp_peer_id}
     */
     readonly bgpPeerId?: string;
     /**
     * The IP address assigned to the customer interface.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/directconnect_private_virtual_interface#customer_address CcPrivateVirtualInterface#customer_address}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/directconnect_private_virtual_interface#customer_address CcPrivateVirtualInterface#customer_address}
     */
     readonly customerAddress?: string;
 }
@@ -742,13 +760,13 @@ export interface TagProperty {
     /**
     * The key name of the tag. You can specify a value that is 1 to 128 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/directconnect_private_virtual_interface#key CcPrivateVirtualInterface#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/directconnect_private_virtual_interface#key CcPrivateVirtualInterface#key}
     */
     readonly key?: string;
     /**
     * The value for the tag. You can specify a value that is 0 to 256 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/directconnect_private_virtual_interface#value CcPrivateVirtualInterface#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/directconnect_private_virtual_interface#value CcPrivateVirtualInterface#value}
     */
     readonly value?: string;
 }

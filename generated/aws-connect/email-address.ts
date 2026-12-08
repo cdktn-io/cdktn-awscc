@@ -1,51 +1,52 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/connect_email_address
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/connect_email_address
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcEmailAddressProps extends cdktn.TerraformMetaArguments {
     /**
     * List of alias configurations for the email address
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/connect_email_address#alias_configurations CcEmailAddress#alias_configurations}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/connect_email_address#alias_configurations CcEmailAddress#alias_configurations}
     */
     readonly aliasConfigurations?: CcEmailAddress.AliasConfigurationProperty[] | cdktn.IResolvable;
     /**
     * A description for the email address.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/connect_email_address#description CcEmailAddress#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/connect_email_address#description CcEmailAddress#description}
     */
     readonly description?: string;
     /**
     * The display name for the email address.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/connect_email_address#display_name CcEmailAddress#display_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/connect_email_address#display_name CcEmailAddress#display_name}
     */
     readonly displayName?: string;
     /**
     * Email address to be created for this instance
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/connect_email_address#email_address CcEmailAddress#email_address}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/connect_email_address#email_address CcEmailAddress#email_address}
     */
     readonly emailAddress: string;
     /**
     * The identifier of the Amazon Connect instance.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/connect_email_address#instance_arn CcEmailAddress#instance_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/connect_email_address#instance_arn CcEmailAddress#instance_arn}
     */
     readonly instanceArn: string;
     /**
     * One or more tags.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/connect_email_address#tags CcEmailAddress#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/connect_email_address#tags CcEmailAddress#tags}
     */
     readonly tags?: CcEmailAddress.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/connect_email_address awscc_connect_email_address}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/connect_email_address awscc_connect_email_address}
 */
 export class CcEmailAddress extends cdktn.TerraformResource {
 
@@ -61,19 +62,28 @@ export class CcEmailAddress extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcEmailAddress resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcEmailAddress to import
-    * @param importFromId The id of the existing CcEmailAddress that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/connect_email_address#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcEmailAddress that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/connect_email_address#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcEmailAddress to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_connect_email_address", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Connect::EmailAddress",l:[
+        {AliasConfigurations:"[@1]",Description:1,DisplayName:1,EmailAddress:1,InstanceArn:1,Tags:"(@2)"},
+        {EmailAddressArn:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcEmailAddress { return cfnRuntime.fromCfn(CcEmailAddress, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/connect_email_address awscc_connect_email_address} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/connect_email_address awscc_connect_email_address} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -84,7 +94,7 @@ export class CcEmailAddress extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_connect_email_address',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -94,13 +104,21 @@ export class CcEmailAddress extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._aliasConfigurations.internalValue = config.aliasConfigurations;
-        this._description = config.description;
-        this._displayName = config.displayName;
-        this._emailAddress = config.emailAddress;
-        this._instanceArn = config.instanceArn;
-        this._tags.internalValue = config.tags;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcEmailAddressProps) {
+        if (config.aliasConfigurations !== undefined) { this._aliasConfigurations.internalValue = config.aliasConfigurations; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.displayName !== undefined) { this._displayName = config.displayName; }
+        if (config.emailAddress !== undefined) { this._emailAddress = config.emailAddress; }
+        if (config.instanceArn !== undefined) { this._instanceArn = config.instanceArn; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -338,7 +356,7 @@ export interface AliasConfigurationProperty {
     /**
     * The identifier of the email address alias
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/connect_email_address#email_address_arn CcEmailAddress#email_address_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/connect_email_address#email_address_arn CcEmailAddress#email_address_arn}
     */
     readonly emailAddressArn?: string;
 }
@@ -426,13 +444,13 @@ export interface TagProperty {
     /**
     * The key name of the tag. You can specify a value that is 1 to 128 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/connect_email_address#key CcEmailAddress#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/connect_email_address#key CcEmailAddress#key}
     */
     readonly key?: string;
     /**
     * The value for the tag. You can specify a value that is 0 to 256 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/connect_email_address#value CcEmailAddress#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/connect_email_address#value CcEmailAddress#value}
     */
     readonly value?: string;
 }

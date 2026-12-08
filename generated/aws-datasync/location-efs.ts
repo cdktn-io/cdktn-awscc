@@ -1,57 +1,58 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/datasync_location_efs
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/datasync_location_efs
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcLocationEFSProps extends cdktn.TerraformMetaArguments {
     /**
     * The Amazon Resource Name (ARN) for the Amazon EFS Access point that DataSync uses when accessing the EFS file system.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/datasync_location_efs#access_point_arn CcLocationEFS#access_point_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/datasync_location_efs#access_point_arn CcLocationEFS#access_point_arn}
     */
     readonly accessPointArn?: string;
     /**
     * The subnet and security group that DataSync uses to access target EFS file system.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/datasync_location_efs#ec_2_config CcLocationEFS#ec_2_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/datasync_location_efs#ec_2_config CcLocationEFS#ec_2_config}
     */
     readonly ec2Config: CcLocationEFS.Ec2ConfigProperty;
     /**
     * The Amazon Resource Name (ARN) for the Amazon EFS file system.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/datasync_location_efs#efs_filesystem_arn CcLocationEFS#efs_filesystem_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/datasync_location_efs#efs_filesystem_arn CcLocationEFS#efs_filesystem_arn}
     */
     readonly efsFilesystemArn?: string;
     /**
     * The Amazon Resource Name (ARN) of the AWS IAM role that the DataSync will assume when mounting the EFS file system.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/datasync_location_efs#file_system_access_role_arn CcLocationEFS#file_system_access_role_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/datasync_location_efs#file_system_access_role_arn CcLocationEFS#file_system_access_role_arn}
     */
     readonly fileSystemAccessRoleArn?: string;
     /**
     * Protocol that is used for encrypting the traffic exchanged between the DataSync Agent and the EFS file system.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/datasync_location_efs#in_transit_encryption CcLocationEFS#in_transit_encryption}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/datasync_location_efs#in_transit_encryption CcLocationEFS#in_transit_encryption}
     */
     readonly inTransitEncryption?: string;
     /**
     * A subdirectory in the location's path. This subdirectory in the EFS file system is used to read data from the EFS source location or write data to the EFS destination.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/datasync_location_efs#subdirectory CcLocationEFS#subdirectory}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/datasync_location_efs#subdirectory CcLocationEFS#subdirectory}
     */
     readonly subdirectory?: string;
     /**
     * An array of key-value pairs to apply to this resource.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/datasync_location_efs#tags CcLocationEFS#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/datasync_location_efs#tags CcLocationEFS#tags}
     */
     readonly tags?: CcLocationEFS.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/datasync_location_efs awscc_datasync_location_efs}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/datasync_location_efs awscc_datasync_location_efs}
 */
 export class CcLocationEFS extends cdktn.TerraformResource {
 
@@ -67,19 +68,28 @@ export class CcLocationEFS extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcLocationEFS resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcLocationEFS to import
-    * @param importFromId The id of the existing CcLocationEFS that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/datasync_location_efs#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcLocationEFS that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/datasync_location_efs#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcLocationEFS to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_datasync_location_efs", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::DataSync::LocationEFS",l:[
+        {AccessPointArn:1,Ec2Config:["@1","ec_2_config"],EfsFilesystemArn:1,FileSystemAccessRoleArn:1,InTransitEncryption:1,Subdirectory:1,Tags:"(@2)"},
+        {SecurityGroupArns:"[s]",SubnetArn:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcLocationEFS { return cfnRuntime.fromCfn(CcLocationEFS, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/datasync_location_efs awscc_datasync_location_efs} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/datasync_location_efs awscc_datasync_location_efs} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -90,7 +100,7 @@ export class CcLocationEFS extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_datasync_location_efs',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -100,14 +110,22 @@ export class CcLocationEFS extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._accessPointArn = config.accessPointArn;
-        this._ec2Config.internalValue = config.ec2Config;
-        this._efsFilesystemArn = config.efsFilesystemArn;
-        this._fileSystemAccessRoleArn = config.fileSystemAccessRoleArn;
-        this._inTransitEncryption = config.inTransitEncryption;
-        this._subdirectory = config.subdirectory;
-        this._tags.internalValue = config.tags;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcLocationEFSProps) {
+        if (config.accessPointArn !== undefined) { this._accessPointArn = config.accessPointArn; }
+        if (config.ec2Config !== undefined) { this._ec2Config.internalValue = config.ec2Config; }
+        if (config.efsFilesystemArn !== undefined) { this._efsFilesystemArn = config.efsFilesystemArn; }
+        if (config.fileSystemAccessRoleArn !== undefined) { this._fileSystemAccessRoleArn = config.fileSystemAccessRoleArn; }
+        if (config.inTransitEncryption !== undefined) { this._inTransitEncryption = config.inTransitEncryption; }
+        if (config.subdirectory !== undefined) { this._subdirectory = config.subdirectory; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -383,13 +401,13 @@ export interface Ec2ConfigProperty {
     /**
     * The Amazon Resource Names (ARNs) of the security groups that are configured for the Amazon EC2 resource.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/datasync_location_efs#security_group_arns CcLocationEFS#security_group_arns}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/datasync_location_efs#security_group_arns CcLocationEFS#security_group_arns}
     */
     readonly securityGroupArns: string[];
     /**
     * The ARN of the subnet that DataSync uses to access the target EFS file system.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/datasync_location_efs#subnet_arn CcLocationEFS#subnet_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/datasync_location_efs#subnet_arn CcLocationEFS#subnet_arn}
     */
     readonly subnetArn: string;
 }
@@ -471,13 +489,13 @@ export interface TagProperty {
     /**
     * The key for an AWS resource tag.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/datasync_location_efs#key CcLocationEFS#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/datasync_location_efs#key CcLocationEFS#key}
     */
     readonly key?: string;
     /**
     * The value for an AWS resource tag.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/datasync_location_efs#value CcLocationEFS#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/datasync_location_efs#value CcLocationEFS#value}
     */
     readonly value?: string;
 }

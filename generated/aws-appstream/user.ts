@@ -1,45 +1,46 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/appstream_user
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/appstream_user
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcUserProps extends cdktn.TerraformMetaArguments {
     /**
     * The authentication type for the user.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/appstream_user#authentication_type CcUser#authentication_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/appstream_user#authentication_type CcUser#authentication_type}
     */
     readonly authenticationType: string;
     /**
     * The first name, or given name, of the user.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/appstream_user#first_name CcUser#first_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/appstream_user#first_name CcUser#first_name}
     */
     readonly firstName?: string;
     /**
     * The last name, or surname, of the user.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/appstream_user#last_name CcUser#last_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/appstream_user#last_name CcUser#last_name}
     */
     readonly lastName?: string;
     /**
     * The action to take for the welcome email that is sent to a user after the user is created in the user pool. If you specify SUPPRESS, no email is sent. If you specify RESEND, do not specify the first name or last name of the user. If the value is null, the email is sent.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/appstream_user#message_action CcUser#message_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/appstream_user#message_action CcUser#message_action}
     */
     readonly messageAction?: string;
     /**
     * The email address of the user.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/appstream_user#user_name CcUser#user_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/appstream_user#user_name CcUser#user_name}
     */
     readonly userName: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/appstream_user awscc_appstream_user}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/appstream_user awscc_appstream_user}
 */
 export class CcUser extends cdktn.TerraformResource {
 
@@ -55,19 +56,26 @@ export class CcUser extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcUser resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcUser to import
-    * @param importFromId The id of the existing CcUser that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/appstream_user#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcUser that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/appstream_user#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcUser to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_appstream_user", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::AppStream::User",l:[
+        {AuthenticationType:1,FirstName:1,LastName:1,MessageAction:1,UserName:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcUser { return cfnRuntime.fromCfn(CcUser, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/appstream_user awscc_appstream_user} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/appstream_user awscc_appstream_user} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -78,7 +86,7 @@ export class CcUser extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_appstream_user',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -88,12 +96,20 @@ export class CcUser extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._authenticationType = config.authenticationType;
-        this._firstName = config.firstName;
-        this._lastName = config.lastName;
-        this._messageAction = config.messageAction;
-        this._userName = config.userName;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcUserProps) {
+        if (config.authenticationType !== undefined) { this._authenticationType = config.authenticationType; }
+        if (config.firstName !== undefined) { this._firstName = config.firstName; }
+        if (config.lastName !== undefined) { this._lastName = config.lastName; }
+        if (config.messageAction !== undefined) { this._messageAction = config.messageAction; }
+        if (config.userName !== undefined) { this._userName = config.userName; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

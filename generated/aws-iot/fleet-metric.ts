@@ -1,75 +1,76 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/iot_fleet_metric
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/iot_fleet_metric
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcFleetMetricProps extends cdktn.TerraformMetaArguments {
     /**
     * The aggregation field to perform aggregation and metric emission
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/iot_fleet_metric#aggregation_field CcFleetMetric#aggregation_field}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/iot_fleet_metric#aggregation_field CcFleetMetric#aggregation_field}
     */
     readonly aggregationField?: string;
     /**
     * Aggregation types supported by Fleet Indexing
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/iot_fleet_metric#aggregation_type CcFleetMetric#aggregation_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/iot_fleet_metric#aggregation_type CcFleetMetric#aggregation_type}
     */
     readonly aggregationType?: CcFleetMetric.AggregationTypeProperty;
     /**
     * The description of a fleet metric
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/iot_fleet_metric#description CcFleetMetric#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/iot_fleet_metric#description CcFleetMetric#description}
     */
     readonly description?: string;
     /**
     * The index name of a fleet metric
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/iot_fleet_metric#index_name CcFleetMetric#index_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/iot_fleet_metric#index_name CcFleetMetric#index_name}
     */
     readonly indexName?: string;
     /**
     * The name of the fleet metric
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/iot_fleet_metric#metric_name CcFleetMetric#metric_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/iot_fleet_metric#metric_name CcFleetMetric#metric_name}
     */
     readonly metricName: string;
     /**
     * The period of metric emission in seconds
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/iot_fleet_metric#period CcFleetMetric#period}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/iot_fleet_metric#period CcFleetMetric#period}
     */
     readonly period?: number;
     /**
     * The Fleet Indexing query used by a fleet metric
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/iot_fleet_metric#query_string CcFleetMetric#query_string}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/iot_fleet_metric#query_string CcFleetMetric#query_string}
     */
     readonly queryString?: string;
     /**
     * The version of a Fleet Indexing query used by a fleet metric
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/iot_fleet_metric#query_version CcFleetMetric#query_version}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/iot_fleet_metric#query_version CcFleetMetric#query_version}
     */
     readonly queryVersion?: string;
     /**
     * An array of key-value pairs to apply to this resource
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/iot_fleet_metric#tags CcFleetMetric#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/iot_fleet_metric#tags CcFleetMetric#tags}
     */
     readonly tags?: CcFleetMetric.TagProperty[] | cdktn.IResolvable;
     /**
     * The unit of data points emitted by a fleet metric
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/iot_fleet_metric#unit CcFleetMetric#unit}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/iot_fleet_metric#unit CcFleetMetric#unit}
     */
     readonly unit?: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/iot_fleet_metric awscc_iot_fleet_metric}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/iot_fleet_metric awscc_iot_fleet_metric}
 */
 export class CcFleetMetric extends cdktn.TerraformResource {
 
@@ -85,19 +86,28 @@ export class CcFleetMetric extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcFleetMetric resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcFleetMetric to import
-    * @param importFromId The id of the existing CcFleetMetric that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/iot_fleet_metric#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcFleetMetric that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/iot_fleet_metric#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcFleetMetric to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_iot_fleet_metric", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::IoT::FleetMetric",l:[
+        {AggregationField:1,AggregationType:"@1",Description:1,IndexName:1,MetricName:1,Period:"n",QueryString:1,QueryVersion:1,Tags:"(@2)",Unit:1},
+        {Name:1,Values:"[s]"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcFleetMetric { return cfnRuntime.fromCfn(CcFleetMetric, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/iot_fleet_metric awscc_iot_fleet_metric} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/iot_fleet_metric awscc_iot_fleet_metric} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -108,7 +118,7 @@ export class CcFleetMetric extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_iot_fleet_metric',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -118,17 +128,25 @@ export class CcFleetMetric extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._aggregationField = config.aggregationField;
-        this._aggregationType.internalValue = config.aggregationType;
-        this._description = config.description;
-        this._indexName = config.indexName;
-        this._metricName = config.metricName;
-        this._period = config.period;
-        this._queryString = config.queryString;
-        this._queryVersion = config.queryVersion;
-        this._tags.internalValue = config.tags;
-        this._unit = config.unit;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcFleetMetricProps) {
+        if (config.aggregationField !== undefined) { this._aggregationField = config.aggregationField; }
+        if (config.aggregationType !== undefined) { this._aggregationType.internalValue = config.aggregationType; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.indexName !== undefined) { this._indexName = config.indexName; }
+        if (config.metricName !== undefined) { this._metricName = config.metricName; }
+        if (config.period !== undefined) { this._period = config.period; }
+        if (config.queryString !== undefined) { this._queryString = config.queryString; }
+        if (config.queryVersion !== undefined) { this._queryVersion = config.queryVersion; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.unit !== undefined) { this._unit = config.unit; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -483,13 +501,13 @@ export interface AggregationTypeProperty {
     /**
     * Fleet Indexing aggregation type names such as Statistics, Percentiles and Cardinality
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/iot_fleet_metric#name CcFleetMetric#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/iot_fleet_metric#name CcFleetMetric#name}
     */
     readonly name?: string;
     /**
     * Fleet Indexing aggregation type values
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/iot_fleet_metric#values CcFleetMetric#values}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/iot_fleet_metric#values CcFleetMetric#values}
     */
     readonly values?: string[];
 }
@@ -577,13 +595,13 @@ export interface TagProperty {
     /**
     * The tag's key
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/iot_fleet_metric#key CcFleetMetric#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/iot_fleet_metric#key CcFleetMetric#key}
     */
     readonly key?: string;
     /**
     * The tag's value
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/iot_fleet_metric#value CcFleetMetric#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/iot_fleet_metric#value CcFleetMetric#value}
     */
     readonly value?: string;
 }

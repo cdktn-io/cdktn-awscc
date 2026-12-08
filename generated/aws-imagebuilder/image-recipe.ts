@@ -1,81 +1,82 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/imagebuilder_image_recipe
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/imagebuilder_image_recipe
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcImageRecipeProps extends cdktn.TerraformMetaArguments {
     /**
     * Specify additional settings and launch scripts for your build instances.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/imagebuilder_image_recipe#additional_instance_configuration CcImageRecipe#additional_instance_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/imagebuilder_image_recipe#additional_instance_configuration CcImageRecipe#additional_instance_configuration}
     */
     readonly additionalInstanceConfiguration?: CcImageRecipe.AdditionalInstanceConfigurationProperty;
     /**
     * The tags to apply to the AMI created by this image recipe.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/imagebuilder_image_recipe#ami_tags CcImageRecipe#ami_tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/imagebuilder_image_recipe#ami_tags CcImageRecipe#ami_tags}
     */
     readonly amiTags?: { [key: string]: string };
     /**
     * The AMI watermark names to attach to the output AMI from this recipe. AMI watermarks are lineage markers that automatically propagate to derivative AMIs when the source AMI is copied or distributed.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/imagebuilder_image_recipe#ami_watermarks CcImageRecipe#ami_watermarks}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/imagebuilder_image_recipe#ami_watermarks CcImageRecipe#ami_watermarks}
     */
     readonly amiWatermarks?: string[];
     /**
     * The block device mappings to apply when creating images from this recipe.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/imagebuilder_image_recipe#block_device_mappings CcImageRecipe#block_device_mappings}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/imagebuilder_image_recipe#block_device_mappings CcImageRecipe#block_device_mappings}
     */
     readonly blockDeviceMappings?: CcImageRecipe.InstanceBlockDeviceMappingProperty[] | cdktn.IResolvable;
     /**
     * The components of the image recipe.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/imagebuilder_image_recipe#components CcImageRecipe#components}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/imagebuilder_image_recipe#components CcImageRecipe#components}
     */
     readonly components?: CcImageRecipe.ComponentConfigurationProperty[] | cdktn.IResolvable;
     /**
     * The description of the image recipe.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/imagebuilder_image_recipe#description CcImageRecipe#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/imagebuilder_image_recipe#description CcImageRecipe#description}
     */
     readonly description?: string;
     /**
     * The name of the image recipe.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/imagebuilder_image_recipe#name CcImageRecipe#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/imagebuilder_image_recipe#name CcImageRecipe#name}
     */
     readonly name: string;
     /**
     * The parent image of the image recipe.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/imagebuilder_image_recipe#parent_image CcImageRecipe#parent_image}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/imagebuilder_image_recipe#parent_image CcImageRecipe#parent_image}
     */
     readonly parentImage: string;
     /**
     * The tags of the image recipe.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/imagebuilder_image_recipe#tags CcImageRecipe#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/imagebuilder_image_recipe#tags CcImageRecipe#tags}
     */
     readonly tags?: { [key: string]: string };
     /**
     * The version of the image recipe.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/imagebuilder_image_recipe#version CcImageRecipe#version}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/imagebuilder_image_recipe#version CcImageRecipe#version}
     */
     readonly version: string;
     /**
     * The working directory to be used during build and test workflows.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/imagebuilder_image_recipe#working_directory CcImageRecipe#working_directory}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/imagebuilder_image_recipe#working_directory CcImageRecipe#working_directory}
     */
     readonly workingDirectory?: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/imagebuilder_image_recipe awscc_imagebuilder_image_recipe}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/imagebuilder_image_recipe awscc_imagebuilder_image_recipe}
 */
 export class CcImageRecipe extends cdktn.TerraformResource {
 
@@ -91,19 +92,32 @@ export class CcImageRecipe extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcImageRecipe resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcImageRecipe to import
-    * @param importFromId The id of the existing CcImageRecipe that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/imagebuilder_image_recipe#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcImageRecipe that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/imagebuilder_image_recipe#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcImageRecipe to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_imagebuilder_image_recipe", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::ImageBuilder::ImageRecipe",l:[
+        {AdditionalInstanceConfiguration:"@1",AmiTags:"<s>",AmiWatermarks:"[s]",BlockDeviceMappings:"[@3]",Components:"[@5]",Description:1,Name:1,ParentImage:1,Tags:"<s>",Version:1,WorkingDirectory:1},
+        {SystemsManagerAgent:"@2",UserDataOverride:1},
+        {UninstallAfterBuild:"b"},
+        {DeviceName:1,Ebs:"@4",NoDevice:1,VirtualName:1},
+        {DeleteOnTermination:"b",Encrypted:"b",Iops:"n",KmsKeyId:1,SnapshotId:1,Throughput:"n",VolumeSize:"n",VolumeType:1},
+        {ComponentArn:1,Parameters:"[@6]"},
+        {Name:1,Value:"[s]"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcImageRecipe { return cfnRuntime.fromCfn(CcImageRecipe, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/imagebuilder_image_recipe awscc_imagebuilder_image_recipe} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/imagebuilder_image_recipe awscc_imagebuilder_image_recipe} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -114,7 +128,7 @@ export class CcImageRecipe extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_imagebuilder_image_recipe',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -124,18 +138,26 @@ export class CcImageRecipe extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._additionalInstanceConfiguration.internalValue = config.additionalInstanceConfiguration;
-        this._amiTags = config.amiTags;
-        this._amiWatermarks = config.amiWatermarks;
-        this._blockDeviceMappings.internalValue = config.blockDeviceMappings;
-        this._components.internalValue = config.components;
-        this._description = config.description;
-        this._name = config.name;
-        this._parentImage = config.parentImage;
-        this._tags = config.tags;
-        this._version = config.version;
-        this._workingDirectory = config.workingDirectory;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcImageRecipeProps) {
+        if (config.additionalInstanceConfiguration !== undefined) { this._additionalInstanceConfiguration.internalValue = config.additionalInstanceConfiguration; }
+        if (config.amiTags !== undefined) { this._amiTags = config.amiTags; }
+        if (config.amiWatermarks !== undefined) { this._amiWatermarks = config.amiWatermarks; }
+        if (config.blockDeviceMappings !== undefined) { this._blockDeviceMappings.internalValue = config.blockDeviceMappings; }
+        if (config.components !== undefined) { this._components.internalValue = config.components; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.parentImage !== undefined) { this._parentImage = config.parentImage; }
+        if (config.tags !== undefined) { this._tags = config.tags; }
+        if (config.version !== undefined) { this._version = config.version; }
+        if (config.workingDirectory !== undefined) { this._workingDirectory = config.workingDirectory; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -716,7 +738,7 @@ export interface SystemsManagerAgentProperty {
     /**
     * Controls whether the SSM agent is removed from your final build image, prior to creating the new AMI. If this is set to true, then the agent is removed from the final image. If it's set to false, then the agent is left in, so that it is included in the new AMI. The default value is false.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/imagebuilder_image_recipe#uninstall_after_build CcImageRecipe#uninstall_after_build}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/imagebuilder_image_recipe#uninstall_after_build CcImageRecipe#uninstall_after_build}
     */
     readonly uninstallAfterBuild?: boolean | cdktn.IResolvable;
 }
@@ -782,13 +804,13 @@ export interface AdditionalInstanceConfigurationProperty {
     /**
     * Contains settings for the SSM agent on your build instance.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/imagebuilder_image_recipe#systems_manager_agent CcImageRecipe#systems_manager_agent}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/imagebuilder_image_recipe#systems_manager_agent CcImageRecipe#systems_manager_agent}
     */
     readonly systemsManagerAgent?: SystemsManagerAgentProperty;
     /**
     * Use this property to provide commands or a command script to run when you launch your build instance.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/imagebuilder_image_recipe#user_data_override CcImageRecipe#user_data_override}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/imagebuilder_image_recipe#user_data_override CcImageRecipe#user_data_override}
     */
     readonly userDataOverride?: string;
 }
@@ -876,49 +898,49 @@ export interface EbsInstanceBlockDeviceSpecificationProperty {
     /**
     * Use to configure delete on termination of the associated device.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/imagebuilder_image_recipe#delete_on_termination CcImageRecipe#delete_on_termination}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/imagebuilder_image_recipe#delete_on_termination CcImageRecipe#delete_on_termination}
     */
     readonly deleteOnTermination?: boolean | cdktn.IResolvable;
     /**
     * Use to configure device encryption.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/imagebuilder_image_recipe#encrypted CcImageRecipe#encrypted}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/imagebuilder_image_recipe#encrypted CcImageRecipe#encrypted}
     */
     readonly encrypted?: boolean | cdktn.IResolvable;
     /**
     * Use to configure device IOPS.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/imagebuilder_image_recipe#iops CcImageRecipe#iops}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/imagebuilder_image_recipe#iops CcImageRecipe#iops}
     */
     readonly iops?: number;
     /**
     * Use to configure the KMS key to use when encrypting the device.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/imagebuilder_image_recipe#kms_key_id CcImageRecipe#kms_key_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/imagebuilder_image_recipe#kms_key_id CcImageRecipe#kms_key_id}
     */
     readonly kmsKeyId?: string;
     /**
     * The snapshot that defines the device contents.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/imagebuilder_image_recipe#snapshot_id CcImageRecipe#snapshot_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/imagebuilder_image_recipe#snapshot_id CcImageRecipe#snapshot_id}
     */
     readonly snapshotId?: string;
     /**
     * For GP3 volumes only - The throughput in MiB/s that the volume supports.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/imagebuilder_image_recipe#throughput CcImageRecipe#throughput}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/imagebuilder_image_recipe#throughput CcImageRecipe#throughput}
     */
     readonly throughput?: number;
     /**
     * Use to override the device's volume size.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/imagebuilder_image_recipe#volume_size CcImageRecipe#volume_size}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/imagebuilder_image_recipe#volume_size CcImageRecipe#volume_size}
     */
     readonly volumeSize?: number;
     /**
     * Use to override the device's volume type.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/imagebuilder_image_recipe#volume_type CcImageRecipe#volume_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/imagebuilder_image_recipe#volume_type CcImageRecipe#volume_type}
     */
     readonly volumeType?: string;
 }
@@ -1138,25 +1160,25 @@ export interface InstanceBlockDeviceMappingProperty {
     /**
     * The device to which these mappings apply.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/imagebuilder_image_recipe#device_name CcImageRecipe#device_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/imagebuilder_image_recipe#device_name CcImageRecipe#device_name}
     */
     readonly deviceName?: string;
     /**
     * Use to manage Amazon EBS-specific configuration for this mapping.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/imagebuilder_image_recipe#ebs CcImageRecipe#ebs}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/imagebuilder_image_recipe#ebs CcImageRecipe#ebs}
     */
     readonly ebs?: EbsInstanceBlockDeviceSpecificationProperty;
     /**
     * Use to remove a mapping from the parent image.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/imagebuilder_image_recipe#no_device CcImageRecipe#no_device}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/imagebuilder_image_recipe#no_device CcImageRecipe#no_device}
     */
     readonly noDevice?: string;
     /**
     * Use to manage instance ephemeral devices.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/imagebuilder_image_recipe#virtual_name CcImageRecipe#virtual_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/imagebuilder_image_recipe#virtual_name CcImageRecipe#virtual_name}
     */
     readonly virtualName?: string;
 }
@@ -1310,13 +1332,13 @@ export interface ComponentParameterProperty {
     /**
     * The name of the component parameter to set.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/imagebuilder_image_recipe#name CcImageRecipe#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/imagebuilder_image_recipe#name CcImageRecipe#name}
     */
     readonly name?: string;
     /**
     * Sets the value for the named component parameter.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/imagebuilder_image_recipe#value CcImageRecipe#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/imagebuilder_image_recipe#value CcImageRecipe#value}
     */
     readonly value?: string[];
 }
@@ -1426,13 +1448,13 @@ export interface ComponentConfigurationProperty {
     /**
     * The Amazon Resource Name (ARN) of the component.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/imagebuilder_image_recipe#component_arn CcImageRecipe#component_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/imagebuilder_image_recipe#component_arn CcImageRecipe#component_arn}
     */
     readonly componentArn?: string;
     /**
     * A group of parameter settings that are used to configure the component for a specific recipe.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/imagebuilder_image_recipe#parameters CcImageRecipe#parameters}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/imagebuilder_image_recipe#parameters CcImageRecipe#parameters}
     */
     readonly parameters?: ComponentParameterProperty[] | cdktn.IResolvable;
 }

@@ -1,63 +1,64 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/appstream_application
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/appstream_application
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcApplicationProps extends cdktn.TerraformMetaArguments {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/appstream_application#app_block_arn CcApplication#app_block_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/appstream_application#app_block_arn CcApplication#app_block_arn}
     */
     readonly appBlockArn: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/appstream_application#attributes_to_delete CcApplication#attributes_to_delete}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/appstream_application#attributes_to_delete CcApplication#attributes_to_delete}
     */
     readonly attributesToDelete?: string[];
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/appstream_application#description CcApplication#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/appstream_application#description CcApplication#description}
     */
     readonly description?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/appstream_application#display_name CcApplication#display_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/appstream_application#display_name CcApplication#display_name}
     */
     readonly displayName?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/appstream_application#icon_s3_location CcApplication#icon_s3_location}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/appstream_application#icon_s3_location CcApplication#icon_s3_location}
     */
     readonly iconS3Location: CcApplication.S3LocationProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/appstream_application#instance_families CcApplication#instance_families}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/appstream_application#instance_families CcApplication#instance_families}
     */
     readonly instanceFamilies: string[];
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/appstream_application#launch_parameters CcApplication#launch_parameters}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/appstream_application#launch_parameters CcApplication#launch_parameters}
     */
     readonly launchParameters?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/appstream_application#launch_path CcApplication#launch_path}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/appstream_application#launch_path CcApplication#launch_path}
     */
     readonly launchPath: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/appstream_application#name CcApplication#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/appstream_application#name CcApplication#name}
     */
     readonly name: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/appstream_application#platforms CcApplication#platforms}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/appstream_application#platforms CcApplication#platforms}
     */
     readonly platforms: string[];
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/appstream_application#tags CcApplication#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/appstream_application#tags CcApplication#tags}
     */
     readonly tags?: CcApplication.TagProperty[] | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/appstream_application#working_directory CcApplication#working_directory}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/appstream_application#working_directory CcApplication#working_directory}
     */
     readonly workingDirectory?: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/appstream_application awscc_appstream_application}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/appstream_application awscc_appstream_application}
 */
 export class CcApplication extends cdktn.TerraformResource {
 
@@ -73,19 +74,28 @@ export class CcApplication extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcApplication resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcApplication to import
-    * @param importFromId The id of the existing CcApplication that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/appstream_application#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcApplication that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/appstream_application#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcApplication to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_appstream_application", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::AppStream::Application",l:[
+        {AppBlockArn:1,AttributesToDelete:"(s)",Description:1,DisplayName:1,IconS3Location:"@1",InstanceFamilies:"(s)",LaunchParameters:1,LaunchPath:1,Name:1,Platforms:"(s)",Tags:"(@2)",WorkingDirectory:1},
+        {S3Bucket:1,S3Key:1},
+        {Key:1,TagKey:1,TagValue:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcApplication { return cfnRuntime.fromCfn(CcApplication, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/appstream_application awscc_appstream_application} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/appstream_application awscc_appstream_application} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -96,7 +106,7 @@ export class CcApplication extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_appstream_application',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -106,19 +116,27 @@ export class CcApplication extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._appBlockArn = config.appBlockArn;
-        this._attributesToDelete = config.attributesToDelete;
-        this._description = config.description;
-        this._displayName = config.displayName;
-        this._iconS3Location.internalValue = config.iconS3Location;
-        this._instanceFamilies = config.instanceFamilies;
-        this._launchParameters = config.launchParameters;
-        this._launchPath = config.launchPath;
-        this._name = config.name;
-        this._platforms = config.platforms;
-        this._tags.internalValue = config.tags;
-        this._workingDirectory = config.workingDirectory;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcApplicationProps) {
+        if (config.appBlockArn !== undefined) { this._appBlockArn = config.appBlockArn; }
+        if (config.attributesToDelete !== undefined) { this._attributesToDelete = config.attributesToDelete; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.displayName !== undefined) { this._displayName = config.displayName; }
+        if (config.iconS3Location !== undefined) { this._iconS3Location.internalValue = config.iconS3Location; }
+        if (config.instanceFamilies !== undefined) { this._instanceFamilies = config.instanceFamilies; }
+        if (config.launchParameters !== undefined) { this._launchParameters = config.launchParameters; }
+        if (config.launchPath !== undefined) { this._launchPath = config.launchPath; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.platforms !== undefined) { this._platforms = config.platforms; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.workingDirectory !== undefined) { this._workingDirectory = config.workingDirectory; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -506,11 +524,11 @@ export function ccApplicationTagPropertyToHclTerraform(struct?: CcApplication.Ta
 export namespace CcApplication {
 export interface S3LocationProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/appstream_application#s3_bucket CcApplication#s3_bucket}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/appstream_application#s3_bucket CcApplication#s3_bucket}
     */
     readonly s3Bucket: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/appstream_application#s3_key CcApplication#s3_key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/appstream_application#s3_key CcApplication#s3_key}
     */
     readonly s3Key: string;
 }
@@ -590,19 +608,19 @@ export class S3LocationPropertyOutputReference extends cdktn.ComplexObject {
 }
 export interface TagProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/appstream_application#key CcApplication#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/appstream_application#key CcApplication#key}
     */
     readonly key?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/appstream_application#tag_key CcApplication#tag_key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/appstream_application#tag_key CcApplication#tag_key}
     */
     readonly tagKey?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/appstream_application#tag_value CcApplication#tag_value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/appstream_application#tag_value CcApplication#tag_value}
     */
     readonly tagValue?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/appstream_application#value CcApplication#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/appstream_application#value CcApplication#value}
     */
     readonly value?: string;
 }

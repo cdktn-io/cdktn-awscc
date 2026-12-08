@@ -1,0 +1,62 @@
+[
+  {
+    "normalized": "{\"Statement\":[{\"Action\":\"sts:AssumeRole\",\"Effect\":\"Allow\",\"Principal\":{\"Service\":\"lambda.amazonaws.com\"}}],\"Version\":\"2012-10-17\"}",
+    "normalizedAgain": "{\"Statement\":[{\"Action\":\"sts:AssumeRole\",\"Effect\":\"Allow\",\"Principal\":{\"Service\":\"lambda.amazonaws.com\"}}],\"Version\":\"2012-10-17\"}",
+    "string": "{\"Statement\":[{\"Action\":\"sts:AssumeRole\",\"Effect\":\"Allow\",\"Principal\":{\"Service\":\"lambda.amazonaws.com\"}}],\"Version\":\"2012-10-17\"}"
+  },
+  {
+    "normalized": "{\"Statement\":[{\"Action\":[\"sqs:GetQueueAttributes\",\"sqs:GetQueueUrl\",\"sqs:SendMessage\"],\"Condition\":{\"ArnLike\":{\"aws:SourceArn\":[\"arn:b\",\"arn:a\"]}},\"Effect\":\"Allow\",\"Principal\":{\"Service\":\"sns.amazonaws.com\"},\"Resource\":\"arn:aws:sqs:us-east-1:111111111111:q\"}],\"Version\":\"2012-10-17\"}",
+    "normalizedAgain": "{\"Statement\":[{\"Action\":[\"sqs:GetQueueAttributes\",\"sqs:GetQueueUrl\",\"sqs:SendMessage\"],\"Condition\":{\"ArnLike\":{\"aws:SourceArn\":[\"arn:b\",\"arn:a\"]}},\"Effect\":\"Allow\",\"Principal\":{\"Service\":\"sns.amazonaws.com\"},\"Resource\":\"arn:aws:sqs:us-east-1:111111111111:q\"}],\"Version\":\"2012-10-17\"}",
+    "string": "{\"Statement\":[{\"Action\":[\"sqs:SendMessage\",\"sqs:GetQueueAttributes\",\"sqs:GetQueueUrl\"],\"Condition\":{\"ArnLike\":{\"aws:SourceArn\":[\"arn:b\",\"arn:a\"]}},\"Effect\":\"Allow\",\"Principal\":{\"Service\":\"sns.amazonaws.com\"},\"Resource\":\"arn:aws:sqs:us-east-1:111111111111:q\"}],\"Version\":\"2012-10-17\"}"
+  },
+  {
+    "normalized": "{\"Statement\":[{\"Action\":[\"sts:AssumeRole\",\"sts:TagSession\"],\"Effect\":\"Deny\",\"NotAction\":[\"A\",\"B\",\"_\",\"a\",\"b\",\"é\",\"\",\"￿\",\"😀\"],\"NotResource\":[\"z\"],\"Principal\":{\"AWS\":[\"arn:aws:iam::2:root\",\"arn:aws:iam::1:root\"],\"Service\":[\"b.amazonaws.com\",\"a.amazonaws.com\"]},\"Resource\":[\"arn:1\",\"arn:10\",\"arn:2\"],\"Sid\":\"s\"}]}",
+    "normalizedAgain": "{\"Statement\":[{\"Action\":[\"sts:AssumeRole\",\"sts:TagSession\"],\"Effect\":\"Deny\",\"NotAction\":[\"A\",\"B\",\"_\",\"a\",\"b\",\"é\",\"\",\"￿\",\"😀\"],\"NotResource\":[\"z\"],\"Principal\":{\"AWS\":[\"arn:aws:iam::2:root\",\"arn:aws:iam::1:root\"],\"Service\":[\"b.amazonaws.com\",\"a.amazonaws.com\"]},\"Resource\":[\"arn:1\",\"arn:10\",\"arn:2\"],\"Sid\":\"s\"}]}",
+    "string": "{\"Statement\":[{\"Action\":[\"sts:TagSession\",\"sts:AssumeRole\",\"sts:AssumeRole\"],\"Effect\":\"Deny\",\"NotAction\":[\"b\",\"B\",\"a\",\"A\",\"_\",\"é\",\"😀\",\"\",\"￿\"],\"NotResource\":[\"z\"],\"Principal\":{\"AWS\":[\"arn:aws:iam::2:root\",\"arn:aws:iam::1:root\"],\"Service\":[\"b.amazonaws.com\",\"a.amazonaws.com\"]},\"Resource\":[\"arn:2\",\"arn:10\",\"arn:1\"],\"Sid\":\"s\"}]}"
+  },
+  {
+    "normalized": "{\"Statement\":{\"Action\":[\"b\",\"a\"],\"Effect\":\"Allow\",\"Resource\":[\"y\",\"x\"]}}",
+    "normalizedAgain": "{\"Statement\":{\"Action\":[\"b\",\"a\"],\"Effect\":\"Allow\",\"Resource\":[\"y\",\"x\"]}}",
+    "string": "{\"Statement\":{\"Action\":[\"b\",\"a\",\"b\"],\"Effect\":\"Allow\",\"Resource\":[\"y\",\"x\"]}}"
+  },
+  {
+    "normalized": "{\"Id\":\"top\",\"Statement\":[{\"Action\":[\"a\",\"b\"]},{\"Action\":[\"c\",\"d\"],\"Deep\":{\"Arr\":[\"q\",\"p\"]},\"Nested\":[{\"Inner\":[\"y\",\"z\"]},{\"Key\":\"k2\",\"V\":[\"1\",\"2\"]}]}],\"TopList\":[\"b\",\"a\"],\"Version\":\"2012-10-17\"}",
+    "normalizedAgain": "{\"Id\":\"top\",\"Statement\":[{\"Action\":[\"a\",\"b\"]},{\"Action\":[\"c\",\"d\"],\"Deep\":{\"Arr\":[\"q\",\"p\"]},\"Nested\":[{\"Inner\":[\"y\",\"z\"]},{\"Key\":\"k2\",\"V\":[\"1\",\"2\"]}]}],\"TopList\":[\"b\",\"a\"],\"Version\":\"2012-10-17\"}",
+    "string": "{\"Id\":\"top\",\"Statement\":[{\"Action\":[\"b\",\"a\"]},{\"Action\":[\"d\",\"c\"],\"Deep\":{\"Arr\":[\"q\",\"p\"]},\"Nested\":[{\"Inner\":[\"z\",\"y\"]},{\"Key\":\"k2\",\"V\":[\"2\",\"1\"]}]}],\"TopList\":[\"b\",\"a\",\"b\"],\"Version\":\"2012-10-17\"}"
+  },
+  {
+    "normalized": "{\"Statement\":[{\"Numbers\":[-0.001,-1,0.0001,0.5,1234567,1.5e+300,0.000015,10,100000,123456.789,1000000,1e+21,0.00001,5e-324,9,99999.5]},{\"Mixed\":[\"a\",1,\"b\"]},{\"Bools\":[true,false]},{\"Nulls\":[\"b\",null,\"a\"]},{\"Lists\":[[\"b\",\"a\"],[\"d\",\"c\"]]},{\"Empty\":[]}]}",
+    "normalizedAgain": "{\"Statement\":[{\"Numbers\":[-0.001,-1,0.0001,0.5,1234567,1.5e+300,0.000015,10,100000,123456.789,1000000,1e+21,0.00001,5e-324,9,99999.5]},{\"Mixed\":[\"a\",1,\"b\"]},{\"Bools\":[true,false]},{\"Nulls\":[\"b\",null,\"a\"]},{\"Lists\":[[\"b\",\"a\"],[\"d\",\"c\"]]},{\"Empty\":[]}]}",
+    "string": "{\"Statement\":[{\"Numbers\":[10,9,1000000,100000,0.5,-1,0.00001,10,1e+21,1.5e+300,1234567,123456.789,0.0001,0.000015,5e-324,-0.001,99999.5]},{\"Mixed\":[\"a\",1,\"b\"]},{\"Bools\":[true,false]},{\"Nulls\":[\"b\",null,\"a\"]},{\"Lists\":[[\"b\",\"a\"],[\"d\",\"c\"]]},{\"Empty\":[]}]}"
+  },
+  {
+    "normalized": "{\"Statement\":[{\"Lower\":[{\"key\":\"x\"},{\"key\":\"y\"}],\"NullKey\":[{\"Key\":null},{\"Key\":\"a\"},{\"Key\":\"b\"}],\"NumKey\":[{\"Key\":1,\"V\":\"y\"}],\"Tags\":[{\"Key\":\"a\",\"Value\":\"1\"},{\"Key\":\"b\",\"Value\":\"3\"}]}]}",
+    "normalizedAgain": "{\"Statement\":[{\"Lower\":[{\"key\":\"x\"},{\"key\":\"y\"}],\"NullKey\":[{\"Key\":null},{\"Key\":\"a\"},{\"Key\":\"b\"}],\"NumKey\":[{\"Key\":1,\"V\":\"y\"}],\"Tags\":[{\"Key\":\"a\",\"Value\":\"1\"},{\"Key\":\"b\",\"Value\":\"3\"}]}]}",
+    "string": "{\"Statement\":[{\"Lower\":[{\"key\":\"y\"},{\"key\":\"x\"}],\"NullKey\":[{\"Key\":\"b\"},{\"Key\":null},{\"Key\":\"a\"}],\"NumKey\":[{\"Key\":2,\"V\":\"x\"},{\"Key\":1,\"V\":\"y\"}],\"Tags\":[{\"Key\":\"b\",\"Value\":\"2\"},{\"Key\":\"a\",\"Value\":\"1\"},{\"Key\":\"b\",\"Value\":\"3\"}]}]}"
+  },
+  {
+    "normalized": "{\"Big\":1e+21,\"Frac\":0.1,\"Int\":9007199254740992,\"Neg\":-1e-7,\"Small\":1e-7,\"Statement\":[{\"A\":3,\"Action\":[\"\\b\\f\\u0001\\u001f\",\"\\\"q\\\"\\\\\",\"\\u003ca\\u0026b\\u003e\",\"x\\u2028y\",\"x\\u2029y\"],\"a\":4,\"é\":\"ü\",\"\":2,\"😀\":1}],\"Zero\":0}",
+    "normalizedAgain": "{\"Big\":1e+21,\"Frac\":0.1,\"Int\":9007199254740992,\"Neg\":-1e-7,\"Small\":1e-7,\"Statement\":[{\"A\":3,\"Action\":[\"\\b\\f\\u0001\\u001f\",\"\\\"q\\\"\\\\\",\"\\u003ca\\u0026b\\u003e\",\"x\\u2028y\",\"x\\u2029y\"],\"a\":4,\"é\":\"ü\",\"\":2,\"😀\":1}],\"Zero\":0}",
+    "string": "{\"Big\":1e+21,\"Frac\":0.1,\"Int\":9007199254740992,\"Neg\":-1e-7,\"Small\":1e-7,\"Statement\":[{\"A\":3,\"Action\":[\"\\u003ca\\u0026b\\u003e\",\"x\\u2028y\",\"x\\u2029y\",\"\\b\\f\\u0001\\u001f\",\"\\\"q\\\"\\\\\"],\"a\":4,\"é\":\"ü\",\"\":2,\"😀\":1}],\"Zero\":0}"
+  },
+  {
+    "normalized": "{\"Statement\":[]}",
+    "normalizedAgain": "{\"Statement\":[]}",
+    "string": "{\"Statement\":[]}"
+  },
+  {
+    "normalized": "{\"Action\":[\"b\",\"a\"],\"Statement\":\"not a policy\"}",
+    "normalizedAgain": "{\"Action\":[\"b\",\"a\"],\"Statement\":\"not a policy\"}",
+    "string": "{\"Action\":[\"b\",\"a\"],\"Statement\":\"not a policy\"}"
+  },
+  {
+    "normalized": "{\"Keys\":{\"B\":3,\"a\":2,\"b\":1},\"NotAPolicy\":[{\"Action\":[\"a\",\"b\"]}]}",
+    "normalizedAgain": "{\"Keys\":{\"B\":3,\"a\":2,\"b\":1},\"NotAPolicy\":[{\"Action\":[\"a\",\"b\"]}]}",
+    "string": "{\"Keys\":{\"B\":3,\"a\":2,\"b\":1},\"NotAPolicy\":[{\"Action\":[\"b\",\"a\"]}]}"
+  },
+  {
+    "normalized": "[{\"Statement\":[{\"Action\":[\"a\",\"b\"]}]}]",
+    "normalizedAgain": "[{\"Statement\":[{\"Action\":[\"a\",\"b\"]}]}]",
+    "string": "[{\"Statement\":[{\"Action\":[\"a\",\"b\"]}]}]"
+  }
+]

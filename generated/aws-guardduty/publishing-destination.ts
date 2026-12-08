@@ -1,35 +1,36 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/guardduty_publishing_destination
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/guardduty_publishing_destination
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcPublishingDestinationProps extends cdktn.TerraformMetaArguments {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/guardduty_publishing_destination#destination_properties CcPublishingDestination#destination_properties}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/guardduty_publishing_destination#destination_properties CcPublishingDestination#destination_properties}
     */
     readonly destinationProperties: CcPublishingDestination.CFNDestinationPropertiesProperty;
     /**
     * The type of resource for the publishing destination. Currently only Amazon S3 buckets are supported.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/guardduty_publishing_destination#destination_type CcPublishingDestination#destination_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/guardduty_publishing_destination#destination_type CcPublishingDestination#destination_type}
     */
     readonly destinationType: string;
     /**
     * The ID of the GuardDuty detector associated with the publishing destination.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/guardduty_publishing_destination#detector_id CcPublishingDestination#detector_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/guardduty_publishing_destination#detector_id CcPublishingDestination#detector_id}
     */
     readonly detectorId: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/guardduty_publishing_destination#tags CcPublishingDestination#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/guardduty_publishing_destination#tags CcPublishingDestination#tags}
     */
     readonly tags?: CcPublishingDestination.TagItemProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/guardduty_publishing_destination awscc_guardduty_publishing_destination}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/guardduty_publishing_destination awscc_guardduty_publishing_destination}
 */
 export class CcPublishingDestination extends cdktn.TerraformResource {
 
@@ -45,19 +46,28 @@ export class CcPublishingDestination extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcPublishingDestination resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcPublishingDestination to import
-    * @param importFromId The id of the existing CcPublishingDestination that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/guardduty_publishing_destination#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcPublishingDestination that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/guardduty_publishing_destination#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcPublishingDestination to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_guardduty_publishing_destination", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::GuardDuty::PublishingDestination",l:[
+        {DestinationProperties:"@1",DestinationType:1,DetectorId:1,Tags:"[@2]"},
+        {DestinationArn:1,KmsKeyArn:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcPublishingDestination { return cfnRuntime.fromCfn(CcPublishingDestination, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/guardduty_publishing_destination awscc_guardduty_publishing_destination} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/guardduty_publishing_destination awscc_guardduty_publishing_destination} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -68,7 +78,7 @@ export class CcPublishingDestination extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_guardduty_publishing_destination',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -78,11 +88,19 @@ export class CcPublishingDestination extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._destinationProperties.internalValue = config.destinationProperties;
-        this._destinationType = config.destinationType;
-        this._detectorId = config.detectorId;
-        this._tags.internalValue = config.tags;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcPublishingDestinationProps) {
+        if (config.destinationProperties !== undefined) { this._destinationProperties.internalValue = config.destinationProperties; }
+        if (config.destinationType !== undefined) { this._destinationType = config.destinationType; }
+        if (config.detectorId !== undefined) { this._detectorId = config.detectorId; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -288,13 +306,13 @@ export interface CFNDestinationPropertiesProperty {
     /**
     * The ARN of the resource to publish to.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/guardduty_publishing_destination#destination_arn CcPublishingDestination#destination_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/guardduty_publishing_destination#destination_arn CcPublishingDestination#destination_arn}
     */
     readonly destinationArn?: string;
     /**
     * The ARN of the KMS key to use for encryption.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/guardduty_publishing_destination#kms_key_arn CcPublishingDestination#kms_key_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/guardduty_publishing_destination#kms_key_arn CcPublishingDestination#kms_key_arn}
     */
     readonly kmsKeyArn?: string;
 }
@@ -380,11 +398,11 @@ export class CFNDestinationPropertiesPropertyOutputReference extends cdktn.Compl
 }
 export interface TagItemProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/guardduty_publishing_destination#key CcPublishingDestination#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/guardduty_publishing_destination#key CcPublishingDestination#key}
     */
     readonly key?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/guardduty_publishing_destination#value CcPublishingDestination#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/guardduty_publishing_destination#value CcPublishingDestination#value}
     */
     readonly value?: string;
 }

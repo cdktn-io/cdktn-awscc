@@ -1,43 +1,44 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/amplify_domain
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/amplify_domain
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcDomainProps extends cdktn.TerraformMetaArguments {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/amplify_domain#app_id CcDomain#app_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/amplify_domain#app_id CcDomain#app_id}
     */
     readonly appId: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/amplify_domain#auto_sub_domain_creation_patterns CcDomain#auto_sub_domain_creation_patterns}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/amplify_domain#auto_sub_domain_creation_patterns CcDomain#auto_sub_domain_creation_patterns}
     */
     readonly autoSubDomainCreationPatterns?: string[];
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/amplify_domain#auto_sub_domain_iam_role CcDomain#auto_sub_domain_iam_role}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/amplify_domain#auto_sub_domain_iam_role CcDomain#auto_sub_domain_iam_role}
     */
     readonly autoSubDomainIamRole?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/amplify_domain#certificate_settings CcDomain#certificate_settings}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/amplify_domain#certificate_settings CcDomain#certificate_settings}
     */
     readonly certificateSettings?: CcDomain.CertificateSettingsProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/amplify_domain#domain_name CcDomain#domain_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/amplify_domain#domain_name CcDomain#domain_name}
     */
     readonly domainName: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/amplify_domain#enable_auto_sub_domain CcDomain#enable_auto_sub_domain}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/amplify_domain#enable_auto_sub_domain CcDomain#enable_auto_sub_domain}
     */
     readonly enableAutoSubDomain?: boolean | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/amplify_domain#sub_domain_settings CcDomain#sub_domain_settings}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/amplify_domain#sub_domain_settings CcDomain#sub_domain_settings}
     */
     readonly subDomainSettings: CcDomain.SubDomainSettingProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/amplify_domain awscc_amplify_domain}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/amplify_domain awscc_amplify_domain}
 */
 export class CcDomain extends cdktn.TerraformResource {
 
@@ -53,19 +54,28 @@ export class CcDomain extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcDomain resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcDomain to import
-    * @param importFromId The id of the existing CcDomain that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/amplify_domain#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcDomain that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/amplify_domain#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcDomain to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_amplify_domain", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Amplify::Domain",l:[
+        {AppId:1,AutoSubDomainCreationPatterns:"[s]",AutoSubDomainIAMRole:1,CertificateSettings:"@1",DomainName:1,EnableAutoSubDomain:"b",SubDomainSettings:"[@2]"},
+        {CertificateType:1,CustomCertificateArn:1},
+        {BranchName:1,Prefix:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcDomain { return cfnRuntime.fromCfn(CcDomain, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/amplify_domain awscc_amplify_domain} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/amplify_domain awscc_amplify_domain} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -76,7 +86,7 @@ export class CcDomain extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_amplify_domain',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -86,14 +96,22 @@ export class CcDomain extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._appId = config.appId;
-        this._autoSubDomainCreationPatterns = config.autoSubDomainCreationPatterns;
-        this._autoSubDomainIamRole = config.autoSubDomainIamRole;
-        this._certificateSettings.internalValue = config.certificateSettings;
-        this._domainName = config.domainName;
-        this._enableAutoSubDomain = config.enableAutoSubDomain;
-        this._subDomainSettings.internalValue = config.subDomainSettings;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcDomainProps) {
+        if (config.appId !== undefined) { this._appId = config.appId; }
+        if (config.autoSubDomainCreationPatterns !== undefined) { this._autoSubDomainCreationPatterns = config.autoSubDomainCreationPatterns; }
+        if (config.autoSubDomainIamRole !== undefined) { this._autoSubDomainIamRole = config.autoSubDomainIamRole; }
+        if (config.certificateSettings !== undefined) { this._certificateSettings.internalValue = config.certificateSettings; }
+        if (config.domainName !== undefined) { this._domainName = config.domainName; }
+        if (config.enableAutoSubDomain !== undefined) { this._enableAutoSubDomain = config.enableAutoSubDomain; }
+        if (config.subDomainSettings !== undefined) { this._subDomainSettings.internalValue = config.subDomainSettings; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -446,11 +464,11 @@ export class CertificatePropertyOutputReference extends cdktn.ComplexObject {
 }
 export interface CertificateSettingsProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/amplify_domain#certificate_type CcDomain#certificate_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/amplify_domain#certificate_type CcDomain#certificate_type}
     */
     readonly certificateType?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/amplify_domain#custom_certificate_arn CcDomain#custom_certificate_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/amplify_domain#custom_certificate_arn CcDomain#custom_certificate_arn}
     */
     readonly customCertificateArn?: string;
 }
@@ -536,11 +554,11 @@ export class CertificateSettingsPropertyOutputReference extends cdktn.ComplexObj
 }
 export interface SubDomainSettingProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/amplify_domain#branch_name CcDomain#branch_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/amplify_domain#branch_name CcDomain#branch_name}
     */
     readonly branchName: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/amplify_domain#prefix CcDomain#prefix}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/amplify_domain#prefix CcDomain#prefix}
     */
     readonly prefix: string;
 }

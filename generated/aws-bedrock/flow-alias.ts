@@ -1,49 +1,50 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrock_flow_alias
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrock_flow_alias
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcFlowAliasProps extends cdktn.TerraformMetaArguments {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrock_flow_alias#concurrency_configuration CcFlowAlias#concurrency_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrock_flow_alias#concurrency_configuration CcFlowAlias#concurrency_configuration}
     */
     readonly concurrencyConfiguration?: CcFlowAlias.FlowAliasConcurrencyConfigurationProperty;
     /**
     * Description of the Resource.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrock_flow_alias#description CcFlowAlias#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrock_flow_alias#description CcFlowAlias#description}
     */
     readonly description?: string;
     /**
     * Arn representation of the Flow
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrock_flow_alias#flow_arn CcFlowAlias#flow_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrock_flow_alias#flow_arn CcFlowAlias#flow_arn}
     */
     readonly flowArn: string;
     /**
     * Name for a resource.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrock_flow_alias#name CcFlowAlias#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrock_flow_alias#name CcFlowAlias#name}
     */
     readonly name: string;
     /**
     * Routing configuration for a Flow alias.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrock_flow_alias#routing_configuration CcFlowAlias#routing_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrock_flow_alias#routing_configuration CcFlowAlias#routing_configuration}
     */
     readonly routingConfiguration: CcFlowAlias.FlowAliasRoutingConfigurationListItemProperty[] | cdktn.IResolvable;
     /**
     * A map of tag keys and values
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrock_flow_alias#tags CcFlowAlias#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrock_flow_alias#tags CcFlowAlias#tags}
     */
     readonly tags?: { [key: string]: string };
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrock_flow_alias awscc_bedrock_flow_alias}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrock_flow_alias awscc_bedrock_flow_alias}
 */
 export class CcFlowAlias extends cdktn.TerraformResource {
 
@@ -59,19 +60,28 @@ export class CcFlowAlias extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcFlowAlias resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcFlowAlias to import
-    * @param importFromId The id of the existing CcFlowAlias that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrock_flow_alias#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcFlowAlias that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrock_flow_alias#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcFlowAlias to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_bedrock_flow_alias", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Bedrock::FlowAlias",l:[
+        {ConcurrencyConfiguration:"@1",Description:1,FlowArn:1,Name:1,RoutingConfiguration:"[@2]",Tags:"<s>"},
+        {MaxConcurrency:"n",Type:1},
+        {FlowVersion:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcFlowAlias { return cfnRuntime.fromCfn(CcFlowAlias, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrock_flow_alias awscc_bedrock_flow_alias} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrock_flow_alias awscc_bedrock_flow_alias} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -82,7 +92,7 @@ export class CcFlowAlias extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_bedrock_flow_alias',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -92,13 +102,21 @@ export class CcFlowAlias extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._concurrencyConfiguration.internalValue = config.concurrencyConfiguration;
-        this._description = config.description;
-        this._flowArn = config.flowArn;
-        this._name = config.name;
-        this._routingConfiguration.internalValue = config.routingConfiguration;
-        this._tags = config.tags;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcFlowAliasProps) {
+        if (config.concurrencyConfiguration !== undefined) { this._concurrencyConfiguration.internalValue = config.concurrencyConfiguration; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.flowArn !== undefined) { this._flowArn = config.flowArn; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.routingConfiguration !== undefined) { this._routingConfiguration.internalValue = config.routingConfiguration; }
+        if (config.tags !== undefined) { this._tags = config.tags; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -353,11 +371,11 @@ export interface FlowAliasConcurrencyConfigurationProperty {
     /**
     * Number of nodes executed concurrently at a time
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrock_flow_alias#max_concurrency CcFlowAlias#max_concurrency}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrock_flow_alias#max_concurrency CcFlowAlias#max_concurrency}
     */
     readonly maxConcurrency?: number;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrock_flow_alias#type CcFlowAlias#type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrock_flow_alias#type CcFlowAlias#type}
     */
     readonly type?: string;
 }
@@ -445,7 +463,7 @@ export interface FlowAliasRoutingConfigurationListItemProperty {
     /**
     * Version.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrock_flow_alias#flow_version CcFlowAlias#flow_version}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrock_flow_alias#flow_version CcFlowAlias#flow_version}
     */
     readonly flowVersion?: string;
 }

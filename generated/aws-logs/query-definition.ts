@@ -1,45 +1,46 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/logs_query_definition
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/logs_query_definition
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcQueryDefinitionProps extends cdktn.TerraformMetaArguments {
     /**
     * Optionally define specific log groups as part of your query definition
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/logs_query_definition#log_group_names CcQueryDefinition#log_group_names}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/logs_query_definition#log_group_names CcQueryDefinition#log_group_names}
     */
     readonly logGroupNames?: string[];
     /**
     * A name for the saved query definition
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/logs_query_definition#name CcQueryDefinition#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/logs_query_definition#name CcQueryDefinition#name}
     */
     readonly name: string;
     /**
     * Use this parameter to include specific query parameters as part of your query definition. Query parameters are supported only for Logs Insights QL queries. Query parameters allow you to use placeholder variables in your query string that are substituted with values at execution time. Use the {{parameterName}} syntax in your query string to reference a parameter.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/logs_query_definition#parameters CcQueryDefinition#parameters}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/logs_query_definition#parameters CcQueryDefinition#parameters}
     */
     readonly parameters?: CcQueryDefinition.QueryParameterProperty[] | cdktn.IResolvable;
     /**
     * Query language of the query string. Possible values are CWLI, SQL, PPL, with CWLI being the default.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/logs_query_definition#query_language CcQueryDefinition#query_language}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/logs_query_definition#query_language CcQueryDefinition#query_language}
     */
     readonly queryLanguage?: string;
     /**
     * The query string to use for this definition
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/logs_query_definition#query_string CcQueryDefinition#query_string}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/logs_query_definition#query_string CcQueryDefinition#query_string}
     */
     readonly queryString: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/logs_query_definition awscc_logs_query_definition}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/logs_query_definition awscc_logs_query_definition}
 */
 export class CcQueryDefinition extends cdktn.TerraformResource {
 
@@ -55,19 +56,27 @@ export class CcQueryDefinition extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcQueryDefinition resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcQueryDefinition to import
-    * @param importFromId The id of the existing CcQueryDefinition that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/logs_query_definition#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcQueryDefinition that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/logs_query_definition#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcQueryDefinition to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_logs_query_definition", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Logs::QueryDefinition",l:[
+        {LogGroupNames:"[s]",Name:1,Parameters:"[@1]",QueryLanguage:1,QueryString:1},
+        {DefaultValue:1,Description:1,Name:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcQueryDefinition { return cfnRuntime.fromCfn(CcQueryDefinition, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/logs_query_definition awscc_logs_query_definition} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/logs_query_definition awscc_logs_query_definition} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -78,7 +87,7 @@ export class CcQueryDefinition extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_logs_query_definition',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -88,12 +97,20 @@ export class CcQueryDefinition extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._logGroupNames = config.logGroupNames;
-        this._name = config.name;
-        this._parameters.internalValue = config.parameters;
-        this._queryLanguage = config.queryLanguage;
-        this._queryString = config.queryString;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcQueryDefinitionProps) {
+        if (config.logGroupNames !== undefined) { this._logGroupNames = config.logGroupNames; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.parameters !== undefined) { this._parameters.internalValue = config.parameters; }
+        if (config.queryLanguage !== undefined) { this._queryLanguage = config.queryLanguage; }
+        if (config.queryString !== undefined) { this._queryString = config.queryString; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -285,19 +302,19 @@ export interface QueryParameterProperty {
     /**
     * The default value to use for this query parameter if no value is supplied at execution time.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/logs_query_definition#default_value CcQueryDefinition#default_value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/logs_query_definition#default_value CcQueryDefinition#default_value}
     */
     readonly defaultValue?: string;
     /**
     * A description of the query parameter that explains its purpose or expected values.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/logs_query_definition#description CcQueryDefinition#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/logs_query_definition#description CcQueryDefinition#description}
     */
     readonly description?: string;
     /**
     * The name of the query parameter. A query parameter name must start with a letter or underscore, and contain only letters, digits, and underscores.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/logs_query_definition#name CcQueryDefinition#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/logs_query_definition#name CcQueryDefinition#name}
     */
     readonly name?: string;
 }

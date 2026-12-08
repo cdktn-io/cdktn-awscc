@@ -1,45 +1,52 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/route53globalresolver_global_resolver
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/route53globalresolver_global_resolver
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcGlobalResolverProps extends cdktn.TerraformMetaArguments {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/route53globalresolver_global_resolver#client_token CcGlobalResolver#client_token}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/route53globalresolver_global_resolver#client_token CcGlobalResolver#client_token}
     */
     readonly clientToken?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/route53globalresolver_global_resolver#description CcGlobalResolver#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/route53globalresolver_global_resolver#description CcGlobalResolver#description}
     */
     readonly description?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/route53globalresolver_global_resolver#ip_address_type CcGlobalResolver#ip_address_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/route53globalresolver_global_resolver#ip_address_type CcGlobalResolver#ip_address_type}
     */
     readonly ipAddressType?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/route53globalresolver_global_resolver#name CcGlobalResolver#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/route53globalresolver_global_resolver#name CcGlobalResolver#name}
     */
     readonly name: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/route53globalresolver_global_resolver#observability_region CcGlobalResolver#observability_region}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/route53globalresolver_global_resolver#observability_region CcGlobalResolver#observability_region}
     */
     readonly observabilityRegion?: string;
     /**
+    * Whether the Global Resolver's public IP addresses are enabled and reserved. Change it one step at a time: ENABLED_RESERVED <-> DISABLED_RESERVED, DISABLED_RESERVED -> DISABLED_RELEASED, DISABLED_RELEASED -> ENABLED_RESERVED (new public IP addresses). DISABLED_RELEASED gives the public IP addresses back and cannot be undone. DISABLED_RESERVED is not allowed at create.
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/route53globalresolver_global_resolver#public_ip_status CcGlobalResolver#public_ip_status}
+    */
+    readonly publicIpStatus?: string;
+    /**
     * The list of regions the Global Resolver exists in. Regions can be added or removed on update; the order of this list is not significant.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/route53globalresolver_global_resolver#regions CcGlobalResolver#regions}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/route53globalresolver_global_resolver#regions CcGlobalResolver#regions}
     */
     readonly regions: string[];
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/route53globalresolver_global_resolver#tags CcGlobalResolver#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/route53globalresolver_global_resolver#tags CcGlobalResolver#tags}
     */
     readonly tags?: CcGlobalResolver.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/route53globalresolver_global_resolver awscc_route53globalresolver_global_resolver}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/route53globalresolver_global_resolver awscc_route53globalresolver_global_resolver}
 */
 export class CcGlobalResolver extends cdktn.TerraformResource {
 
@@ -55,19 +62,27 @@ export class CcGlobalResolver extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcGlobalResolver resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcGlobalResolver to import
-    * @param importFromId The id of the existing CcGlobalResolver that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/route53globalresolver_global_resolver#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcGlobalResolver that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/route53globalresolver_global_resolver#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcGlobalResolver to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_route53globalresolver_global_resolver", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Route53GlobalResolver::GlobalResolver",l:[
+        {ClientToken:1,Description:1,IpAddressType:1,Name:1,ObservabilityRegion:1,Regions:"[s]",Tags:"[@1]"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcGlobalResolver { return cfnRuntime.fromCfn(CcGlobalResolver, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/route53globalresolver_global_resolver awscc_route53globalresolver_global_resolver} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/route53globalresolver_global_resolver awscc_route53globalresolver_global_resolver} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -78,7 +93,7 @@ export class CcGlobalResolver extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_route53globalresolver_global_resolver',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -88,14 +103,23 @@ export class CcGlobalResolver extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._clientToken = config.clientToken;
-        this._description = config.description;
-        this._ipAddressType = config.ipAddressType;
-        this._name = config.name;
-        this._observabilityRegion = config.observabilityRegion;
-        this._regions = config.regions;
-        this._tags.internalValue = config.tags;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcGlobalResolverProps) {
+        if (config.clientToken !== undefined) { this._clientToken = config.clientToken; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.ipAddressType !== undefined) { this._ipAddressType = config.ipAddressType; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.observabilityRegion !== undefined) { this._observabilityRegion = config.observabilityRegion; }
+        if (config.publicIpStatus !== undefined) { this._publicIpStatus = config.publicIpStatus; }
+        if (config.regions !== undefined) { this._regions = config.regions; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -213,6 +237,22 @@ export class CcGlobalResolver extends cdktn.TerraformResource {
         return this._observabilityRegion;
     }
 
+    // public_ip_status - computed: true, optional: true, required: false
+    private _publicIpStatus?: string; 
+    public get publicIpStatus() {
+        return this.getStringAttribute('public_ip_status');
+    }
+    public set publicIpStatus(value: string) {
+        this._publicIpStatus = value;
+    }
+    public resetPublicIpStatus() {
+        this._publicIpStatus = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get publicIpStatusInput() {
+        return this._publicIpStatus;
+    }
+
     // regions - computed: false, optional: false, required: true
     private _regions?: string[]; 
     public get regions() {
@@ -263,6 +303,7 @@ export class CcGlobalResolver extends cdktn.TerraformResource {
             ip_address_type: cdktn.stringToTerraform(this._ipAddressType),
             name: cdktn.stringToTerraform(this._name),
             observability_region: cdktn.stringToTerraform(this._observabilityRegion),
+            public_ip_status: cdktn.stringToTerraform(this._publicIpStatus),
             regions: cdktn.listMapper(cdktn.stringToTerraform, false)(this._regions),
             tags: cdktn.listMapper(ccGlobalResolverTagPropertyToTerraform, false)(this._tags.internalValue),
         };
@@ -296,6 +337,12 @@ export class CcGlobalResolver extends cdktn.TerraformResource {
             },
             observability_region: {
                 value: cdktn.stringToHclTerraform(this._observabilityRegion),
+                isBlock: false,
+                type: "simple",
+                storageClassType: "string",
+            },
+            public_ip_status: {
+                value: cdktn.stringToHclTerraform(this._publicIpStatus),
                 isBlock: false,
                 type: "simple",
                 storageClassType: "string",
@@ -359,11 +406,11 @@ export function ccGlobalResolverTagPropertyToHclTerraform(struct?: CcGlobalResol
 export namespace CcGlobalResolver {
 export interface TagProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/route53globalresolver_global_resolver#key CcGlobalResolver#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/route53globalresolver_global_resolver#key CcGlobalResolver#key}
     */
     readonly key?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/route53globalresolver_global_resolver#value CcGlobalResolver#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/route53globalresolver_global_resolver#value CcGlobalResolver#value}
     */
     readonly value?: string;
 }

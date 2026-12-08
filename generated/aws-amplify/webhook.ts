@@ -1,39 +1,40 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/amplify_webhook
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/amplify_webhook
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcWebhookProps extends cdktn.TerraformMetaArguments {
     /**
     * The unique ID for an Amplify app.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/amplify_webhook#app_id CcWebhook#app_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/amplify_webhook#app_id CcWebhook#app_id}
     */
     readonly appId?: string;
     /**
     * The name for a branch that is part of an Amplify app.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/amplify_webhook#branch_name CcWebhook#branch_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/amplify_webhook#branch_name CcWebhook#branch_name}
     */
     readonly branchName: string;
     /**
     * The description for a webhook.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/amplify_webhook#description CcWebhook#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/amplify_webhook#description CcWebhook#description}
     */
     readonly description?: string;
     /**
     * Tags for the webhook.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/amplify_webhook#tags CcWebhook#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/amplify_webhook#tags CcWebhook#tags}
     */
     readonly tags?: CcWebhook.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/amplify_webhook awscc_amplify_webhook}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/amplify_webhook awscc_amplify_webhook}
 */
 export class CcWebhook extends cdktn.TerraformResource {
 
@@ -49,19 +50,27 @@ export class CcWebhook extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcWebhook resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcWebhook to import
-    * @param importFromId The id of the existing CcWebhook that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/amplify_webhook#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcWebhook that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/amplify_webhook#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcWebhook to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_amplify_webhook", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Amplify::Webhook",l:[
+        {AppId:1,BranchName:1,Description:1,Tags:"[@1]"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcWebhook { return cfnRuntime.fromCfn(CcWebhook, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/amplify_webhook awscc_amplify_webhook} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/amplify_webhook awscc_amplify_webhook} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -72,7 +81,7 @@ export class CcWebhook extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_amplify_webhook',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -82,11 +91,19 @@ export class CcWebhook extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._appId = config.appId;
-        this._branchName = config.branchName;
-        this._description = config.description;
-        this._tags.internalValue = config.tags;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcWebhookProps) {
+        if (config.appId !== undefined) { this._appId = config.appId; }
+        if (config.branchName !== undefined) { this._branchName = config.branchName; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -259,11 +276,11 @@ export function ccWebhookTagPropertyToHclTerraform(struct?: CcWebhook.TagPropert
 export namespace CcWebhook {
 export interface TagProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/amplify_webhook#key CcWebhook#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/amplify_webhook#key CcWebhook#key}
     */
     readonly key?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/amplify_webhook#value CcWebhook#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/amplify_webhook#value CcWebhook#value}
     */
     readonly value?: string;
 }

@@ -1,49 +1,50 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/databrew_project
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/databrew_project
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcProjectProps extends cdktn.TerraformMetaArguments {
     /**
     * Dataset name
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/databrew_project#dataset_name CcProject#dataset_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/databrew_project#dataset_name CcProject#dataset_name}
     */
     readonly datasetName: string;
     /**
     * Project name
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/databrew_project#name CcProject#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/databrew_project#name CcProject#name}
     */
     readonly name: string;
     /**
     * Recipe name
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/databrew_project#recipe_name CcProject#recipe_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/databrew_project#recipe_name CcProject#recipe_name}
     */
     readonly recipeName: string;
     /**
     * Role arn
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/databrew_project#role_arn CcProject#role_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/databrew_project#role_arn CcProject#role_arn}
     */
     readonly roleArn: string;
     /**
     * Sample
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/databrew_project#sample CcProject#sample}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/databrew_project#sample CcProject#sample}
     */
     readonly sample?: CcProject.SampleProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/databrew_project#tags CcProject#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/databrew_project#tags CcProject#tags}
     */
     readonly tags?: CcProject.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/databrew_project awscc_databrew_project}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/databrew_project awscc_databrew_project}
 */
 export class CcProject extends cdktn.TerraformResource {
 
@@ -59,19 +60,28 @@ export class CcProject extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcProject resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcProject to import
-    * @param importFromId The id of the existing CcProject that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/databrew_project#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcProject that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/databrew_project#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcProject to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_databrew_project", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::DataBrew::Project",l:[
+        {DatasetName:1,Name:1,RecipeName:1,RoleArn:1,Sample:"@1",Tags:"[@2]"},
+        {Size:"n",Type:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcProject { return cfnRuntime.fromCfn(CcProject, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/databrew_project awscc_databrew_project} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/databrew_project awscc_databrew_project} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -82,7 +92,7 @@ export class CcProject extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_databrew_project',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -92,13 +102,21 @@ export class CcProject extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._datasetName = config.datasetName;
-        this._name = config.name;
-        this._recipeName = config.recipeName;
-        this._roleArn = config.roleArn;
-        this._sample.internalValue = config.sample;
-        this._tags.internalValue = config.tags;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcProjectProps) {
+        if (config.datasetName !== undefined) { this._datasetName = config.datasetName; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.recipeName !== undefined) { this._recipeName = config.recipeName; }
+        if (config.roleArn !== undefined) { this._roleArn = config.roleArn; }
+        if (config.sample !== undefined) { this._sample.internalValue = config.sample; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -332,13 +350,13 @@ export interface SampleProperty {
     /**
     * Sample size
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/databrew_project#size CcProject#size}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/databrew_project#size CcProject#size}
     */
     readonly size?: number;
     /**
     * Sample type
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/databrew_project#type CcProject#type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/databrew_project#type CcProject#type}
     */
     readonly type?: string;
 }
@@ -424,11 +442,11 @@ export class SamplePropertyOutputReference extends cdktn.ComplexObject {
 }
 export interface TagProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/databrew_project#key CcProject#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/databrew_project#key CcProject#key}
     */
     readonly key?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/databrew_project#value CcProject#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/databrew_project#value CcProject#value}
     */
     readonly value?: string;
 }

@@ -1,129 +1,130 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/autoscaling_launch_configuration
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscaling_launch_configuration
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcLaunchConfigurationProps extends cdktn.TerraformMetaArguments {
     /**
     * For Auto Scaling groups that are running in a virtual private cloud (VPC), specifies whether to assign a public IP address to the group's instances.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/autoscaling_launch_configuration#associate_public_ip_address CcLaunchConfiguration#associate_public_ip_address}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscaling_launch_configuration#associate_public_ip_address CcLaunchConfiguration#associate_public_ip_address}
     */
     readonly associatePublicIpAddress?: boolean | cdktn.IResolvable;
     /**
     * Specifies how block devices are exposed to the instance. You can specify virtual devices and EBS volumes.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/autoscaling_launch_configuration#block_device_mappings CcLaunchConfiguration#block_device_mappings}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscaling_launch_configuration#block_device_mappings CcLaunchConfiguration#block_device_mappings}
     */
     readonly blockDeviceMappings?: CcLaunchConfiguration.BlockDeviceMappingProperty[] | cdktn.IResolvable;
     /**
     * The ID of a ClassicLink-enabled VPC to link your EC2-Classic instances to.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/autoscaling_launch_configuration#classic_link_vpc_id CcLaunchConfiguration#classic_link_vpc_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscaling_launch_configuration#classic_link_vpc_id CcLaunchConfiguration#classic_link_vpc_id}
     */
     readonly classicLinkVpcId?: string;
     /**
     * The IDs of one or more security groups for the VPC that you specified in the ClassicLinkVPCId property.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/autoscaling_launch_configuration#classic_link_vpc_security_groups CcLaunchConfiguration#classic_link_vpc_security_groups}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscaling_launch_configuration#classic_link_vpc_security_groups CcLaunchConfiguration#classic_link_vpc_security_groups}
     */
     readonly classicLinkVpcSecurityGroups?: string[];
     /**
     * Specifies whether the launch configuration is optimized for EBS I/O (true) or not (false).
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/autoscaling_launch_configuration#ebs_optimized CcLaunchConfiguration#ebs_optimized}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscaling_launch_configuration#ebs_optimized CcLaunchConfiguration#ebs_optimized}
     */
     readonly ebsOptimized?: boolean | cdktn.IResolvable;
     /**
     * Provides the name or the Amazon Resource Name (ARN) of the instance profile associated with the IAM role for the instance. The instance profile contains the IAM role.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/autoscaling_launch_configuration#iam_instance_profile CcLaunchConfiguration#iam_instance_profile}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscaling_launch_configuration#iam_instance_profile CcLaunchConfiguration#iam_instance_profile}
     */
     readonly iamInstanceProfile?: string;
     /**
     * Provides the unique ID of the Amazon Machine Image (AMI) that was assigned during registration.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/autoscaling_launch_configuration#image_id CcLaunchConfiguration#image_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscaling_launch_configuration#image_id CcLaunchConfiguration#image_id}
     */
     readonly imageId: string;
     /**
     * The ID of the Amazon EC2 instance you want to use to create the launch configuration.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/autoscaling_launch_configuration#instance_id CcLaunchConfiguration#instance_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscaling_launch_configuration#instance_id CcLaunchConfiguration#instance_id}
     */
     readonly instanceId?: string;
     /**
     * Controls whether instances in this group are launched with detailed (true) or basic (false) monitoring.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/autoscaling_launch_configuration#instance_monitoring CcLaunchConfiguration#instance_monitoring}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscaling_launch_configuration#instance_monitoring CcLaunchConfiguration#instance_monitoring}
     */
     readonly instanceMonitoring?: boolean | cdktn.IResolvable;
     /**
     * Specifies the instance type of the EC2 instance.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/autoscaling_launch_configuration#instance_type CcLaunchConfiguration#instance_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscaling_launch_configuration#instance_type CcLaunchConfiguration#instance_type}
     */
     readonly instanceType: string;
     /**
     * Provides the ID of the kernel associated with the EC2 AMI.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/autoscaling_launch_configuration#kernel_id CcLaunchConfiguration#kernel_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscaling_launch_configuration#kernel_id CcLaunchConfiguration#kernel_id}
     */
     readonly kernelId?: string;
     /**
     * Provides the name of the EC2 key pair.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/autoscaling_launch_configuration#key_name CcLaunchConfiguration#key_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscaling_launch_configuration#key_name CcLaunchConfiguration#key_name}
     */
     readonly keyName?: string;
     /**
     * The name of the launch configuration. This name must be unique per Region per account.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/autoscaling_launch_configuration#launch_configuration_name CcLaunchConfiguration#launch_configuration_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscaling_launch_configuration#launch_configuration_name CcLaunchConfiguration#launch_configuration_name}
     */
     readonly launchConfigurationName?: string;
     /**
     * The metadata options for the instances.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/autoscaling_launch_configuration#metadata_options CcLaunchConfiguration#metadata_options}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscaling_launch_configuration#metadata_options CcLaunchConfiguration#metadata_options}
     */
     readonly metadataOptions?: CcLaunchConfiguration.MetadataOptionsProperty;
     /**
     * The tenancy of the instance, either default or dedicated.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/autoscaling_launch_configuration#placement_tenancy CcLaunchConfiguration#placement_tenancy}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscaling_launch_configuration#placement_tenancy CcLaunchConfiguration#placement_tenancy}
     */
     readonly placementTenancy?: string;
     /**
     * The ID of the RAM disk to select.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/autoscaling_launch_configuration#ram_disk_id CcLaunchConfiguration#ram_disk_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscaling_launch_configuration#ram_disk_id CcLaunchConfiguration#ram_disk_id}
     */
     readonly ramDiskId?: string;
     /**
     * A list that contains the security groups to assign to the instances in the Auto Scaling group.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/autoscaling_launch_configuration#security_groups CcLaunchConfiguration#security_groups}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscaling_launch_configuration#security_groups CcLaunchConfiguration#security_groups}
     */
     readonly securityGroups?: string[];
     /**
     * The maximum hourly price you are willing to pay for any Spot Instances launched to fulfill the request.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/autoscaling_launch_configuration#spot_price CcLaunchConfiguration#spot_price}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscaling_launch_configuration#spot_price CcLaunchConfiguration#spot_price}
     */
     readonly spotPrice?: string;
     /**
     * The Base64-encoded user data to make available to the launched EC2 instances.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/autoscaling_launch_configuration#user_data CcLaunchConfiguration#user_data}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscaling_launch_configuration#user_data CcLaunchConfiguration#user_data}
     */
     readonly userData?: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/autoscaling_launch_configuration awscc_autoscaling_launch_configuration}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscaling_launch_configuration awscc_autoscaling_launch_configuration}
 */
 export class CcLaunchConfiguration extends cdktn.TerraformResource {
 
@@ -139,19 +140,29 @@ export class CcLaunchConfiguration extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcLaunchConfiguration resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcLaunchConfiguration to import
-    * @param importFromId The id of the existing CcLaunchConfiguration that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/autoscaling_launch_configuration#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcLaunchConfiguration that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscaling_launch_configuration#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcLaunchConfiguration to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_autoscaling_launch_configuration", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::AutoScaling::LaunchConfiguration",l:[
+        {AssociatePublicIpAddress:"b",BlockDeviceMappings:"(@1)",ClassicLinkVPCId:1,ClassicLinkVPCSecurityGroups:"[s]",EbsOptimized:"b",IamInstanceProfile:1,ImageId:1,InstanceId:1,InstanceMonitoring:"b",InstanceType:1,KernelId:1,KeyName:1,LaunchConfigurationName:1,MetadataOptions:"@3",PlacementTenancy:1,RamDiskId:1,SecurityGroups:"[s]",SpotPrice:1,UserData:1},
+        {DeviceName:1,Ebs:"@2",NoDevice:"b",VirtualName:1},
+        {DeleteOnTermination:"b",Encrypted:"b",Iops:"n",SnapshotId:1,Throughput:"n",VolumeSize:"n",VolumeType:1},
+        {HttpEndpoint:1,HttpPutResponseHopLimit:"n",HttpTokens:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcLaunchConfiguration { return cfnRuntime.fromCfn(CcLaunchConfiguration, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/autoscaling_launch_configuration awscc_autoscaling_launch_configuration} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscaling_launch_configuration awscc_autoscaling_launch_configuration} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -162,7 +173,7 @@ export class CcLaunchConfiguration extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_autoscaling_launch_configuration',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -172,26 +183,34 @@ export class CcLaunchConfiguration extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._associatePublicIpAddress = config.associatePublicIpAddress;
-        this._blockDeviceMappings.internalValue = config.blockDeviceMappings;
-        this._classicLinkVpcId = config.classicLinkVpcId;
-        this._classicLinkVpcSecurityGroups = config.classicLinkVpcSecurityGroups;
-        this._ebsOptimized = config.ebsOptimized;
-        this._iamInstanceProfile = config.iamInstanceProfile;
-        this._imageId = config.imageId;
-        this._instanceId = config.instanceId;
-        this._instanceMonitoring = config.instanceMonitoring;
-        this._instanceType = config.instanceType;
-        this._kernelId = config.kernelId;
-        this._keyName = config.keyName;
-        this._launchConfigurationName = config.launchConfigurationName;
-        this._metadataOptions.internalValue = config.metadataOptions;
-        this._placementTenancy = config.placementTenancy;
-        this._ramDiskId = config.ramDiskId;
-        this._securityGroups = config.securityGroups;
-        this._spotPrice = config.spotPrice;
-        this._userData = config.userData;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcLaunchConfigurationProps) {
+        if (config.associatePublicIpAddress !== undefined) { this._associatePublicIpAddress = config.associatePublicIpAddress; }
+        if (config.blockDeviceMappings !== undefined) { this._blockDeviceMappings.internalValue = config.blockDeviceMappings; }
+        if (config.classicLinkVpcId !== undefined) { this._classicLinkVpcId = config.classicLinkVpcId; }
+        if (config.classicLinkVpcSecurityGroups !== undefined) { this._classicLinkVpcSecurityGroups = config.classicLinkVpcSecurityGroups; }
+        if (config.ebsOptimized !== undefined) { this._ebsOptimized = config.ebsOptimized; }
+        if (config.iamInstanceProfile !== undefined) { this._iamInstanceProfile = config.iamInstanceProfile; }
+        if (config.imageId !== undefined) { this._imageId = config.imageId; }
+        if (config.instanceId !== undefined) { this._instanceId = config.instanceId; }
+        if (config.instanceMonitoring !== undefined) { this._instanceMonitoring = config.instanceMonitoring; }
+        if (config.instanceType !== undefined) { this._instanceType = config.instanceType; }
+        if (config.kernelId !== undefined) { this._kernelId = config.kernelId; }
+        if (config.keyName !== undefined) { this._keyName = config.keyName; }
+        if (config.launchConfigurationName !== undefined) { this._launchConfigurationName = config.launchConfigurationName; }
+        if (config.metadataOptions !== undefined) { this._metadataOptions.internalValue = config.metadataOptions; }
+        if (config.placementTenancy !== undefined) { this._placementTenancy = config.placementTenancy; }
+        if (config.ramDiskId !== undefined) { this._ramDiskId = config.ramDiskId; }
+        if (config.securityGroups !== undefined) { this._securityGroups = config.securityGroups; }
+        if (config.spotPrice !== undefined) { this._spotPrice = config.spotPrice; }
+        if (config.userData !== undefined) { this._userData = config.userData; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -823,43 +842,43 @@ export interface BlockDeviceProperty {
     /**
     * Indicates whether the volume is deleted on instance termination. 
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/autoscaling_launch_configuration#delete_on_termination CcLaunchConfiguration#delete_on_termination}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscaling_launch_configuration#delete_on_termination CcLaunchConfiguration#delete_on_termination}
     */
     readonly deleteOnTermination?: boolean | cdktn.IResolvable;
     /**
     * Specifies whether the volume should be encrypted. 
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/autoscaling_launch_configuration#encrypted CcLaunchConfiguration#encrypted}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscaling_launch_configuration#encrypted CcLaunchConfiguration#encrypted}
     */
     readonly encrypted?: boolean | cdktn.IResolvable;
     /**
     * The number of input/output (I/O) operations per second (IOPS) to provision for the volume. 
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/autoscaling_launch_configuration#iops CcLaunchConfiguration#iops}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscaling_launch_configuration#iops CcLaunchConfiguration#iops}
     */
     readonly iops?: number;
     /**
     * The snapshot ID of the volume to use.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/autoscaling_launch_configuration#snapshot_id CcLaunchConfiguration#snapshot_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscaling_launch_configuration#snapshot_id CcLaunchConfiguration#snapshot_id}
     */
     readonly snapshotId?: string;
     /**
     * The throughput (MiBps) to provision for a gp3 volume.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/autoscaling_launch_configuration#throughput CcLaunchConfiguration#throughput}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscaling_launch_configuration#throughput CcLaunchConfiguration#throughput}
     */
     readonly throughput?: number;
     /**
     * The volume size, in GiBs.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/autoscaling_launch_configuration#volume_size CcLaunchConfiguration#volume_size}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscaling_launch_configuration#volume_size CcLaunchConfiguration#volume_size}
     */
     readonly volumeSize?: number;
     /**
     * The volume type.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/autoscaling_launch_configuration#volume_type CcLaunchConfiguration#volume_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscaling_launch_configuration#volume_type CcLaunchConfiguration#volume_type}
     */
     readonly volumeType?: string;
 }
@@ -1057,25 +1076,25 @@ export interface BlockDeviceMappingProperty {
     /**
     * The device name exposed to the EC2 instance (for example, /dev/sdh or xvdh). 
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/autoscaling_launch_configuration#device_name CcLaunchConfiguration#device_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscaling_launch_configuration#device_name CcLaunchConfiguration#device_name}
     */
     readonly deviceName?: string;
     /**
     * Parameters used to automatically set up EBS volumes when an instance is launched.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/autoscaling_launch_configuration#ebs CcLaunchConfiguration#ebs}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscaling_launch_configuration#ebs CcLaunchConfiguration#ebs}
     */
     readonly ebs?: BlockDeviceProperty;
     /**
     * Setting this value to true suppresses the specified device included in the block device mapping of the AMI.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/autoscaling_launch_configuration#no_device CcLaunchConfiguration#no_device}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscaling_launch_configuration#no_device CcLaunchConfiguration#no_device}
     */
     readonly noDevice?: boolean | cdktn.IResolvable;
     /**
     * The name of the virtual device.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/autoscaling_launch_configuration#virtual_name CcLaunchConfiguration#virtual_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscaling_launch_configuration#virtual_name CcLaunchConfiguration#virtual_name}
     */
     readonly virtualName?: string;
 }
@@ -1229,19 +1248,19 @@ export interface MetadataOptionsProperty {
     /**
     * This parameter enables or disables the HTTP metadata endpoint on your instances.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/autoscaling_launch_configuration#http_endpoint CcLaunchConfiguration#http_endpoint}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscaling_launch_configuration#http_endpoint CcLaunchConfiguration#http_endpoint}
     */
     readonly httpEndpoint?: string;
     /**
     * The desired HTTP PUT response hop limit for instance metadata requests.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/autoscaling_launch_configuration#http_put_response_hop_limit CcLaunchConfiguration#http_put_response_hop_limit}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscaling_launch_configuration#http_put_response_hop_limit CcLaunchConfiguration#http_put_response_hop_limit}
     */
     readonly httpPutResponseHopLimit?: number;
     /**
     * The state of token usage for your instance metadata requests.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/autoscaling_launch_configuration#http_tokens CcLaunchConfiguration#http_tokens}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscaling_launch_configuration#http_tokens CcLaunchConfiguration#http_tokens}
     */
     readonly httpTokens?: string;
 }

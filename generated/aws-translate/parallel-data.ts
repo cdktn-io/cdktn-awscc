@@ -1,45 +1,46 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/translate_parallel_data
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/translate_parallel_data
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcParallelDataProps extends cdktn.TerraformMetaArguments {
     /**
     * A custom description for the parallel data resource.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/translate_parallel_data#description CcParallelData#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/translate_parallel_data#description CcParallelData#description}
     */
     readonly description?: string;
     /**
     * The encryption key used to encrypt this object.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/translate_parallel_data#encryption_key CcParallelData#encryption_key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/translate_parallel_data#encryption_key CcParallelData#encryption_key}
     */
     readonly encryptionKey?: CcParallelData.EncryptionKeyProperty;
     /**
     * A custom name for the parallel data resource. Must be unique in the account and region.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/translate_parallel_data#name CcParallelData#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/translate_parallel_data#name CcParallelData#name}
     */
     readonly name: string;
     /**
     * Specifies the format and S3 location of the parallel data input file.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/translate_parallel_data#parallel_data_config CcParallelData#parallel_data_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/translate_parallel_data#parallel_data_config CcParallelData#parallel_data_config}
     */
     readonly parallelDataConfig: CcParallelData.ParallelDataConfigProperty;
     /**
     * Tags associated with the parallel data resource.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/translate_parallel_data#tags CcParallelData#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/translate_parallel_data#tags CcParallelData#tags}
     */
     readonly tags?: CcParallelData.TagsItemsProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/translate_parallel_data awscc_translate_parallel_data}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/translate_parallel_data awscc_translate_parallel_data}
 */
 export class CcParallelData extends cdktn.TerraformResource {
 
@@ -55,19 +56,29 @@ export class CcParallelData extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcParallelData resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcParallelData to import
-    * @param importFromId The id of the existing CcParallelData that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/translate_parallel_data#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcParallelData that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/translate_parallel_data#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcParallelData to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_translate_parallel_data", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Translate::ParallelData",l:[
+        {Description:1,EncryptionKey:"@1",Name:1,ParallelDataConfig:"@2",Tags:"[@3]"},
+        {Id:1,Type:1},
+        {Format:1,S3Uri:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcParallelData { return cfnRuntime.fromCfn(CcParallelData, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/translate_parallel_data awscc_translate_parallel_data} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/translate_parallel_data awscc_translate_parallel_data} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -78,7 +89,7 @@ export class CcParallelData extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_translate_parallel_data',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -88,12 +99,20 @@ export class CcParallelData extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._description = config.description;
-        this._encryptionKey.internalValue = config.encryptionKey;
-        this._name = config.name;
-        this._parallelDataConfig.internalValue = config.parallelDataConfig;
-        this._tags.internalValue = config.tags;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcParallelDataProps) {
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.encryptionKey !== undefined) { this._encryptionKey.internalValue = config.encryptionKey; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.parallelDataConfig !== undefined) { this._parallelDataConfig.internalValue = config.parallelDataConfig; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -397,7 +416,7 @@ export interface EncryptionKeyProperty {
     /**
     * The Amazon Resource Name (ARN) of the encryption key.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/translate_parallel_data#id CcParallelData#id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/translate_parallel_data#id CcParallelData#id}
     *
     * Please be aware that the id field is automatically added to all resources in Terraform providers using a Terraform provider SDK version below 2.
     * If you experience problems setting this value it might not be settable. Please take a look at the provider documentation to ensure it should be settable.
@@ -406,7 +425,7 @@ export interface EncryptionKeyProperty {
     /**
     * The type of encryption key.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/translate_parallel_data#type CcParallelData#type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/translate_parallel_data#type CcParallelData#type}
     */
     readonly type?: string;
 }
@@ -494,13 +513,13 @@ export interface ParallelDataConfigProperty {
     /**
     * The format of the parallel data input file.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/translate_parallel_data#format CcParallelData#format}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/translate_parallel_data#format CcParallelData#format}
     */
     readonly format: string;
     /**
     * The URI of the Amazon S3 folder that contains the parallel data input file.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/translate_parallel_data#s3_uri CcParallelData#s3_uri}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/translate_parallel_data#s3_uri CcParallelData#s3_uri}
     */
     readonly s3Uri: string;
 }
@@ -580,11 +599,11 @@ export class ParallelDataConfigPropertyOutputReference extends cdktn.ComplexObje
 }
 export interface TagsItemsProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/translate_parallel_data#key CcParallelData#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/translate_parallel_data#key CcParallelData#key}
     */
     readonly key?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/translate_parallel_data#value CcParallelData#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/translate_parallel_data#value CcParallelData#value}
     */
     readonly value?: string;
 }

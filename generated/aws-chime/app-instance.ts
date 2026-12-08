@@ -1,33 +1,34 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/chime_app_instance
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/chime_app_instance
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcAppInstanceProps extends cdktn.TerraformMetaArguments {
     /**
     * The metadata of the AppInstance. Limited to a 1KB string in UTF-8.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/chime_app_instance#metadata CcAppInstance#metadata}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/chime_app_instance#metadata CcAppInstance#metadata}
     */
     readonly metadata?: string;
     /**
     * The name of the AppInstance.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/chime_app_instance#name CcAppInstance#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/chime_app_instance#name CcAppInstance#name}
     */
     readonly name: string;
     /**
     * Tags assigned to the AppInstance.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/chime_app_instance#tags CcAppInstance#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/chime_app_instance#tags CcAppInstance#tags}
     */
     readonly tags?: CcAppInstance.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/chime_app_instance awscc_chime_app_instance}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/chime_app_instance awscc_chime_app_instance}
 */
 export class CcAppInstance extends cdktn.TerraformResource {
 
@@ -43,19 +44,27 @@ export class CcAppInstance extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcAppInstance resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcAppInstance to import
-    * @param importFromId The id of the existing CcAppInstance that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/chime_app_instance#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcAppInstance that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/chime_app_instance#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcAppInstance to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_chime_app_instance", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Chime::AppInstance",l:[
+        {Metadata:1,Name:1,Tags:"[@1]"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcAppInstance { return cfnRuntime.fromCfn(CcAppInstance, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/chime_app_instance awscc_chime_app_instance} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/chime_app_instance awscc_chime_app_instance} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -66,7 +75,7 @@ export class CcAppInstance extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_chime_app_instance',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -76,10 +85,18 @@ export class CcAppInstance extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._metadata = config.metadata;
-        this._name = config.name;
-        this._tags.internalValue = config.tags;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcAppInstanceProps) {
+        if (config.metadata !== undefined) { this._metadata = config.metadata; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -231,13 +248,13 @@ export interface TagProperty {
     /**
     * The key in a tag.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/chime_app_instance#key CcAppInstance#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/chime_app_instance#key CcAppInstance#key}
     */
     readonly key?: string;
     /**
     * The value in a tag.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/chime_app_instance#value CcAppInstance#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/chime_app_instance#value CcAppInstance#value}
     */
     readonly value?: string;
 }

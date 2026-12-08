@@ -1,63 +1,64 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/datazone_domain
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/datazone_domain
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcDomainProps extends cdktn.TerraformMetaArguments {
     /**
     * The description of the Amazon DataZone domain.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/datazone_domain#description CcDomain#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/datazone_domain#description CcDomain#description}
     */
     readonly description?: string;
     /**
     * The domain execution role that is created when an Amazon DataZone domain is created. The domain execution role is created in the AWS account that houses the Amazon DataZone domain.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/datazone_domain#domain_execution_role CcDomain#domain_execution_role}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/datazone_domain#domain_execution_role CcDomain#domain_execution_role}
     */
     readonly domainExecutionRole?: string;
     /**
     * The version of the domain.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/datazone_domain#domain_version CcDomain#domain_version}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/datazone_domain#domain_version CcDomain#domain_version}
     */
     readonly domainVersion?: string;
     /**
     * The identifier of the AWS Key Management Service (KMS) key that is used to encrypt the Amazon DataZone domain, metadata, and reporting data.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/datazone_domain#kms_key_identifier CcDomain#kms_key_identifier}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/datazone_domain#kms_key_identifier CcDomain#kms_key_identifier}
     */
     readonly kmsKeyIdentifier?: string;
     /**
     * The name of the Amazon DataZone domain.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/datazone_domain#name CcDomain#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/datazone_domain#name CcDomain#name}
     */
     readonly name: string;
     /**
     * The service role of the domain that is created.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/datazone_domain#service_role CcDomain#service_role}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/datazone_domain#service_role CcDomain#service_role}
     */
     readonly serviceRole?: string;
     /**
     * The single-sign on configuration of the Amazon DataZone domain.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/datazone_domain#single_sign_on CcDomain#single_sign_on}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/datazone_domain#single_sign_on CcDomain#single_sign_on}
     */
     readonly singleSignOn?: CcDomain.SingleSignOnProperty;
     /**
     * The tags specified for the Amazon DataZone domain.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/datazone_domain#tags CcDomain#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/datazone_domain#tags CcDomain#tags}
     */
     readonly tags?: CcDomain.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/datazone_domain awscc_datazone_domain}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/datazone_domain awscc_datazone_domain}
 */
 export class CcDomain extends cdktn.TerraformResource {
 
@@ -73,19 +74,28 @@ export class CcDomain extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcDomain resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcDomain to import
-    * @param importFromId The id of the existing CcDomain that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/datazone_domain#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcDomain that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/datazone_domain#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcDomain to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_datazone_domain", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::DataZone::Domain",l:[
+        {Description:1,DomainExecutionRole:1,DomainVersion:1,KmsKeyIdentifier:1,Name:1,ServiceRole:1,SingleSignOn:"@1",Tags:"(@2)"},
+        {IdcInstanceArn:1,Type:1,UserAssignment:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcDomain { return cfnRuntime.fromCfn(CcDomain, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/datazone_domain awscc_datazone_domain} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/datazone_domain awscc_datazone_domain} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -96,7 +106,7 @@ export class CcDomain extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_datazone_domain',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -106,15 +116,23 @@ export class CcDomain extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._description = config.description;
-        this._domainExecutionRole = config.domainExecutionRole;
-        this._domainVersion = config.domainVersion;
-        this._kmsKeyIdentifier = config.kmsKeyIdentifier;
-        this._name = config.name;
-        this._serviceRole = config.serviceRole;
-        this._singleSignOn.internalValue = config.singleSignOn;
-        this._tags.internalValue = config.tags;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcDomainProps) {
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.domainExecutionRole !== undefined) { this._domainExecutionRole = config.domainExecutionRole; }
+        if (config.domainVersion !== undefined) { this._domainVersion = config.domainVersion; }
+        if (config.kmsKeyIdentifier !== undefined) { this._kmsKeyIdentifier = config.kmsKeyIdentifier; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.serviceRole !== undefined) { this._serviceRole = config.serviceRole; }
+        if (config.singleSignOn !== undefined) { this._singleSignOn.internalValue = config.singleSignOn; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -450,19 +468,19 @@ export interface SingleSignOnProperty {
     /**
     * The ARN of the AWS Identity Center instance.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/datazone_domain#idc_instance_arn CcDomain#idc_instance_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/datazone_domain#idc_instance_arn CcDomain#idc_instance_arn}
     */
     readonly idcInstanceArn?: string;
     /**
     * The type of single sign-on in Amazon DataZone.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/datazone_domain#type CcDomain#type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/datazone_domain#type CcDomain#type}
     */
     readonly type?: string;
     /**
     * The single sign-on user assignment in Amazon DataZone.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/datazone_domain#user_assignment CcDomain#user_assignment}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/datazone_domain#user_assignment CcDomain#user_assignment}
     */
     readonly userAssignment?: string;
 }
@@ -572,13 +590,13 @@ export interface TagProperty {
     /**
     * The key name of the tag.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/datazone_domain#key CcDomain#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/datazone_domain#key CcDomain#key}
     */
     readonly key?: string;
     /**
     * The value for the tag.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/datazone_domain#value CcDomain#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/datazone_domain#value CcDomain#value}
     */
     readonly value?: string;
 }

@@ -1,61 +1,62 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/globalaccelerator_accelerator
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/globalaccelerator_accelerator
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcAcceleratorProps extends cdktn.TerraformMetaArguments {
     /**
     * Indicates whether an accelerator is enabled. The value is true or false.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/globalaccelerator_accelerator#enabled CcAccelerator#enabled}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/globalaccelerator_accelerator#enabled CcAccelerator#enabled}
     */
     readonly enabled?: boolean | cdktn.IResolvable;
     /**
     * Indicates whether flow logs are enabled for the accelerator.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/globalaccelerator_accelerator#flow_logs_enabled CcAccelerator#flow_logs_enabled}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/globalaccelerator_accelerator#flow_logs_enabled CcAccelerator#flow_logs_enabled}
     */
     readonly flowLogsEnabled?: boolean | cdktn.IResolvable;
     /**
     * The name of the Amazon S3 bucket for the flow logs.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/globalaccelerator_accelerator#flow_logs_s3_bucket CcAccelerator#flow_logs_s3_bucket}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/globalaccelerator_accelerator#flow_logs_s3_bucket CcAccelerator#flow_logs_s3_bucket}
     */
     readonly flowLogsS3Bucket?: string;
     /**
     * The prefix for the location in the Amazon S3 bucket for the flow logs.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/globalaccelerator_accelerator#flow_logs_s3_prefix CcAccelerator#flow_logs_s3_prefix}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/globalaccelerator_accelerator#flow_logs_s3_prefix CcAccelerator#flow_logs_s3_prefix}
     */
     readonly flowLogsS3Prefix?: string;
     /**
     * IP Address type.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/globalaccelerator_accelerator#ip_address_type CcAccelerator#ip_address_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/globalaccelerator_accelerator#ip_address_type CcAccelerator#ip_address_type}
     */
     readonly ipAddressType?: string;
     /**
     * The IP addresses from BYOIP Prefix pool.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/globalaccelerator_accelerator#ip_addresses CcAccelerator#ip_addresses}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/globalaccelerator_accelerator#ip_addresses CcAccelerator#ip_addresses}
     */
     readonly ipAddresses?: string[];
     /**
     * Name of accelerator.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/globalaccelerator_accelerator#name CcAccelerator#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/globalaccelerator_accelerator#name CcAccelerator#name}
     */
     readonly name: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/globalaccelerator_accelerator#tags CcAccelerator#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/globalaccelerator_accelerator#tags CcAccelerator#tags}
     */
     readonly tags?: CcAccelerator.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/globalaccelerator_accelerator awscc_globalaccelerator_accelerator}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/globalaccelerator_accelerator awscc_globalaccelerator_accelerator}
 */
 export class CcAccelerator extends cdktn.TerraformResource {
 
@@ -71,19 +72,27 @@ export class CcAccelerator extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcAccelerator resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcAccelerator to import
-    * @param importFromId The id of the existing CcAccelerator that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/globalaccelerator_accelerator#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcAccelerator that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/globalaccelerator_accelerator#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcAccelerator to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_globalaccelerator_accelerator", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::GlobalAccelerator::Accelerator",l:[
+        {Enabled:"b",FlowLogsEnabled:"b",FlowLogsS3Bucket:1,FlowLogsS3Prefix:1,IpAddressType:1,IpAddresses:"[s]",Name:1,Tags:"[@1]"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcAccelerator { return cfnRuntime.fromCfn(CcAccelerator, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/globalaccelerator_accelerator awscc_globalaccelerator_accelerator} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/globalaccelerator_accelerator awscc_globalaccelerator_accelerator} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -94,7 +103,7 @@ export class CcAccelerator extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_globalaccelerator_accelerator',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -104,15 +113,23 @@ export class CcAccelerator extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._enabled = config.enabled;
-        this._flowLogsEnabled = config.flowLogsEnabled;
-        this._flowLogsS3Bucket = config.flowLogsS3Bucket;
-        this._flowLogsS3Prefix = config.flowLogsS3Prefix;
-        this._ipAddressType = config.ipAddressType;
-        this._ipAddresses = config.ipAddresses;
-        this._name = config.name;
-        this._tags.internalValue = config.tags;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcAcceleratorProps) {
+        if (config.enabled !== undefined) { this._enabled = config.enabled; }
+        if (config.flowLogsEnabled !== undefined) { this._flowLogsEnabled = config.flowLogsEnabled; }
+        if (config.flowLogsS3Bucket !== undefined) { this._flowLogsS3Bucket = config.flowLogsS3Bucket; }
+        if (config.flowLogsS3Prefix !== undefined) { this._flowLogsS3Prefix = config.flowLogsS3Prefix; }
+        if (config.ipAddressType !== undefined) { this._ipAddressType = config.ipAddressType; }
+        if (config.ipAddresses !== undefined) { this._ipAddresses = config.ipAddresses; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -389,13 +406,13 @@ export interface TagProperty {
     /**
     * Key of the tag. Value can be 1 to 127 characters.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/globalaccelerator_accelerator#key CcAccelerator#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/globalaccelerator_accelerator#key CcAccelerator#key}
     */
     readonly key?: string;
     /**
     * Value for the tag. Value can be 1 to 255 characters.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/globalaccelerator_accelerator#value CcAccelerator#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/globalaccelerator_accelerator#value CcAccelerator#value}
     */
     readonly value?: string;
 }

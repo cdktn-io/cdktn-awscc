@@ -1,33 +1,34 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/iam_service_linked_role
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/iam_service_linked_role
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcServiceLinkedRoleProps extends cdktn.TerraformMetaArguments {
     /**
     * The service principal for the AWS service to which this role is attached.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/iam_service_linked_role#aws_service_name CcServiceLinkedRole#aws_service_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/iam_service_linked_role#aws_service_name CcServiceLinkedRole#aws_service_name}
     */
     readonly awsServiceName?: string;
     /**
     * A string that you provide, which is combined with the service-provided prefix to form the complete role name.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/iam_service_linked_role#custom_suffix CcServiceLinkedRole#custom_suffix}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/iam_service_linked_role#custom_suffix CcServiceLinkedRole#custom_suffix}
     */
     readonly customSuffix?: string;
     /**
     * The description of the role.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/iam_service_linked_role#description CcServiceLinkedRole#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/iam_service_linked_role#description CcServiceLinkedRole#description}
     */
     readonly description?: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/iam_service_linked_role awscc_iam_service_linked_role}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/iam_service_linked_role awscc_iam_service_linked_role}
 */
 export class CcServiceLinkedRole extends cdktn.TerraformResource {
 
@@ -43,19 +44,26 @@ export class CcServiceLinkedRole extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcServiceLinkedRole resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcServiceLinkedRole to import
-    * @param importFromId The id of the existing CcServiceLinkedRole that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/iam_service_linked_role#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcServiceLinkedRole that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/iam_service_linked_role#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcServiceLinkedRole to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_iam_service_linked_role", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::IAM::ServiceLinkedRole",l:[
+        {AWSServiceName:1,CustomSuffix:1,Description:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcServiceLinkedRole { return cfnRuntime.fromCfn(CcServiceLinkedRole, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/iam_service_linked_role awscc_iam_service_linked_role} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/iam_service_linked_role awscc_iam_service_linked_role} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -66,7 +74,7 @@ export class CcServiceLinkedRole extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_iam_service_linked_role',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -76,10 +84,18 @@ export class CcServiceLinkedRole extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._awsServiceName = config.awsServiceName;
-        this._customSuffix = config.customSuffix;
-        this._description = config.description;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcServiceLinkedRoleProps = {}) {
+        if (config.awsServiceName !== undefined) { this._awsServiceName = config.awsServiceName; }
+        if (config.customSuffix !== undefined) { this._customSuffix = config.customSuffix; }
+        if (config.description !== undefined) { this._description = config.description; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

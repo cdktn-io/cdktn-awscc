@@ -1,29 +1,30 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/managedblockchain_accessor
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/managedblockchain_accessor
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcAccessorProps extends cdktn.TerraformMetaArguments {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/managedblockchain_accessor#accessor_type CcAccessor#accessor_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/managedblockchain_accessor#accessor_type CcAccessor#accessor_type}
     */
     readonly accessorType: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/managedblockchain_accessor#network_type CcAccessor#network_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/managedblockchain_accessor#network_type CcAccessor#network_type}
     */
     readonly networkType?: string;
     /**
     * An array of key-value pairs to apply to this resource.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/managedblockchain_accessor#tags CcAccessor#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/managedblockchain_accessor#tags CcAccessor#tags}
     */
     readonly tags?: CcAccessor.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/managedblockchain_accessor awscc_managedblockchain_accessor}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/managedblockchain_accessor awscc_managedblockchain_accessor}
 */
 export class CcAccessor extends cdktn.TerraformResource {
 
@@ -39,19 +40,27 @@ export class CcAccessor extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcAccessor resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcAccessor to import
-    * @param importFromId The id of the existing CcAccessor that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/managedblockchain_accessor#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcAccessor that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/managedblockchain_accessor#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcAccessor to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_managedblockchain_accessor", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::ManagedBlockchain::Accessor",l:[
+        {AccessorType:1,NetworkType:1,Tags:"(@1)"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcAccessor { return cfnRuntime.fromCfn(CcAccessor, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/managedblockchain_accessor awscc_managedblockchain_accessor} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/managedblockchain_accessor awscc_managedblockchain_accessor} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -62,7 +71,7 @@ export class CcAccessor extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_managedblockchain_accessor',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -72,10 +81,18 @@ export class CcAccessor extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._accessorType = config.accessorType;
-        this._networkType = config.networkType;
-        this._tags.internalValue = config.tags;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcAccessorProps) {
+        if (config.accessorType !== undefined) { this._accessorType = config.accessorType; }
+        if (config.networkType !== undefined) { this._networkType = config.networkType; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -237,13 +254,13 @@ export interface TagProperty {
     /**
     * The key name of the tag. You can specify a value that is 1 to 127 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -. 
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/managedblockchain_accessor#key CcAccessor#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/managedblockchain_accessor#key CcAccessor#key}
     */
     readonly key?: string;
     /**
     * The value for the tag. You can specify a value that is 1 to 255 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -. 
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/managedblockchain_accessor#value CcAccessor#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/managedblockchain_accessor#value CcAccessor#value}
     */
     readonly value?: string;
 }

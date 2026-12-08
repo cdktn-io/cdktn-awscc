@@ -1,67 +1,68 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/appconfig_deployment
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/appconfig_deployment
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcDeploymentProps extends cdktn.TerraformMetaArguments {
     /**
     * The application ID.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/appconfig_deployment#application_id CcDeployment#application_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/appconfig_deployment#application_id CcDeployment#application_id}
     */
     readonly applicationId: string;
     /**
     * The configuration profile ID.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/appconfig_deployment#configuration_profile_id CcDeployment#configuration_profile_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/appconfig_deployment#configuration_profile_id CcDeployment#configuration_profile_id}
     */
     readonly configurationProfileId: string;
     /**
     * The configuration version to deploy. If deploying an AWS AppConfig hosted configuration version, you can specify either the version number or version label. For all other configurations, you must specify the version number.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/appconfig_deployment#configuration_version CcDeployment#configuration_version}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/appconfig_deployment#configuration_version CcDeployment#configuration_version}
     */
     readonly configurationVersion: string;
     /**
     * The deployment strategy ID.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/appconfig_deployment#deployment_strategy_id CcDeployment#deployment_strategy_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/appconfig_deployment#deployment_strategy_id CcDeployment#deployment_strategy_id}
     */
     readonly deploymentStrategyId: string;
     /**
     * A description of the deployment.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/appconfig_deployment#description CcDeployment#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/appconfig_deployment#description CcDeployment#description}
     */
     readonly description?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/appconfig_deployment#dynamic_extension_parameters CcDeployment#dynamic_extension_parameters}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/appconfig_deployment#dynamic_extension_parameters CcDeployment#dynamic_extension_parameters}
     */
     readonly dynamicExtensionParameters?: CcDeployment.DynamicExtensionParametersProperty[] | cdktn.IResolvable;
     /**
     * The environment ID.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/appconfig_deployment#environment_id CcDeployment#environment_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/appconfig_deployment#environment_id CcDeployment#environment_id}
     */
     readonly environmentId: string;
     /**
     * The AWS Key Management Service key identifier (key ID, key alias, or key ARN) provided when the resource was created or updated.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/appconfig_deployment#kms_key_identifier CcDeployment#kms_key_identifier}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/appconfig_deployment#kms_key_identifier CcDeployment#kms_key_identifier}
     */
     readonly kmsKeyIdentifier?: string;
     /**
     * An array of key-value pairs to apply to this resource.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/appconfig_deployment#tags CcDeployment#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/appconfig_deployment#tags CcDeployment#tags}
     */
     readonly tags?: CcDeployment.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/appconfig_deployment awscc_appconfig_deployment}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/appconfig_deployment awscc_appconfig_deployment}
 */
 export class CcDeployment extends cdktn.TerraformResource {
 
@@ -77,19 +78,28 @@ export class CcDeployment extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcDeployment resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcDeployment to import
-    * @param importFromId The id of the existing CcDeployment that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/appconfig_deployment#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcDeployment that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/appconfig_deployment#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcDeployment to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_appconfig_deployment", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::AppConfig::Deployment",l:[
+        {ApplicationId:1,ConfigurationProfileId:1,ConfigurationVersion:1,DeploymentStrategyId:1,Description:1,DynamicExtensionParameters:"[@1]",EnvironmentId:1,KmsKeyIdentifier:1,Tags:"(@2)"},
+        {ExtensionReference:1,ParameterName:1,ParameterValue:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcDeployment { return cfnRuntime.fromCfn(CcDeployment, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/appconfig_deployment awscc_appconfig_deployment} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/appconfig_deployment awscc_appconfig_deployment} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -100,7 +110,7 @@ export class CcDeployment extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_appconfig_deployment',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -110,16 +120,24 @@ export class CcDeployment extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._applicationId = config.applicationId;
-        this._configurationProfileId = config.configurationProfileId;
-        this._configurationVersion = config.configurationVersion;
-        this._deploymentStrategyId = config.deploymentStrategyId;
-        this._description = config.description;
-        this._dynamicExtensionParameters.internalValue = config.dynamicExtensionParameters;
-        this._environmentId = config.environmentId;
-        this._kmsKeyIdentifier = config.kmsKeyIdentifier;
-        this._tags.internalValue = config.tags;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcDeploymentProps) {
+        if (config.applicationId !== undefined) { this._applicationId = config.applicationId; }
+        if (config.configurationProfileId !== undefined) { this._configurationProfileId = config.configurationProfileId; }
+        if (config.configurationVersion !== undefined) { this._configurationVersion = config.configurationVersion; }
+        if (config.deploymentStrategyId !== undefined) { this._deploymentStrategyId = config.deploymentStrategyId; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.dynamicExtensionParameters !== undefined) { this._dynamicExtensionParameters.internalValue = config.dynamicExtensionParameters; }
+        if (config.environmentId !== undefined) { this._environmentId = config.environmentId; }
+        if (config.kmsKeyIdentifier !== undefined) { this._kmsKeyIdentifier = config.kmsKeyIdentifier; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -434,15 +452,15 @@ export function ccDeploymentTagPropertyToHclTerraform(struct?: CcDeployment.TagP
 export namespace CcDeployment {
 export interface DynamicExtensionParametersProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/appconfig_deployment#extension_reference CcDeployment#extension_reference}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/appconfig_deployment#extension_reference CcDeployment#extension_reference}
     */
     readonly extensionReference?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/appconfig_deployment#parameter_name CcDeployment#parameter_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/appconfig_deployment#parameter_name CcDeployment#parameter_name}
     */
     readonly parameterName?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/appconfig_deployment#parameter_value CcDeployment#parameter_value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/appconfig_deployment#parameter_value CcDeployment#parameter_value}
     */
     readonly parameterValue?: string;
 }
@@ -574,13 +592,13 @@ export interface TagProperty {
     /**
     * The key-value string map. The valid character set is [a-zA-Z1-9+-=._:/]. The tag key can be up to 128 characters and must not start with aws:.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/appconfig_deployment#key CcDeployment#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/appconfig_deployment#key CcDeployment#key}
     */
     readonly key?: string;
     /**
     * The tag value can be up to 256 characters.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/appconfig_deployment#value CcDeployment#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/appconfig_deployment#value CcDeployment#value}
     */
     readonly value?: string;
 }

@@ -1,81 +1,82 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_vpc_encryption_control
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_vpc_encryption_control
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcVPCEncryptionControlProps extends cdktn.TerraformMetaArguments {
     /**
     * Used to enable or disable EIGW exclusion
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_vpc_encryption_control#egress_only_internet_gateway_exclusion_input CcVPCEncryptionControl#egress_only_internet_gateway_exclusion_input}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_vpc_encryption_control#egress_only_internet_gateway_exclusion_input CcVPCEncryptionControl#egress_only_internet_gateway_exclusion_input}
     */
     readonly egressOnlyInternetGatewayExclusionInput?: string;
     /**
     * Used to enable or disable EFS exclusion
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_vpc_encryption_control#elastic_file_system_exclusion_input CcVPCEncryptionControl#elastic_file_system_exclusion_input}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_vpc_encryption_control#elastic_file_system_exclusion_input CcVPCEncryptionControl#elastic_file_system_exclusion_input}
     */
     readonly elasticFileSystemExclusionInput?: string;
     /**
     * Used to enable or disable IGW exclusion
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_vpc_encryption_control#internet_gateway_exclusion_input CcVPCEncryptionControl#internet_gateway_exclusion_input}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_vpc_encryption_control#internet_gateway_exclusion_input CcVPCEncryptionControl#internet_gateway_exclusion_input}
     */
     readonly internetGatewayExclusionInput?: string;
     /**
     * Used to enable or disable Lambda exclusion
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_vpc_encryption_control#lambda_exclusion_input CcVPCEncryptionControl#lambda_exclusion_input}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_vpc_encryption_control#lambda_exclusion_input CcVPCEncryptionControl#lambda_exclusion_input}
     */
     readonly lambdaExclusionInput?: string;
     /**
     * The VPC encryption control mode, either monitor or enforce.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_vpc_encryption_control#mode CcVPCEncryptionControl#mode}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_vpc_encryption_control#mode CcVPCEncryptionControl#mode}
     */
     readonly mode?: string;
     /**
     * Used to enable or disable Nat gateway exclusion
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_vpc_encryption_control#nat_gateway_exclusion_input CcVPCEncryptionControl#nat_gateway_exclusion_input}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_vpc_encryption_control#nat_gateway_exclusion_input CcVPCEncryptionControl#nat_gateway_exclusion_input}
     */
     readonly natGatewayExclusionInput?: string;
     /**
     * The tags to assign to the VPC encryption control.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_vpc_encryption_control#tags CcVPCEncryptionControl#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_vpc_encryption_control#tags CcVPCEncryptionControl#tags}
     */
     readonly tags?: CcVPCEncryptionControl.TagProperty[] | cdktn.IResolvable;
     /**
     * Used to enable or disable VGW exclusion
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_vpc_encryption_control#virtual_private_gateway_exclusion_input CcVPCEncryptionControl#virtual_private_gateway_exclusion_input}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_vpc_encryption_control#virtual_private_gateway_exclusion_input CcVPCEncryptionControl#virtual_private_gateway_exclusion_input}
     */
     readonly virtualPrivateGatewayExclusionInput?: string;
     /**
     * The VPC on which this VPC encryption control is applied.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_vpc_encryption_control#vpc_id CcVPCEncryptionControl#vpc_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_vpc_encryption_control#vpc_id CcVPCEncryptionControl#vpc_id}
     */
     readonly vpcId?: string;
     /**
     * Used to enable or disable Vpc Lattice exclusion
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_vpc_encryption_control#vpc_lattice_exclusion_input CcVPCEncryptionControl#vpc_lattice_exclusion_input}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_vpc_encryption_control#vpc_lattice_exclusion_input CcVPCEncryptionControl#vpc_lattice_exclusion_input}
     */
     readonly vpcLatticeExclusionInput?: string;
     /**
     * Used to enable or disable VPC peering exclusion
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_vpc_encryption_control#vpc_peering_exclusion_input CcVPCEncryptionControl#vpc_peering_exclusion_input}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_vpc_encryption_control#vpc_peering_exclusion_input CcVPCEncryptionControl#vpc_peering_exclusion_input}
     */
     readonly vpcPeeringExclusionInput?: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_vpc_encryption_control awscc_ec2_vpc_encryption_control}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_vpc_encryption_control awscc_ec2_vpc_encryption_control}
 */
 export class CcVPCEncryptionControl extends cdktn.TerraformResource {
 
@@ -91,19 +92,27 @@ export class CcVPCEncryptionControl extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcVPCEncryptionControl resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcVPCEncryptionControl to import
-    * @param importFromId The id of the existing CcVPCEncryptionControl that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_vpc_encryption_control#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcVPCEncryptionControl that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_vpc_encryption_control#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcVPCEncryptionControl to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_ec2_vpc_encryption_control", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::EC2::VPCEncryptionControl",l:[
+        {EgressOnlyInternetGatewayExclusionInput:1,ElasticFileSystemExclusionInput:1,InternetGatewayExclusionInput:1,LambdaExclusionInput:1,Mode:1,NatGatewayExclusionInput:1,Tags:"[@1]",VirtualPrivateGatewayExclusionInput:1,VpcId:1,VpcLatticeExclusionInput:1,VpcPeeringExclusionInput:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcVPCEncryptionControl { return cfnRuntime.fromCfn(CcVPCEncryptionControl, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_vpc_encryption_control awscc_ec2_vpc_encryption_control} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_vpc_encryption_control awscc_ec2_vpc_encryption_control} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -114,7 +123,7 @@ export class CcVPCEncryptionControl extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_ec2_vpc_encryption_control',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -124,18 +133,26 @@ export class CcVPCEncryptionControl extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._egressOnlyInternetGatewayExclusionInput = config.egressOnlyInternetGatewayExclusionInput;
-        this._elasticFileSystemExclusionInput = config.elasticFileSystemExclusionInput;
-        this._internetGatewayExclusionInput = config.internetGatewayExclusionInput;
-        this._lambdaExclusionInput = config.lambdaExclusionInput;
-        this._mode = config.mode;
-        this._natGatewayExclusionInput = config.natGatewayExclusionInput;
-        this._tags.internalValue = config.tags;
-        this._virtualPrivateGatewayExclusionInput = config.virtualPrivateGatewayExclusionInput;
-        this._vpcId = config.vpcId;
-        this._vpcLatticeExclusionInput = config.vpcLatticeExclusionInput;
-        this._vpcPeeringExclusionInput = config.vpcPeeringExclusionInput;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcVPCEncryptionControlProps = {}) {
+        if (config.egressOnlyInternetGatewayExclusionInput !== undefined) { this._egressOnlyInternetGatewayExclusionInput = config.egressOnlyInternetGatewayExclusionInput; }
+        if (config.elasticFileSystemExclusionInput !== undefined) { this._elasticFileSystemExclusionInput = config.elasticFileSystemExclusionInput; }
+        if (config.internetGatewayExclusionInput !== undefined) { this._internetGatewayExclusionInput = config.internetGatewayExclusionInput; }
+        if (config.lambdaExclusionInput !== undefined) { this._lambdaExclusionInput = config.lambdaExclusionInput; }
+        if (config.mode !== undefined) { this._mode = config.mode; }
+        if (config.natGatewayExclusionInput !== undefined) { this._natGatewayExclusionInput = config.natGatewayExclusionInput; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.virtualPrivateGatewayExclusionInput !== undefined) { this._virtualPrivateGatewayExclusionInput = config.virtualPrivateGatewayExclusionInput; }
+        if (config.vpcId !== undefined) { this._vpcId = config.vpcId; }
+        if (config.vpcLatticeExclusionInput !== undefined) { this._vpcLatticeExclusionInput = config.vpcLatticeExclusionInput; }
+        if (config.vpcPeeringExclusionInput !== undefined) { this._vpcPeeringExclusionInput = config.vpcPeeringExclusionInput; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -1049,13 +1066,13 @@ export interface TagProperty {
     /**
     * The key name of the tag. You can specify a value that is 1 to 128 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_vpc_encryption_control#key CcVPCEncryptionControl#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_vpc_encryption_control#key CcVPCEncryptionControl#key}
     */
     readonly key?: string;
     /**
     * The value for the tag. You can specify a value that is 0 to 256 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_vpc_encryption_control#value CcVPCEncryptionControl#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_vpc_encryption_control#value CcVPCEncryptionControl#value}
     */
     readonly value?: string;
 }

@@ -1,39 +1,40 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/mediaconnect_router_network_interface
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/mediaconnect_router_network_interface
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcRouterNetworkInterfaceProps extends cdktn.TerraformMetaArguments {
     /**
     * The configuration settings for a router network interface.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/mediaconnect_router_network_interface#configuration CcRouterNetworkInterface#configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/mediaconnect_router_network_interface#configuration CcRouterNetworkInterface#configuration}
     */
     readonly configuration: CcRouterNetworkInterface.RouterNetworkInterfaceConfigurationProperty;
     /**
     * The name of the router network interface.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/mediaconnect_router_network_interface#name CcRouterNetworkInterface#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/mediaconnect_router_network_interface#name CcRouterNetworkInterface#name}
     */
     readonly name: string;
     /**
-    * The AWS Region for the router network interface. Defaults to the current region if not specified.
+    * The Amazon Web Services Region for the router network interface. Defaults to the current region if not specified.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/mediaconnect_router_network_interface#region_name CcRouterNetworkInterface#region_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/mediaconnect_router_network_interface#region_name CcRouterNetworkInterface#region_name}
     */
     readonly regionName?: string;
     /**
     * Key-value pairs that can be used to tag and organize this router network interface.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/mediaconnect_router_network_interface#tags CcRouterNetworkInterface#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/mediaconnect_router_network_interface#tags CcRouterNetworkInterface#tags}
     */
     readonly tags?: CcRouterNetworkInterface.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/mediaconnect_router_network_interface awscc_mediaconnect_router_network_interface}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/mediaconnect_router_network_interface awscc_mediaconnect_router_network_interface}
 */
 export class CcRouterNetworkInterface extends cdktn.TerraformResource {
 
@@ -49,19 +50,31 @@ export class CcRouterNetworkInterface extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcRouterNetworkInterface resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcRouterNetworkInterface to import
-    * @param importFromId The id of the existing CcRouterNetworkInterface that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/mediaconnect_router_network_interface#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcRouterNetworkInterface that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/mediaconnect_router_network_interface#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcRouterNetworkInterface to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_mediaconnect_router_network_interface", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::MediaConnect::RouterNetworkInterface",l:[
+        {Configuration:"@1",Name:1,RegionName:1,Tags:"[@5]"},
+        {Public:"@2",Vpc:"@4"},
+        {AllowRules:"[@3]"},
+        {Cidr:1},
+        {SecurityGroupIds:"[s]",SubnetId:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcRouterNetworkInterface { return cfnRuntime.fromCfn(CcRouterNetworkInterface, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/mediaconnect_router_network_interface awscc_mediaconnect_router_network_interface} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/mediaconnect_router_network_interface awscc_mediaconnect_router_network_interface} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -72,7 +85,7 @@ export class CcRouterNetworkInterface extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_mediaconnect_router_network_interface',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -82,11 +95,19 @@ export class CcRouterNetworkInterface extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._configuration.internalValue = config.configuration;
-        this._name = config.name;
-        this._regionName = config.regionName;
-        this._tags.internalValue = config.tags;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcRouterNetworkInterfaceProps) {
+        if (config.configuration !== undefined) { this._configuration.internalValue = config.configuration; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.regionName !== undefined) { this._regionName = config.regionName; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -417,7 +438,7 @@ export interface PublicRouterNetworkInterfaceRuleProperty {
     /**
     * The CIDR block that is allowed to access the public router network interface.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/mediaconnect_router_network_interface#cidr CcRouterNetworkInterface#cidr}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/mediaconnect_router_network_interface#cidr CcRouterNetworkInterface#cidr}
     */
     readonly cidr?: string;
 }
@@ -505,7 +526,7 @@ export interface PublicRouterNetworkInterfaceConfigurationProperty {
     /**
     * The list of allowed CIDR blocks for the public router network interface.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/mediaconnect_router_network_interface#allow_rules CcRouterNetworkInterface#allow_rules}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/mediaconnect_router_network_interface#allow_rules CcRouterNetworkInterface#allow_rules}
     */
     readonly allowRules?: PublicRouterNetworkInterfaceRuleProperty[] | cdktn.IResolvable;
 }
@@ -571,13 +592,13 @@ export interface VpcRouterNetworkInterfaceConfigurationProperty {
     /**
     * The IDs of the security groups to associate with the router network interface within the VPC.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/mediaconnect_router_network_interface#security_group_ids CcRouterNetworkInterface#security_group_ids}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/mediaconnect_router_network_interface#security_group_ids CcRouterNetworkInterface#security_group_ids}
     */
     readonly securityGroupIds?: string[];
     /**
     * The ID of the subnet within the VPC to associate the router network interface with.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/mediaconnect_router_network_interface#subnet_id CcRouterNetworkInterface#subnet_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/mediaconnect_router_network_interface#subnet_id CcRouterNetworkInterface#subnet_id}
     */
     readonly subnetId?: string;
 }
@@ -665,13 +686,13 @@ export interface RouterNetworkInterfaceConfigurationProperty {
     /**
     * The configuration settings for a public router network interface, including the list of allowed CIDR blocks.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/mediaconnect_router_network_interface#public CcRouterNetworkInterface#public}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/mediaconnect_router_network_interface#public CcRouterNetworkInterface#public}
     */
     readonly public?: PublicRouterNetworkInterfaceConfigurationProperty;
     /**
     * The configuration settings for a router network interface within a VPC, including the security group IDs and subnet ID.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/mediaconnect_router_network_interface#vpc CcRouterNetworkInterface#vpc}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/mediaconnect_router_network_interface#vpc CcRouterNetworkInterface#vpc}
     */
     readonly vpc?: VpcRouterNetworkInterfaceConfigurationProperty;
 }
@@ -757,11 +778,11 @@ export class RouterNetworkInterfaceConfigurationPropertyOutputReference extends 
 }
 export interface TagProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/mediaconnect_router_network_interface#key CcRouterNetworkInterface#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/mediaconnect_router_network_interface#key CcRouterNetworkInterface#key}
     */
     readonly key?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/mediaconnect_router_network_interface#value CcRouterNetworkInterface#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/mediaconnect_router_network_interface#value CcRouterNetworkInterface#value}
     */
     readonly value?: string;
 }

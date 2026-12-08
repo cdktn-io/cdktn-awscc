@@ -1,71 +1,72 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/kendra_index
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/kendra_index
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcIndexProps extends cdktn.TerraformMetaArguments {
     /**
     * Capacity units
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/kendra_index#capacity_units CcIndex#capacity_units}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/kendra_index#capacity_units CcIndex#capacity_units}
     */
     readonly capacityUnits?: CcIndex.CapacityUnitsConfigurationProperty;
     /**
     * A description for the index
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/kendra_index#description CcIndex#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/kendra_index#description CcIndex#description}
     */
     readonly description?: string;
     /**
     * Document metadata configurations
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/kendra_index#document_metadata_configurations CcIndex#document_metadata_configurations}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/kendra_index#document_metadata_configurations CcIndex#document_metadata_configurations}
     */
     readonly documentMetadataConfigurations?: CcIndex.DocumentMetadataConfigurationProperty[] | cdktn.IResolvable;
     /**
     * Edition of index
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/kendra_index#edition CcIndex#edition}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/kendra_index#edition CcIndex#edition}
     */
     readonly edition: string;
     /**
     * Name of index
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/kendra_index#name CcIndex#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/kendra_index#name CcIndex#name}
     */
     readonly name: string;
     /**
     * Role Arn
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/kendra_index#role_arn CcIndex#role_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/kendra_index#role_arn CcIndex#role_arn}
     */
     readonly roleArn: string;
     /**
     * Server side encryption configuration
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/kendra_index#server_side_encryption_configuration CcIndex#server_side_encryption_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/kendra_index#server_side_encryption_configuration CcIndex#server_side_encryption_configuration}
     */
     readonly serverSideEncryptionConfiguration?: CcIndex.ServerSideEncryptionConfigurationProperty;
     /**
     * Tags for labeling the index
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/kendra_index#tags CcIndex#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/kendra_index#tags CcIndex#tags}
     */
     readonly tags?: CcIndex.TagProperty[] | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/kendra_index#user_context_policy CcIndex#user_context_policy}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/kendra_index#user_context_policy CcIndex#user_context_policy}
     */
     readonly userContextPolicy?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/kendra_index#user_token_configurations CcIndex#user_token_configurations}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/kendra_index#user_token_configurations CcIndex#user_token_configurations}
     */
     readonly userTokenConfigurations?: CcIndex.UserTokenConfigurationProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/kendra_index awscc_kendra_index}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/kendra_index awscc_kendra_index}
 */
 export class CcIndex extends cdktn.TerraformResource {
 
@@ -81,19 +82,36 @@ export class CcIndex extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcIndex resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcIndex to import
-    * @param importFromId The id of the existing CcIndex that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/kendra_index#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcIndex that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/kendra_index#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcIndex to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_kendra_index", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Kendra::Index",l:[
+        {CapacityUnits:"@1",Description:1,DocumentMetadataConfigurations:"[@2]",Edition:1,Name:1,RoleArn:1,ServerSideEncryptionConfiguration:"@6",Tags:"[@7]",UserContextPolicy:1,UserTokenConfigurations:"[@8]"},
+        {QueryCapacityUnits:"n",StorageCapacityUnits:"n"},
+        {Name:1,Relevance:"@3",Search:"@5",Type:1},
+        {Duration:1,Freshness:"b",Importance:"n",RankOrder:1,ValueImportanceItems:"[@4]"},
+        {Key:1,Value:"n"},
+        {Displayable:"b",Facetable:"b",Searchable:"b",Sortable:"b"},
+        {KmsKeyId:1},
+        {Key:1,Value:1},
+        {JsonTokenTypeConfiguration:"@9",JwtTokenTypeConfiguration:"@10"},
+        {GroupAttributeField:1,UserNameAttributeField:1},
+        {ClaimRegex:1,GroupAttributeField:1,Issuer:1,KeyLocation:1,SecretManagerArn:1,URL:1,UserNameAttributeField:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcIndex { return cfnRuntime.fromCfn(CcIndex, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/kendra_index awscc_kendra_index} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/kendra_index awscc_kendra_index} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -104,7 +122,7 @@ export class CcIndex extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_kendra_index',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -114,17 +132,25 @@ export class CcIndex extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._capacityUnits.internalValue = config.capacityUnits;
-        this._description = config.description;
-        this._documentMetadataConfigurations.internalValue = config.documentMetadataConfigurations;
-        this._edition = config.edition;
-        this._name = config.name;
-        this._roleArn = config.roleArn;
-        this._serverSideEncryptionConfiguration.internalValue = config.serverSideEncryptionConfiguration;
-        this._tags.internalValue = config.tags;
-        this._userContextPolicy = config.userContextPolicy;
-        this._userTokenConfigurations.internalValue = config.userTokenConfigurations;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcIndexProps) {
+        if (config.capacityUnits !== undefined) { this._capacityUnits.internalValue = config.capacityUnits; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.documentMetadataConfigurations !== undefined) { this._documentMetadataConfigurations.internalValue = config.documentMetadataConfigurations; }
+        if (config.edition !== undefined) { this._edition = config.edition; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.roleArn !== undefined) { this._roleArn = config.roleArn; }
+        if (config.serverSideEncryptionConfiguration !== undefined) { this._serverSideEncryptionConfiguration.internalValue = config.serverSideEncryptionConfiguration; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.userContextPolicy !== undefined) { this._userContextPolicy = config.userContextPolicy; }
+        if (config.userTokenConfigurations !== undefined) { this._userTokenConfigurations.internalValue = config.userTokenConfigurations; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -834,11 +860,11 @@ export function ccIndexUserTokenConfigurationPropertyToHclTerraform(struct?: CcI
 export namespace CcIndex {
 export interface CapacityUnitsConfigurationProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/kendra_index#query_capacity_units CcIndex#query_capacity_units}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/kendra_index#query_capacity_units CcIndex#query_capacity_units}
     */
     readonly queryCapacityUnits?: number;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/kendra_index#storage_capacity_units CcIndex#storage_capacity_units}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/kendra_index#storage_capacity_units CcIndex#storage_capacity_units}
     */
     readonly storageCapacityUnits?: number;
 }
@@ -924,11 +950,11 @@ export class CapacityUnitsConfigurationPropertyOutputReference extends cdktn.Com
 }
 export interface ValueImportanceItemProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/kendra_index#key CcIndex#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/kendra_index#key CcIndex#key}
     */
     readonly key?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/kendra_index#value CcIndex#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/kendra_index#value CcIndex#value}
     */
     readonly value?: number;
 }
@@ -1036,23 +1062,23 @@ export class ValueImportanceItemPropertyList extends cdktn.ComplexList {
 }
 export interface RelevanceProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/kendra_index#duration CcIndex#duration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/kendra_index#duration CcIndex#duration}
     */
     readonly duration?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/kendra_index#freshness CcIndex#freshness}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/kendra_index#freshness CcIndex#freshness}
     */
     readonly freshness?: boolean | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/kendra_index#importance CcIndex#importance}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/kendra_index#importance CcIndex#importance}
     */
     readonly importance?: number;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/kendra_index#rank_order CcIndex#rank_order}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/kendra_index#rank_order CcIndex#rank_order}
     */
     readonly rankOrder?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/kendra_index#value_importance_items CcIndex#value_importance_items}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/kendra_index#value_importance_items CcIndex#value_importance_items}
     */
     readonly valueImportanceItems?: ValueImportanceItemProperty[] | cdktn.IResolvable;
 }
@@ -1204,19 +1230,19 @@ export class RelevancePropertyOutputReference extends cdktn.ComplexObject {
 }
 export interface SearchProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/kendra_index#displayable CcIndex#displayable}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/kendra_index#displayable CcIndex#displayable}
     */
     readonly displayable?: boolean | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/kendra_index#facetable CcIndex#facetable}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/kendra_index#facetable CcIndex#facetable}
     */
     readonly facetable?: boolean | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/kendra_index#searchable CcIndex#searchable}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/kendra_index#searchable CcIndex#searchable}
     */
     readonly searchable?: boolean | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/kendra_index#sortable CcIndex#sortable}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/kendra_index#sortable CcIndex#sortable}
     */
     readonly sortable?: boolean | cdktn.IResolvable;
 }
@@ -1346,19 +1372,19 @@ export class SearchPropertyOutputReference extends cdktn.ComplexObject {
 }
 export interface DocumentMetadataConfigurationProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/kendra_index#name CcIndex#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/kendra_index#name CcIndex#name}
     */
     readonly name?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/kendra_index#relevance CcIndex#relevance}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/kendra_index#relevance CcIndex#relevance}
     */
     readonly relevance?: RelevanceProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/kendra_index#search CcIndex#search}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/kendra_index#search CcIndex#search}
     */
     readonly search?: SearchProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/kendra_index#type CcIndex#type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/kendra_index#type CcIndex#type}
     */
     readonly type?: string;
 }
@@ -1510,7 +1536,7 @@ export class DocumentMetadataConfigurationPropertyList extends cdktn.ComplexList
 }
 export interface ServerSideEncryptionConfigurationProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/kendra_index#kms_key_id CcIndex#kms_key_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/kendra_index#kms_key_id CcIndex#kms_key_id}
     */
     readonly kmsKeyId?: string;
 }
@@ -1576,13 +1602,13 @@ export interface TagProperty {
     /**
     * A string used to identify this tag
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/kendra_index#key CcIndex#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/kendra_index#key CcIndex#key}
     */
     readonly key?: string;
     /**
     * A string containing the value for the tag
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/kendra_index#value CcIndex#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/kendra_index#value CcIndex#value}
     */
     readonly value?: string;
 }
@@ -1690,11 +1716,11 @@ export class TagPropertyList extends cdktn.ComplexList {
 }
 export interface JsonTokenTypeConfigurationProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/kendra_index#group_attribute_field CcIndex#group_attribute_field}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/kendra_index#group_attribute_field CcIndex#group_attribute_field}
     */
     readonly groupAttributeField?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/kendra_index#user_name_attribute_field CcIndex#user_name_attribute_field}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/kendra_index#user_name_attribute_field CcIndex#user_name_attribute_field}
     */
     readonly userNameAttributeField?: string;
 }
@@ -1780,33 +1806,33 @@ export class JsonTokenTypeConfigurationPropertyOutputReference extends cdktn.Com
 }
 export interface JwtTokenTypeConfigurationProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/kendra_index#claim_regex CcIndex#claim_regex}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/kendra_index#claim_regex CcIndex#claim_regex}
     */
     readonly claimRegex?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/kendra_index#group_attribute_field CcIndex#group_attribute_field}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/kendra_index#group_attribute_field CcIndex#group_attribute_field}
     */
     readonly groupAttributeField?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/kendra_index#issuer CcIndex#issuer}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/kendra_index#issuer CcIndex#issuer}
     */
     readonly issuer?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/kendra_index#key_location CcIndex#key_location}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/kendra_index#key_location CcIndex#key_location}
     */
     readonly keyLocation?: string;
     /**
     * Role Arn
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/kendra_index#secret_manager_arn CcIndex#secret_manager_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/kendra_index#secret_manager_arn CcIndex#secret_manager_arn}
     */
     readonly secretManagerArn?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/kendra_index#url CcIndex#url}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/kendra_index#url CcIndex#url}
     */
     readonly url?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/kendra_index#user_name_attribute_field CcIndex#user_name_attribute_field}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/kendra_index#user_name_attribute_field CcIndex#user_name_attribute_field}
     */
     readonly userNameAttributeField?: string;
 }
@@ -2002,11 +2028,11 @@ export class JwtTokenTypeConfigurationPropertyOutputReference extends cdktn.Comp
 }
 export interface UserTokenConfigurationProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/kendra_index#json_token_type_configuration CcIndex#json_token_type_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/kendra_index#json_token_type_configuration CcIndex#json_token_type_configuration}
     */
     readonly jsonTokenTypeConfiguration?: JsonTokenTypeConfigurationProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/kendra_index#jwt_token_type_configuration CcIndex#jwt_token_type_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/kendra_index#jwt_token_type_configuration CcIndex#jwt_token_type_configuration}
     */
     readonly jwtTokenTypeConfiguration?: JwtTokenTypeConfigurationProperty;
 }

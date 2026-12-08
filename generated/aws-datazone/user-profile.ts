@@ -1,45 +1,46 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/datazone_user_profile
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/datazone_user_profile
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcUserProfileProps extends cdktn.TerraformMetaArguments {
     /**
     * The identifier of the Amazon DataZone domain in which the user profile would be created.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/datazone_user_profile#domain_identifier CcUserProfile#domain_identifier}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/datazone_user_profile#domain_identifier CcUserProfile#domain_identifier}
     */
     readonly domainIdentifier: string;
     /**
     * The session name of the user profile.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/datazone_user_profile#session_name CcUserProfile#session_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/datazone_user_profile#session_name CcUserProfile#session_name}
     */
     readonly sessionName?: string;
     /**
     * The status of the user profile.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/datazone_user_profile#status CcUserProfile#status}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/datazone_user_profile#status CcUserProfile#status}
     */
     readonly status?: string;
     /**
     * The ID of the user.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/datazone_user_profile#user_identifier CcUserProfile#user_identifier}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/datazone_user_profile#user_identifier CcUserProfile#user_identifier}
     */
     readonly userIdentifier: string;
     /**
     * The type of the user.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/datazone_user_profile#user_type CcUserProfile#user_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/datazone_user_profile#user_type CcUserProfile#user_type}
     */
     readonly userType?: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/datazone_user_profile awscc_datazone_user_profile}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/datazone_user_profile awscc_datazone_user_profile}
 */
 export class CcUserProfile extends cdktn.TerraformResource {
 
@@ -55,19 +56,26 @@ export class CcUserProfile extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcUserProfile resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcUserProfile to import
-    * @param importFromId The id of the existing CcUserProfile that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/datazone_user_profile#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcUserProfile that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/datazone_user_profile#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcUserProfile to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_datazone_user_profile", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::DataZone::UserProfile",l:[
+        {DomainIdentifier:1,SessionName:1,Status:1,UserIdentifier:1,UserType:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcUserProfile { return cfnRuntime.fromCfn(CcUserProfile, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/datazone_user_profile awscc_datazone_user_profile} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/datazone_user_profile awscc_datazone_user_profile} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -78,7 +86,7 @@ export class CcUserProfile extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_datazone_user_profile',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -88,12 +96,20 @@ export class CcUserProfile extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._domainIdentifier = config.domainIdentifier;
-        this._sessionName = config.sessionName;
-        this._status = config.status;
-        this._userIdentifier = config.userIdentifier;
-        this._userType = config.userType;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcUserProfileProps) {
+        if (config.domainIdentifier !== undefined) { this._domainIdentifier = config.domainIdentifier; }
+        if (config.sessionName !== undefined) { this._sessionName = config.sessionName; }
+        if (config.status !== undefined) { this._status = config.status; }
+        if (config.userIdentifier !== undefined) { this._userIdentifier = config.userIdentifier; }
+        if (config.userType !== undefined) { this._userType = config.userType; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

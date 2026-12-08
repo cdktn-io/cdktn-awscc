@@ -1,45 +1,46 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_prefix_list
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_prefix_list
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcPrefixListProps extends cdktn.TerraformMetaArguments {
     /**
     * Ip Version of Prefix List.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_prefix_list#address_family CcPrefixList#address_family}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_prefix_list#address_family CcPrefixList#address_family}
     */
     readonly addressFamily: string;
     /**
     * Entries of Prefix List.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_prefix_list#entries CcPrefixList#entries}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_prefix_list#entries CcPrefixList#entries}
     */
     readonly entries?: CcPrefixList.EntryProperty[] | cdktn.IResolvable;
     /**
     * Max Entries of Prefix List.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_prefix_list#max_entries CcPrefixList#max_entries}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_prefix_list#max_entries CcPrefixList#max_entries}
     */
     readonly maxEntries?: number;
     /**
     * Name of Prefix List.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_prefix_list#prefix_list_name CcPrefixList#prefix_list_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_prefix_list#prefix_list_name CcPrefixList#prefix_list_name}
     */
     readonly prefixListName: string;
     /**
     * Tags for Prefix List
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_prefix_list#tags CcPrefixList#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_prefix_list#tags CcPrefixList#tags}
     */
     readonly tags?: CcPrefixList.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_prefix_list awscc_ec2_prefix_list}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_prefix_list awscc_ec2_prefix_list}
 */
 export class CcPrefixList extends cdktn.TerraformResource {
 
@@ -55,19 +56,28 @@ export class CcPrefixList extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcPrefixList resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcPrefixList to import
-    * @param importFromId The id of the existing CcPrefixList that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_prefix_list#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcPrefixList that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_prefix_list#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcPrefixList to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_ec2_prefix_list", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::EC2::PrefixList",l:[
+        {AddressFamily:1,Entries:"[@1]",MaxEntries:"n",PrefixListName:1,Tags:"[@2]"},
+        {Cidr:1,Description:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcPrefixList { return cfnRuntime.fromCfn(CcPrefixList, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_prefix_list awscc_ec2_prefix_list} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_prefix_list awscc_ec2_prefix_list} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -78,7 +88,7 @@ export class CcPrefixList extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_ec2_prefix_list',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -88,12 +98,20 @@ export class CcPrefixList extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._addressFamily = config.addressFamily;
-        this._entries.internalValue = config.entries;
-        this._maxEntries = config.maxEntries;
-        this._prefixListName = config.prefixListName;
-        this._tags.internalValue = config.tags;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcPrefixListProps) {
+        if (config.addressFamily !== undefined) { this._addressFamily = config.addressFamily; }
+        if (config.entries !== undefined) { this._entries.internalValue = config.entries; }
+        if (config.maxEntries !== undefined) { this._maxEntries = config.maxEntries; }
+        if (config.prefixListName !== undefined) { this._prefixListName = config.prefixListName; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -328,11 +346,11 @@ export function ccPrefixListTagPropertyToHclTerraform(struct?: CcPrefixList.TagP
 export namespace CcPrefixList {
 export interface EntryProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_prefix_list#cidr CcPrefixList#cidr}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_prefix_list#cidr CcPrefixList#cidr}
     */
     readonly cidr?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_prefix_list#description CcPrefixList#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_prefix_list#description CcPrefixList#description}
     */
     readonly description?: string;
 }
@@ -440,11 +458,11 @@ export class EntryPropertyList extends cdktn.ComplexList {
 }
 export interface TagProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_prefix_list#key CcPrefixList#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_prefix_list#key CcPrefixList#key}
     */
     readonly key?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_prefix_list#value CcPrefixList#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_prefix_list#value CcPrefixList#value}
     */
     readonly value?: string;
 }

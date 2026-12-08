@@ -1,87 +1,70 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/dms_migration_project
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/dms_migration_project
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcMigrationProjectProps extends cdktn.TerraformMetaArguments {
     /**
     * The optional description of the migration project.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/dms_migration_project#description CcMigrationProject#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/dms_migration_project#description CcMigrationProject#description}
     */
     readonly description?: string;
     /**
-    * The property describes an instance profile arn for the migration project. For read
-    *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/dms_migration_project#instance_profile_arn CcMigrationProject#instance_profile_arn}
-    */
-    readonly instanceProfileArn?: string;
-    /**
     * The property describes an instance profile identifier for the migration project. For create
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/dms_migration_project#instance_profile_identifier CcMigrationProject#instance_profile_identifier}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/dms_migration_project#instance_profile_identifier CcMigrationProject#instance_profile_identifier}
     */
     readonly instanceProfileIdentifier?: string;
     /**
-    * The property describes an instance profile name for the migration project. For read
+    * [DEPRECATED] This property is unused and will be ignored. Identity is managed via the resource ARN (primaryIdentifier) and Name (additionalIdentifier).
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/dms_migration_project#instance_profile_name CcMigrationProject#instance_profile_name}
-    */
-    readonly instanceProfileName?: string;
-    /**
-    * The property describes a creating time of the migration project.
-    *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/dms_migration_project#migration_project_creation_time CcMigrationProject#migration_project_creation_time}
-    */
-    readonly migrationProjectCreationTime?: string;
-    /**
-    * The property describes an identifier for the migration project. It is used for describing/deleting/modifying can be name/arn
-    *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/dms_migration_project#migration_project_identifier CcMigrationProject#migration_project_identifier}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/dms_migration_project#migration_project_identifier CcMigrationProject#migration_project_identifier}
     */
     readonly migrationProjectIdentifier?: string;
     /**
     * The property describes a name to identify the migration project.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/dms_migration_project#migration_project_name CcMigrationProject#migration_project_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/dms_migration_project#migration_project_name CcMigrationProject#migration_project_name}
     */
     readonly migrationProjectName?: string;
     /**
     * The property describes schema conversion application attributes for the migration project.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/dms_migration_project#schema_conversion_application_attributes CcMigrationProject#schema_conversion_application_attributes}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/dms_migration_project#schema_conversion_application_attributes CcMigrationProject#schema_conversion_application_attributes}
     */
     readonly schemaConversionApplicationAttributes?: CcMigrationProject.SchemaConversionApplicationAttributesProperty;
     /**
     * The property describes source data provider descriptors for the migration project.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/dms_migration_project#source_data_provider_descriptors CcMigrationProject#source_data_provider_descriptors}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/dms_migration_project#source_data_provider_descriptors CcMigrationProject#source_data_provider_descriptors}
     */
     readonly sourceDataProviderDescriptors?: CcMigrationProject.DataProviderDescriptorProperty[] | cdktn.IResolvable;
     /**
     * An array of key-value pairs to apply to this resource.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/dms_migration_project#tags CcMigrationProject#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/dms_migration_project#tags CcMigrationProject#tags}
     */
     readonly tags?: CcMigrationProject.TagProperty[] | cdktn.IResolvable;
     /**
     * The property describes target data provider descriptors for the migration project.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/dms_migration_project#target_data_provider_descriptors CcMigrationProject#target_data_provider_descriptors}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/dms_migration_project#target_data_provider_descriptors CcMigrationProject#target_data_provider_descriptors}
     */
     readonly targetDataProviderDescriptors?: CcMigrationProject.TargetDataProviderDescriptorsProperty[] | cdktn.IResolvable;
     /**
     * The property describes transformation rules for the migration project.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/dms_migration_project#transformation_rules CcMigrationProject#transformation_rules}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/dms_migration_project#transformation_rules CcMigrationProject#transformation_rules}
     */
     readonly transformationRules?: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/dms_migration_project awscc_dms_migration_project}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/dms_migration_project awscc_dms_migration_project}
 */
 export class CcMigrationProject extends cdktn.TerraformResource {
 
@@ -97,19 +80,29 @@ export class CcMigrationProject extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcMigrationProject resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcMigrationProject to import
-    * @param importFromId The id of the existing CcMigrationProject that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/dms_migration_project#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcMigrationProject that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/dms_migration_project#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcMigrationProject to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_dms_migration_project", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::DMS::MigrationProject",l:[
+        {Description:1,InstanceProfileIdentifier:1,MigrationProjectIdentifier:1,MigrationProjectName:1,SchemaConversionApplicationAttributes:"@1",SourceDataProviderDescriptors:"(@2)",Tags:"(@3)",TargetDataProviderDescriptors:"(@2)",TransformationRules:1},
+        {S3BucketPath:1,S3BucketRoleArn:1},
+        {DataProviderArn:1,DataProviderIdentifier:1,DataProviderName:1,SecretsManagerAccessRoleArn:1,SecretsManagerSecretId:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcMigrationProject { return cfnRuntime.fromCfn(CcMigrationProject, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/dms_migration_project awscc_dms_migration_project} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/dms_migration_project awscc_dms_migration_project} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -120,7 +113,7 @@ export class CcMigrationProject extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_dms_migration_project',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -130,19 +123,24 @@ export class CcMigrationProject extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._description = config.description;
-        this._instanceProfileArn = config.instanceProfileArn;
-        this._instanceProfileIdentifier = config.instanceProfileIdentifier;
-        this._instanceProfileName = config.instanceProfileName;
-        this._migrationProjectCreationTime = config.migrationProjectCreationTime;
-        this._migrationProjectIdentifier = config.migrationProjectIdentifier;
-        this._migrationProjectName = config.migrationProjectName;
-        this._schemaConversionApplicationAttributes.internalValue = config.schemaConversionApplicationAttributes;
-        this._sourceDataProviderDescriptors.internalValue = config.sourceDataProviderDescriptors;
-        this._tags.internalValue = config.tags;
-        this._targetDataProviderDescriptors.internalValue = config.targetDataProviderDescriptors;
-        this._transformationRules = config.transformationRules;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcMigrationProjectProps = {}) {
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.instanceProfileIdentifier !== undefined) { this._instanceProfileIdentifier = config.instanceProfileIdentifier; }
+        if (config.migrationProjectIdentifier !== undefined) { this._migrationProjectIdentifier = config.migrationProjectIdentifier; }
+        if (config.migrationProjectName !== undefined) { this._migrationProjectName = config.migrationProjectName; }
+        if (config.schemaConversionApplicationAttributes !== undefined) { this._schemaConversionApplicationAttributes.internalValue = config.schemaConversionApplicationAttributes; }
+        if (config.sourceDataProviderDescriptors !== undefined) { this._sourceDataProviderDescriptors.internalValue = config.sourceDataProviderDescriptors; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.targetDataProviderDescriptors !== undefined) { this._targetDataProviderDescriptors.internalValue = config.targetDataProviderDescriptors; }
+        if (config.transformationRules !== undefined) { this._transformationRules = config.transformationRules; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -169,20 +167,9 @@ export class CcMigrationProject extends cdktn.TerraformResource {
         return this.getStringAttribute('id');
     }
 
-    // instance_profile_arn - computed: true, optional: true, required: false
-    private _instanceProfileArn?: string; 
+    // instance_profile_arn - computed: true, optional: false, required: false
     public get instanceProfileArn() {
         return this.getStringAttribute('instance_profile_arn');
-    }
-    public set instanceProfileArn(value: string) {
-        this._instanceProfileArn = value;
-    }
-    public resetInstanceProfileArn() {
-        this._instanceProfileArn = undefined;
-    }
-    // Temporarily expose input value. Use with caution.
-    public get instanceProfileArnInput() {
-        return this._instanceProfileArn;
     }
 
     // instance_profile_identifier - computed: true, optional: true, required: false
@@ -201,20 +188,9 @@ export class CcMigrationProject extends cdktn.TerraformResource {
         return this._instanceProfileIdentifier;
     }
 
-    // instance_profile_name - computed: true, optional: true, required: false
-    private _instanceProfileName?: string; 
+    // instance_profile_name - computed: true, optional: false, required: false
     public get instanceProfileName() {
         return this.getStringAttribute('instance_profile_name');
-    }
-    public set instanceProfileName(value: string) {
-        this._instanceProfileName = value;
-    }
-    public resetInstanceProfileName() {
-        this._instanceProfileName = undefined;
-    }
-    // Temporarily expose input value. Use with caution.
-    public get instanceProfileNameInput() {
-        return this._instanceProfileName;
     }
 
     // migration_project_arn - computed: true, optional: false, required: false
@@ -222,20 +198,9 @@ export class CcMigrationProject extends cdktn.TerraformResource {
         return this.getStringAttribute('migration_project_arn');
     }
 
-    // migration_project_creation_time - computed: true, optional: true, required: false
-    private _migrationProjectCreationTime?: string; 
+    // migration_project_creation_time - computed: true, optional: false, required: false
     public get migrationProjectCreationTime() {
         return this.getStringAttribute('migration_project_creation_time');
-    }
-    public set migrationProjectCreationTime(value: string) {
-        this._migrationProjectCreationTime = value;
-    }
-    public resetMigrationProjectCreationTime() {
-        this._migrationProjectCreationTime = undefined;
-    }
-    // Temporarily expose input value. Use with caution.
-    public get migrationProjectCreationTimeInput() {
-        return this._migrationProjectCreationTime;
     }
 
     // migration_project_identifier - computed: true, optional: true, required: false
@@ -357,10 +322,7 @@ export class CcMigrationProject extends cdktn.TerraformResource {
     protected synthesizeAttributes(): { [name: string]: any } {
         return {
             description: cdktn.stringToTerraform(this._description),
-            instance_profile_arn: cdktn.stringToTerraform(this._instanceProfileArn),
             instance_profile_identifier: cdktn.stringToTerraform(this._instanceProfileIdentifier),
-            instance_profile_name: cdktn.stringToTerraform(this._instanceProfileName),
-            migration_project_creation_time: cdktn.stringToTerraform(this._migrationProjectCreationTime),
             migration_project_identifier: cdktn.stringToTerraform(this._migrationProjectIdentifier),
             migration_project_name: cdktn.stringToTerraform(this._migrationProjectName),
             schema_conversion_application_attributes: ccMigrationProjectSchemaConversionApplicationAttributesPropertyToTerraform(this._schemaConversionApplicationAttributes.internalValue),
@@ -379,26 +341,8 @@ export class CcMigrationProject extends cdktn.TerraformResource {
                 type: "simple",
                 storageClassType: "string",
             },
-            instance_profile_arn: {
-                value: cdktn.stringToHclTerraform(this._instanceProfileArn),
-                isBlock: false,
-                type: "simple",
-                storageClassType: "string",
-            },
             instance_profile_identifier: {
                 value: cdktn.stringToHclTerraform(this._instanceProfileIdentifier),
-                isBlock: false,
-                type: "simple",
-                storageClassType: "string",
-            },
-            instance_profile_name: {
-                value: cdktn.stringToHclTerraform(this._instanceProfileName),
-                isBlock: false,
-                type: "simple",
-                storageClassType: "string",
-            },
-            migration_project_creation_time: {
-                value: cdktn.stringToHclTerraform(this._migrationProjectCreationTime),
                 isBlock: false,
                 type: "simple",
                 storageClassType: "string",
@@ -645,11 +589,11 @@ export function ccMigrationProjectTargetDataProviderDescriptorsPropertyToHclTerr
 export namespace CcMigrationProject {
 export interface SchemaConversionApplicationAttributesProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/dms_migration_project#s3_bucket_path CcMigrationProject#s3_bucket_path}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/dms_migration_project#s3_bucket_path CcMigrationProject#s3_bucket_path}
     */
     readonly s3BucketPath?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/dms_migration_project#s3_bucket_role_arn CcMigrationProject#s3_bucket_role_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/dms_migration_project#s3_bucket_role_arn CcMigrationProject#s3_bucket_role_arn}
     */
     readonly s3BucketRoleArn?: string;
 }
@@ -735,23 +679,23 @@ export class SchemaConversionApplicationAttributesPropertyOutputReference extend
 }
 export interface DataProviderDescriptorProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/dms_migration_project#data_provider_arn CcMigrationProject#data_provider_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/dms_migration_project#data_provider_arn CcMigrationProject#data_provider_arn}
     */
     readonly dataProviderArn?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/dms_migration_project#data_provider_identifier CcMigrationProject#data_provider_identifier}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/dms_migration_project#data_provider_identifier CcMigrationProject#data_provider_identifier}
     */
     readonly dataProviderIdentifier?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/dms_migration_project#data_provider_name CcMigrationProject#data_provider_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/dms_migration_project#data_provider_name CcMigrationProject#data_provider_name}
     */
     readonly dataProviderName?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/dms_migration_project#secrets_manager_access_role_arn CcMigrationProject#secrets_manager_access_role_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/dms_migration_project#secrets_manager_access_role_arn CcMigrationProject#secrets_manager_access_role_arn}
     */
     readonly secretsManagerAccessRoleArn?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/dms_migration_project#secrets_manager_secret_id CcMigrationProject#secrets_manager_secret_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/dms_migration_project#secrets_manager_secret_id CcMigrationProject#secrets_manager_secret_id}
     */
     readonly secretsManagerSecretId?: string;
 }
@@ -927,13 +871,13 @@ export interface TagProperty {
     /**
     * The key name of the tag. You can specify a value that is 1 to 128 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, , and -.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/dms_migration_project#key CcMigrationProject#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/dms_migration_project#key CcMigrationProject#key}
     */
     readonly key?: string;
     /**
     * The value for the tag. You can specify a value that is 0 to 256 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, , and -.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/dms_migration_project#value CcMigrationProject#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/dms_migration_project#value CcMigrationProject#value}
     */
     readonly value?: string;
 }
@@ -1041,23 +985,23 @@ export class TagPropertyList extends cdktn.ComplexList {
 }
 export interface TargetDataProviderDescriptorsProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/dms_migration_project#data_provider_arn CcMigrationProject#data_provider_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/dms_migration_project#data_provider_arn CcMigrationProject#data_provider_arn}
     */
     readonly dataProviderArn?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/dms_migration_project#data_provider_identifier CcMigrationProject#data_provider_identifier}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/dms_migration_project#data_provider_identifier CcMigrationProject#data_provider_identifier}
     */
     readonly dataProviderIdentifier?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/dms_migration_project#data_provider_name CcMigrationProject#data_provider_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/dms_migration_project#data_provider_name CcMigrationProject#data_provider_name}
     */
     readonly dataProviderName?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/dms_migration_project#secrets_manager_access_role_arn CcMigrationProject#secrets_manager_access_role_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/dms_migration_project#secrets_manager_access_role_arn CcMigrationProject#secrets_manager_access_role_arn}
     */
     readonly secretsManagerAccessRoleArn?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/dms_migration_project#secrets_manager_secret_id CcMigrationProject#secrets_manager_secret_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/dms_migration_project#secrets_manager_secret_id CcMigrationProject#secrets_manager_secret_id}
     */
     readonly secretsManagerSecretId?: string;
 }

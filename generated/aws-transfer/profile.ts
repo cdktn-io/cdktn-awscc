@@ -1,39 +1,40 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/transfer_profile
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transfer_profile
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcProfileProps extends cdktn.TerraformMetaArguments {
     /**
     * AS2 identifier agreed with a trading partner.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/transfer_profile#as_2_id CcProfile#as_2_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transfer_profile#as_2_id CcProfile#as_2_id}
     */
     readonly as2Id: string;
     /**
     * List of the certificate IDs associated with this profile to be used for encryption and signing of AS2 messages.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/transfer_profile#certificate_ids CcProfile#certificate_ids}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transfer_profile#certificate_ids CcProfile#certificate_ids}
     */
     readonly certificateIds?: string[];
     /**
     * Enum specifying whether the profile is local or associated with a trading partner.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/transfer_profile#profile_type CcProfile#profile_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transfer_profile#profile_type CcProfile#profile_type}
     */
     readonly profileType: string;
     /**
     * An array of key-value pairs to apply to this resource.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/transfer_profile#tags CcProfile#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transfer_profile#tags CcProfile#tags}
     */
     readonly tags?: CcProfile.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/transfer_profile awscc_transfer_profile}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transfer_profile awscc_transfer_profile}
 */
 export class CcProfile extends cdktn.TerraformResource {
 
@@ -49,19 +50,27 @@ export class CcProfile extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcProfile resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcProfile to import
-    * @param importFromId The id of the existing CcProfile that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/transfer_profile#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcProfile that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transfer_profile#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcProfile to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_transfer_profile", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Transfer::Profile",l:[
+        {As2Id:["s","as_2_id"],CertificateIds:"[s]",ProfileType:1,Tags:"(@1)"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcProfile { return cfnRuntime.fromCfn(CcProfile, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/transfer_profile awscc_transfer_profile} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transfer_profile awscc_transfer_profile} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -72,7 +81,7 @@ export class CcProfile extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_transfer_profile',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -82,11 +91,19 @@ export class CcProfile extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._as2Id = config.as2Id;
-        this._certificateIds = config.certificateIds;
-        this._profileType = config.profileType;
-        this._tags.internalValue = config.tags;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcProfileProps) {
+        if (config.as2Id !== undefined) { this._as2Id = config.as2Id; }
+        if (config.certificateIds !== undefined) { this._certificateIds = config.certificateIds; }
+        if (config.profileType !== undefined) { this._profileType = config.profileType; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -253,13 +270,13 @@ export interface TagProperty {
     /**
     * The name assigned to the tag that you create.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/transfer_profile#key CcProfile#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transfer_profile#key CcProfile#key}
     */
     readonly key?: string;
     /**
     * Contains one or more values that you assigned to the key name you create.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/transfer_profile#value CcProfile#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transfer_profile#value CcProfile#value}
     */
     readonly value?: string;
 }

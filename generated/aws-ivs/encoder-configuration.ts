@@ -1,33 +1,34 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ivs_encoder_configuration
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ivs_encoder_configuration
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcEncoderConfigurationProps extends cdktn.TerraformMetaArguments {
     /**
     * Encoder configuration name.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ivs_encoder_configuration#name CcEncoderConfiguration#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ivs_encoder_configuration#name CcEncoderConfiguration#name}
     */
     readonly name?: string;
     /**
     * An array of key-value pairs to apply to this resource.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ivs_encoder_configuration#tags CcEncoderConfiguration#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ivs_encoder_configuration#tags CcEncoderConfiguration#tags}
     */
     readonly tags?: CcEncoderConfiguration.TagProperty[] | cdktn.IResolvable;
     /**
     * Video configuration. Default: video resolution 1280x720, bitrate 2500 kbps, 30 fps
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ivs_encoder_configuration#video CcEncoderConfiguration#video}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ivs_encoder_configuration#video CcEncoderConfiguration#video}
     */
     readonly video?: CcEncoderConfiguration.VideoProperty;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ivs_encoder_configuration awscc_ivs_encoder_configuration}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ivs_encoder_configuration awscc_ivs_encoder_configuration}
 */
 export class CcEncoderConfiguration extends cdktn.TerraformResource {
 
@@ -43,19 +44,28 @@ export class CcEncoderConfiguration extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcEncoderConfiguration resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcEncoderConfiguration to import
-    * @param importFromId The id of the existing CcEncoderConfiguration that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ivs_encoder_configuration#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcEncoderConfiguration that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ivs_encoder_configuration#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcEncoderConfiguration to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_ivs_encoder_configuration", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::IVS::EncoderConfiguration",l:[
+        {Name:1,Tags:"(@1)",Video:"@2"},
+        {Key:1,Value:1},
+        {Bitrate:"n",Framerate:"n",Height:"n",Width:"n"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcEncoderConfiguration { return cfnRuntime.fromCfn(CcEncoderConfiguration, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ivs_encoder_configuration awscc_ivs_encoder_configuration} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ivs_encoder_configuration awscc_ivs_encoder_configuration} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -66,7 +76,7 @@ export class CcEncoderConfiguration extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_ivs_encoder_configuration',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -76,10 +86,18 @@ export class CcEncoderConfiguration extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._name = config.name;
-        this._tags.internalValue = config.tags;
-        this._video.internalValue = config.video;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcEncoderConfigurationProps = {}) {
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.video !== undefined) { this._video.internalValue = config.video; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -275,13 +293,13 @@ export interface TagProperty {
     /**
     * The key name of the tag. You can specify a value that is 1 to 128 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ivs_encoder_configuration#key CcEncoderConfiguration#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ivs_encoder_configuration#key CcEncoderConfiguration#key}
     */
     readonly key?: string;
     /**
     * The value for the tag. You can specify a value that is 0 to 256 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ivs_encoder_configuration#value CcEncoderConfiguration#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ivs_encoder_configuration#value CcEncoderConfiguration#value}
     */
     readonly value?: string;
 }
@@ -391,25 +409,25 @@ export interface VideoProperty {
     /**
     * Bitrate for generated output, in bps. Default: 2500000.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ivs_encoder_configuration#bitrate CcEncoderConfiguration#bitrate}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ivs_encoder_configuration#bitrate CcEncoderConfiguration#bitrate}
     */
     readonly bitrate?: number;
     /**
     * Video frame rate, in fps. Default: 30.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ivs_encoder_configuration#framerate CcEncoderConfiguration#framerate}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ivs_encoder_configuration#framerate CcEncoderConfiguration#framerate}
     */
     readonly framerate?: number;
     /**
     * Video-resolution height. This must be an even number. Note that the maximum value is determined by width times height, such that the maximum total pixels is 2073600 (1920x1080 or 1080x1920). Default: 720.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ivs_encoder_configuration#height CcEncoderConfiguration#height}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ivs_encoder_configuration#height CcEncoderConfiguration#height}
     */
     readonly height?: number;
     /**
     * Video-resolution width. This must be an even number. Note that the maximum value is determined by width times height, such that the maximum total pixels is 2073600 (1920x1080 or 1080x1920). Default: 1280.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ivs_encoder_configuration#width CcEncoderConfiguration#width}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ivs_encoder_configuration#width CcEncoderConfiguration#width}
     */
     readonly width?: number;
 }

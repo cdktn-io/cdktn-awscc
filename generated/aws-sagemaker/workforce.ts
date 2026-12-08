@@ -1,57 +1,58 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/sagemaker_workforce
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_workforce
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcWorkforceProps extends cdktn.TerraformMetaArguments {
     /**
     * The configuration of an Amazon Cognito workforce. A single Cognito workforce is created using and corresponds to a single Amazon Cognito user pool.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/sagemaker_workforce#cognito_config CcWorkforce#cognito_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_workforce#cognito_config CcWorkforce#cognito_config}
     */
     readonly cognitoConfig?: CcWorkforce.CognitoConfigProperty;
     /**
     * The IP address type for the workforce. IPv4 only or dualstack (IPv4 and IPv6).
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/sagemaker_workforce#ip_address_type CcWorkforce#ip_address_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_workforce#ip_address_type CcWorkforce#ip_address_type}
     */
     readonly ipAddressType?: string;
     /**
     * The configuration of an OIDC Identity Provider (IdP) private workforce.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/sagemaker_workforce#oidc_config CcWorkforce#oidc_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_workforce#oidc_config CcWorkforce#oidc_config}
     */
     readonly oidcConfig?: CcWorkforce.OidcConfigProperty;
     /**
     * A list of IP address ranges used to access your training data.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/sagemaker_workforce#source_ip_config CcWorkforce#source_ip_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_workforce#source_ip_config CcWorkforce#source_ip_config}
     */
     readonly sourceIpConfig?: CcWorkforce.SourceIpConfigProperty;
     /**
     * An array of key-value pairs.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/sagemaker_workforce#tags CcWorkforce#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_workforce#tags CcWorkforce#tags}
     */
     readonly tags?: CcWorkforce.TagProperty[] | cdktn.IResolvable;
     /**
     * The name of the private workforce.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/sagemaker_workforce#workforce_name CcWorkforce#workforce_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_workforce#workforce_name CcWorkforce#workforce_name}
     */
     readonly workforceName: string;
     /**
     * The VPC configuration for the workforce.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/sagemaker_workforce#workforce_vpc_config CcWorkforce#workforce_vpc_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_workforce#workforce_vpc_config CcWorkforce#workforce_vpc_config}
     */
     readonly workforceVpcConfig?: CcWorkforce.WorkforceVpcConfigRequestProperty;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/sagemaker_workforce awscc_sagemaker_workforce}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_workforce awscc_sagemaker_workforce}
 */
 export class CcWorkforce extends cdktn.TerraformResource {
 
@@ -67,19 +68,31 @@ export class CcWorkforce extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcWorkforce resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcWorkforce to import
-    * @param importFromId The id of the existing CcWorkforce that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/sagemaker_workforce#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcWorkforce that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_workforce#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcWorkforce to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_sagemaker_workforce", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::SageMaker::Workforce",l:[
+        {CognitoConfig:"@1",IpAddressType:1,OidcConfig:"@2",SourceIpConfig:"@3",Tags:"[@4]",WorkforceName:1,WorkforceVpcConfig:"@5"},
+        {ClientId:1,UserPool:1},
+        {AuthenticationRequestExtraParams:"<s>",AuthorizationEndpoint:1,ClientId:1,ClientSecret:1,Issuer:1,JwksUri:1,LogoutEndpoint:1,Scope:1,TokenEndpoint:1,UserInfoEndpoint:1},
+        {Cidrs:"[s]"},
+        {Key:1,Value:1},
+        {SecurityGroupIds:"[s]",Subnets:"[s]",VpcId:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcWorkforce { return cfnRuntime.fromCfn(CcWorkforce, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/sagemaker_workforce awscc_sagemaker_workforce} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_workforce awscc_sagemaker_workforce} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -90,7 +103,7 @@ export class CcWorkforce extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_sagemaker_workforce',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -100,14 +113,22 @@ export class CcWorkforce extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._cognitoConfig.internalValue = config.cognitoConfig;
-        this._ipAddressType = config.ipAddressType;
-        this._oidcConfig.internalValue = config.oidcConfig;
-        this._sourceIpConfig.internalValue = config.sourceIpConfig;
-        this._tags.internalValue = config.tags;
-        this._workforceName = config.workforceName;
-        this._workforceVpcConfig.internalValue = config.workforceVpcConfig;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcWorkforceProps) {
+        if (config.cognitoConfig !== undefined) { this._cognitoConfig.internalValue = config.cognitoConfig; }
+        if (config.ipAddressType !== undefined) { this._ipAddressType = config.ipAddressType; }
+        if (config.oidcConfig !== undefined) { this._oidcConfig.internalValue = config.oidcConfig; }
+        if (config.sourceIpConfig !== undefined) { this._sourceIpConfig.internalValue = config.sourceIpConfig; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.workforceName !== undefined) { this._workforceName = config.workforceName; }
+        if (config.workforceVpcConfig !== undefined) { this._workforceVpcConfig.internalValue = config.workforceVpcConfig; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -550,13 +571,13 @@ export interface CognitoConfigProperty {
     /**
     * The client ID for your Amazon Cognito user pool.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/sagemaker_workforce#client_id CcWorkforce#client_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_workforce#client_id CcWorkforce#client_id}
     */
     readonly clientId?: string;
     /**
     * The ID for your Amazon Cognito user pool.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/sagemaker_workforce#user_pool CcWorkforce#user_pool}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_workforce#user_pool CcWorkforce#user_pool}
     */
     readonly userPool?: string;
 }
@@ -644,61 +665,61 @@ export interface OidcConfigProperty {
     /**
     * A string to string map of identifiers specific to the custom identity provider (IdP) being used.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/sagemaker_workforce#authentication_request_extra_params CcWorkforce#authentication_request_extra_params}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_workforce#authentication_request_extra_params CcWorkforce#authentication_request_extra_params}
     */
     readonly authenticationRequestExtraParams?: { [key: string]: string };
     /**
     * The OIDC IdP authorization endpoint used to configure your private workforce.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/sagemaker_workforce#authorization_endpoint CcWorkforce#authorization_endpoint}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_workforce#authorization_endpoint CcWorkforce#authorization_endpoint}
     */
     readonly authorizationEndpoint?: string;
     /**
     * The OIDC IdP client ID used to configure your private workforce.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/sagemaker_workforce#client_id CcWorkforce#client_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_workforce#client_id CcWorkforce#client_id}
     */
     readonly clientId?: string;
     /**
     * The OIDC IdP client secret used to configure your private workforce.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/sagemaker_workforce#client_secret CcWorkforce#client_secret}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_workforce#client_secret CcWorkforce#client_secret}
     */
     readonly clientSecret?: string;
     /**
     * The OIDC IdP issuer used to configure your private workforce.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/sagemaker_workforce#issuer CcWorkforce#issuer}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_workforce#issuer CcWorkforce#issuer}
     */
     readonly issuer?: string;
     /**
     * The OIDC IdP JSON Web Key Set (Jwks) URI used to configure your private workforce.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/sagemaker_workforce#jwks_uri CcWorkforce#jwks_uri}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_workforce#jwks_uri CcWorkforce#jwks_uri}
     */
     readonly jwksUri?: string;
     /**
     * The OIDC IdP logout endpoint used to configure your private workforce.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/sagemaker_workforce#logout_endpoint CcWorkforce#logout_endpoint}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_workforce#logout_endpoint CcWorkforce#logout_endpoint}
     */
     readonly logoutEndpoint?: string;
     /**
     * An array of string identifiers used to refer to the specific pieces of user data or claims that the client application wants to access.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/sagemaker_workforce#scope CcWorkforce#scope}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_workforce#scope CcWorkforce#scope}
     */
     readonly scope?: string;
     /**
     * The OIDC IdP token endpoint used to configure your private workforce.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/sagemaker_workforce#token_endpoint CcWorkforce#token_endpoint}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_workforce#token_endpoint CcWorkforce#token_endpoint}
     */
     readonly tokenEndpoint?: string;
     /**
     * The OIDC IdP user info endpoint used to configure your private workforce.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/sagemaker_workforce#user_info_endpoint CcWorkforce#user_info_endpoint}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_workforce#user_info_endpoint CcWorkforce#user_info_endpoint}
     */
     readonly userInfoEndpoint?: string;
 }
@@ -962,7 +983,7 @@ export interface SourceIpConfigProperty {
     /**
     * A list of one to ten Classless Inter-Domain Routing (CIDR) values.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/sagemaker_workforce#cidrs CcWorkforce#cidrs}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_workforce#cidrs CcWorkforce#cidrs}
     */
     readonly cidrs?: string[];
 }
@@ -1028,13 +1049,13 @@ export interface TagProperty {
     /**
     * The tag key.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/sagemaker_workforce#key CcWorkforce#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_workforce#key CcWorkforce#key}
     */
     readonly key?: string;
     /**
     * The tag value.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/sagemaker_workforce#value CcWorkforce#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_workforce#value CcWorkforce#value}
     */
     readonly value?: string;
 }
@@ -1144,19 +1165,19 @@ export interface WorkforceVpcConfigRequestProperty {
     /**
     * The VPC security group IDs.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/sagemaker_workforce#security_group_ids CcWorkforce#security_group_ids}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_workforce#security_group_ids CcWorkforce#security_group_ids}
     */
     readonly securityGroupIds?: string[];
     /**
     * The VPC subnets.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/sagemaker_workforce#subnets CcWorkforce#subnets}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_workforce#subnets CcWorkforce#subnets}
     */
     readonly subnets?: string[];
     /**
     * The ID of the VPC.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/sagemaker_workforce#vpc_id CcWorkforce#vpc_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_workforce#vpc_id CcWorkforce#vpc_id}
     */
     readonly vpcId?: string;
 }

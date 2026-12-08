@@ -1,43 +1,44 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/inspectorv2_code_security_integration
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/inspectorv2_code_security_integration
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcCodeSecurityIntegrationProps extends cdktn.TerraformMetaArguments {
     /**
     * Create Integration Details
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/inspectorv2_code_security_integration#create_integration_details CcCodeSecurityIntegration#create_integration_details}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/inspectorv2_code_security_integration#create_integration_details CcCodeSecurityIntegration#create_integration_details}
     */
     readonly createIntegrationDetails?: CcCodeSecurityIntegration.CreateDetailsProperty;
     /**
     * Code Security Integration name
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/inspectorv2_code_security_integration#name CcCodeSecurityIntegration#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/inspectorv2_code_security_integration#name CcCodeSecurityIntegration#name}
     */
     readonly name?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/inspectorv2_code_security_integration#tags CcCodeSecurityIntegration#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/inspectorv2_code_security_integration#tags CcCodeSecurityIntegration#tags}
     */
     readonly tags?: { [key: string]: string };
     /**
     * Integration Type
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/inspectorv2_code_security_integration#type CcCodeSecurityIntegration#type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/inspectorv2_code_security_integration#type CcCodeSecurityIntegration#type}
     */
     readonly type?: string;
     /**
     * Update Integration Details
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/inspectorv2_code_security_integration#update_integration_details CcCodeSecurityIntegration#update_integration_details}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/inspectorv2_code_security_integration#update_integration_details CcCodeSecurityIntegration#update_integration_details}
     */
     readonly updateIntegrationDetails?: CcCodeSecurityIntegration.UpdateDetailsProperty;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/inspectorv2_code_security_integration awscc_inspectorv2_code_security_integration}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/inspectorv2_code_security_integration awscc_inspectorv2_code_security_integration}
 */
 export class CcCodeSecurityIntegration extends cdktn.TerraformResource {
 
@@ -53,19 +54,31 @@ export class CcCodeSecurityIntegration extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcCodeSecurityIntegration resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcCodeSecurityIntegration to import
-    * @param importFromId The id of the existing CcCodeSecurityIntegration that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/inspectorv2_code_security_integration#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcCodeSecurityIntegration that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/inspectorv2_code_security_integration#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcCodeSecurityIntegration to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_inspectorv2_code_security_integration", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::InspectorV2::CodeSecurityIntegration",l:[
+        {CreateIntegrationDetails:"@1",Name:1,Tags:"<s>",Type:1,UpdateIntegrationDetails:"@3"},
+        {gitlabSelfManaged:"@2"},
+        {accessToken:1,instanceUrl:1},
+        {github:"@4",gitlabSelfManaged:"@5"},
+        {code:1,installationId:1},
+        {authCode:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcCodeSecurityIntegration { return cfnRuntime.fromCfn(CcCodeSecurityIntegration, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/inspectorv2_code_security_integration awscc_inspectorv2_code_security_integration} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/inspectorv2_code_security_integration awscc_inspectorv2_code_security_integration} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -76,7 +89,7 @@ export class CcCodeSecurityIntegration extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_inspectorv2_code_security_integration',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -86,12 +99,20 @@ export class CcCodeSecurityIntegration extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._createIntegrationDetails.internalValue = config.createIntegrationDetails;
-        this._name = config.name;
-        this._tags = config.tags;
-        this._type = config.type;
-        this._updateIntegrationDetails.internalValue = config.updateIntegrationDetails;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcCodeSecurityIntegrationProps = {}) {
+        if (config.createIntegrationDetails !== undefined) { this._createIntegrationDetails.internalValue = config.createIntegrationDetails; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.tags !== undefined) { this._tags = config.tags; }
+        if (config.type !== undefined) { this._type = config.type; }
+        if (config.updateIntegrationDetails !== undefined) { this._updateIntegrationDetails.internalValue = config.updateIntegrationDetails; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -439,11 +460,11 @@ export function ccCodeSecurityIntegrationUpdateDetailsPropertyToHclTerraform(str
 export namespace CcCodeSecurityIntegration {
 export interface CreateGitLabSelfManagedIntegrationDetailProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/inspectorv2_code_security_integration#access_token CcCodeSecurityIntegration#access_token}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/inspectorv2_code_security_integration#access_token CcCodeSecurityIntegration#access_token}
     */
     readonly accessToken?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/inspectorv2_code_security_integration#instance_url CcCodeSecurityIntegration#instance_url}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/inspectorv2_code_security_integration#instance_url CcCodeSecurityIntegration#instance_url}
     */
     readonly instanceUrl?: string;
 }
@@ -529,7 +550,7 @@ export class CreateGitLabSelfManagedIntegrationDetailPropertyOutputReference ext
 }
 export interface CreateDetailsProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/inspectorv2_code_security_integration#gitlab_self_managed CcCodeSecurityIntegration#gitlab_self_managed}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/inspectorv2_code_security_integration#gitlab_self_managed CcCodeSecurityIntegration#gitlab_self_managed}
     */
     readonly gitlabSelfManaged?: CreateGitLabSelfManagedIntegrationDetailProperty;
 }
@@ -593,11 +614,11 @@ export class CreateDetailsPropertyOutputReference extends cdktn.ComplexObject {
 }
 export interface UpdateGitHubIntegrationDetailProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/inspectorv2_code_security_integration#code CcCodeSecurityIntegration#code}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/inspectorv2_code_security_integration#code CcCodeSecurityIntegration#code}
     */
     readonly code?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/inspectorv2_code_security_integration#installation_id CcCodeSecurityIntegration#installation_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/inspectorv2_code_security_integration#installation_id CcCodeSecurityIntegration#installation_id}
     */
     readonly installationId?: string;
 }
@@ -683,7 +704,7 @@ export class UpdateGitHubIntegrationDetailPropertyOutputReference extends cdktn.
 }
 export interface UpdateGitLabSelfManagedIntegrationDetailProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/inspectorv2_code_security_integration#auth_code CcCodeSecurityIntegration#auth_code}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/inspectorv2_code_security_integration#auth_code CcCodeSecurityIntegration#auth_code}
     */
     readonly authCode?: string;
 }
@@ -747,11 +768,11 @@ export class UpdateGitLabSelfManagedIntegrationDetailPropertyOutputReference ext
 }
 export interface UpdateDetailsProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/inspectorv2_code_security_integration#github CcCodeSecurityIntegration#github}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/inspectorv2_code_security_integration#github CcCodeSecurityIntegration#github}
     */
     readonly github?: UpdateGitHubIntegrationDetailProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/inspectorv2_code_security_integration#gitlab_self_managed CcCodeSecurityIntegration#gitlab_self_managed}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/inspectorv2_code_security_integration#gitlab_self_managed CcCodeSecurityIntegration#gitlab_self_managed}
     */
     readonly gitlabSelfManaged?: UpdateGitLabSelfManagedIntegrationDetailProperty;
 }

@@ -1,39 +1,40 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_transit_gateway_policy_table_entry
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_transit_gateway_policy_table_entry
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcTransitGatewayPolicyTableEntryProps extends cdktn.TerraformMetaArguments {
     /**
     * The policy rule associated with the entry.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_transit_gateway_policy_table_entry#policy_rule CcTransitGatewayPolicyTableEntry#policy_rule}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_transit_gateway_policy_table_entry#policy_rule CcTransitGatewayPolicyTableEntry#policy_rule}
     */
     readonly policyRule: CcTransitGatewayPolicyTableEntry.TransitGatewayPolicyRuleProperty;
     /**
     * The rule number for the policy table entry.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_transit_gateway_policy_table_entry#policy_rule_number CcTransitGatewayPolicyTableEntry#policy_rule_number}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_transit_gateway_policy_table_entry#policy_rule_number CcTransitGatewayPolicyTableEntry#policy_rule_number}
     */
     readonly policyRuleNumber: string;
     /**
     * The ID of the target route table.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_transit_gateway_policy_table_entry#target_route_table_id CcTransitGatewayPolicyTableEntry#target_route_table_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_transit_gateway_policy_table_entry#target_route_table_id CcTransitGatewayPolicyTableEntry#target_route_table_id}
     */
     readonly targetRouteTableId: string;
     /**
     * The ID of the transit gateway policy table.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_transit_gateway_policy_table_entry#transit_gateway_policy_table_id CcTransitGatewayPolicyTableEntry#transit_gateway_policy_table_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_transit_gateway_policy_table_entry#transit_gateway_policy_table_id CcTransitGatewayPolicyTableEntry#transit_gateway_policy_table_id}
     */
     readonly transitGatewayPolicyTableId: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_transit_gateway_policy_table_entry awscc_ec2_transit_gateway_policy_table_entry}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_transit_gateway_policy_table_entry awscc_ec2_transit_gateway_policy_table_entry}
 */
 export class CcTransitGatewayPolicyTableEntry extends cdktn.TerraformResource {
 
@@ -49,19 +50,27 @@ export class CcTransitGatewayPolicyTableEntry extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcTransitGatewayPolicyTableEntry resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcTransitGatewayPolicyTableEntry to import
-    * @param importFromId The id of the existing CcTransitGatewayPolicyTableEntry that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_transit_gateway_policy_table_entry#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcTransitGatewayPolicyTableEntry that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_transit_gateway_policy_table_entry#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcTransitGatewayPolicyTableEntry to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_ec2_transit_gateway_policy_table_entry", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::EC2::TransitGatewayPolicyTableEntry",l:[
+        {PolicyRule:"@1",PolicyRuleNumber:1,TargetRouteTableId:1,TransitGatewayPolicyTableId:1},
+        {DestinationCidrBlock:1,DestinationPortRange:1,Protocol:1,SourceCidrBlock:1,SourcePortRange:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcTransitGatewayPolicyTableEntry { return cfnRuntime.fromCfn(CcTransitGatewayPolicyTableEntry, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_transit_gateway_policy_table_entry awscc_ec2_transit_gateway_policy_table_entry} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_transit_gateway_policy_table_entry awscc_ec2_transit_gateway_policy_table_entry} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -72,7 +81,7 @@ export class CcTransitGatewayPolicyTableEntry extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_ec2_transit_gateway_policy_table_entry',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -82,11 +91,19 @@ export class CcTransitGatewayPolicyTableEntry extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._policyRule.internalValue = config.policyRule;
-        this._policyRuleNumber = config.policyRuleNumber;
-        this._targetRouteTableId = config.targetRouteTableId;
-        this._transitGatewayPolicyTableId = config.transitGatewayPolicyTableId;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcTransitGatewayPolicyTableEntryProps) {
+        if (config.policyRule !== undefined) { this._policyRule.internalValue = config.policyRule; }
+        if (config.policyRuleNumber !== undefined) { this._policyRuleNumber = config.policyRuleNumber; }
+        if (config.targetRouteTableId !== undefined) { this._targetRouteTableId = config.targetRouteTableId; }
+        if (config.transitGatewayPolicyTableId !== undefined) { this._transitGatewayPolicyTableId = config.transitGatewayPolicyTableId; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -263,31 +280,31 @@ export interface TransitGatewayPolicyRuleProperty {
     /**
     * The destination CIDR block for the transit gateway policy rule.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_transit_gateway_policy_table_entry#destination_cidr_block CcTransitGatewayPolicyTableEntry#destination_cidr_block}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_transit_gateway_policy_table_entry#destination_cidr_block CcTransitGatewayPolicyTableEntry#destination_cidr_block}
     */
     readonly destinationCidrBlock?: string;
     /**
     * The destination port range for the transit gateway policy rule.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_transit_gateway_policy_table_entry#destination_port_range CcTransitGatewayPolicyTableEntry#destination_port_range}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_transit_gateway_policy_table_entry#destination_port_range CcTransitGatewayPolicyTableEntry#destination_port_range}
     */
     readonly destinationPortRange?: string;
     /**
     * The protocol for the transit gateway policy rule.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_transit_gateway_policy_table_entry#protocol CcTransitGatewayPolicyTableEntry#protocol}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_transit_gateway_policy_table_entry#protocol CcTransitGatewayPolicyTableEntry#protocol}
     */
     readonly protocol?: string;
     /**
     * The source CIDR block for the transit gateway policy rule.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_transit_gateway_policy_table_entry#source_cidr_block CcTransitGatewayPolicyTableEntry#source_cidr_block}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_transit_gateway_policy_table_entry#source_cidr_block CcTransitGatewayPolicyTableEntry#source_cidr_block}
     */
     readonly sourceCidrBlock?: string;
     /**
     * The source port range for the transit gateway policy rule.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_transit_gateway_policy_table_entry#source_port_range CcTransitGatewayPolicyTableEntry#source_port_range}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_transit_gateway_policy_table_entry#source_port_range CcTransitGatewayPolicyTableEntry#source_port_range}
     */
     readonly sourcePortRange?: string;
 }

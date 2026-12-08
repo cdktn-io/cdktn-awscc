@@ -1,70 +1,71 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/logs_subscription_filter
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/logs_subscription_filter
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcSubscriptionFilterProps extends cdktn.TerraformMetaArguments {
     /**
     * This parameter is valid only for log groups that have an active log transformer. For more information about log transformers, see [PutTransformer](https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_PutTransformer.html).
     *  If this value is ``true``, the subscription filter is applied on the transformed version of the log events instead of the original ingested log events.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/logs_subscription_filter#apply_on_transformed_logs CcSubscriptionFilter#apply_on_transformed_logs}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/logs_subscription_filter#apply_on_transformed_logs CcSubscriptionFilter#apply_on_transformed_logs}
     */
     readonly applyOnTransformedLogs?: boolean | cdktn.IResolvable;
     /**
     * The Amazon Resource Name (ARN) of the destination.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/logs_subscription_filter#destination_arn CcSubscriptionFilter#destination_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/logs_subscription_filter#destination_arn CcSubscriptionFilter#destination_arn}
     */
     readonly destinationArn: string;
     /**
     * The method used to distribute log data to the destination, which can be either random or grouped by log stream.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/logs_subscription_filter#distribution CcSubscriptionFilter#distribution}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/logs_subscription_filter#distribution CcSubscriptionFilter#distribution}
     */
     readonly distribution?: string;
     /**
     * The list of system fields that are included in the log events sent to the subscription destination. Returns the ``emitSystemFields`` value if it was specified when the subscription filter was created.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/logs_subscription_filter#emit_system_fields CcSubscriptionFilter#emit_system_fields}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/logs_subscription_filter#emit_system_fields CcSubscriptionFilter#emit_system_fields}
     */
     readonly emitSystemFields?: string[];
     /**
     * The filter expression that specifies which log events are processed by this subscription filter based on system fields. Returns the ``fieldSelectionCriteria`` value if it was specified when the subscription filter was created.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/logs_subscription_filter#field_selection_criteria CcSubscriptionFilter#field_selection_criteria}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/logs_subscription_filter#field_selection_criteria CcSubscriptionFilter#field_selection_criteria}
     */
     readonly fieldSelectionCriteria?: string;
     /**
     * The name of the subscription filter.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/logs_subscription_filter#filter_name CcSubscriptionFilter#filter_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/logs_subscription_filter#filter_name CcSubscriptionFilter#filter_name}
     */
     readonly filterName?: string;
     /**
     * The filtering expressions that restrict what gets delivered to the destination AWS resource. For more information about the filter pattern syntax, see [Filter and Pattern Syntax](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/FilterAndPatternSyntax.html).
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/logs_subscription_filter#filter_pattern CcSubscriptionFilter#filter_pattern}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/logs_subscription_filter#filter_pattern CcSubscriptionFilter#filter_pattern}
     */
     readonly filterPattern: string;
     /**
     * The log group to associate with the subscription filter. All log events that are uploaded to this log group are filtered and delivered to the specified AWS resource if the filter pattern matches the log events.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/logs_subscription_filter#log_group_name CcSubscriptionFilter#log_group_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/logs_subscription_filter#log_group_name CcSubscriptionFilter#log_group_name}
     */
     readonly logGroupName: string;
     /**
     * The ARN of an IAM role that grants CWL permissions to deliver ingested log events to the destination stream. You don't need to provide the ARN when you are working with a logical destination for cross-account delivery.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/logs_subscription_filter#role_arn CcSubscriptionFilter#role_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/logs_subscription_filter#role_arn CcSubscriptionFilter#role_arn}
     */
     readonly roleArn?: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/logs_subscription_filter awscc_logs_subscription_filter}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/logs_subscription_filter awscc_logs_subscription_filter}
 */
 export class CcSubscriptionFilter extends cdktn.TerraformResource {
 
@@ -80,19 +81,26 @@ export class CcSubscriptionFilter extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcSubscriptionFilter resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcSubscriptionFilter to import
-    * @param importFromId The id of the existing CcSubscriptionFilter that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/logs_subscription_filter#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcSubscriptionFilter that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/logs_subscription_filter#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcSubscriptionFilter to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_logs_subscription_filter", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Logs::SubscriptionFilter",l:[
+        {ApplyOnTransformedLogs:"b",DestinationArn:1,Distribution:1,EmitSystemFields:"[s]",FieldSelectionCriteria:1,FilterName:1,FilterPattern:1,LogGroupName:1,RoleArn:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcSubscriptionFilter { return cfnRuntime.fromCfn(CcSubscriptionFilter, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/logs_subscription_filter awscc_logs_subscription_filter} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/logs_subscription_filter awscc_logs_subscription_filter} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -103,7 +111,7 @@ export class CcSubscriptionFilter extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_logs_subscription_filter',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -113,16 +121,24 @@ export class CcSubscriptionFilter extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._applyOnTransformedLogs = config.applyOnTransformedLogs;
-        this._destinationArn = config.destinationArn;
-        this._distribution = config.distribution;
-        this._emitSystemFields = config.emitSystemFields;
-        this._fieldSelectionCriteria = config.fieldSelectionCriteria;
-        this._filterName = config.filterName;
-        this._filterPattern = config.filterPattern;
-        this._logGroupName = config.logGroupName;
-        this._roleArn = config.roleArn;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcSubscriptionFilterProps) {
+        if (config.applyOnTransformedLogs !== undefined) { this._applyOnTransformedLogs = config.applyOnTransformedLogs; }
+        if (config.destinationArn !== undefined) { this._destinationArn = config.destinationArn; }
+        if (config.distribution !== undefined) { this._distribution = config.distribution; }
+        if (config.emitSystemFields !== undefined) { this._emitSystemFields = config.emitSystemFields; }
+        if (config.fieldSelectionCriteria !== undefined) { this._fieldSelectionCriteria = config.fieldSelectionCriteria; }
+        if (config.filterName !== undefined) { this._filterName = config.filterName; }
+        if (config.filterPattern !== undefined) { this._filterPattern = config.filterPattern; }
+        if (config.logGroupName !== undefined) { this._logGroupName = config.logGroupName; }
+        if (config.roleArn !== undefined) { this._roleArn = config.roleArn; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

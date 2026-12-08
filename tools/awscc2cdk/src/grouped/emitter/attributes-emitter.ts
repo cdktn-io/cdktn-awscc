@@ -243,6 +243,7 @@ export class AttributesEmitter {
     att: AttributeModel,
     isStruct: boolean,
     canRegisterProviderFeatureUsage = false,
+    nullWhenUnset = false,
   ) {
     const type = att.type;
     const context = isStruct ? "struct!" : "this";
@@ -275,7 +276,7 @@ export class AttributesEmitter {
     const tt = att.type.typeModelType;
 
     this.code.open(`${att.terraformName}: {`);
-    this.code.line(`value: ${value},`);
+    this.code.line(`value: ${value}${nullWhenUnset ? " ?? null" : ""},`);
     this.code.line(`isBlock: ${isBlock},`);
     this.code.line(`type: "${tt}",`);
     this.code.line(`storageClassType: "${att.type.storedClassType}",`);
@@ -286,6 +287,7 @@ export class AttributesEmitter {
     att: AttributeModel,
     isStruct: boolean,
     canRegisterProviderFeatureUsage = false,
+    nullWhenUnset = false,
   ) {
     const type = att.type;
     const context = isStruct ? "struct!" : "this";
@@ -315,6 +317,6 @@ export class AttributesEmitter {
         ? `this.markWriteOnlyAttribute(${mappedValue})`
         : mappedValue;
 
-    this.code.line(`${att.terraformName}: ${value},`);
+    this.code.line(`${att.terraformName}: ${value}${nullWhenUnset ? " ?? null" : ""},`);
   }
 }

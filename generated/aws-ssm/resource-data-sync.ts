@@ -1,51 +1,52 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ssm_resource_data_sync
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ssm_resource_data_sync
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcResourceDataSyncProps extends cdktn.TerraformMetaArguments {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ssm_resource_data_sync#bucket_name CcResourceDataSync#bucket_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ssm_resource_data_sync#bucket_name CcResourceDataSync#bucket_name}
     */
     readonly bucketName?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ssm_resource_data_sync#bucket_prefix CcResourceDataSync#bucket_prefix}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ssm_resource_data_sync#bucket_prefix CcResourceDataSync#bucket_prefix}
     */
     readonly bucketPrefix?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ssm_resource_data_sync#bucket_region CcResourceDataSync#bucket_region}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ssm_resource_data_sync#bucket_region CcResourceDataSync#bucket_region}
     */
     readonly bucketRegion?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ssm_resource_data_sync#kms_key_arn CcResourceDataSync#kms_key_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ssm_resource_data_sync#kms_key_arn CcResourceDataSync#kms_key_arn}
     */
     readonly kmsKeyArn?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ssm_resource_data_sync#s3_destination CcResourceDataSync#s3_destination}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ssm_resource_data_sync#s3_destination CcResourceDataSync#s3_destination}
     */
     readonly s3Destination?: CcResourceDataSync.S3DestinationProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ssm_resource_data_sync#sync_format CcResourceDataSync#sync_format}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ssm_resource_data_sync#sync_format CcResourceDataSync#sync_format}
     */
     readonly syncFormat?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ssm_resource_data_sync#sync_name CcResourceDataSync#sync_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ssm_resource_data_sync#sync_name CcResourceDataSync#sync_name}
     */
     readonly syncName: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ssm_resource_data_sync#sync_source CcResourceDataSync#sync_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ssm_resource_data_sync#sync_source CcResourceDataSync#sync_source}
     */
     readonly syncSource?: CcResourceDataSync.SyncSourceProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ssm_resource_data_sync#sync_type CcResourceDataSync#sync_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ssm_resource_data_sync#sync_type CcResourceDataSync#sync_type}
     */
     readonly syncType?: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ssm_resource_data_sync awscc_ssm_resource_data_sync}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ssm_resource_data_sync awscc_ssm_resource_data_sync}
 */
 export class CcResourceDataSync extends cdktn.TerraformResource {
 
@@ -61,19 +62,29 @@ export class CcResourceDataSync extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcResourceDataSync resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcResourceDataSync to import
-    * @param importFromId The id of the existing CcResourceDataSync that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ssm_resource_data_sync#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcResourceDataSync that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ssm_resource_data_sync#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcResourceDataSync to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_ssm_resource_data_sync", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::SSM::ResourceDataSync",l:[
+        {BucketName:1,BucketPrefix:1,BucketRegion:1,KMSKeyArn:1,S3Destination:"@1",SyncFormat:1,SyncName:1,SyncSource:"@2",SyncType:1},
+        {BucketName:1,BucketPrefix:1,BucketRegion:1,KMSKeyArn:1,SyncFormat:1},
+        {AwsOrganizationsSource:"@3",IncludeFutureRegions:"b",SourceRegions:"[s]",SourceType:1},
+        {OrganizationSourceType:1,OrganizationalUnits:"[s]"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcResourceDataSync { return cfnRuntime.fromCfn(CcResourceDataSync, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ssm_resource_data_sync awscc_ssm_resource_data_sync} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ssm_resource_data_sync awscc_ssm_resource_data_sync} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -84,7 +95,7 @@ export class CcResourceDataSync extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_ssm_resource_data_sync',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -94,16 +105,24 @@ export class CcResourceDataSync extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._bucketName = config.bucketName;
-        this._bucketPrefix = config.bucketPrefix;
-        this._bucketRegion = config.bucketRegion;
-        this._kmsKeyArn = config.kmsKeyArn;
-        this._s3Destination.internalValue = config.s3Destination;
-        this._syncFormat = config.syncFormat;
-        this._syncName = config.syncName;
-        this._syncSource.internalValue = config.syncSource;
-        this._syncType = config.syncType;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcResourceDataSyncProps) {
+        if (config.bucketName !== undefined) { this._bucketName = config.bucketName; }
+        if (config.bucketPrefix !== undefined) { this._bucketPrefix = config.bucketPrefix; }
+        if (config.bucketRegion !== undefined) { this._bucketRegion = config.bucketRegion; }
+        if (config.kmsKeyArn !== undefined) { this._kmsKeyArn = config.kmsKeyArn; }
+        if (config.s3Destination !== undefined) { this._s3Destination.internalValue = config.s3Destination; }
+        if (config.syncFormat !== undefined) { this._syncFormat = config.syncFormat; }
+        if (config.syncName !== undefined) { this._syncName = config.syncName; }
+        if (config.syncSource !== undefined) { this._syncSource.internalValue = config.syncSource; }
+        if (config.syncType !== undefined) { this._syncType = config.syncType; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -485,23 +504,23 @@ export function ccResourceDataSyncSyncSourcePropertyToHclTerraform(struct?: CcRe
 export namespace CcResourceDataSync {
 export interface S3DestinationProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ssm_resource_data_sync#bucket_name CcResourceDataSync#bucket_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ssm_resource_data_sync#bucket_name CcResourceDataSync#bucket_name}
     */
     readonly bucketName?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ssm_resource_data_sync#bucket_prefix CcResourceDataSync#bucket_prefix}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ssm_resource_data_sync#bucket_prefix CcResourceDataSync#bucket_prefix}
     */
     readonly bucketPrefix?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ssm_resource_data_sync#bucket_region CcResourceDataSync#bucket_region}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ssm_resource_data_sync#bucket_region CcResourceDataSync#bucket_region}
     */
     readonly bucketRegion?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ssm_resource_data_sync#kms_key_arn CcResourceDataSync#kms_key_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ssm_resource_data_sync#kms_key_arn CcResourceDataSync#kms_key_arn}
     */
     readonly kmsKeyArn?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ssm_resource_data_sync#sync_format CcResourceDataSync#sync_format}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ssm_resource_data_sync#sync_format CcResourceDataSync#sync_format}
     */
     readonly syncFormat?: string;
 }
@@ -653,11 +672,11 @@ export class S3DestinationPropertyOutputReference extends cdktn.ComplexObject {
 }
 export interface AwsOrganizationsSourceProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ssm_resource_data_sync#organization_source_type CcResourceDataSync#organization_source_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ssm_resource_data_sync#organization_source_type CcResourceDataSync#organization_source_type}
     */
     readonly organizationSourceType?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ssm_resource_data_sync#organizational_units CcResourceDataSync#organizational_units}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ssm_resource_data_sync#organizational_units CcResourceDataSync#organizational_units}
     */
     readonly organizationalUnits?: string[];
 }
@@ -743,19 +762,19 @@ export class AwsOrganizationsSourcePropertyOutputReference extends cdktn.Complex
 }
 export interface SyncSourceProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ssm_resource_data_sync#aws_organizations_source CcResourceDataSync#aws_organizations_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ssm_resource_data_sync#aws_organizations_source CcResourceDataSync#aws_organizations_source}
     */
     readonly awsOrganizationsSource?: AwsOrganizationsSourceProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ssm_resource_data_sync#include_future_regions CcResourceDataSync#include_future_regions}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ssm_resource_data_sync#include_future_regions CcResourceDataSync#include_future_regions}
     */
     readonly includeFutureRegions?: boolean | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ssm_resource_data_sync#source_regions CcResourceDataSync#source_regions}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ssm_resource_data_sync#source_regions CcResourceDataSync#source_regions}
     */
     readonly sourceRegions?: string[];
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ssm_resource_data_sync#source_type CcResourceDataSync#source_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ssm_resource_data_sync#source_type CcResourceDataSync#source_type}
     */
     readonly sourceType?: string;
 }

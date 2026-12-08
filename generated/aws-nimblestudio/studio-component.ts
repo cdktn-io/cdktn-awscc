@@ -1,55 +1,56 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/nimblestudio_studio_component
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/nimblestudio_studio_component
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcStudioComponentProps extends cdktn.TerraformMetaArguments {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/nimblestudio_studio_component#configuration CcStudioComponent#configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/nimblestudio_studio_component#configuration CcStudioComponent#configuration}
     */
     readonly configuration?: CcStudioComponent.StudioComponentConfigurationProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/nimblestudio_studio_component#description CcStudioComponent#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/nimblestudio_studio_component#description CcStudioComponent#description}
     */
     readonly description?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/nimblestudio_studio_component#ec_2_security_group_ids CcStudioComponent#ec_2_security_group_ids}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/nimblestudio_studio_component#ec_2_security_group_ids CcStudioComponent#ec_2_security_group_ids}
     */
     readonly ec2SecurityGroupIds?: string[];
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/nimblestudio_studio_component#initialization_scripts CcStudioComponent#initialization_scripts}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/nimblestudio_studio_component#initialization_scripts CcStudioComponent#initialization_scripts}
     */
     readonly initializationScripts?: CcStudioComponent.StudioComponentInitializationScriptProperty[] | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/nimblestudio_studio_component#name CcStudioComponent#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/nimblestudio_studio_component#name CcStudioComponent#name}
     */
     readonly name: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/nimblestudio_studio_component#script_parameters CcStudioComponent#script_parameters}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/nimblestudio_studio_component#script_parameters CcStudioComponent#script_parameters}
     */
     readonly scriptParameters?: CcStudioComponent.ScriptParameterKeyValueProperty[] | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/nimblestudio_studio_component#studio_id CcStudioComponent#studio_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/nimblestudio_studio_component#studio_id CcStudioComponent#studio_id}
     */
     readonly studioId: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/nimblestudio_studio_component#subtype CcStudioComponent#subtype}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/nimblestudio_studio_component#subtype CcStudioComponent#subtype}
     */
     readonly subtype?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/nimblestudio_studio_component#tags CcStudioComponent#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/nimblestudio_studio_component#tags CcStudioComponent#tags}
     */
     readonly tags?: { [key: string]: string };
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/nimblestudio_studio_component#type CcStudioComponent#type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/nimblestudio_studio_component#type CcStudioComponent#type}
     */
     readonly type: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/nimblestudio_studio_component awscc_nimblestudio_studio_component}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/nimblestudio_studio_component awscc_nimblestudio_studio_component}
 */
 export class CcStudioComponent extends cdktn.TerraformResource {
 
@@ -65,19 +66,34 @@ export class CcStudioComponent extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcStudioComponent resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcStudioComponent to import
-    * @param importFromId The id of the existing CcStudioComponent that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/nimblestudio_studio_component#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcStudioComponent that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/nimblestudio_studio_component#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcStudioComponent to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_nimblestudio_studio_component", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::NimbleStudio::StudioComponent",l:[
+        {Configuration:"@1",Description:1,Ec2SecurityGroupIds:["[s]","ec_2_security_group_ids"],InitializationScripts:"[@7]",Name:1,ScriptParameters:"[@8]",StudioId:1,Subtype:1,Tags:"<s>",Type:1},
+        {ActiveDirectoryConfiguration:"@2",ComputeFarmConfiguration:"@4",LicenseServiceConfiguration:"@5",SharedFileSystemConfiguration:"@6"},
+        {ComputerAttributes:"[@3]",DirectoryId:1,OrganizationalUnitDistinguishedName:1},
+        {Name:1,Value:1},
+        {ActiveDirectoryUser:1,Endpoint:1},
+        {Endpoint:1},
+        {Endpoint:1,FileSystemId:1,LinuxMountPoint:1,ShareName:1,WindowsMountDrive:1},
+        {LaunchProfileProtocolVersion:1,Platform:1,RunContext:1,Script:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcStudioComponent { return cfnRuntime.fromCfn(CcStudioComponent, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/nimblestudio_studio_component awscc_nimblestudio_studio_component} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/nimblestudio_studio_component awscc_nimblestudio_studio_component} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -88,7 +104,7 @@ export class CcStudioComponent extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_nimblestudio_studio_component',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -98,17 +114,25 @@ export class CcStudioComponent extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._configuration.internalValue = config.configuration;
-        this._description = config.description;
-        this._ec2SecurityGroupIds = config.ec2SecurityGroupIds;
-        this._initializationScripts.internalValue = config.initializationScripts;
-        this._name = config.name;
-        this._scriptParameters.internalValue = config.scriptParameters;
-        this._studioId = config.studioId;
-        this._subtype = config.subtype;
-        this._tags = config.tags;
-        this._type = config.type;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcStudioComponentProps) {
+        if (config.configuration !== undefined) { this._configuration.internalValue = config.configuration; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.ec2SecurityGroupIds !== undefined) { this._ec2SecurityGroupIds = config.ec2SecurityGroupIds; }
+        if (config.initializationScripts !== undefined) { this._initializationScripts.internalValue = config.initializationScripts; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.scriptParameters !== undefined) { this._scriptParameters.internalValue = config.scriptParameters; }
+        if (config.studioId !== undefined) { this._studioId = config.studioId; }
+        if (config.subtype !== undefined) { this._subtype = config.subtype; }
+        if (config.tags !== undefined) { this._tags = config.tags; }
+        if (config.type !== undefined) { this._type = config.type; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -711,11 +735,11 @@ export function ccStudioComponentScriptParameterKeyValuePropertyToHclTerraform(s
 export namespace CcStudioComponent {
 export interface ActiveDirectoryComputerAttributeProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/nimblestudio_studio_component#name CcStudioComponent#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/nimblestudio_studio_component#name CcStudioComponent#name}
     */
     readonly name?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/nimblestudio_studio_component#value CcStudioComponent#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/nimblestudio_studio_component#value CcStudioComponent#value}
     */
     readonly value?: string;
 }
@@ -823,15 +847,15 @@ export class ActiveDirectoryComputerAttributePropertyList extends cdktn.ComplexL
 }
 export interface ActiveDirectoryConfigurationProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/nimblestudio_studio_component#computer_attributes CcStudioComponent#computer_attributes}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/nimblestudio_studio_component#computer_attributes CcStudioComponent#computer_attributes}
     */
     readonly computerAttributes?: ActiveDirectoryComputerAttributeProperty[] | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/nimblestudio_studio_component#directory_id CcStudioComponent#directory_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/nimblestudio_studio_component#directory_id CcStudioComponent#directory_id}
     */
     readonly directoryId?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/nimblestudio_studio_component#organizational_unit_distinguished_name CcStudioComponent#organizational_unit_distinguished_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/nimblestudio_studio_component#organizational_unit_distinguished_name CcStudioComponent#organizational_unit_distinguished_name}
     */
     readonly organizationalUnitDistinguishedName?: string;
 }
@@ -939,11 +963,11 @@ export class ActiveDirectoryConfigurationPropertyOutputReference extends cdktn.C
 }
 export interface ComputeFarmConfigurationProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/nimblestudio_studio_component#active_directory_user CcStudioComponent#active_directory_user}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/nimblestudio_studio_component#active_directory_user CcStudioComponent#active_directory_user}
     */
     readonly activeDirectoryUser?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/nimblestudio_studio_component#endpoint CcStudioComponent#endpoint}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/nimblestudio_studio_component#endpoint CcStudioComponent#endpoint}
     */
     readonly endpoint?: string;
 }
@@ -1029,7 +1053,7 @@ export class ComputeFarmConfigurationPropertyOutputReference extends cdktn.Compl
 }
 export interface LicenseServiceConfigurationProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/nimblestudio_studio_component#endpoint CcStudioComponent#endpoint}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/nimblestudio_studio_component#endpoint CcStudioComponent#endpoint}
     */
     readonly endpoint?: string;
 }
@@ -1093,23 +1117,23 @@ export class LicenseServiceConfigurationPropertyOutputReference extends cdktn.Co
 }
 export interface SharedFileSystemConfigurationProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/nimblestudio_studio_component#endpoint CcStudioComponent#endpoint}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/nimblestudio_studio_component#endpoint CcStudioComponent#endpoint}
     */
     readonly endpoint?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/nimblestudio_studio_component#file_system_id CcStudioComponent#file_system_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/nimblestudio_studio_component#file_system_id CcStudioComponent#file_system_id}
     */
     readonly fileSystemId?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/nimblestudio_studio_component#linux_mount_point CcStudioComponent#linux_mount_point}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/nimblestudio_studio_component#linux_mount_point CcStudioComponent#linux_mount_point}
     */
     readonly linuxMountPoint?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/nimblestudio_studio_component#share_name CcStudioComponent#share_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/nimblestudio_studio_component#share_name CcStudioComponent#share_name}
     */
     readonly shareName?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/nimblestudio_studio_component#windows_mount_drive CcStudioComponent#windows_mount_drive}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/nimblestudio_studio_component#windows_mount_drive CcStudioComponent#windows_mount_drive}
     */
     readonly windowsMountDrive?: string;
 }
@@ -1261,19 +1285,19 @@ export class SharedFileSystemConfigurationPropertyOutputReference extends cdktn.
 }
 export interface StudioComponentConfigurationProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/nimblestudio_studio_component#active_directory_configuration CcStudioComponent#active_directory_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/nimblestudio_studio_component#active_directory_configuration CcStudioComponent#active_directory_configuration}
     */
     readonly activeDirectoryConfiguration?: ActiveDirectoryConfigurationProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/nimblestudio_studio_component#compute_farm_configuration CcStudioComponent#compute_farm_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/nimblestudio_studio_component#compute_farm_configuration CcStudioComponent#compute_farm_configuration}
     */
     readonly computeFarmConfiguration?: ComputeFarmConfigurationProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/nimblestudio_studio_component#license_service_configuration CcStudioComponent#license_service_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/nimblestudio_studio_component#license_service_configuration CcStudioComponent#license_service_configuration}
     */
     readonly licenseServiceConfiguration?: LicenseServiceConfigurationProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/nimblestudio_studio_component#shared_file_system_configuration CcStudioComponent#shared_file_system_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/nimblestudio_studio_component#shared_file_system_configuration CcStudioComponent#shared_file_system_configuration}
     */
     readonly sharedFileSystemConfiguration?: SharedFileSystemConfigurationProperty;
 }
@@ -1403,19 +1427,19 @@ export class StudioComponentConfigurationPropertyOutputReference extends cdktn.C
 }
 export interface StudioComponentInitializationScriptProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/nimblestudio_studio_component#launch_profile_protocol_version CcStudioComponent#launch_profile_protocol_version}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/nimblestudio_studio_component#launch_profile_protocol_version CcStudioComponent#launch_profile_protocol_version}
     */
     readonly launchProfileProtocolVersion?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/nimblestudio_studio_component#platform CcStudioComponent#platform}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/nimblestudio_studio_component#platform CcStudioComponent#platform}
     */
     readonly platform?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/nimblestudio_studio_component#run_context CcStudioComponent#run_context}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/nimblestudio_studio_component#run_context CcStudioComponent#run_context}
     */
     readonly runContext?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/nimblestudio_studio_component#script CcStudioComponent#script}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/nimblestudio_studio_component#script CcStudioComponent#script}
     */
     readonly script?: string;
 }
@@ -1567,11 +1591,11 @@ export class StudioComponentInitializationScriptPropertyList extends cdktn.Compl
 }
 export interface ScriptParameterKeyValueProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/nimblestudio_studio_component#key CcStudioComponent#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/nimblestudio_studio_component#key CcStudioComponent#key}
     */
     readonly key?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/nimblestudio_studio_component#value CcStudioComponent#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/nimblestudio_studio_component#value CcStudioComponent#value}
     */
     readonly value?: string;
 }

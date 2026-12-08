@@ -1,91 +1,92 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_flow_log
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_flow_log
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcFlowLogProps extends cdktn.TerraformMetaArguments {
     /**
     * The ARN of the IAM role that allows Amazon EC2 to publish flow logs across accounts.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_flow_log#deliver_cross_account_role CcFlowLog#deliver_cross_account_role}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_flow_log#deliver_cross_account_role CcFlowLog#deliver_cross_account_role}
     */
     readonly deliverCrossAccountRole?: string;
     /**
     * The ARN for the IAM role that permits Amazon EC2 to publish flow logs to a CloudWatch Logs log group in your account. If you specify LogDestinationType as s3 or kinesis-data-firehose, do not specify DeliverLogsPermissionArn or LogGroupName.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_flow_log#deliver_logs_permission_arn CcFlowLog#deliver_logs_permission_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_flow_log#deliver_logs_permission_arn CcFlowLog#deliver_logs_permission_arn}
     */
     readonly deliverLogsPermissionArn?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_flow_log#destination_options CcFlowLog#destination_options}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_flow_log#destination_options CcFlowLog#destination_options}
     */
     readonly destinationOptions?: CcFlowLog.DestinationOptionsProperty;
     /**
     * Specifies the destination to which the flow log data is to be published. Flow log data can be published to a CloudWatch Logs log group, an Amazon S3 bucket, or a Kinesis Firehose stream. The value specified for this parameter depends on the value specified for LogDestinationType.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_flow_log#log_destination CcFlowLog#log_destination}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_flow_log#log_destination CcFlowLog#log_destination}
     */
     readonly logDestination?: string;
     /**
     * Specifies the type of destination to which the flow log data is to be published. Flow log data can be published to CloudWatch Logs or Amazon S3.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_flow_log#log_destination_type CcFlowLog#log_destination_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_flow_log#log_destination_type CcFlowLog#log_destination_type}
     */
     readonly logDestinationType?: string;
     /**
     * The fields to include in the flow log record, in the order in which they should appear.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_flow_log#log_format CcFlowLog#log_format}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_flow_log#log_format CcFlowLog#log_format}
     */
     readonly logFormat?: string;
     /**
     * The name of a new or existing CloudWatch Logs log group where Amazon EC2 publishes your flow logs. If you specify LogDestinationType as s3 or kinesis-data-firehose, do not specify DeliverLogsPermissionArn or LogGroupName.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_flow_log#log_group_name CcFlowLog#log_group_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_flow_log#log_group_name CcFlowLog#log_group_name}
     */
     readonly logGroupName?: string;
     /**
     * The maximum interval of time during which a flow of packets is captured and aggregated into a flow log record. You can specify 60 seconds (1 minute) or 600 seconds (10 minutes).
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_flow_log#max_aggregation_interval CcFlowLog#max_aggregation_interval}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_flow_log#max_aggregation_interval CcFlowLog#max_aggregation_interval}
     */
     readonly maxAggregationInterval?: number;
     /**
     * The ID of the subnet, network interface, or VPC for which you want to create a flow log.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_flow_log#resource_id CcFlowLog#resource_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_flow_log#resource_id CcFlowLog#resource_id}
     */
     readonly resourceId: string;
     /**
     * The type of resource for which to create the flow log. For example, if you specified a VPC ID for the ResourceId property, specify VPC for this property.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_flow_log#resource_type CcFlowLog#resource_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_flow_log#resource_type CcFlowLog#resource_type}
     */
     readonly resourceType: string;
     /**
     * The resource types and associated tags for EC2 resources associated with the EC2 Tags feature for log enrichment.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_flow_log#tag_field_specifications CcFlowLog#tag_field_specifications}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_flow_log#tag_field_specifications CcFlowLog#tag_field_specifications}
     */
     readonly tagFieldSpecifications?: CcFlowLog.TagFieldSpecificationProperty[] | cdktn.IResolvable;
     /**
     * The tags to apply to the flow logs.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_flow_log#tags CcFlowLog#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_flow_log#tags CcFlowLog#tags}
     */
     readonly tags?: CcFlowLog.TagProperty[] | cdktn.IResolvable;
     /**
     * The type of traffic to log. You can log traffic that the resource accepts or rejects, or all traffic.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_flow_log#traffic_type CcFlowLog#traffic_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_flow_log#traffic_type CcFlowLog#traffic_type}
     */
     readonly trafficType?: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_flow_log awscc_ec2_flow_log}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_flow_log awscc_ec2_flow_log}
 */
 export class CcFlowLog extends cdktn.TerraformResource {
 
@@ -101,19 +102,29 @@ export class CcFlowLog extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcFlowLog resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcFlowLog to import
-    * @param importFromId The id of the existing CcFlowLog that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_flow_log#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcFlowLog that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_flow_log#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcFlowLog to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_ec2_flow_log", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::EC2::FlowLog",l:[
+        {DeliverCrossAccountRole:1,DeliverLogsPermissionArn:1,DestinationOptions:"@1",LogDestination:1,LogDestinationType:1,LogFormat:1,LogGroupName:1,MaxAggregationInterval:"n",ResourceId:1,ResourceType:1,TagFieldSpecifications:"[@2]",Tags:"[@3]",TrafficType:1},
+        {FileFormat:1,HiveCompatiblePartitions:"b",PerHourPartition:"b"},
+        {ResourceType:1,TagKeys:"[s]"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcFlowLog { return cfnRuntime.fromCfn(CcFlowLog, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_flow_log awscc_ec2_flow_log} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_flow_log awscc_ec2_flow_log} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -124,7 +135,7 @@ export class CcFlowLog extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_ec2_flow_log',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -134,20 +145,28 @@ export class CcFlowLog extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._deliverCrossAccountRole = config.deliverCrossAccountRole;
-        this._deliverLogsPermissionArn = config.deliverLogsPermissionArn;
-        this._destinationOptions.internalValue = config.destinationOptions;
-        this._logDestination = config.logDestination;
-        this._logDestinationType = config.logDestinationType;
-        this._logFormat = config.logFormat;
-        this._logGroupName = config.logGroupName;
-        this._maxAggregationInterval = config.maxAggregationInterval;
-        this._resourceId = config.resourceId;
-        this._resourceType = config.resourceType;
-        this._tagFieldSpecifications.internalValue = config.tagFieldSpecifications;
-        this._tags.internalValue = config.tags;
-        this._trafficType = config.trafficType;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcFlowLogProps) {
+        if (config.deliverCrossAccountRole !== undefined) { this._deliverCrossAccountRole = config.deliverCrossAccountRole; }
+        if (config.deliverLogsPermissionArn !== undefined) { this._deliverLogsPermissionArn = config.deliverLogsPermissionArn; }
+        if (config.destinationOptions !== undefined) { this._destinationOptions.internalValue = config.destinationOptions; }
+        if (config.logDestination !== undefined) { this._logDestination = config.logDestination; }
+        if (config.logDestinationType !== undefined) { this._logDestinationType = config.logDestinationType; }
+        if (config.logFormat !== undefined) { this._logFormat = config.logFormat; }
+        if (config.logGroupName !== undefined) { this._logGroupName = config.logGroupName; }
+        if (config.maxAggregationInterval !== undefined) { this._maxAggregationInterval = config.maxAggregationInterval; }
+        if (config.resourceId !== undefined) { this._resourceId = config.resourceId; }
+        if (config.resourceType !== undefined) { this._resourceType = config.resourceType; }
+        if (config.tagFieldSpecifications !== undefined) { this._tagFieldSpecifications.internalValue = config.tagFieldSpecifications; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.trafficType !== undefined) { this._trafficType = config.trafficType; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -595,15 +614,15 @@ export function ccFlowLogTagPropertyToHclTerraform(struct?: CcFlowLog.TagPropert
 export namespace CcFlowLog {
 export interface DestinationOptionsProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_flow_log#file_format CcFlowLog#file_format}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_flow_log#file_format CcFlowLog#file_format}
     */
     readonly fileFormat?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_flow_log#hive_compatible_partitions CcFlowLog#hive_compatible_partitions}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_flow_log#hive_compatible_partitions CcFlowLog#hive_compatible_partitions}
     */
     readonly hiveCompatiblePartitions?: boolean | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_flow_log#per_hour_partition CcFlowLog#per_hour_partition}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_flow_log#per_hour_partition CcFlowLog#per_hour_partition}
     */
     readonly perHourPartition?: boolean | cdktn.IResolvable;
 }
@@ -711,11 +730,11 @@ export class DestinationOptionsPropertyOutputReference extends cdktn.ComplexObje
 }
 export interface TagFieldSpecificationProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_flow_log#resource_type CcFlowLog#resource_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_flow_log#resource_type CcFlowLog#resource_type}
     */
     readonly resourceType?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_flow_log#tag_keys CcFlowLog#tag_keys}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_flow_log#tag_keys CcFlowLog#tag_keys}
     */
     readonly tagKeys?: string[];
 }
@@ -823,11 +842,11 @@ export class TagFieldSpecificationPropertyList extends cdktn.ComplexList {
 }
 export interface TagProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_flow_log#key CcFlowLog#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_flow_log#key CcFlowLog#key}
     */
     readonly key?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_flow_log#value CcFlowLog#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_flow_log#value CcFlowLog#value}
     */
     readonly value?: string;
 }

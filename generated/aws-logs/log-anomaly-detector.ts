@@ -1,53 +1,54 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/logs_log_anomaly_detector
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/logs_log_anomaly_detector
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcLogAnomalyDetectorProps extends cdktn.TerraformMetaArguments {
     /**
     * Account ID for owner of detector
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/logs_log_anomaly_detector#account_id CcLogAnomalyDetector#account_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/logs_log_anomaly_detector#account_id CcLogAnomalyDetector#account_id}
     */
     readonly accountId?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/logs_log_anomaly_detector#anomaly_visibility_time CcLogAnomalyDetector#anomaly_visibility_time}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/logs_log_anomaly_detector#anomaly_visibility_time CcLogAnomalyDetector#anomaly_visibility_time}
     */
     readonly anomalyVisibilityTime?: number;
     /**
     * Name of detector
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/logs_log_anomaly_detector#detector_name CcLogAnomalyDetector#detector_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/logs_log_anomaly_detector#detector_name CcLogAnomalyDetector#detector_name}
     */
     readonly detectorName?: string;
     /**
     * How often log group is evaluated
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/logs_log_anomaly_detector#evaluation_frequency CcLogAnomalyDetector#evaluation_frequency}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/logs_log_anomaly_detector#evaluation_frequency CcLogAnomalyDetector#evaluation_frequency}
     */
     readonly evaluationFrequency?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/logs_log_anomaly_detector#filter_pattern CcLogAnomalyDetector#filter_pattern}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/logs_log_anomaly_detector#filter_pattern CcLogAnomalyDetector#filter_pattern}
     */
     readonly filterPattern?: string;
     /**
     * The Amazon Resource Name (ARN) of the CMK to use when encrypting log data.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/logs_log_anomaly_detector#kms_key_id CcLogAnomalyDetector#kms_key_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/logs_log_anomaly_detector#kms_key_id CcLogAnomalyDetector#kms_key_id}
     */
     readonly kmsKeyId?: string;
     /**
     * List of Arns for the given log group
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/logs_log_anomaly_detector#log_group_arn_list CcLogAnomalyDetector#log_group_arn_list}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/logs_log_anomaly_detector#log_group_arn_list CcLogAnomalyDetector#log_group_arn_list}
     */
     readonly logGroupArnList?: string[];
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/logs_log_anomaly_detector awscc_logs_log_anomaly_detector}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/logs_log_anomaly_detector awscc_logs_log_anomaly_detector}
 */
 export class CcLogAnomalyDetector extends cdktn.TerraformResource {
 
@@ -63,19 +64,26 @@ export class CcLogAnomalyDetector extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcLogAnomalyDetector resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcLogAnomalyDetector to import
-    * @param importFromId The id of the existing CcLogAnomalyDetector that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/logs_log_anomaly_detector#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcLogAnomalyDetector that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/logs_log_anomaly_detector#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcLogAnomalyDetector to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_logs_log_anomaly_detector", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Logs::LogAnomalyDetector",l:[
+        {AccountId:1,AnomalyVisibilityTime:"n",DetectorName:1,EvaluationFrequency:1,FilterPattern:1,KmsKeyId:1,LogGroupArnList:"(s)"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcLogAnomalyDetector { return cfnRuntime.fromCfn(CcLogAnomalyDetector, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/logs_log_anomaly_detector awscc_logs_log_anomaly_detector} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/logs_log_anomaly_detector awscc_logs_log_anomaly_detector} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -86,7 +94,7 @@ export class CcLogAnomalyDetector extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_logs_log_anomaly_detector',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -96,14 +104,22 @@ export class CcLogAnomalyDetector extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._accountId = config.accountId;
-        this._anomalyVisibilityTime = config.anomalyVisibilityTime;
-        this._detectorName = config.detectorName;
-        this._evaluationFrequency = config.evaluationFrequency;
-        this._filterPattern = config.filterPattern;
-        this._kmsKeyId = config.kmsKeyId;
-        this._logGroupArnList = config.logGroupArnList;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcLogAnomalyDetectorProps = {}) {
+        if (config.accountId !== undefined) { this._accountId = config.accountId; }
+        if (config.anomalyVisibilityTime !== undefined) { this._anomalyVisibilityTime = config.anomalyVisibilityTime; }
+        if (config.detectorName !== undefined) { this._detectorName = config.detectorName; }
+        if (config.evaluationFrequency !== undefined) { this._evaluationFrequency = config.evaluationFrequency; }
+        if (config.filterPattern !== undefined) { this._filterPattern = config.filterPattern; }
+        if (config.kmsKeyId !== undefined) { this._kmsKeyId = config.kmsKeyId; }
+        if (config.logGroupArnList !== undefined) { this._logGroupArnList = config.logGroupArnList; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

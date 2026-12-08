@@ -15,9 +15,10 @@ rename. See `docs/awscdk-compat-plan.md` for the plan this package implements an
   namespace (e.g. `AWS::KinesisAnalytics` + `AWS::KinesisAnalyticsV2`) lands in one module here too.
 * Every resource is an **L1** construct only — no L2s, no escape hatches beyond what Cloud Control
   itself exposes. Phase 2 (an actual `aws-cdk-lib` substitution) is out of scope for this package.
-* 276 modules, 1,494 resources, generated in one pass from `../schemas/schema.json` (an
-  `awscc`-provider `terraform providers schema -json` dump) against the pinned
-  `@aws-cdk/aws-service-spec` database. `generated/` is committed, like the sibling provider repos
+* 300 modules, 1,772 resources (`cdktn-io/awscc` 1.111.0), generated in one pass from `schemas/schema.json` (a
+  `cdktn-io/awscc` `terraform providers schema -json` dump) against the pinned
+  `@aws-cdk/aws-service-spec` database (0.1.222, the one aws-cdk-lib v2.275.0 pins; 1,700 resources map
+  to a CFN type, the other 72 emit from their awscc names). `generated/` is committed, like the sibling provider repos
   commit `src/`.
 
 ## Import table (plan §10)
@@ -100,8 +101,8 @@ pnpm schema:fetch     # fetches the pinned awscc provider schema into schemas/sc
 pnpm generate
 ```
 
-`pnpm schema:fetch` needs a `terraform`- or `opentofu`-compatible binary on `PATH` and network
-access; it fetches the exact version recorded in the committed `schemas/PROVIDER_VERSION` (not
+`pnpm schema:fetch` needs a `terraform` binary on `PATH` and network access (not OpenTofu: its registry does
+not serve `cdktn-io/awscc` yet, and it keys the schema `registry.opentofu.org/...`); it fetches the exact version recorded in the committed `schemas/PROVIDER_VERSION` (not
 "latest" — see `scripts/update-provider-schema.ts`), so a plain `pnpm schema:fetch` always
 reproduces what `generated/` was built from. `pnpm generate` then rewrites `generated/` from
 scratch against that schema (so a stale resource that changed module never survives). This is the
@@ -109,9 +110,20 @@ same code path the `RUN_FULL=1` test suite calls, so `pnpm schema:fetch && pnpm 
 diff --stat generated/` is the offline way to check the committed tree is current — `build.yml`
 runs exactly this as its "generated/ is current" gate.
 
+The provider is `cdktn-io/awscc` from the Terraform registry: upstream `hashicorp/awscc` plus a few carried
+patches, among them the lifted CloudFront Distribution, Cognito UserPool, CodeBuild Project and EKS Nodegroup
+(source: `cdktn-io/terraform-provider-awscc`, `CDKTN.md`). The script refuses a provider that reports no
+version, so a `dev_overrides` build cannot produce the pinned schema.
+
 Bumping the pinned version is `upgrade.yml`'s job (weekly + on demand): it resolves the newest
-`hashicorp/awscc` version, regenerates against it, and opens a PR if anything changed, without
+`cdktn-io/awscc` version, regenerates against it, and opens a PR if anything changed, without
 touching `main` directly.
+
+## Sidecar bridge data
+
+`pnpm bridge-data <outDir>` writes, as JSON, what a non-CloudFormation synthesis backend needs to render a
+resolved CFN L1 resource as an awscc resource (CFN type index, property/attribute maps, Ref table, coercions,
+curated overrides). Format and semantics: [docs/bridge-data.md](docs/bridge-data.md).
 
 ## Build gates
 
@@ -162,7 +174,7 @@ steps in `release.yml` (upload a prebuilt artifact, call a registry API) run on 
   `dist/metrics.json` attached) — downloads that one prebuilt artifact and runs on `ubuntu-latest`.
   See `docs/oidc-setup.md` for the one-time manual setup every one of those publishers needs before
   the first real tag.
-* **`upgrade.yml`** (weekly + `workflow_dispatch`): resolves the newest `hashicorp/awscc` version,
+* **`upgrade.yml`** (weekly + `workflow_dispatch`): resolves the newest `cdktn-io/awscc` version,
   regenerates against it if it moved, and opens a PR (not auto-merged — a version bump can change
   resource/module counts the test suite's magic numbers are pinned to, which is exactly the kind of
   diff worth a human looking at) rather than committing straight to `main`.

@@ -20,6 +20,7 @@
     "test:jsii": "RUN_JSII=1 jest tools/awscc2cdk/test/step4.jsii.test.ts",
     "test:pacmak": "RUN_JSII=1 RUN_PACMAK=1 jest tools/awscc2cdk/test/step4.jsii.test.ts",
     "generate": "ts-node --transpile-only tools/awscc2cdk/bin/generate-all.ts",
+    "bridge-data": "ts-node --transpile-only tools/awscc2cdk/bin/bridge-data.ts",
     "schema:fetch": "ts-node --transpile-only scripts/update-provider-schema.ts",
     "test:full-jsii": "RUN_FULL_JSII=1 jest tools/awscc2cdk/test/step6.full-jsii.test.ts",
     "test:package": "RUN_FULL_JSII=1 jest tools/awscc2cdk/test/package.test.ts",
@@ -28,12 +29,12 @@
     "package": "ts-node --transpile-only tools/awscc2cdk/bin/package.ts"
   },
   "dependencies": {
-    "@aws-cdk/aws-service-spec": "0.1.206",
-    "@aws-cdk/service-spec-types": "0.0.272",
-    "@cdktn/commons": "0.24.0",
-    "@cdktn/provider-schema": "0.24.0",
+    "@aws-cdk/aws-service-spec": "0.1.222",
+    "@aws-cdk/service-spec-types": "0.0.288",
+    "@cdktn/commons": "0.25.2",
+    "@cdktn/provider-schema": "0.25.2",
     "camelcase": "^6.3.0",
-    "cdktn": "0.24.0",
+    "cdktn": "0.25.2",
     "codemaker": "^1.117.0",
     "constructs": "^10.7.0",
     "fs-extra": "^11.4.0"

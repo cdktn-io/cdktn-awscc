@@ -1,33 +1,34 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/networkfirewall_logging_configuration
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_logging_configuration
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcLoggingConfigurationProps extends cdktn.TerraformMetaArguments {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/networkfirewall_logging_configuration#enable_monitoring_dashboard CcLoggingConfiguration#enable_monitoring_dashboard}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_logging_configuration#enable_monitoring_dashboard CcLoggingConfiguration#enable_monitoring_dashboard}
     */
     readonly enableMonitoringDashboard?: boolean | cdktn.IResolvable;
     /**
     * A resource ARN.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/networkfirewall_logging_configuration#firewall_arn CcLoggingConfiguration#firewall_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_logging_configuration#firewall_arn CcLoggingConfiguration#firewall_arn}
     */
     readonly firewallArn: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/networkfirewall_logging_configuration#firewall_name CcLoggingConfiguration#firewall_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_logging_configuration#firewall_name CcLoggingConfiguration#firewall_name}
     */
     readonly firewallName?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/networkfirewall_logging_configuration#logging_configuration CcLoggingConfiguration#logging_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_logging_configuration#logging_configuration CcLoggingConfiguration#logging_configuration}
     */
     readonly loggingConfiguration: CcLoggingConfiguration.LoggingConfigurationProperty;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/networkfirewall_logging_configuration awscc_networkfirewall_logging_configuration}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_logging_configuration awscc_networkfirewall_logging_configuration}
 */
 export class CcLoggingConfiguration extends cdktn.TerraformResource {
 
@@ -43,19 +44,28 @@ export class CcLoggingConfiguration extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcLoggingConfiguration resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcLoggingConfiguration to import
-    * @param importFromId The id of the existing CcLoggingConfiguration that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/networkfirewall_logging_configuration#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcLoggingConfiguration that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_logging_configuration#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcLoggingConfiguration to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_networkfirewall_logging_configuration", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::NetworkFirewall::LoggingConfiguration",l:[
+        {EnableMonitoringDashboard:"b",FirewallArn:1,FirewallName:1,LoggingConfiguration:"@1"},
+        {LogDestinationConfigs:"[@2]"},
+        {LogDestination:"<s>",LogDestinationType:1,LogType:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcLoggingConfiguration { return cfnRuntime.fromCfn(CcLoggingConfiguration, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/networkfirewall_logging_configuration awscc_networkfirewall_logging_configuration} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_logging_configuration awscc_networkfirewall_logging_configuration} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -66,7 +76,7 @@ export class CcLoggingConfiguration extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_networkfirewall_logging_configuration',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -76,11 +86,19 @@ export class CcLoggingConfiguration extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._enableMonitoringDashboard = config.enableMonitoringDashboard;
-        this._firewallArn = config.firewallArn;
-        this._firewallName = config.firewallName;
-        this._loggingConfiguration.internalValue = config.loggingConfiguration;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcLoggingConfigurationProps) {
+        if (config.enableMonitoringDashboard !== undefined) { this._enableMonitoringDashboard = config.enableMonitoringDashboard; }
+        if (config.firewallArn !== undefined) { this._firewallArn = config.firewallArn; }
+        if (config.firewallName !== undefined) { this._firewallName = config.firewallName; }
+        if (config.loggingConfiguration !== undefined) { this._loggingConfiguration.internalValue = config.loggingConfiguration; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -274,15 +292,15 @@ export interface LogDestinationConfigProperty {
     /**
     * A key-value pair to configure the logDestinations.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/networkfirewall_logging_configuration#log_destination CcLoggingConfiguration#log_destination}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_logging_configuration#log_destination CcLoggingConfiguration#log_destination}
     */
     readonly logDestination: { [key: string]: string };
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/networkfirewall_logging_configuration#log_destination_type CcLoggingConfiguration#log_destination_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_logging_configuration#log_destination_type CcLoggingConfiguration#log_destination_type}
     */
     readonly logDestinationType: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/networkfirewall_logging_configuration#log_type CcLoggingConfiguration#log_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_logging_configuration#log_type CcLoggingConfiguration#log_type}
     */
     readonly logType: string;
 }
@@ -403,7 +421,7 @@ export class LogDestinationConfigPropertyList extends cdktn.ComplexList {
 }
 export interface LoggingConfigurationProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/networkfirewall_logging_configuration#log_destination_configs CcLoggingConfiguration#log_destination_configs}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_logging_configuration#log_destination_configs CcLoggingConfiguration#log_destination_configs}
     */
     readonly logDestinationConfigs: LogDestinationConfigProperty[] | cdktn.IResolvable;
 }

@@ -1,27 +1,28 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_enclave_certificate_iam_role_association
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_enclave_certificate_iam_role_association
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcEnclaveCertificateIamRoleAssociationProps extends cdktn.TerraformMetaArguments {
     /**
     * The Amazon Resource Name (ARN) of the ACM certificate with which to associate the IAM role.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_enclave_certificate_iam_role_association#certificate_arn CcEnclaveCertificateIamRoleAssociation#certificate_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_enclave_certificate_iam_role_association#certificate_arn CcEnclaveCertificateIamRoleAssociation#certificate_arn}
     */
     readonly certificateArn: string;
     /**
     * The Amazon Resource Name (ARN) of the IAM role to associate with the ACM certificate. You can associate up to 16 IAM roles with an ACM certificate.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_enclave_certificate_iam_role_association#role_arn CcEnclaveCertificateIamRoleAssociation#role_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_enclave_certificate_iam_role_association#role_arn CcEnclaveCertificateIamRoleAssociation#role_arn}
     */
     readonly roleArn: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_enclave_certificate_iam_role_association awscc_ec2_enclave_certificate_iam_role_association}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_enclave_certificate_iam_role_association awscc_ec2_enclave_certificate_iam_role_association}
 */
 export class CcEnclaveCertificateIamRoleAssociation extends cdktn.TerraformResource {
 
@@ -37,19 +38,26 @@ export class CcEnclaveCertificateIamRoleAssociation extends cdktn.TerraformResou
     * Generates CDKTN code for importing a CcEnclaveCertificateIamRoleAssociation resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcEnclaveCertificateIamRoleAssociation to import
-    * @param importFromId The id of the existing CcEnclaveCertificateIamRoleAssociation that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_enclave_certificate_iam_role_association#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcEnclaveCertificateIamRoleAssociation that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_enclave_certificate_iam_role_association#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcEnclaveCertificateIamRoleAssociation to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_ec2_enclave_certificate_iam_role_association", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::EC2::EnclaveCertificateIamRoleAssociation",l:[
+        {CertificateArn:1,RoleArn:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcEnclaveCertificateIamRoleAssociation { return cfnRuntime.fromCfn(CcEnclaveCertificateIamRoleAssociation, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_enclave_certificate_iam_role_association awscc_ec2_enclave_certificate_iam_role_association} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_enclave_certificate_iam_role_association awscc_ec2_enclave_certificate_iam_role_association} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -60,7 +68,7 @@ export class CcEnclaveCertificateIamRoleAssociation extends cdktn.TerraformResou
             terraformResourceType: 'awscc_ec2_enclave_certificate_iam_role_association',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -70,9 +78,17 @@ export class CcEnclaveCertificateIamRoleAssociation extends cdktn.TerraformResou
             connection: config.connection,
             forEach: config.forEach
         });
-        this._certificateArn = config.certificateArn;
-        this._roleArn = config.roleArn;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcEnclaveCertificateIamRoleAssociationProps) {
+        if (config.certificateArn !== undefined) { this._certificateArn = config.certificateArn; }
+        if (config.roleArn !== undefined) { this._roleArn = config.roleArn; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

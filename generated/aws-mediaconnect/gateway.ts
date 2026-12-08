@@ -1,33 +1,34 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/mediaconnect_gateway
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/mediaconnect_gateway
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcGatewayProps extends cdktn.TerraformMetaArguments {
     /**
     * The range of IP addresses that contribute content or initiate output requests for flows communicating with this gateway. These IP addresses should be in the form of a Classless Inter-Domain Routing (CIDR) block; for example, 10.0.0.0/16.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/mediaconnect_gateway#egress_cidr_blocks CcGateway#egress_cidr_blocks}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/mediaconnect_gateway#egress_cidr_blocks CcGateway#egress_cidr_blocks}
     */
     readonly egressCidrBlocks: string[];
     /**
     * The name of the gateway. This name can not be modified after the gateway is created.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/mediaconnect_gateway#name CcGateway#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/mediaconnect_gateway#name CcGateway#name}
     */
     readonly name: string;
     /**
     * The list of networks in the gateway.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/mediaconnect_gateway#networks CcGateway#networks}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/mediaconnect_gateway#networks CcGateway#networks}
     */
     readonly networks: CcGateway.GatewayNetworkProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/mediaconnect_gateway awscc_mediaconnect_gateway}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/mediaconnect_gateway awscc_mediaconnect_gateway}
 */
 export class CcGateway extends cdktn.TerraformResource {
 
@@ -43,19 +44,27 @@ export class CcGateway extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcGateway resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcGateway to import
-    * @param importFromId The id of the existing CcGateway that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/mediaconnect_gateway#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcGateway that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/mediaconnect_gateway#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcGateway to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_mediaconnect_gateway", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::MediaConnect::Gateway",l:[
+        {EgressCidrBlocks:"[s]",Name:1,Networks:"[@1]"},
+        {CidrBlock:1,Name:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcGateway { return cfnRuntime.fromCfn(CcGateway, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/mediaconnect_gateway awscc_mediaconnect_gateway} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/mediaconnect_gateway awscc_mediaconnect_gateway} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -66,7 +75,7 @@ export class CcGateway extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_mediaconnect_gateway',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -76,10 +85,18 @@ export class CcGateway extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._egressCidrBlocks = config.egressCidrBlocks;
-        this._name = config.name;
-        this._networks.internalValue = config.networks;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcGatewayProps) {
+        if (config.egressCidrBlocks !== undefined) { this._egressCidrBlocks = config.egressCidrBlocks; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.networks !== undefined) { this._networks.internalValue = config.networks; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -220,13 +237,13 @@ export interface GatewayNetworkProperty {
     /**
     * A unique IP address range to use for this network. These IP addresses should be in the form of a Classless Inter-Domain Routing (CIDR) block; for example, 10.0.0.0/16.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/mediaconnect_gateway#cidr_block CcGateway#cidr_block}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/mediaconnect_gateway#cidr_block CcGateway#cidr_block}
     */
     readonly cidrBlock: string;
     /**
     * The name of the network. This name is used to reference the network and must be unique among networks in this gateway.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/mediaconnect_gateway#name CcGateway#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/mediaconnect_gateway#name CcGateway#name}
     */
     readonly name: string;
 }

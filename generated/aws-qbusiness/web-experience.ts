@@ -1,59 +1,60 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/qbusiness_web_experience
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/qbusiness_web_experience
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcWebExperienceProps extends cdktn.TerraformMetaArguments {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/qbusiness_web_experience#application_id CcWebExperience#application_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/qbusiness_web_experience#application_id CcWebExperience#application_id}
     */
     readonly applicationId: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/qbusiness_web_experience#browser_extension_configuration CcWebExperience#browser_extension_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/qbusiness_web_experience#browser_extension_configuration CcWebExperience#browser_extension_configuration}
     */
     readonly browserExtensionConfiguration?: CcWebExperience.BrowserExtensionConfigurationProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/qbusiness_web_experience#customization_configuration CcWebExperience#customization_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/qbusiness_web_experience#customization_configuration CcWebExperience#customization_configuration}
     */
     readonly customizationConfiguration?: CcWebExperience.CustomizationConfigurationProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/qbusiness_web_experience#identity_provider_configuration CcWebExperience#identity_provider_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/qbusiness_web_experience#identity_provider_configuration CcWebExperience#identity_provider_configuration}
     */
     readonly identityProviderConfiguration?: CcWebExperience.IdentityProviderConfigurationProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/qbusiness_web_experience#origins CcWebExperience#origins}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/qbusiness_web_experience#origins CcWebExperience#origins}
     */
     readonly origins?: string[];
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/qbusiness_web_experience#role_arn CcWebExperience#role_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/qbusiness_web_experience#role_arn CcWebExperience#role_arn}
     */
     readonly roleArn?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/qbusiness_web_experience#sample_prompts_control_mode CcWebExperience#sample_prompts_control_mode}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/qbusiness_web_experience#sample_prompts_control_mode CcWebExperience#sample_prompts_control_mode}
     */
     readonly samplePromptsControlMode?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/qbusiness_web_experience#subtitle CcWebExperience#subtitle}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/qbusiness_web_experience#subtitle CcWebExperience#subtitle}
     */
     readonly subtitle?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/qbusiness_web_experience#tags CcWebExperience#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/qbusiness_web_experience#tags CcWebExperience#tags}
     */
     readonly tags?: CcWebExperience.TagProperty[] | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/qbusiness_web_experience#title CcWebExperience#title}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/qbusiness_web_experience#title CcWebExperience#title}
     */
     readonly title?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/qbusiness_web_experience#welcome_message CcWebExperience#welcome_message}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/qbusiness_web_experience#welcome_message CcWebExperience#welcome_message}
     */
     readonly welcomeMessage?: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/qbusiness_web_experience awscc_qbusiness_web_experience}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/qbusiness_web_experience awscc_qbusiness_web_experience}
 */
 export class CcWebExperience extends cdktn.TerraformResource {
 
@@ -69,19 +70,32 @@ export class CcWebExperience extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcWebExperience resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcWebExperience to import
-    * @param importFromId The id of the existing CcWebExperience that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/qbusiness_web_experience#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcWebExperience that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/qbusiness_web_experience#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcWebExperience to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_qbusiness_web_experience", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::QBusiness::WebExperience",l:[
+        {ApplicationId:1,BrowserExtensionConfiguration:"@1",CustomizationConfiguration:"@2",IdentityProviderConfiguration:"@3",Origins:"[s]",RoleArn:1,SamplePromptsControlMode:1,Subtitle:1,Tags:"[@6]",Title:1,WelcomeMessage:1},
+        {EnabledBrowserExtensions:"(s)"},
+        {CustomCSSUrl:1,FaviconUrl:1,FontUrl:1,LogoUrl:1},
+        {OpenIDConnectConfiguration:"@4",SamlConfiguration:"@5"},
+        {SecretsArn:1,SecretsRole:1},
+        {AuthenticationUrl:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcWebExperience { return cfnRuntime.fromCfn(CcWebExperience, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/qbusiness_web_experience awscc_qbusiness_web_experience} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/qbusiness_web_experience awscc_qbusiness_web_experience} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -92,7 +106,7 @@ export class CcWebExperience extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_qbusiness_web_experience',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -102,18 +116,26 @@ export class CcWebExperience extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._applicationId = config.applicationId;
-        this._browserExtensionConfiguration.internalValue = config.browserExtensionConfiguration;
-        this._customizationConfiguration.internalValue = config.customizationConfiguration;
-        this._identityProviderConfiguration.internalValue = config.identityProviderConfiguration;
-        this._origins = config.origins;
-        this._roleArn = config.roleArn;
-        this._samplePromptsControlMode = config.samplePromptsControlMode;
-        this._subtitle = config.subtitle;
-        this._tags.internalValue = config.tags;
-        this._title = config.title;
-        this._welcomeMessage = config.welcomeMessage;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcWebExperienceProps) {
+        if (config.applicationId !== undefined) { this._applicationId = config.applicationId; }
+        if (config.browserExtensionConfiguration !== undefined) { this._browserExtensionConfiguration.internalValue = config.browserExtensionConfiguration; }
+        if (config.customizationConfiguration !== undefined) { this._customizationConfiguration.internalValue = config.customizationConfiguration; }
+        if (config.identityProviderConfiguration !== undefined) { this._identityProviderConfiguration.internalValue = config.identityProviderConfiguration; }
+        if (config.origins !== undefined) { this._origins = config.origins; }
+        if (config.roleArn !== undefined) { this._roleArn = config.roleArn; }
+        if (config.samplePromptsControlMode !== undefined) { this._samplePromptsControlMode = config.samplePromptsControlMode; }
+        if (config.subtitle !== undefined) { this._subtitle = config.subtitle; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.title !== undefined) { this._title = config.title; }
+        if (config.welcomeMessage !== undefined) { this._welcomeMessage = config.welcomeMessage; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -647,7 +669,7 @@ export function ccWebExperienceTagPropertyToHclTerraform(struct?: CcWebExperienc
 export namespace CcWebExperience {
 export interface BrowserExtensionConfigurationProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/qbusiness_web_experience#enabled_browser_extensions CcWebExperience#enabled_browser_extensions}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/qbusiness_web_experience#enabled_browser_extensions CcWebExperience#enabled_browser_extensions}
     */
     readonly enabledBrowserExtensions?: string[];
 }
@@ -711,19 +733,19 @@ export class BrowserExtensionConfigurationPropertyOutputReference extends cdktn.
 }
 export interface CustomizationConfigurationProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/qbusiness_web_experience#custom_css_url CcWebExperience#custom_css_url}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/qbusiness_web_experience#custom_css_url CcWebExperience#custom_css_url}
     */
     readonly customCssUrl?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/qbusiness_web_experience#favicon_url CcWebExperience#favicon_url}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/qbusiness_web_experience#favicon_url CcWebExperience#favicon_url}
     */
     readonly faviconUrl?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/qbusiness_web_experience#font_url CcWebExperience#font_url}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/qbusiness_web_experience#font_url CcWebExperience#font_url}
     */
     readonly fontUrl?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/qbusiness_web_experience#logo_url CcWebExperience#logo_url}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/qbusiness_web_experience#logo_url CcWebExperience#logo_url}
     */
     readonly logoUrl?: string;
 }
@@ -853,11 +875,11 @@ export class CustomizationConfigurationPropertyOutputReference extends cdktn.Com
 }
 export interface OpenIDConnectProviderConfigurationProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/qbusiness_web_experience#secrets_arn CcWebExperience#secrets_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/qbusiness_web_experience#secrets_arn CcWebExperience#secrets_arn}
     */
     readonly secretsArn?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/qbusiness_web_experience#secrets_role CcWebExperience#secrets_role}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/qbusiness_web_experience#secrets_role CcWebExperience#secrets_role}
     */
     readonly secretsRole?: string;
 }
@@ -943,7 +965,7 @@ export class OpenIDConnectProviderConfigurationPropertyOutputReference extends c
 }
 export interface SamlProviderConfigurationProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/qbusiness_web_experience#authentication_url CcWebExperience#authentication_url}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/qbusiness_web_experience#authentication_url CcWebExperience#authentication_url}
     */
     readonly authenticationUrl?: string;
 }
@@ -1007,11 +1029,11 @@ export class SamlProviderConfigurationPropertyOutputReference extends cdktn.Comp
 }
 export interface IdentityProviderConfigurationProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/qbusiness_web_experience#open_id_connect_configuration CcWebExperience#open_id_connect_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/qbusiness_web_experience#open_id_connect_configuration CcWebExperience#open_id_connect_configuration}
     */
     readonly openIdConnectConfiguration?: OpenIDConnectProviderConfigurationProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/qbusiness_web_experience#saml_configuration CcWebExperience#saml_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/qbusiness_web_experience#saml_configuration CcWebExperience#saml_configuration}
     */
     readonly samlConfiguration?: SamlProviderConfigurationProperty;
 }
@@ -1097,11 +1119,11 @@ export class IdentityProviderConfigurationPropertyOutputReference extends cdktn.
 }
 export interface TagProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/qbusiness_web_experience#key CcWebExperience#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/qbusiness_web_experience#key CcWebExperience#key}
     */
     readonly key?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/qbusiness_web_experience#value CcWebExperience#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/qbusiness_web_experience#value CcWebExperience#value}
     */
     readonly value?: string;
 }

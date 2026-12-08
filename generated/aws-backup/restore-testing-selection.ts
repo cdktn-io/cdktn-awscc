@@ -1,47 +1,48 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/backup_restore_testing_selection
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/backup_restore_testing_selection
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcRestoreTestingSelectionProps extends cdktn.TerraformMetaArguments {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/backup_restore_testing_selection#iam_role_arn CcRestoreTestingSelection#iam_role_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/backup_restore_testing_selection#iam_role_arn CcRestoreTestingSelection#iam_role_arn}
     */
     readonly iamRoleArn: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/backup_restore_testing_selection#protected_resource_arns CcRestoreTestingSelection#protected_resource_arns}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/backup_restore_testing_selection#protected_resource_arns CcRestoreTestingSelection#protected_resource_arns}
     */
     readonly protectedResourceArns?: string[];
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/backup_restore_testing_selection#protected_resource_conditions CcRestoreTestingSelection#protected_resource_conditions}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/backup_restore_testing_selection#protected_resource_conditions CcRestoreTestingSelection#protected_resource_conditions}
     */
     readonly protectedResourceConditions?: CcRestoreTestingSelection.ProtectedResourceConditionsProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/backup_restore_testing_selection#protected_resource_type CcRestoreTestingSelection#protected_resource_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/backup_restore_testing_selection#protected_resource_type CcRestoreTestingSelection#protected_resource_type}
     */
     readonly protectedResourceType: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/backup_restore_testing_selection#restore_metadata_overrides CcRestoreTestingSelection#restore_metadata_overrides}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/backup_restore_testing_selection#restore_metadata_overrides CcRestoreTestingSelection#restore_metadata_overrides}
     */
     readonly restoreMetadataOverrides?: { [key: string]: string };
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/backup_restore_testing_selection#restore_testing_plan_name CcRestoreTestingSelection#restore_testing_plan_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/backup_restore_testing_selection#restore_testing_plan_name CcRestoreTestingSelection#restore_testing_plan_name}
     */
     readonly restoreTestingPlanName: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/backup_restore_testing_selection#restore_testing_selection_name CcRestoreTestingSelection#restore_testing_selection_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/backup_restore_testing_selection#restore_testing_selection_name CcRestoreTestingSelection#restore_testing_selection_name}
     */
     readonly restoreTestingSelectionName: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/backup_restore_testing_selection#validation_window_hours CcRestoreTestingSelection#validation_window_hours}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/backup_restore_testing_selection#validation_window_hours CcRestoreTestingSelection#validation_window_hours}
     */
     readonly validationWindowHours?: number;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/backup_restore_testing_selection awscc_backup_restore_testing_selection}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/backup_restore_testing_selection awscc_backup_restore_testing_selection}
 */
 export class CcRestoreTestingSelection extends cdktn.TerraformResource {
 
@@ -57,19 +58,28 @@ export class CcRestoreTestingSelection extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcRestoreTestingSelection resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcRestoreTestingSelection to import
-    * @param importFromId The id of the existing CcRestoreTestingSelection that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/backup_restore_testing_selection#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcRestoreTestingSelection that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/backup_restore_testing_selection#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcRestoreTestingSelection to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_backup_restore_testing_selection", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Backup::RestoreTestingSelection",l:[
+        {IamRoleArn:1,ProtectedResourceArns:"[s]",ProtectedResourceConditions:"@1",ProtectedResourceType:1,RestoreMetadataOverrides:"<s>",RestoreTestingPlanName:1,RestoreTestingSelectionName:1,ValidationWindowHours:"n"},
+        {StringEquals:"[@2]",StringNotEquals:"[@2]"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcRestoreTestingSelection { return cfnRuntime.fromCfn(CcRestoreTestingSelection, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/backup_restore_testing_selection awscc_backup_restore_testing_selection} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/backup_restore_testing_selection awscc_backup_restore_testing_selection} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -80,7 +90,7 @@ export class CcRestoreTestingSelection extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_backup_restore_testing_selection',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -90,15 +100,23 @@ export class CcRestoreTestingSelection extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._iamRoleArn = config.iamRoleArn;
-        this._protectedResourceArns = config.protectedResourceArns;
-        this._protectedResourceConditions.internalValue = config.protectedResourceConditions;
-        this._protectedResourceType = config.protectedResourceType;
-        this._restoreMetadataOverrides = config.restoreMetadataOverrides;
-        this._restoreTestingPlanName = config.restoreTestingPlanName;
-        this._restoreTestingSelectionName = config.restoreTestingSelectionName;
-        this._validationWindowHours = config.validationWindowHours;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcRestoreTestingSelectionProps) {
+        if (config.iamRoleArn !== undefined) { this._iamRoleArn = config.iamRoleArn; }
+        if (config.protectedResourceArns !== undefined) { this._protectedResourceArns = config.protectedResourceArns; }
+        if (config.protectedResourceConditions !== undefined) { this._protectedResourceConditions.internalValue = config.protectedResourceConditions; }
+        if (config.protectedResourceType !== undefined) { this._protectedResourceType = config.protectedResourceType; }
+        if (config.restoreMetadataOverrides !== undefined) { this._restoreMetadataOverrides = config.restoreMetadataOverrides; }
+        if (config.restoreTestingPlanName !== undefined) { this._restoreTestingPlanName = config.restoreTestingPlanName; }
+        if (config.restoreTestingSelectionName !== undefined) { this._restoreTestingSelectionName = config.restoreTestingSelectionName; }
+        if (config.validationWindowHours !== undefined) { this._validationWindowHours = config.validationWindowHours; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -413,11 +431,11 @@ export function ccRestoreTestingSelectionProtectedResourceConditionsPropertyToHc
 export namespace CcRestoreTestingSelection {
 export interface KeyValueProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/backup_restore_testing_selection#key CcRestoreTestingSelection#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/backup_restore_testing_selection#key CcRestoreTestingSelection#key}
     */
     readonly key?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/backup_restore_testing_selection#value CcRestoreTestingSelection#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/backup_restore_testing_selection#value CcRestoreTestingSelection#value}
     */
     readonly value?: string;
 }
@@ -525,11 +543,11 @@ export class KeyValuePropertyList extends cdktn.ComplexList {
 }
 export interface StringNotEqualsProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/backup_restore_testing_selection#key CcRestoreTestingSelection#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/backup_restore_testing_selection#key CcRestoreTestingSelection#key}
     */
     readonly key?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/backup_restore_testing_selection#value CcRestoreTestingSelection#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/backup_restore_testing_selection#value CcRestoreTestingSelection#value}
     */
     readonly value?: string;
 }
@@ -637,11 +655,11 @@ export class StringNotEqualsPropertyList extends cdktn.ComplexList {
 }
 export interface ProtectedResourceConditionsProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/backup_restore_testing_selection#string_equals CcRestoreTestingSelection#string_equals}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/backup_restore_testing_selection#string_equals CcRestoreTestingSelection#string_equals}
     */
     readonly stringEquals?: KeyValueProperty[] | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/backup_restore_testing_selection#string_not_equals CcRestoreTestingSelection#string_not_equals}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/backup_restore_testing_selection#string_not_equals CcRestoreTestingSelection#string_not_equals}
     */
     readonly stringNotEquals?: StringNotEqualsProperty[] | cdktn.IResolvable;
 }

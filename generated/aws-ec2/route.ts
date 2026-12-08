@@ -1,112 +1,113 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_route
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_route
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcRouteProps extends cdktn.TerraformMetaArguments {
     /**
     * The ID of the carrier gateway.
     *  You can only use this option when the VPC contains a subnet which is associated with a Wavelength Zone.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_route#carrier_gateway_id CcRoute#carrier_gateway_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_route#carrier_gateway_id CcRoute#carrier_gateway_id}
     */
     readonly carrierGatewayId?: string;
     /**
     * The Amazon Resource Name (ARN) of the core network.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_route#core_network_arn CcRoute#core_network_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_route#core_network_arn CcRoute#core_network_arn}
     */
     readonly coreNetworkArn?: string;
     /**
     * The IPv4 CIDR address block used for the destination match. Routing decisions are based on the most specific match. We modify the specified CIDR block to its canonical form; for example, if you specify ``100.68.0.18/18``, we modify it to ``100.68.0.0/18``.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_route#destination_cidr_block CcRoute#destination_cidr_block}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_route#destination_cidr_block CcRoute#destination_cidr_block}
     */
     readonly destinationCidrBlock?: string;
     /**
     * The IPv6 CIDR block used for the destination match. Routing decisions are based on the most specific match.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_route#destination_ipv_6_cidr_block CcRoute#destination_ipv_6_cidr_block}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_route#destination_ipv_6_cidr_block CcRoute#destination_ipv_6_cidr_block}
     */
     readonly destinationIpv6CidrBlock?: string;
     /**
     * The ID of a prefix list used for the destination match.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_route#destination_prefix_list_id CcRoute#destination_prefix_list_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_route#destination_prefix_list_id CcRoute#destination_prefix_list_id}
     */
     readonly destinationPrefixListId?: string;
     /**
     * [IPv6 traffic only] The ID of an egress-only internet gateway.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_route#egress_only_internet_gateway_id CcRoute#egress_only_internet_gateway_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_route#egress_only_internet_gateway_id CcRoute#egress_only_internet_gateway_id}
     */
     readonly egressOnlyInternetGatewayId?: string;
     /**
     * The ID of an internet gateway or virtual private gateway attached to your VPC.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_route#gateway_id CcRoute#gateway_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_route#gateway_id CcRoute#gateway_id}
     */
     readonly gatewayId?: string;
     /**
     * The ID of a NAT instance in your VPC. The operation fails if you specify an instance ID unless exactly one network interface is attached.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_route#instance_id CcRoute#instance_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_route#instance_id CcRoute#instance_id}
     */
     readonly instanceId?: string;
     /**
     * The ID of the local gateway.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_route#local_gateway_id CcRoute#local_gateway_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_route#local_gateway_id CcRoute#local_gateway_id}
     */
     readonly localGatewayId?: string;
     /**
     * [IPv4 traffic only] The ID of a NAT gateway.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_route#nat_gateway_id CcRoute#nat_gateway_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_route#nat_gateway_id CcRoute#nat_gateway_id}
     */
     readonly natGatewayId?: string;
     /**
     * The ID of a network interface.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_route#network_interface_id CcRoute#network_interface_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_route#network_interface_id CcRoute#network_interface_id}
     */
     readonly networkInterfaceId?: string;
     /**
     * The Amazon Resource Name (ARN) of the ODB network.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_route#odb_network_arn CcRoute#odb_network_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_route#odb_network_arn CcRoute#odb_network_arn}
     */
     readonly odbNetworkArn?: string;
     /**
     * The ID of the route table for the route.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_route#route_table_id CcRoute#route_table_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_route#route_table_id CcRoute#route_table_id}
     */
     readonly routeTableId: string;
     /**
     * The ID of a transit gateway.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_route#transit_gateway_id CcRoute#transit_gateway_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_route#transit_gateway_id CcRoute#transit_gateway_id}
     */
     readonly transitGatewayId?: string;
     /**
     * The ID of a VPC endpoint. Supported for Gateway Load Balancer endpoints only.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_route#vpc_endpoint_id CcRoute#vpc_endpoint_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_route#vpc_endpoint_id CcRoute#vpc_endpoint_id}
     */
     readonly vpcEndpointId?: string;
     /**
     * The ID of a VPC peering connection.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_route#vpc_peering_connection_id CcRoute#vpc_peering_connection_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_route#vpc_peering_connection_id CcRoute#vpc_peering_connection_id}
     */
     readonly vpcPeeringConnectionId?: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_route awscc_ec2_route}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_route awscc_ec2_route}
 */
 export class CcRoute extends cdktn.TerraformResource {
 
@@ -122,19 +123,26 @@ export class CcRoute extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcRoute resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcRoute to import
-    * @param importFromId The id of the existing CcRoute that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_route#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcRoute that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_route#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcRoute to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_ec2_route", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::EC2::Route",l:[
+        {CarrierGatewayId:1,CoreNetworkArn:1,DestinationCidrBlock:1,DestinationIpv6CidrBlock:["s","destination_ipv_6_cidr_block"],DestinationPrefixListId:1,EgressOnlyInternetGatewayId:1,GatewayId:1,InstanceId:1,LocalGatewayId:1,NatGatewayId:1,NetworkInterfaceId:1,OdbNetworkArn:1,RouteTableId:1,TransitGatewayId:1,VpcEndpointId:1,VpcPeeringConnectionId:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcRoute { return cfnRuntime.fromCfn(CcRoute, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_route awscc_ec2_route} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_route awscc_ec2_route} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -145,7 +153,7 @@ export class CcRoute extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_ec2_route',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -155,23 +163,31 @@ export class CcRoute extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._carrierGatewayId = config.carrierGatewayId;
-        this._coreNetworkArn = config.coreNetworkArn;
-        this._destinationCidrBlock = config.destinationCidrBlock;
-        this._destinationIpv6CidrBlock = config.destinationIpv6CidrBlock;
-        this._destinationPrefixListId = config.destinationPrefixListId;
-        this._egressOnlyInternetGatewayId = config.egressOnlyInternetGatewayId;
-        this._gatewayId = config.gatewayId;
-        this._instanceId = config.instanceId;
-        this._localGatewayId = config.localGatewayId;
-        this._natGatewayId = config.natGatewayId;
-        this._networkInterfaceId = config.networkInterfaceId;
-        this._odbNetworkArn = config.odbNetworkArn;
-        this._routeTableId = config.routeTableId;
-        this._transitGatewayId = config.transitGatewayId;
-        this._vpcEndpointId = config.vpcEndpointId;
-        this._vpcPeeringConnectionId = config.vpcPeeringConnectionId;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcRouteProps) {
+        if (config.carrierGatewayId !== undefined) { this._carrierGatewayId = config.carrierGatewayId; }
+        if (config.coreNetworkArn !== undefined) { this._coreNetworkArn = config.coreNetworkArn; }
+        if (config.destinationCidrBlock !== undefined) { this._destinationCidrBlock = config.destinationCidrBlock; }
+        if (config.destinationIpv6CidrBlock !== undefined) { this._destinationIpv6CidrBlock = config.destinationIpv6CidrBlock; }
+        if (config.destinationPrefixListId !== undefined) { this._destinationPrefixListId = config.destinationPrefixListId; }
+        if (config.egressOnlyInternetGatewayId !== undefined) { this._egressOnlyInternetGatewayId = config.egressOnlyInternetGatewayId; }
+        if (config.gatewayId !== undefined) { this._gatewayId = config.gatewayId; }
+        if (config.instanceId !== undefined) { this._instanceId = config.instanceId; }
+        if (config.localGatewayId !== undefined) { this._localGatewayId = config.localGatewayId; }
+        if (config.natGatewayId !== undefined) { this._natGatewayId = config.natGatewayId; }
+        if (config.networkInterfaceId !== undefined) { this._networkInterfaceId = config.networkInterfaceId; }
+        if (config.odbNetworkArn !== undefined) { this._odbNetworkArn = config.odbNetworkArn; }
+        if (config.routeTableId !== undefined) { this._routeTableId = config.routeTableId; }
+        if (config.transitGatewayId !== undefined) { this._transitGatewayId = config.transitGatewayId; }
+        if (config.vpcEndpointId !== undefined) { this._vpcEndpointId = config.vpcEndpointId; }
+        if (config.vpcPeeringConnectionId !== undefined) { this._vpcPeeringConnectionId = config.vpcPeeringConnectionId; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

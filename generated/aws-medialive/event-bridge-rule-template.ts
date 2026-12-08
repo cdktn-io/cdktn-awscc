@@ -1,51 +1,52 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/medialive_event_bridge_rule_template
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/medialive_event_bridge_rule_template
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcEventBridgeRuleTemplateProps extends cdktn.TerraformMetaArguments {
     /**
     * A resource's optional description.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/medialive_event_bridge_rule_template#description CcEventBridgeRuleTemplate#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/medialive_event_bridge_rule_template#description CcEventBridgeRuleTemplate#description}
     */
     readonly description?: string;
     /**
     * Placeholder documentation for __listOfEventBridgeRuleTemplateTarget
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/medialive_event_bridge_rule_template#event_targets CcEventBridgeRuleTemplate#event_targets}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/medialive_event_bridge_rule_template#event_targets CcEventBridgeRuleTemplate#event_targets}
     */
     readonly eventTargets?: CcEventBridgeRuleTemplate.EventBridgeRuleTemplateTargetProperty[] | cdktn.IResolvable;
     /**
     * The type of event to match with the rule.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/medialive_event_bridge_rule_template#event_type CcEventBridgeRuleTemplate#event_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/medialive_event_bridge_rule_template#event_type CcEventBridgeRuleTemplate#event_type}
     */
     readonly eventType: string;
     /**
     * An eventbridge rule template group's identifier. Can be either be its id or current name.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/medialive_event_bridge_rule_template#group_identifier CcEventBridgeRuleTemplate#group_identifier}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/medialive_event_bridge_rule_template#group_identifier CcEventBridgeRuleTemplate#group_identifier}
     */
     readonly groupIdentifier?: string;
     /**
     * A resource's name. Names must be unique within the scope of a resource type in a specific region.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/medialive_event_bridge_rule_template#name CcEventBridgeRuleTemplate#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/medialive_event_bridge_rule_template#name CcEventBridgeRuleTemplate#name}
     */
     readonly name: string;
     /**
     * Represents the tags associated with a resource.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/medialive_event_bridge_rule_template#tags CcEventBridgeRuleTemplate#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/medialive_event_bridge_rule_template#tags CcEventBridgeRuleTemplate#tags}
     */
     readonly tags?: { [key: string]: string };
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/medialive_event_bridge_rule_template awscc_medialive_event_bridge_rule_template}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/medialive_event_bridge_rule_template awscc_medialive_event_bridge_rule_template}
 */
 export class CcEventBridgeRuleTemplate extends cdktn.TerraformResource {
 
@@ -61,19 +62,27 @@ export class CcEventBridgeRuleTemplate extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcEventBridgeRuleTemplate resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcEventBridgeRuleTemplate to import
-    * @param importFromId The id of the existing CcEventBridgeRuleTemplate that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/medialive_event_bridge_rule_template#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcEventBridgeRuleTemplate that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/medialive_event_bridge_rule_template#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcEventBridgeRuleTemplate to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_medialive_event_bridge_rule_template", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::MediaLive::EventBridgeRuleTemplate",l:[
+        {Description:1,EventTargets:"[@1]",EventType:1,GroupIdentifier:1,Name:1,Tags:"<s>"},
+        {Arn:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcEventBridgeRuleTemplate { return cfnRuntime.fromCfn(CcEventBridgeRuleTemplate, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/medialive_event_bridge_rule_template awscc_medialive_event_bridge_rule_template} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/medialive_event_bridge_rule_template awscc_medialive_event_bridge_rule_template} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -84,7 +93,7 @@ export class CcEventBridgeRuleTemplate extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_medialive_event_bridge_rule_template',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -94,13 +103,21 @@ export class CcEventBridgeRuleTemplate extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._description = config.description;
-        this._eventTargets.internalValue = config.eventTargets;
-        this._eventType = config.eventType;
-        this._groupIdentifier = config.groupIdentifier;
-        this._name = config.name;
-        this._tags = config.tags;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcEventBridgeRuleTemplateProps) {
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.eventTargets !== undefined) { this._eventTargets.internalValue = config.eventTargets; }
+        if (config.eventType !== undefined) { this._eventType = config.eventType; }
+        if (config.groupIdentifier !== undefined) { this._groupIdentifier = config.groupIdentifier; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.tags !== undefined) { this._tags = config.tags; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -326,7 +343,7 @@ export interface EventBridgeRuleTemplateTargetProperty {
     /**
     * Target ARNs must be either an SNS topic or CloudWatch log group.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/medialive_event_bridge_rule_template#arn CcEventBridgeRuleTemplate#arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/medialive_event_bridge_rule_template#arn CcEventBridgeRuleTemplate#arn}
     */
     readonly arn?: string;
 }

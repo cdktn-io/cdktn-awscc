@@ -1,51 +1,52 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/apigatewayv2_route_response
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apigatewayv2_route_response
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcRouteResponseProps extends cdktn.TerraformMetaArguments {
     /**
     * The API identifier.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/apigatewayv2_route_response#api_id CcRouteResponse#api_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apigatewayv2_route_response#api_id CcRouteResponse#api_id}
     */
     readonly apiId: string;
     /**
     * The model selection expression for the route response. Supported only for WebSocket APIs.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/apigatewayv2_route_response#model_selection_expression CcRouteResponse#model_selection_expression}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apigatewayv2_route_response#model_selection_expression CcRouteResponse#model_selection_expression}
     */
     readonly modelSelectionExpression?: string;
     /**
     * The response models for the route response.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/apigatewayv2_route_response#response_models CcRouteResponse#response_models}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apigatewayv2_route_response#response_models CcRouteResponse#response_models}
     */
     readonly responseModels?: string;
     /**
     * The route response parameters.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/apigatewayv2_route_response#response_parameters CcRouteResponse#response_parameters}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apigatewayv2_route_response#response_parameters CcRouteResponse#response_parameters}
     */
     readonly responseParameters?: { [key: string]: CcRouteResponse.ParameterConstraintsProperty } | cdktn.IResolvable;
     /**
     * The route ID.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/apigatewayv2_route_response#route_id CcRouteResponse#route_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apigatewayv2_route_response#route_id CcRouteResponse#route_id}
     */
     readonly routeId: string;
     /**
     * The route response key.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/apigatewayv2_route_response#route_response_key CcRouteResponse#route_response_key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apigatewayv2_route_response#route_response_key CcRouteResponse#route_response_key}
     */
     readonly routeResponseKey: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/apigatewayv2_route_response awscc_apigatewayv2_route_response}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apigatewayv2_route_response awscc_apigatewayv2_route_response}
 */
 export class CcRouteResponse extends cdktn.TerraformResource {
 
@@ -61,19 +62,27 @@ export class CcRouteResponse extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcRouteResponse resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcRouteResponse to import
-    * @param importFromId The id of the existing CcRouteResponse that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/apigatewayv2_route_response#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcRouteResponse that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apigatewayv2_route_response#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcRouteResponse to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_apigatewayv2_route_response", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::ApiGatewayV2::RouteResponse",l:[
+        {ApiId:1,ModelSelectionExpression:1,ResponseModels:"j",ResponseParameters:"<@1>",RouteId:1,RouteResponseKey:1},
+        {Required:"b"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcRouteResponse { return cfnRuntime.fromCfn(CcRouteResponse, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/apigatewayv2_route_response awscc_apigatewayv2_route_response} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apigatewayv2_route_response awscc_apigatewayv2_route_response} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -84,7 +93,7 @@ export class CcRouteResponse extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_apigatewayv2_route_response',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -94,13 +103,21 @@ export class CcRouteResponse extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._apiId = config.apiId;
-        this._modelSelectionExpression = config.modelSelectionExpression;
-        this._responseModels = config.responseModels;
-        this._responseParameters.internalValue = config.responseParameters;
-        this._routeId = config.routeId;
-        this._routeResponseKey = config.routeResponseKey;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcRouteResponseProps) {
+        if (config.apiId !== undefined) { this._apiId = config.apiId; }
+        if (config.modelSelectionExpression !== undefined) { this._modelSelectionExpression = config.modelSelectionExpression; }
+        if (config.responseModels !== undefined) { this._responseModels = config.responseModels; }
+        if (config.responseParameters !== undefined) { this._responseParameters.internalValue = config.responseParameters; }
+        if (config.routeId !== undefined) { this._routeId = config.routeId; }
+        if (config.routeResponseKey !== undefined) { this._routeResponseKey = config.routeResponseKey; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -298,7 +315,7 @@ export interface ParameterConstraintsProperty {
     /**
     * Specifies whether the parameter is required.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/apigatewayv2_route_response#required CcRouteResponse#required}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apigatewayv2_route_response#required CcRouteResponse#required}
     */
     readonly required?: boolean | cdktn.IResolvable;
 }

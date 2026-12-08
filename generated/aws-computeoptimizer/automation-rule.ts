@@ -1,75 +1,76 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/computeoptimizer_automation_rule
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/computeoptimizer_automation_rule
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcAutomationRuleProps extends cdktn.TerraformMetaArguments {
     /**
     * Filter criteria that specify which recommended actions qualify for implementation.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/computeoptimizer_automation_rule#criteria CcAutomationRule#criteria}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/computeoptimizer_automation_rule#criteria CcAutomationRule#criteria}
     */
     readonly criteria?: CcAutomationRule.CriteriaProperty;
     /**
     * The description of the automation rule.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/computeoptimizer_automation_rule#description CcAutomationRule#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/computeoptimizer_automation_rule#description CcAutomationRule#description}
     */
     readonly description?: string;
     /**
     * The name of the automation rule.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/computeoptimizer_automation_rule#name CcAutomationRule#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/computeoptimizer_automation_rule#name CcAutomationRule#name}
     */
     readonly name: string;
     /**
     * Organization configuration for organization rules, including rule apply order and account scope.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/computeoptimizer_automation_rule#organization_configuration CcAutomationRule#organization_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/computeoptimizer_automation_rule#organization_configuration CcAutomationRule#organization_configuration}
     */
     readonly organizationConfiguration?: CcAutomationRule.OrganizationConfigurationProperty;
     /**
     * Rule priority within its group
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/computeoptimizer_automation_rule#priority CcAutomationRule#priority}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/computeoptimizer_automation_rule#priority CcAutomationRule#priority}
     */
     readonly priority?: string;
     /**
     * The types of recommended actions this rule will implement.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/computeoptimizer_automation_rule#recommended_action_types CcAutomationRule#recommended_action_types}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/computeoptimizer_automation_rule#recommended_action_types CcAutomationRule#recommended_action_types}
     */
     readonly recommendedActionTypes: string[];
     /**
     * The type of automation rule.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/computeoptimizer_automation_rule#rule_type CcAutomationRule#rule_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/computeoptimizer_automation_rule#rule_type CcAutomationRule#rule_type}
     */
     readonly ruleType: string;
     /**
     * The schedule configuration for when the rule runs.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/computeoptimizer_automation_rule#schedule CcAutomationRule#schedule}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/computeoptimizer_automation_rule#schedule CcAutomationRule#schedule}
     */
     readonly schedule: CcAutomationRule.ScheduleProperty;
     /**
     * The status of the automation rule.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/computeoptimizer_automation_rule#status CcAutomationRule#status}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/computeoptimizer_automation_rule#status CcAutomationRule#status}
     */
     readonly status: string;
     /**
     * Tags associated with the automation rule.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/computeoptimizer_automation_rule#tags CcAutomationRule#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/computeoptimizer_automation_rule#tags CcAutomationRule#tags}
     */
     readonly tags?: CcAutomationRule.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/computeoptimizer_automation_rule awscc_computeoptimizer_automation_rule}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/computeoptimizer_automation_rule awscc_computeoptimizer_automation_rule}
 */
 export class CcAutomationRule extends cdktn.TerraformResource {
 
@@ -85,19 +86,33 @@ export class CcAutomationRule extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcAutomationRule resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcAutomationRule to import
-    * @param importFromId The id of the existing CcAutomationRule that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/computeoptimizer_automation_rule#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcAutomationRule that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/computeoptimizer_automation_rule#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcAutomationRule to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_computeoptimizer_automation_rule", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::ComputeOptimizer::AutomationRule",l:[
+        {Criteria:"@1",Description:1,Name:1,OrganizationConfiguration:"@5",Priority:1,RecommendedActionTypes:"[s]",RuleType:1,Schedule:"@6",Status:1,Tags:"[@7]"},
+        {EbsVolumeSizeInGib:"[@2]",EbsVolumeType:"[@3]",EstimatedMonthlySavings:"[@2]",LookBackPeriodInDays:"[@2]",Region:"[@3]",ResourceArn:"[@3]",ResourceTag:"[@4]",RestartNeeded:"[@3]"},
+        {Comparison:1,Values:"[n]"},
+        {Comparison:1,Values:"[s]"},
+        {Comparison:1,Key:1,Values:"[s]"},
+        {AccountIds:"[s]",RuleApplyOrder:1},
+        {ExecutionWindowInMinutes:"n",ScheduleExpression:1,ScheduleExpressionTimezone:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcAutomationRule { return cfnRuntime.fromCfn(CcAutomationRule, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/computeoptimizer_automation_rule awscc_computeoptimizer_automation_rule} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/computeoptimizer_automation_rule awscc_computeoptimizer_automation_rule} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -108,7 +123,7 @@ export class CcAutomationRule extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_computeoptimizer_automation_rule',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -118,17 +133,25 @@ export class CcAutomationRule extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._criteria.internalValue = config.criteria;
-        this._description = config.description;
-        this._name = config.name;
-        this._organizationConfiguration.internalValue = config.organizationConfiguration;
-        this._priority = config.priority;
-        this._recommendedActionTypes = config.recommendedActionTypes;
-        this._ruleType = config.ruleType;
-        this._schedule.internalValue = config.schedule;
-        this._status = config.status;
-        this._tags.internalValue = config.tags;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcAutomationRuleProps) {
+        if (config.criteria !== undefined) { this._criteria.internalValue = config.criteria; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.organizationConfiguration !== undefined) { this._organizationConfiguration.internalValue = config.organizationConfiguration; }
+        if (config.priority !== undefined) { this._priority = config.priority; }
+        if (config.recommendedActionTypes !== undefined) { this._recommendedActionTypes = config.recommendedActionTypes; }
+        if (config.ruleType !== undefined) { this._ruleType = config.ruleType; }
+        if (config.schedule !== undefined) { this._schedule.internalValue = config.schedule; }
+        if (config.status !== undefined) { this._status = config.status; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -791,6 +814,9 @@ export function ccAutomationRuleOrganizationConfigurationPropertyToTerraform(str
     }
     return {
         account_ids: cdktn.listMapper(cdktn.stringToTerraform, false)(struct!.accountIds),
+        excluded_account_ids: cdktn.listMapper(cdktn.stringToTerraform, false)(struct!.excludedAccountIds),
+        excluded_organizational_unit_ids: cdktn.listMapper(cdktn.stringToTerraform, false)(struct!.excludedOrganizationalUnitIds),
+        organizational_unit_ids: cdktn.listMapper(cdktn.stringToTerraform, false)(struct!.organizationalUnitIds),
         rule_apply_order: cdktn.stringToTerraform(struct!.ruleApplyOrder),
     }
 }
@@ -804,6 +830,24 @@ export function ccAutomationRuleOrganizationConfigurationPropertyToHclTerraform(
     const attrs = {
         account_ids: {
             value: cdktn.listMapperHcl(cdktn.stringToHclTerraform, false)(struct!.accountIds),
+            isBlock: false,
+            type: "list",
+            storageClassType: "stringList",
+        },
+        excluded_account_ids: {
+            value: cdktn.listMapperHcl(cdktn.stringToHclTerraform, false)(struct!.excludedAccountIds),
+            isBlock: false,
+            type: "list",
+            storageClassType: "stringList",
+        },
+        excluded_organizational_unit_ids: {
+            value: cdktn.listMapperHcl(cdktn.stringToHclTerraform, false)(struct!.excludedOrganizationalUnitIds),
+            isBlock: false,
+            type: "list",
+            storageClassType: "stringList",
+        },
+        organizational_unit_ids: {
+            value: cdktn.listMapperHcl(cdktn.stringToHclTerraform, false)(struct!.organizationalUnitIds),
             isBlock: false,
             type: "list",
             storageClassType: "stringList",
@@ -905,11 +949,11 @@ export function ccAutomationRuleTagPropertyToHclTerraform(struct?: CcAutomationR
 export namespace CcAutomationRule {
 export interface IntegerCriteriaConditionProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/computeoptimizer_automation_rule#comparison CcAutomationRule#comparison}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/computeoptimizer_automation_rule#comparison CcAutomationRule#comparison}
     */
     readonly comparison?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/computeoptimizer_automation_rule#values CcAutomationRule#values}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/computeoptimizer_automation_rule#values CcAutomationRule#values}
     */
     readonly values?: number[];
 }
@@ -1017,11 +1061,11 @@ export class IntegerCriteriaConditionPropertyList extends cdktn.ComplexList {
 }
 export interface StringCriteriaConditionProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/computeoptimizer_automation_rule#comparison CcAutomationRule#comparison}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/computeoptimizer_automation_rule#comparison CcAutomationRule#comparison}
     */
     readonly comparison?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/computeoptimizer_automation_rule#values CcAutomationRule#values}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/computeoptimizer_automation_rule#values CcAutomationRule#values}
     */
     readonly values?: string[];
 }
@@ -1129,11 +1173,11 @@ export class StringCriteriaConditionPropertyList extends cdktn.ComplexList {
 }
 export interface DoubleCriteriaConditionProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/computeoptimizer_automation_rule#comparison CcAutomationRule#comparison}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/computeoptimizer_automation_rule#comparison CcAutomationRule#comparison}
     */
     readonly comparison?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/computeoptimizer_automation_rule#values CcAutomationRule#values}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/computeoptimizer_automation_rule#values CcAutomationRule#values}
     */
     readonly values?: number[];
 }
@@ -1241,11 +1285,11 @@ export class DoubleCriteriaConditionPropertyList extends cdktn.ComplexList {
 }
 export interface LookBackPeriodInDaysProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/computeoptimizer_automation_rule#comparison CcAutomationRule#comparison}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/computeoptimizer_automation_rule#comparison CcAutomationRule#comparison}
     */
     readonly comparison?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/computeoptimizer_automation_rule#values CcAutomationRule#values}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/computeoptimizer_automation_rule#values CcAutomationRule#values}
     */
     readonly values?: number[];
 }
@@ -1353,11 +1397,11 @@ export class LookBackPeriodInDaysPropertyList extends cdktn.ComplexList {
 }
 export interface RegionProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/computeoptimizer_automation_rule#comparison CcAutomationRule#comparison}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/computeoptimizer_automation_rule#comparison CcAutomationRule#comparison}
     */
     readonly comparison?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/computeoptimizer_automation_rule#values CcAutomationRule#values}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/computeoptimizer_automation_rule#values CcAutomationRule#values}
     */
     readonly values?: string[];
 }
@@ -1465,11 +1509,11 @@ export class RegionPropertyList extends cdktn.ComplexList {
 }
 export interface ResourceArnProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/computeoptimizer_automation_rule#comparison CcAutomationRule#comparison}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/computeoptimizer_automation_rule#comparison CcAutomationRule#comparison}
     */
     readonly comparison?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/computeoptimizer_automation_rule#values CcAutomationRule#values}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/computeoptimizer_automation_rule#values CcAutomationRule#values}
     */
     readonly values?: string[];
 }
@@ -1577,15 +1621,15 @@ export class ResourceArnPropertyList extends cdktn.ComplexList {
 }
 export interface ResourceTagsCriteriaConditionProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/computeoptimizer_automation_rule#comparison CcAutomationRule#comparison}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/computeoptimizer_automation_rule#comparison CcAutomationRule#comparison}
     */
     readonly comparison?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/computeoptimizer_automation_rule#key CcAutomationRule#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/computeoptimizer_automation_rule#key CcAutomationRule#key}
     */
     readonly key?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/computeoptimizer_automation_rule#values CcAutomationRule#values}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/computeoptimizer_automation_rule#values CcAutomationRule#values}
     */
     readonly values?: string[];
 }
@@ -1715,11 +1759,11 @@ export class ResourceTagsCriteriaConditionPropertyList extends cdktn.ComplexList
 }
 export interface RestartNeededProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/computeoptimizer_automation_rule#comparison CcAutomationRule#comparison}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/computeoptimizer_automation_rule#comparison CcAutomationRule#comparison}
     */
     readonly comparison?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/computeoptimizer_automation_rule#values CcAutomationRule#values}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/computeoptimizer_automation_rule#values CcAutomationRule#values}
     */
     readonly values?: string[];
 }
@@ -1827,35 +1871,35 @@ export class RestartNeededPropertyList extends cdktn.ComplexList {
 }
 export interface CriteriaProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/computeoptimizer_automation_rule#ebs_volume_size_in_gib CcAutomationRule#ebs_volume_size_in_gib}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/computeoptimizer_automation_rule#ebs_volume_size_in_gib CcAutomationRule#ebs_volume_size_in_gib}
     */
     readonly ebsVolumeSizeInGib?: IntegerCriteriaConditionProperty[] | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/computeoptimizer_automation_rule#ebs_volume_type CcAutomationRule#ebs_volume_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/computeoptimizer_automation_rule#ebs_volume_type CcAutomationRule#ebs_volume_type}
     */
     readonly ebsVolumeType?: StringCriteriaConditionProperty[] | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/computeoptimizer_automation_rule#estimated_monthly_savings CcAutomationRule#estimated_monthly_savings}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/computeoptimizer_automation_rule#estimated_monthly_savings CcAutomationRule#estimated_monthly_savings}
     */
     readonly estimatedMonthlySavings?: DoubleCriteriaConditionProperty[] | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/computeoptimizer_automation_rule#look_back_period_in_days CcAutomationRule#look_back_period_in_days}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/computeoptimizer_automation_rule#look_back_period_in_days CcAutomationRule#look_back_period_in_days}
     */
     readonly lookBackPeriodInDays?: LookBackPeriodInDaysProperty[] | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/computeoptimizer_automation_rule#region CcAutomationRule#region}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/computeoptimizer_automation_rule#region CcAutomationRule#region}
     */
     readonly region?: RegionProperty[] | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/computeoptimizer_automation_rule#resource_arn CcAutomationRule#resource_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/computeoptimizer_automation_rule#resource_arn CcAutomationRule#resource_arn}
     */
     readonly resourceArn?: ResourceArnProperty[] | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/computeoptimizer_automation_rule#resource_tag CcAutomationRule#resource_tag}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/computeoptimizer_automation_rule#resource_tag CcAutomationRule#resource_tag}
     */
     readonly resourceTag?: ResourceTagsCriteriaConditionProperty[] | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/computeoptimizer_automation_rule#restart_needed CcAutomationRule#restart_needed}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/computeoptimizer_automation_rule#restart_needed CcAutomationRule#restart_needed}
     */
     readonly restartNeeded?: RestartNeededProperty[] | cdktn.IResolvable;
 }
@@ -2075,13 +2119,31 @@ export interface OrganizationConfigurationProperty {
     /**
     * List of account IDs where the organization rule applies
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/computeoptimizer_automation_rule#account_ids CcAutomationRule#account_ids}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/computeoptimizer_automation_rule#account_ids CcAutomationRule#account_ids}
     */
     readonly accountIds?: string[];
     /**
+    * List of account IDs to exclude from the organization rule. Excluded accounts take precedence over included organizational units and accounts.
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/computeoptimizer_automation_rule#excluded_account_ids CcAutomationRule#excluded_account_ids}
+    */
+    readonly excludedAccountIds?: string[];
+    /**
+    * List of organizational unit or organization root IDs to exclude from the organization rule. Exclusions include accounts in descendant organizational units and take precedence over included organizational units and accounts.
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/computeoptimizer_automation_rule#excluded_organizational_unit_ids CcAutomationRule#excluded_organizational_unit_ids}
+    */
+    readonly excludedOrganizationalUnitIds?: string[];
+    /**
+    * List of organizational unit or organization root IDs where the organization rule applies. The rule also applies to accounts in descendant organizational units.
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/computeoptimizer_automation_rule#organizational_unit_ids CcAutomationRule#organizational_unit_ids}
+    */
+    readonly organizationalUnitIds?: string[];
+    /**
     * When the rule should be applied relative to account rules
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/computeoptimizer_automation_rule#rule_apply_order CcAutomationRule#rule_apply_order}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/computeoptimizer_automation_rule#rule_apply_order CcAutomationRule#rule_apply_order}
     */
     readonly ruleApplyOrder?: string;
 }
@@ -2107,6 +2169,18 @@ export class OrganizationConfigurationPropertyOutputReference extends cdktn.Comp
             hasAnyValues = true;
             internalValueResult.accountIds = this._accountIds;
         }
+        if (this._excludedAccountIds !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.excludedAccountIds = this._excludedAccountIds;
+        }
+        if (this._excludedOrganizationalUnitIds !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.excludedOrganizationalUnitIds = this._excludedOrganizationalUnitIds;
+        }
+        if (this._organizationalUnitIds !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.organizationalUnitIds = this._organizationalUnitIds;
+        }
         if (this._ruleApplyOrder !== undefined) {
             hasAnyValues = true;
             internalValueResult.ruleApplyOrder = this._ruleApplyOrder;
@@ -2119,6 +2193,9 @@ export class OrganizationConfigurationPropertyOutputReference extends cdktn.Comp
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
             this._accountIds = undefined;
+            this._excludedAccountIds = undefined;
+            this._excludedOrganizationalUnitIds = undefined;
+            this._organizationalUnitIds = undefined;
             this._ruleApplyOrder = undefined;
         }
         else if (cdktn.Tokenization.isResolvable(value)) {
@@ -2129,6 +2206,9 @@ export class OrganizationConfigurationPropertyOutputReference extends cdktn.Comp
             this.isEmptyObject = Object.keys(value).length === 0;
             this.resolvableValue = undefined;
             this._accountIds = value.accountIds;
+            this._excludedAccountIds = value.excludedAccountIds;
+            this._excludedOrganizationalUnitIds = value.excludedOrganizationalUnitIds;
+            this._organizationalUnitIds = value.organizationalUnitIds;
             this._ruleApplyOrder = value.ruleApplyOrder;
         }
     }
@@ -2147,6 +2227,54 @@ export class OrganizationConfigurationPropertyOutputReference extends cdktn.Comp
     // Temporarily expose input value. Use with caution.
     public get accountIdsInput() {
         return this._accountIds;
+    }
+
+    // excluded_account_ids - computed: true, optional: true, required: false
+    private _excludedAccountIds?: string[]; 
+    public get excludedAccountIds() {
+        return this.getListAttribute('excluded_account_ids');
+    }
+    public set excludedAccountIds(value: string[]) {
+        this._excludedAccountIds = value;
+    }
+    public resetExcludedAccountIds() {
+        this._excludedAccountIds = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get excludedAccountIdsInput() {
+        return this._excludedAccountIds;
+    }
+
+    // excluded_organizational_unit_ids - computed: true, optional: true, required: false
+    private _excludedOrganizationalUnitIds?: string[]; 
+    public get excludedOrganizationalUnitIds() {
+        return this.getListAttribute('excluded_organizational_unit_ids');
+    }
+    public set excludedOrganizationalUnitIds(value: string[]) {
+        this._excludedOrganizationalUnitIds = value;
+    }
+    public resetExcludedOrganizationalUnitIds() {
+        this._excludedOrganizationalUnitIds = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get excludedOrganizationalUnitIdsInput() {
+        return this._excludedOrganizationalUnitIds;
+    }
+
+    // organizational_unit_ids - computed: true, optional: true, required: false
+    private _organizationalUnitIds?: string[]; 
+    public get organizationalUnitIds() {
+        return this.getListAttribute('organizational_unit_ids');
+    }
+    public set organizationalUnitIds(value: string[]) {
+        this._organizationalUnitIds = value;
+    }
+    public resetOrganizationalUnitIds() {
+        this._organizationalUnitIds = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get organizationalUnitIdsInput() {
+        return this._organizationalUnitIds;
     }
 
     // rule_apply_order - computed: true, optional: true, required: false
@@ -2169,19 +2297,19 @@ export interface ScheduleProperty {
     /**
     * Execution window duration in minutes
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/computeoptimizer_automation_rule#execution_window_in_minutes CcAutomationRule#execution_window_in_minutes}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/computeoptimizer_automation_rule#execution_window_in_minutes CcAutomationRule#execution_window_in_minutes}
     */
     readonly executionWindowInMinutes?: number;
     /**
     * Schedule expression (e.g., cron or rate expression)
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/computeoptimizer_automation_rule#schedule_expression CcAutomationRule#schedule_expression}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/computeoptimizer_automation_rule#schedule_expression CcAutomationRule#schedule_expression}
     */
     readonly scheduleExpression?: string;
     /**
     * IANA timezone identifier
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/computeoptimizer_automation_rule#schedule_expression_timezone CcAutomationRule#schedule_expression_timezone}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/computeoptimizer_automation_rule#schedule_expression_timezone CcAutomationRule#schedule_expression_timezone}
     */
     readonly scheduleExpressionTimezone?: string;
 }
@@ -2289,11 +2417,11 @@ export class SchedulePropertyOutputReference extends cdktn.ComplexObject {
 }
 export interface TagProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/computeoptimizer_automation_rule#key CcAutomationRule#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/computeoptimizer_automation_rule#key CcAutomationRule#key}
     */
     readonly key?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/computeoptimizer_automation_rule#value CcAutomationRule#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/computeoptimizer_automation_rule#value CcAutomationRule#value}
     */
     readonly value?: string;
 }

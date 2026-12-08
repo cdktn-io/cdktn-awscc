@@ -1,123 +1,124 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/identitystore_user
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/identitystore_user
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcUserProps extends cdktn.TerraformMetaArguments {
     /**
     * A list of addresses associated with the user.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/identitystore_user#addresses CcUser#addresses}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/identitystore_user#addresses CcUser#addresses}
     */
-    readonly addresses?: CcUser.AddressesProperty[] | cdktn.IResolvable;
+    readonly addresses?: CcUser.AddressesItemsProperty[] | cdktn.IResolvable;
     /**
     * The user's birthdate in YYYY-MM-DD format.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/identitystore_user#birthdate CcUser#birthdate}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/identitystore_user#birthdate CcUser#birthdate}
     */
     readonly birthdate?: string;
     /**
     * A string containing the name of the user for display.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/identitystore_user#display_name CcUser#display_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/identitystore_user#display_name CcUser#display_name}
     */
     readonly displayName?: string;
     /**
     * A list of email addresses associated with the user.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/identitystore_user#emails CcUser#emails}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/identitystore_user#emails CcUser#emails}
     */
-    readonly emails?: CcUser.EmailsProperty[] | cdktn.IResolvable;
+    readonly emails?: CcUser.EmailsItemsProperty[] | cdktn.IResolvable;
     /**
     * The globally unique identifier for the identity store.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/identitystore_user#identity_store_id CcUser#identity_store_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/identitystore_user#identity_store_id CcUser#identity_store_id}
     */
     readonly identityStoreId: string;
     /**
     * The geographical region or location of the user.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/identitystore_user#locale CcUser#locale}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/identitystore_user#locale CcUser#locale}
     */
     readonly locale?: string;
     /**
     * The name of the user.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/identitystore_user#name CcUser#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/identitystore_user#name CcUser#name}
     */
     readonly name?: CcUser.NameProperty;
     /**
     * An alternate name for the user.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/identitystore_user#nick_name CcUser#nick_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/identitystore_user#nick_name CcUser#nick_name}
     */
     readonly nickName?: string;
     /**
     * A list of phone numbers associated with the user.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/identitystore_user#phone_numbers CcUser#phone_numbers}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/identitystore_user#phone_numbers CcUser#phone_numbers}
     */
-    readonly phoneNumbers?: CcUser.PhoneNumbersProperty[] | cdktn.IResolvable;
+    readonly phoneNumbers?: CcUser.PhoneNumbersItemsProperty[] | cdktn.IResolvable;
     /**
     * A list of photos associated with the user.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/identitystore_user#photos CcUser#photos}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/identitystore_user#photos CcUser#photos}
     */
-    readonly photos?: CcUser.PhotosProperty[] | cdktn.IResolvable;
+    readonly photos?: CcUser.PhotosItemsProperty[] | cdktn.IResolvable;
     /**
     * The preferred language of the user.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/identitystore_user#preferred_language CcUser#preferred_language}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/identitystore_user#preferred_language CcUser#preferred_language}
     */
     readonly preferredLanguage?: string;
     /**
     * A URL associated with the user.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/identitystore_user#profile_url CcUser#profile_url}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/identitystore_user#profile_url CcUser#profile_url}
     */
     readonly profileUrl?: string;
     /**
     * A list of roles associated with the user.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/identitystore_user#roles CcUser#roles}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/identitystore_user#roles CcUser#roles}
     */
-    readonly roles?: CcUser.RolesProperty[] | cdktn.IResolvable;
+    readonly roles?: CcUser.RolesItemsProperty[] | cdktn.IResolvable;
     /**
     * The time zone for the user.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/identitystore_user#timezone CcUser#timezone}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/identitystore_user#timezone CcUser#timezone}
     */
     readonly timezone?: string;
     /**
     * The title of the user.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/identitystore_user#title CcUser#title}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/identitystore_user#title CcUser#title}
     */
     readonly title?: string;
     /**
     * A unique string used to identify the user.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/identitystore_user#user_name CcUser#user_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/identitystore_user#user_name CcUser#user_name}
     */
     readonly userName?: string;
     /**
     * A string indicating the type of user.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/identitystore_user#user_type CcUser#user_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/identitystore_user#user_type CcUser#user_type}
     */
     readonly userType?: string;
     /**
     * The user's personal website or blog URL.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/identitystore_user#website CcUser#website}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/identitystore_user#website CcUser#website}
     */
     readonly website?: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/identitystore_user awscc_identitystore_user}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/identitystore_user awscc_identitystore_user}
 */
 export class CcUser extends cdktn.TerraformResource {
 
@@ -133,19 +134,30 @@ export class CcUser extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcUser resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcUser to import
-    * @param importFromId The id of the existing CcUser that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/identitystore_user#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcUser that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/identitystore_user#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcUser to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_identitystore_user", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::IdentityStore::User",l:[
+        {Addresses:"[@1]",Birthdate:1,DisplayName:1,Emails:"[@2]",IdentityStoreId:1,Locale:1,Name:"@3",NickName:1,PhoneNumbers:"[@2]",Photos:"[@4]",PreferredLanguage:1,ProfileUrl:1,Roles:"[@2]",Timezone:1,Title:1,UserName:1,UserType:1,Website:1},
+        {Country:1,Formatted:1,Locality:1,PostalCode:1,Primary:"b",Region:1,StreetAddress:1,Type:1},
+        {Primary:"b",Type:1,Value:1},
+        {FamilyName:1,Formatted:1,GivenName:1,HonorificPrefix:1,HonorificSuffix:1,MiddleName:1},
+        {Display:1,Primary:"b",Type:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcUser { return cfnRuntime.fromCfn(CcUser, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/identitystore_user awscc_identitystore_user} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/identitystore_user awscc_identitystore_user} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -156,7 +168,7 @@ export class CcUser extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_identitystore_user',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -166,36 +178,44 @@ export class CcUser extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._addresses.internalValue = config.addresses;
-        this._birthdate = config.birthdate;
-        this._displayName = config.displayName;
-        this._emails.internalValue = config.emails;
-        this._identityStoreId = config.identityStoreId;
-        this._locale = config.locale;
-        this._name.internalValue = config.name;
-        this._nickName = config.nickName;
-        this._phoneNumbers.internalValue = config.phoneNumbers;
-        this._photos.internalValue = config.photos;
-        this._preferredLanguage = config.preferredLanguage;
-        this._profileUrl = config.profileUrl;
-        this._roles.internalValue = config.roles;
-        this._timezone = config.timezone;
-        this._title = config.title;
-        this._userName = config.userName;
-        this._userType = config.userType;
-        this._website = config.website;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcUserProps) {
+        if (config.addresses !== undefined) { this._addresses.internalValue = config.addresses; }
+        if (config.birthdate !== undefined) { this._birthdate = config.birthdate; }
+        if (config.displayName !== undefined) { this._displayName = config.displayName; }
+        if (config.emails !== undefined) { this._emails.internalValue = config.emails; }
+        if (config.identityStoreId !== undefined) { this._identityStoreId = config.identityStoreId; }
+        if (config.locale !== undefined) { this._locale = config.locale; }
+        if (config.name !== undefined) { this._name.internalValue = config.name; }
+        if (config.nickName !== undefined) { this._nickName = config.nickName; }
+        if (config.phoneNumbers !== undefined) { this._phoneNumbers.internalValue = config.phoneNumbers; }
+        if (config.photos !== undefined) { this._photos.internalValue = config.photos; }
+        if (config.preferredLanguage !== undefined) { this._preferredLanguage = config.preferredLanguage; }
+        if (config.profileUrl !== undefined) { this._profileUrl = config.profileUrl; }
+        if (config.roles !== undefined) { this._roles.internalValue = config.roles; }
+        if (config.timezone !== undefined) { this._timezone = config.timezone; }
+        if (config.title !== undefined) { this._title = config.title; }
+        if (config.userName !== undefined) { this._userName = config.userName; }
+        if (config.userType !== undefined) { this._userType = config.userType; }
+        if (config.website !== undefined) { this._website = config.website; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
     // ==========
 
     // addresses - computed: true, optional: true, required: false
-    private _addresses = new CcUser.AddressesPropertyList(this, "addresses", false);
+    private _addresses = new CcUser.AddressesItemsPropertyList(this, "addresses", false);
     public get addresses() {
         return this._addresses;
     }
-    public putAddresses(value: CcUser.AddressesProperty[] | cdktn.IResolvable) {
+    public putAddresses(value: CcUser.AddressesItemsProperty[] | cdktn.IResolvable) {
         this._addresses.internalValue = value;
     }
     public resetAddresses() {
@@ -254,11 +274,11 @@ export class CcUser extends cdktn.TerraformResource {
     }
 
     // emails - computed: true, optional: true, required: false
-    private _emails = new CcUser.EmailsPropertyList(this, "emails", false);
+    private _emails = new CcUser.EmailsItemsPropertyList(this, "emails", false);
     public get emails() {
         return this._emails;
     }
-    public putEmails(value: CcUser.EmailsProperty[] | cdktn.IResolvable) {
+    public putEmails(value: CcUser.EmailsItemsProperty[] | cdktn.IResolvable) {
         this._emails.internalValue = value;
     }
     public resetEmails() {
@@ -336,11 +356,11 @@ export class CcUser extends cdktn.TerraformResource {
     }
 
     // phone_numbers - computed: true, optional: true, required: false
-    private _phoneNumbers = new CcUser.PhoneNumbersPropertyList(this, "phone_numbers", false);
+    private _phoneNumbers = new CcUser.PhoneNumbersItemsPropertyList(this, "phone_numbers", false);
     public get phoneNumbers() {
         return this._phoneNumbers;
     }
-    public putPhoneNumbers(value: CcUser.PhoneNumbersProperty[] | cdktn.IResolvable) {
+    public putPhoneNumbers(value: CcUser.PhoneNumbersItemsProperty[] | cdktn.IResolvable) {
         this._phoneNumbers.internalValue = value;
     }
     public resetPhoneNumbers() {
@@ -352,11 +372,11 @@ export class CcUser extends cdktn.TerraformResource {
     }
 
     // photos - computed: true, optional: true, required: false
-    private _photos = new CcUser.PhotosPropertyList(this, "photos", false);
+    private _photos = new CcUser.PhotosItemsPropertyList(this, "photos", false);
     public get photos() {
         return this._photos;
     }
-    public putPhotos(value: CcUser.PhotosProperty[] | cdktn.IResolvable) {
+    public putPhotos(value: CcUser.PhotosItemsProperty[] | cdktn.IResolvable) {
         this._photos.internalValue = value;
     }
     public resetPhotos() {
@@ -400,11 +420,11 @@ export class CcUser extends cdktn.TerraformResource {
     }
 
     // roles - computed: true, optional: true, required: false
-    private _roles = new CcUser.RolesPropertyList(this, "roles", false);
+    private _roles = new CcUser.RolesItemsPropertyList(this, "roles", false);
     public get roles() {
         return this._roles;
     }
-    public putRoles(value: CcUser.RolesProperty[] | cdktn.IResolvable) {
+    public putRoles(value: CcUser.RolesItemsProperty[] | cdktn.IResolvable) {
         this._roles.internalValue = value;
     }
     public resetRoles() {
@@ -521,19 +541,19 @@ export class CcUser extends cdktn.TerraformResource {
 
     protected synthesizeAttributes(): { [name: string]: any } {
         return {
-            addresses: cdktn.listMapper(ccUserAddressesPropertyToTerraform, false)(this._addresses.internalValue),
+            addresses: cdktn.listMapper(ccUserAddressesItemsPropertyToTerraform, false)(this._addresses.internalValue),
             birthdate: cdktn.stringToTerraform(this._birthdate),
             display_name: cdktn.stringToTerraform(this._displayName),
-            emails: cdktn.listMapper(ccUserEmailsPropertyToTerraform, false)(this._emails.internalValue),
+            emails: cdktn.listMapper(ccUserEmailsItemsPropertyToTerraform, false)(this._emails.internalValue),
             identity_store_id: cdktn.stringToTerraform(this._identityStoreId),
             locale: cdktn.stringToTerraform(this._locale),
             name: ccUserNamePropertyToTerraform(this._name.internalValue),
             nick_name: cdktn.stringToTerraform(this._nickName),
-            phone_numbers: cdktn.listMapper(ccUserPhoneNumbersPropertyToTerraform, false)(this._phoneNumbers.internalValue),
-            photos: cdktn.listMapper(ccUserPhotosPropertyToTerraform, false)(this._photos.internalValue),
+            phone_numbers: cdktn.listMapper(ccUserPhoneNumbersItemsPropertyToTerraform, false)(this._phoneNumbers.internalValue),
+            photos: cdktn.listMapper(ccUserPhotosItemsPropertyToTerraform, false)(this._photos.internalValue),
             preferred_language: cdktn.stringToTerraform(this._preferredLanguage),
             profile_url: cdktn.stringToTerraform(this._profileUrl),
-            roles: cdktn.listMapper(ccUserRolesPropertyToTerraform, false)(this._roles.internalValue),
+            roles: cdktn.listMapper(ccUserRolesItemsPropertyToTerraform, false)(this._roles.internalValue),
             timezone: cdktn.stringToTerraform(this._timezone),
             title: cdktn.stringToTerraform(this._title),
             user_name: cdktn.stringToTerraform(this._userName),
@@ -545,10 +565,10 @@ export class CcUser extends cdktn.TerraformResource {
     protected synthesizeHclAttributes(): { [name: string]: any } {
         const attrs = {
             addresses: {
-                value: cdktn.listMapperHcl(ccUserAddressesPropertyToHclTerraform, false)(this._addresses.internalValue),
+                value: cdktn.listMapperHcl(ccUserAddressesItemsPropertyToHclTerraform, false)(this._addresses.internalValue),
                 isBlock: true,
                 type: "list",
-                storageClassType: "CcUser.AddressesPropertyList",
+                storageClassType: "CcUser.AddressesItemsPropertyList",
             },
             birthdate: {
                 value: cdktn.stringToHclTerraform(this._birthdate),
@@ -563,10 +583,10 @@ export class CcUser extends cdktn.TerraformResource {
                 storageClassType: "string",
             },
             emails: {
-                value: cdktn.listMapperHcl(ccUserEmailsPropertyToHclTerraform, false)(this._emails.internalValue),
+                value: cdktn.listMapperHcl(ccUserEmailsItemsPropertyToHclTerraform, false)(this._emails.internalValue),
                 isBlock: true,
                 type: "list",
-                storageClassType: "CcUser.EmailsPropertyList",
+                storageClassType: "CcUser.EmailsItemsPropertyList",
             },
             identity_store_id: {
                 value: cdktn.stringToHclTerraform(this._identityStoreId),
@@ -593,16 +613,16 @@ export class CcUser extends cdktn.TerraformResource {
                 storageClassType: "string",
             },
             phone_numbers: {
-                value: cdktn.listMapperHcl(ccUserPhoneNumbersPropertyToHclTerraform, false)(this._phoneNumbers.internalValue),
+                value: cdktn.listMapperHcl(ccUserPhoneNumbersItemsPropertyToHclTerraform, false)(this._phoneNumbers.internalValue),
                 isBlock: true,
                 type: "list",
-                storageClassType: "CcUser.PhoneNumbersPropertyList",
+                storageClassType: "CcUser.PhoneNumbersItemsPropertyList",
             },
             photos: {
-                value: cdktn.listMapperHcl(ccUserPhotosPropertyToHclTerraform, false)(this._photos.internalValue),
+                value: cdktn.listMapperHcl(ccUserPhotosItemsPropertyToHclTerraform, false)(this._photos.internalValue),
                 isBlock: true,
                 type: "list",
-                storageClassType: "CcUser.PhotosPropertyList",
+                storageClassType: "CcUser.PhotosItemsPropertyList",
             },
             preferred_language: {
                 value: cdktn.stringToHclTerraform(this._preferredLanguage),
@@ -617,10 +637,10 @@ export class CcUser extends cdktn.TerraformResource {
                 storageClassType: "string",
             },
             roles: {
-                value: cdktn.listMapperHcl(ccUserRolesPropertyToHclTerraform, false)(this._roles.internalValue),
+                value: cdktn.listMapperHcl(ccUserRolesItemsPropertyToHclTerraform, false)(this._roles.internalValue),
                 isBlock: true,
                 type: "list",
-                storageClassType: "CcUser.RolesPropertyList",
+                storageClassType: "CcUser.RolesItemsPropertyList",
             },
             timezone: {
                 value: cdktn.stringToHclTerraform(this._timezone),
@@ -659,7 +679,7 @@ export class CcUser extends cdktn.TerraformResource {
     }
 }
 
-export function ccUserAddressesPropertyToTerraform(struct?: CcUser.AddressesProperty | cdktn.IResolvable): any {
+export function ccUserAddressesItemsPropertyToTerraform(struct?: CcUser.AddressesItemsProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -677,7 +697,7 @@ export function ccUserAddressesPropertyToTerraform(struct?: CcUser.AddressesProp
 }
 
 
-export function ccUserAddressesPropertyToHclTerraform(struct?: CcUser.AddressesProperty | cdktn.IResolvable): any {
+export function ccUserAddressesItemsPropertyToHclTerraform(struct?: CcUser.AddressesItemsProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -738,7 +758,7 @@ export function ccUserAddressesPropertyToHclTerraform(struct?: CcUser.AddressesP
 }
 
 
-export function ccUserEmailsPropertyToTerraform(struct?: CcUser.EmailsProperty | cdktn.IResolvable): any {
+export function ccUserEmailsItemsPropertyToTerraform(struct?: CcUser.EmailsItemsProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -751,7 +771,7 @@ export function ccUserEmailsPropertyToTerraform(struct?: CcUser.EmailsProperty |
 }
 
 
-export function ccUserEmailsPropertyToHclTerraform(struct?: CcUser.EmailsProperty | cdktn.IResolvable): any {
+export function ccUserEmailsItemsPropertyToHclTerraform(struct?: CcUser.EmailsItemsProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -847,7 +867,7 @@ export function ccUserNamePropertyToHclTerraform(struct?: CcUser.NameProperty | 
 }
 
 
-export function ccUserPhoneNumbersPropertyToTerraform(struct?: CcUser.PhoneNumbersProperty | cdktn.IResolvable): any {
+export function ccUserPhoneNumbersItemsPropertyToTerraform(struct?: CcUser.PhoneNumbersItemsProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -860,7 +880,7 @@ export function ccUserPhoneNumbersPropertyToTerraform(struct?: CcUser.PhoneNumbe
 }
 
 
-export function ccUserPhoneNumbersPropertyToHclTerraform(struct?: CcUser.PhoneNumbersProperty | cdktn.IResolvable): any {
+export function ccUserPhoneNumbersItemsPropertyToHclTerraform(struct?: CcUser.PhoneNumbersItemsProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -891,7 +911,7 @@ export function ccUserPhoneNumbersPropertyToHclTerraform(struct?: CcUser.PhoneNu
 }
 
 
-export function ccUserPhotosPropertyToTerraform(struct?: CcUser.PhotosProperty | cdktn.IResolvable): any {
+export function ccUserPhotosItemsPropertyToTerraform(struct?: CcUser.PhotosItemsProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -905,7 +925,7 @@ export function ccUserPhotosPropertyToTerraform(struct?: CcUser.PhotosProperty |
 }
 
 
-export function ccUserPhotosPropertyToHclTerraform(struct?: CcUser.PhotosProperty | cdktn.IResolvable): any {
+export function ccUserPhotosItemsPropertyToHclTerraform(struct?: CcUser.PhotosItemsProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -942,7 +962,7 @@ export function ccUserPhotosPropertyToHclTerraform(struct?: CcUser.PhotosPropert
 }
 
 
-export function ccUserRolesPropertyToTerraform(struct?: CcUser.RolesProperty | cdktn.IResolvable): any {
+export function ccUserRolesItemsPropertyToTerraform(struct?: CcUser.RolesItemsProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -955,7 +975,7 @@ export function ccUserRolesPropertyToTerraform(struct?: CcUser.RolesProperty | c
 }
 
 
-export function ccUserRolesPropertyToHclTerraform(struct?: CcUser.RolesProperty | cdktn.IResolvable): any {
+export function ccUserRolesItemsPropertyToHclTerraform(struct?: CcUser.RolesItemsProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -987,57 +1007,57 @@ export function ccUserRolesPropertyToHclTerraform(struct?: CcUser.RolesProperty 
 
 
 export namespace CcUser {
-export interface AddressesProperty {
+export interface AddressesItemsProperty {
     /**
     * The country of the address.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/identitystore_user#country CcUser#country}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/identitystore_user#country CcUser#country}
     */
     readonly country?: string;
     /**
     * A formatted version of the address for display.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/identitystore_user#formatted CcUser#formatted}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/identitystore_user#formatted CcUser#formatted}
     */
     readonly formatted?: string;
     /**
     * A string of the address locality.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/identitystore_user#locality CcUser#locality}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/identitystore_user#locality CcUser#locality}
     */
     readonly locality?: string;
     /**
     * The postal code of the address.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/identitystore_user#postal_code CcUser#postal_code}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/identitystore_user#postal_code CcUser#postal_code}
     */
     readonly postalCode?: string;
     /**
     * Whether this is the primary address.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/identitystore_user#primary CcUser#primary}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/identitystore_user#primary CcUser#primary}
     */
     readonly primary?: boolean | cdktn.IResolvable;
     /**
     * The region of the address.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/identitystore_user#region CcUser#region}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/identitystore_user#region CcUser#region}
     */
     readonly region?: string;
     /**
     * The street of the address.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/identitystore_user#street_address CcUser#street_address}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/identitystore_user#street_address CcUser#street_address}
     */
     readonly streetAddress?: string;
     /**
     * The type of address.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/identitystore_user#type CcUser#type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/identitystore_user#type CcUser#type}
     */
     readonly type?: string;
 }
-export class AddressesPropertyOutputReference extends cdktn.ComplexObject {
+export class AddressesItemsPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -1051,7 +1071,7 @@ export class AddressesPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): AddressesProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): AddressesItemsProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -1092,7 +1112,7 @@ export class AddressesPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: AddressesProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: AddressesItemsProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -1252,8 +1272,8 @@ export class AddressesPropertyOutputReference extends cdktn.ComplexObject {
     }
 }
 
-export class AddressesPropertyList extends cdktn.ComplexList {
-    public internalValue? : AddressesProperty[] | cdktn.IResolvable
+export class AddressesItemsPropertyList extends cdktn.ComplexList {
+    public internalValue? : AddressesItemsProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -1267,31 +1287,31 @@ export class AddressesPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): AddressesPropertyOutputReference {
-        return new AddressesPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): AddressesItemsPropertyOutputReference {
+        return new AddressesItemsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
-export interface EmailsProperty {
+export interface EmailsItemsProperty {
     /**
     * Whether this is the primary email address.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/identitystore_user#primary CcUser#primary}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/identitystore_user#primary CcUser#primary}
     */
     readonly primary?: boolean | cdktn.IResolvable;
     /**
     * The type of email address.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/identitystore_user#type CcUser#type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/identitystore_user#type CcUser#type}
     */
     readonly type?: string;
     /**
     * The email address.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/identitystore_user#value CcUser#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/identitystore_user#value CcUser#value}
     */
     readonly value?: string;
 }
-export class EmailsPropertyOutputReference extends cdktn.ComplexObject {
+export class EmailsItemsPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -1305,7 +1325,7 @@ export class EmailsPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): EmailsProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): EmailsItemsProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -1326,7 +1346,7 @@ export class EmailsPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: EmailsProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: EmailsItemsProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -1396,8 +1416,8 @@ export class EmailsPropertyOutputReference extends cdktn.ComplexObject {
     }
 }
 
-export class EmailsPropertyList extends cdktn.ComplexList {
-    public internalValue? : EmailsProperty[] | cdktn.IResolvable
+export class EmailsItemsPropertyList extends cdktn.ComplexList {
+    public internalValue? : EmailsItemsProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -1411,45 +1431,45 @@ export class EmailsPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): EmailsPropertyOutputReference {
-        return new EmailsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): EmailsItemsPropertyOutputReference {
+        return new EmailsItemsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
 export interface NameProperty {
     /**
     * The family name of the user.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/identitystore_user#family_name CcUser#family_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/identitystore_user#family_name CcUser#family_name}
     */
     readonly familyName?: string;
     /**
     * A string containing a formatted version of the name for display.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/identitystore_user#formatted CcUser#formatted}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/identitystore_user#formatted CcUser#formatted}
     */
     readonly formatted?: string;
     /**
     * The given name of the user.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/identitystore_user#given_name CcUser#given_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/identitystore_user#given_name CcUser#given_name}
     */
     readonly givenName?: string;
     /**
     * The honorific prefix of the user.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/identitystore_user#honorific_prefix CcUser#honorific_prefix}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/identitystore_user#honorific_prefix CcUser#honorific_prefix}
     */
     readonly honorificPrefix?: string;
     /**
     * The honorific suffix of the user.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/identitystore_user#honorific_suffix CcUser#honorific_suffix}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/identitystore_user#honorific_suffix CcUser#honorific_suffix}
     */
     readonly honorificSuffix?: string;
     /**
     * The middle name of the user.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/identitystore_user#middle_name CcUser#middle_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/identitystore_user#middle_name CcUser#middle_name}
     */
     readonly middleName?: string;
 }
@@ -1621,27 +1641,27 @@ export class NamePropertyOutputReference extends cdktn.ComplexObject {
         return this._middleName;
     }
 }
-export interface PhoneNumbersProperty {
+export interface PhoneNumbersItemsProperty {
     /**
     * Whether this is the primary phone number.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/identitystore_user#primary CcUser#primary}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/identitystore_user#primary CcUser#primary}
     */
     readonly primary?: boolean | cdktn.IResolvable;
     /**
     * The type of phone number.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/identitystore_user#type CcUser#type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/identitystore_user#type CcUser#type}
     */
     readonly type?: string;
     /**
     * The phone number.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/identitystore_user#value CcUser#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/identitystore_user#value CcUser#value}
     */
     readonly value?: string;
 }
-export class PhoneNumbersPropertyOutputReference extends cdktn.ComplexObject {
+export class PhoneNumbersItemsPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -1655,7 +1675,7 @@ export class PhoneNumbersPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): PhoneNumbersProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): PhoneNumbersItemsProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -1676,7 +1696,7 @@ export class PhoneNumbersPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: PhoneNumbersProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: PhoneNumbersItemsProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -1746,8 +1766,8 @@ export class PhoneNumbersPropertyOutputReference extends cdktn.ComplexObject {
     }
 }
 
-export class PhoneNumbersPropertyList extends cdktn.ComplexList {
-    public internalValue? : PhoneNumbersProperty[] | cdktn.IResolvable
+export class PhoneNumbersItemsPropertyList extends cdktn.ComplexList {
+    public internalValue? : PhoneNumbersItemsProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -1761,37 +1781,37 @@ export class PhoneNumbersPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): PhoneNumbersPropertyOutputReference {
-        return new PhoneNumbersPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): PhoneNumbersItemsPropertyOutputReference {
+        return new PhoneNumbersItemsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
-export interface PhotosProperty {
+export interface PhotosItemsProperty {
     /**
     * A display name for the photo.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/identitystore_user#display CcUser#display}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/identitystore_user#display CcUser#display}
     */
     readonly display?: string;
     /**
     * Whether this is the primary photo.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/identitystore_user#primary CcUser#primary}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/identitystore_user#primary CcUser#primary}
     */
     readonly primary?: boolean | cdktn.IResolvable;
     /**
     * The type of photo.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/identitystore_user#type CcUser#type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/identitystore_user#type CcUser#type}
     */
     readonly type?: string;
     /**
     * The photo data or URL.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/identitystore_user#value CcUser#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/identitystore_user#value CcUser#value}
     */
     readonly value?: string;
 }
-export class PhotosPropertyOutputReference extends cdktn.ComplexObject {
+export class PhotosItemsPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -1805,7 +1825,7 @@ export class PhotosPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): PhotosProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): PhotosItemsProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -1830,7 +1850,7 @@ export class PhotosPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: PhotosProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: PhotosItemsProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -1918,8 +1938,8 @@ export class PhotosPropertyOutputReference extends cdktn.ComplexObject {
     }
 }
 
-export class PhotosPropertyList extends cdktn.ComplexList {
-    public internalValue? : PhotosProperty[] | cdktn.IResolvable
+export class PhotosItemsPropertyList extends cdktn.ComplexList {
+    public internalValue? : PhotosItemsProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -1933,31 +1953,31 @@ export class PhotosPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): PhotosPropertyOutputReference {
-        return new PhotosPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): PhotosItemsPropertyOutputReference {
+        return new PhotosItemsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
-export interface RolesProperty {
+export interface RolesItemsProperty {
     /**
     * Whether this is the primary role.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/identitystore_user#primary CcUser#primary}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/identitystore_user#primary CcUser#primary}
     */
     readonly primary?: boolean | cdktn.IResolvable;
     /**
     * The type of role.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/identitystore_user#type CcUser#type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/identitystore_user#type CcUser#type}
     */
     readonly type?: string;
     /**
     * The role name.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/identitystore_user#value CcUser#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/identitystore_user#value CcUser#value}
     */
     readonly value?: string;
 }
-export class RolesPropertyOutputReference extends cdktn.ComplexObject {
+export class RolesItemsPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -1971,7 +1991,7 @@ export class RolesPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): RolesProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): RolesItemsProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -1992,7 +2012,7 @@ export class RolesPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: RolesProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: RolesItemsProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -2062,8 +2082,8 @@ export class RolesPropertyOutputReference extends cdktn.ComplexObject {
     }
 }
 
-export class RolesPropertyList extends cdktn.ComplexList {
-    public internalValue? : RolesProperty[] | cdktn.IResolvable
+export class RolesItemsPropertyList extends cdktn.ComplexList {
+    public internalValue? : RolesItemsProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -2077,8 +2097,8 @@ export class RolesPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): RolesPropertyOutputReference {
-        return new RolesPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): RolesItemsPropertyOutputReference {
+        return new RolesItemsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
 }

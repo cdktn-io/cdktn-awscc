@@ -1,51 +1,52 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/glue_data_quality_ruleset
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_data_quality_ruleset
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcDataQualityRulesetProps extends cdktn.TerraformMetaArguments {
     /**
     * A unique token for idempotency.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/glue_data_quality_ruleset#client_token CcDataQualityRuleset#client_token}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_data_quality_ruleset#client_token CcDataQualityRuleset#client_token}
     */
     readonly clientToken?: string;
     /**
     * A description of the data quality ruleset.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/glue_data_quality_ruleset#description CcDataQualityRuleset#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_data_quality_ruleset#description CcDataQualityRuleset#description}
     */
     readonly description?: string;
     /**
     * A unique name for the data quality ruleset.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/glue_data_quality_ruleset#name CcDataQualityRuleset#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_data_quality_ruleset#name CcDataQualityRuleset#name}
     */
     readonly name: string;
     /**
     * A Data Quality Definition Language (DQDL) ruleset.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/glue_data_quality_ruleset#ruleset CcDataQualityRuleset#ruleset}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_data_quality_ruleset#ruleset CcDataQualityRuleset#ruleset}
     */
     readonly ruleset?: string;
     /**
     * A map of key-value pairs to apply to this resource.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/glue_data_quality_ruleset#tags CcDataQualityRuleset#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_data_quality_ruleset#tags CcDataQualityRuleset#tags}
     */
     readonly tags?: { [key: string]: string };
     /**
     * An object representing an AWS Glue table.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/glue_data_quality_ruleset#target_table CcDataQualityRuleset#target_table}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_data_quality_ruleset#target_table CcDataQualityRuleset#target_table}
     */
     readonly targetTable?: CcDataQualityRuleset.DataQualityTargetTableProperty;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/glue_data_quality_ruleset awscc_glue_data_quality_ruleset}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_data_quality_ruleset awscc_glue_data_quality_ruleset}
 */
 export class CcDataQualityRuleset extends cdktn.TerraformResource {
 
@@ -61,19 +62,27 @@ export class CcDataQualityRuleset extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcDataQualityRuleset resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcDataQualityRuleset to import
-    * @param importFromId The id of the existing CcDataQualityRuleset that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/glue_data_quality_ruleset#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcDataQualityRuleset that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_data_quality_ruleset#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcDataQualityRuleset to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_glue_data_quality_ruleset", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Glue::DataQualityRuleset",l:[
+        {ClientToken:1,Description:1,Name:1,Ruleset:1,Tags:"<s>",TargetTable:"@1"},
+        {DatabaseName:1,TableName:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcDataQualityRuleset { return cfnRuntime.fromCfn(CcDataQualityRuleset, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/glue_data_quality_ruleset awscc_glue_data_quality_ruleset} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_data_quality_ruleset awscc_glue_data_quality_ruleset} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -84,7 +93,7 @@ export class CcDataQualityRuleset extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_glue_data_quality_ruleset',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -94,13 +103,21 @@ export class CcDataQualityRuleset extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._clientToken = config.clientToken;
-        this._description = config.description;
-        this._name = config.name;
-        this._ruleset = config.ruleset;
-        this._tags = config.tags;
-        this._targetTable.internalValue = config.targetTable;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcDataQualityRulesetProps) {
+        if (config.clientToken !== undefined) { this._clientToken = config.clientToken; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.ruleset !== undefined) { this._ruleset = config.ruleset; }
+        if (config.tags !== undefined) { this._tags = config.tags; }
+        if (config.targetTable !== undefined) { this._targetTable.internalValue = config.targetTable; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -306,13 +323,13 @@ export interface DataQualityTargetTableProperty {
     /**
     * The name of the database where the AWS Glue table exists.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/glue_data_quality_ruleset#database_name CcDataQualityRuleset#database_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_data_quality_ruleset#database_name CcDataQualityRuleset#database_name}
     */
     readonly databaseName?: string;
     /**
     * The name of the AWS Glue table.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/glue_data_quality_ruleset#table_name CcDataQualityRuleset#table_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_data_quality_ruleset#table_name CcDataQualityRuleset#table_name}
     */
     readonly tableName?: string;
 }

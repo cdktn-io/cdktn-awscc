@@ -1,12 +1,15 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
+export * from './cimd-policy';
 export * from './identity-pool';
 export * from './identity-pool-principal-tag';
 export * from './identity-pool-role-attachment';
 export * from './log-delivery-configuration';
 export * from './managed-login-branding';
 export * from './terms';
+export * from './user-pool';
 export * from './user-pool-client';
+export * from './user-pool-client-session-configuration-attachment';
 export * from './user-pool-domain';
 export * from './user-pool-group';
 export * from './user-pool-identity-provider';
@@ -14,6 +17,7 @@ export * from './user-pool-regional-configuration-attachment';
 export * from './user-pool-replica';
 export * from './user-pool-resource-server';
 export * from './user-pool-risk-configuration-attachment';
+export * from './user-pool-session-configuration-attachment';
 export * from './user-pool-ui-customization-attachment';
 export * from './user-pool-user';
 export * from './user-pool-user-to-group-attachment';

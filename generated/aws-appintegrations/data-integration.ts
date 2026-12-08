@@ -1,63 +1,64 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/appintegrations_data_integration
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/appintegrations_data_integration
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcDataIntegrationProps extends cdktn.TerraformMetaArguments {
     /**
     * The data integration description.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/appintegrations_data_integration#description CcDataIntegration#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/appintegrations_data_integration#description CcDataIntegration#description}
     */
     readonly description?: string;
     /**
     * The configuration for what files should be pulled from the source.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/appintegrations_data_integration#file_configuration CcDataIntegration#file_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/appintegrations_data_integration#file_configuration CcDataIntegration#file_configuration}
     */
     readonly fileConfiguration?: CcDataIntegration.FileConfigurationProperty;
     /**
     * The KMS key of the data integration.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/appintegrations_data_integration#kms_key CcDataIntegration#kms_key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/appintegrations_data_integration#kms_key CcDataIntegration#kms_key}
     */
     readonly kmsKey: string;
     /**
     * The name of the data integration.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/appintegrations_data_integration#name CcDataIntegration#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/appintegrations_data_integration#name CcDataIntegration#name}
     */
     readonly name: string;
     /**
     * The configuration for what data should be pulled from the source.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/appintegrations_data_integration#object_configuration CcDataIntegration#object_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/appintegrations_data_integration#object_configuration CcDataIntegration#object_configuration}
     */
     readonly objectConfiguration?: { [key: string]: { [key: string]: string[] } | cdktn.IResolvable } | cdktn.IResolvable;
     /**
     * The name of the data and how often it should be pulled from the source.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/appintegrations_data_integration#schedule_config CcDataIntegration#schedule_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/appintegrations_data_integration#schedule_config CcDataIntegration#schedule_config}
     */
     readonly scheduleConfig?: CcDataIntegration.ScheduleConfigProperty;
     /**
     * The URI of the data source.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/appintegrations_data_integration#source_uri CcDataIntegration#source_uri}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/appintegrations_data_integration#source_uri CcDataIntegration#source_uri}
     */
     readonly sourceUri: string;
     /**
     * The tags (keys and values) associated with the data integration.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/appintegrations_data_integration#tags CcDataIntegration#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/appintegrations_data_integration#tags CcDataIntegration#tags}
     */
     readonly tags?: CcDataIntegration.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/appintegrations_data_integration awscc_appintegrations_data_integration}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/appintegrations_data_integration awscc_appintegrations_data_integration}
 */
 export class CcDataIntegration extends cdktn.TerraformResource {
 
@@ -73,19 +74,29 @@ export class CcDataIntegration extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcDataIntegration resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcDataIntegration to import
-    * @param importFromId The id of the existing CcDataIntegration that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/appintegrations_data_integration#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcDataIntegration that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/appintegrations_data_integration#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcDataIntegration to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_appintegrations_data_integration", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::AppIntegrations::DataIntegration",l:[
+        {Description:1,FileConfiguration:"@1",KmsKey:1,Name:1,ObjectConfiguration:"<<[s]>>",ScheduleConfig:"@2",SourceURI:1,Tags:"[@3]"},
+        {Filters:"<[s]>",Folders:"[s]"},
+        {FirstExecutionFrom:1,Object:1,ScheduleExpression:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcDataIntegration { return cfnRuntime.fromCfn(CcDataIntegration, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/appintegrations_data_integration awscc_appintegrations_data_integration} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/appintegrations_data_integration awscc_appintegrations_data_integration} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -96,7 +107,7 @@ export class CcDataIntegration extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_appintegrations_data_integration',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -106,15 +117,23 @@ export class CcDataIntegration extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._description = config.description;
-        this._fileConfiguration.internalValue = config.fileConfiguration;
-        this._kmsKey = config.kmsKey;
-        this._name = config.name;
-        this._objectConfiguration = config.objectConfiguration;
-        this._scheduleConfig.internalValue = config.scheduleConfig;
-        this._sourceUri = config.sourceUri;
-        this._tags.internalValue = config.tags;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcDataIntegrationProps) {
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.fileConfiguration !== undefined) { this._fileConfiguration.internalValue = config.fileConfiguration; }
+        if (config.kmsKey !== undefined) { this._kmsKey = config.kmsKey; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.objectConfiguration !== undefined) { this._objectConfiguration = config.objectConfiguration; }
+        if (config.scheduleConfig !== undefined) { this._scheduleConfig.internalValue = config.scheduleConfig; }
+        if (config.sourceUri !== undefined) { this._sourceUri = config.sourceUri; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -451,13 +470,13 @@ export interface FileConfigurationProperty {
     /**
     * Restrictions for what files should be pulled from the source.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/appintegrations_data_integration#filters CcDataIntegration#filters}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/appintegrations_data_integration#filters CcDataIntegration#filters}
     */
     readonly filters?: { [key: string]: string[] } | cdktn.IResolvable;
     /**
     * Identifiers for the source folders to pull all files from recursively.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/appintegrations_data_integration#folders CcDataIntegration#folders}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/appintegrations_data_integration#folders CcDataIntegration#folders}
     */
     readonly folders?: string[];
 }
@@ -545,19 +564,19 @@ export interface ScheduleConfigProperty {
     /**
     * The start date for objects to import in the first flow run. Epoch or ISO timestamp format is supported.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/appintegrations_data_integration#first_execution_from CcDataIntegration#first_execution_from}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/appintegrations_data_integration#first_execution_from CcDataIntegration#first_execution_from}
     */
     readonly firstExecutionFrom?: string;
     /**
     * The name of the object to pull from the data source.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/appintegrations_data_integration#object CcDataIntegration#object}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/appintegrations_data_integration#object CcDataIntegration#object}
     */
     readonly object?: string;
     /**
     * How often the data should be pulled from data source.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/appintegrations_data_integration#schedule_expression CcDataIntegration#schedule_expression}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/appintegrations_data_integration#schedule_expression CcDataIntegration#schedule_expression}
     */
     readonly scheduleExpression?: string;
 }
@@ -667,13 +686,13 @@ export interface TagProperty {
     /**
     * A key to identify the tag.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/appintegrations_data_integration#key CcDataIntegration#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/appintegrations_data_integration#key CcDataIntegration#key}
     */
     readonly key?: string;
     /**
     * Corresponding tag value for the key.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/appintegrations_data_integration#value CcDataIntegration#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/appintegrations_data_integration#value CcDataIntegration#value}
     */
     readonly value?: string;
 }

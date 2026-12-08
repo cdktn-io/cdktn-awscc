@@ -1,63 +1,64 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/config_organization_conformance_pack
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/config_organization_conformance_pack
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcOrganizationConformancePackProps extends cdktn.TerraformMetaArguments {
     /**
     * A list of ConformancePackInputParameter objects.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/config_organization_conformance_pack#conformance_pack_input_parameters CcOrganizationConformancePack#conformance_pack_input_parameters}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/config_organization_conformance_pack#conformance_pack_input_parameters CcOrganizationConformancePack#conformance_pack_input_parameters}
     */
     readonly conformancePackInputParameters?: CcOrganizationConformancePack.ConformancePackInputParameterProperty[] | cdktn.IResolvable;
     /**
     * AWS Config stores intermediate files while processing conformance pack template.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/config_organization_conformance_pack#delivery_s3_bucket CcOrganizationConformancePack#delivery_s3_bucket}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/config_organization_conformance_pack#delivery_s3_bucket CcOrganizationConformancePack#delivery_s3_bucket}
     */
     readonly deliveryS3Bucket?: string;
     /**
     * The prefix for the delivery S3 bucket.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/config_organization_conformance_pack#delivery_s3_key_prefix CcOrganizationConformancePack#delivery_s3_key_prefix}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/config_organization_conformance_pack#delivery_s3_key_prefix CcOrganizationConformancePack#delivery_s3_key_prefix}
     */
     readonly deliveryS3KeyPrefix?: string;
     /**
     * A list of AWS accounts to be excluded from an organization conformance pack while deploying a conformance pack.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/config_organization_conformance_pack#excluded_accounts CcOrganizationConformancePack#excluded_accounts}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/config_organization_conformance_pack#excluded_accounts CcOrganizationConformancePack#excluded_accounts}
     */
     readonly excludedAccounts?: string[];
     /**
     * The name of the organization conformance pack.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/config_organization_conformance_pack#organization_conformance_pack_name CcOrganizationConformancePack#organization_conformance_pack_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/config_organization_conformance_pack#organization_conformance_pack_name CcOrganizationConformancePack#organization_conformance_pack_name}
     */
     readonly organizationConformancePackName: string;
     /**
     * The tags for the organization conformance pack.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/config_organization_conformance_pack#tags CcOrganizationConformancePack#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/config_organization_conformance_pack#tags CcOrganizationConformancePack#tags}
     */
     readonly tags?: CcOrganizationConformancePack.TagProperty[] | cdktn.IResolvable;
     /**
     * A string containing full conformance pack template body.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/config_organization_conformance_pack#template_body CcOrganizationConformancePack#template_body}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/config_organization_conformance_pack#template_body CcOrganizationConformancePack#template_body}
     */
     readonly templateBody?: string;
     /**
     * Location of file containing the template body.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/config_organization_conformance_pack#template_s3_uri CcOrganizationConformancePack#template_s3_uri}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/config_organization_conformance_pack#template_s3_uri CcOrganizationConformancePack#template_s3_uri}
     */
     readonly templateS3Uri?: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/config_organization_conformance_pack awscc_config_organization_conformance_pack}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/config_organization_conformance_pack awscc_config_organization_conformance_pack}
 */
 export class CcOrganizationConformancePack extends cdktn.TerraformResource {
 
@@ -73,19 +74,28 @@ export class CcOrganizationConformancePack extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcOrganizationConformancePack resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcOrganizationConformancePack to import
-    * @param importFromId The id of the existing CcOrganizationConformancePack that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/config_organization_conformance_pack#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcOrganizationConformancePack that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/config_organization_conformance_pack#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcOrganizationConformancePack to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_config_organization_conformance_pack", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Config::OrganizationConformancePack",l:[
+        {ConformancePackInputParameters:"[@1]",DeliveryS3Bucket:1,DeliveryS3KeyPrefix:1,ExcludedAccounts:"[s]",OrganizationConformancePackName:1,Tags:"[@2]",TemplateBody:1,TemplateS3Uri:1},
+        {ParameterName:1,ParameterValue:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcOrganizationConformancePack { return cfnRuntime.fromCfn(CcOrganizationConformancePack, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/config_organization_conformance_pack awscc_config_organization_conformance_pack} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/config_organization_conformance_pack awscc_config_organization_conformance_pack} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -96,7 +106,7 @@ export class CcOrganizationConformancePack extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_config_organization_conformance_pack',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -106,15 +116,23 @@ export class CcOrganizationConformancePack extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._conformancePackInputParameters.internalValue = config.conformancePackInputParameters;
-        this._deliveryS3Bucket = config.deliveryS3Bucket;
-        this._deliveryS3KeyPrefix = config.deliveryS3KeyPrefix;
-        this._excludedAccounts = config.excludedAccounts;
-        this._organizationConformancePackName = config.organizationConformancePackName;
-        this._tags.internalValue = config.tags;
-        this._templateBody = config.templateBody;
-        this._templateS3Uri = config.templateS3Uri;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcOrganizationConformancePackProps) {
+        if (config.conformancePackInputParameters !== undefined) { this._conformancePackInputParameters.internalValue = config.conformancePackInputParameters; }
+        if (config.deliveryS3Bucket !== undefined) { this._deliveryS3Bucket = config.deliveryS3Bucket; }
+        if (config.deliveryS3KeyPrefix !== undefined) { this._deliveryS3KeyPrefix = config.deliveryS3KeyPrefix; }
+        if (config.excludedAccounts !== undefined) { this._excludedAccounts = config.excludedAccounts; }
+        if (config.organizationConformancePackName !== undefined) { this._organizationConformancePackName = config.organizationConformancePackName; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.templateBody !== undefined) { this._templateBody = config.templateBody; }
+        if (config.templateS3Uri !== undefined) { this._templateS3Uri = config.templateS3Uri; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -406,11 +424,11 @@ export function ccOrganizationConformancePackTagPropertyToHclTerraform(struct?: 
 export namespace CcOrganizationConformancePack {
 export interface ConformancePackInputParameterProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/config_organization_conformance_pack#parameter_name CcOrganizationConformancePack#parameter_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/config_organization_conformance_pack#parameter_name CcOrganizationConformancePack#parameter_name}
     */
     readonly parameterName?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/config_organization_conformance_pack#parameter_value CcOrganizationConformancePack#parameter_value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/config_organization_conformance_pack#parameter_value CcOrganizationConformancePack#parameter_value}
     */
     readonly parameterValue?: string;
 }
@@ -520,13 +538,13 @@ export interface TagProperty {
     /**
     * The key name of the tag. You can specify a value that is 1 to 127 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -. 
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/config_organization_conformance_pack#key CcOrganizationConformancePack#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/config_organization_conformance_pack#key CcOrganizationConformancePack#key}
     */
     readonly key?: string;
     /**
     * The value for the tag. You can specify a value that is 1 to 255 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -. 
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/config_organization_conformance_pack#value CcOrganizationConformancePack#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/config_organization_conformance_pack#value CcOrganizationConformancePack#value}
     */
     readonly value?: string;
 }

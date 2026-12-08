@@ -1,75 +1,76 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/iotwireless_fuota_task
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/iotwireless_fuota_task
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcFuotaTaskProps extends cdktn.TerraformMetaArguments {
     /**
     * Multicast group to associate. Only for update request.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/iotwireless_fuota_task#associate_multicast_group CcFuotaTask#associate_multicast_group}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/iotwireless_fuota_task#associate_multicast_group CcFuotaTask#associate_multicast_group}
     */
     readonly associateMulticastGroup?: string;
     /**
     * Wireless device to associate. Only for update request.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/iotwireless_fuota_task#associate_wireless_device CcFuotaTask#associate_wireless_device}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/iotwireless_fuota_task#associate_wireless_device CcFuotaTask#associate_wireless_device}
     */
     readonly associateWirelessDevice?: string;
     /**
     * FUOTA task description
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/iotwireless_fuota_task#description CcFuotaTask#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/iotwireless_fuota_task#description CcFuotaTask#description}
     */
     readonly description?: string;
     /**
     * Multicast group to disassociate. Only for update request.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/iotwireless_fuota_task#disassociate_multicast_group CcFuotaTask#disassociate_multicast_group}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/iotwireless_fuota_task#disassociate_multicast_group CcFuotaTask#disassociate_multicast_group}
     */
     readonly disassociateMulticastGroup?: string;
     /**
     * Wireless device to disassociate. Only for update request.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/iotwireless_fuota_task#disassociate_wireless_device CcFuotaTask#disassociate_wireless_device}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/iotwireless_fuota_task#disassociate_wireless_device CcFuotaTask#disassociate_wireless_device}
     */
     readonly disassociateWirelessDevice?: string;
     /**
     * FUOTA task firmware update image binary S3 link
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/iotwireless_fuota_task#firmware_update_image CcFuotaTask#firmware_update_image}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/iotwireless_fuota_task#firmware_update_image CcFuotaTask#firmware_update_image}
     */
     readonly firmwareUpdateImage: string;
     /**
     * FUOTA task firmware IAM role for reading S3
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/iotwireless_fuota_task#firmware_update_role CcFuotaTask#firmware_update_role}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/iotwireless_fuota_task#firmware_update_role CcFuotaTask#firmware_update_role}
     */
     readonly firmwareUpdateRole: string;
     /**
     * FUOTA task LoRaWAN
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/iotwireless_fuota_task#lo_ra_wan CcFuotaTask#lo_ra_wan}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/iotwireless_fuota_task#lo_ra_wan CcFuotaTask#lo_ra_wan}
     */
     readonly loRaWan: CcFuotaTask.LoRaWANProperty;
     /**
     * Name of FUOTA task
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/iotwireless_fuota_task#name CcFuotaTask#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/iotwireless_fuota_task#name CcFuotaTask#name}
     */
     readonly name?: string;
     /**
     * A list of key-value pairs that contain metadata for the FUOTA task.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/iotwireless_fuota_task#tags CcFuotaTask#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/iotwireless_fuota_task#tags CcFuotaTask#tags}
     */
     readonly tags?: CcFuotaTask.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/iotwireless_fuota_task awscc_iotwireless_fuota_task}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/iotwireless_fuota_task awscc_iotwireless_fuota_task}
 */
 export class CcFuotaTask extends cdktn.TerraformResource {
 
@@ -85,19 +86,28 @@ export class CcFuotaTask extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcFuotaTask resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcFuotaTask to import
-    * @param importFromId The id of the existing CcFuotaTask that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/iotwireless_fuota_task#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcFuotaTask that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/iotwireless_fuota_task#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcFuotaTask to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_iotwireless_fuota_task", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::IoTWireless::FuotaTask",l:[
+        {AssociateMulticastGroup:1,AssociateWirelessDevice:1,Description:1,DisassociateMulticastGroup:1,DisassociateWirelessDevice:1,FirmwareUpdateImage:1,FirmwareUpdateRole:1,LoRaWAN:"@1",Name:1,Tags:"(@2)"},
+        {RfRegion:1,StartTime:0},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcFuotaTask { return cfnRuntime.fromCfn(CcFuotaTask, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/iotwireless_fuota_task awscc_iotwireless_fuota_task} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/iotwireless_fuota_task awscc_iotwireless_fuota_task} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -108,7 +118,7 @@ export class CcFuotaTask extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_iotwireless_fuota_task',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -118,17 +128,25 @@ export class CcFuotaTask extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._associateMulticastGroup = config.associateMulticastGroup;
-        this._associateWirelessDevice = config.associateWirelessDevice;
-        this._description = config.description;
-        this._disassociateMulticastGroup = config.disassociateMulticastGroup;
-        this._disassociateWirelessDevice = config.disassociateWirelessDevice;
-        this._firmwareUpdateImage = config.firmwareUpdateImage;
-        this._firmwareUpdateRole = config.firmwareUpdateRole;
-        this._loRaWan.internalValue = config.loRaWan;
-        this._name = config.name;
-        this._tags.internalValue = config.tags;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcFuotaTaskProps) {
+        if (config.associateMulticastGroup !== undefined) { this._associateMulticastGroup = config.associateMulticastGroup; }
+        if (config.associateWirelessDevice !== undefined) { this._associateWirelessDevice = config.associateWirelessDevice; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.disassociateMulticastGroup !== undefined) { this._disassociateMulticastGroup = config.disassociateMulticastGroup; }
+        if (config.disassociateWirelessDevice !== undefined) { this._disassociateWirelessDevice = config.disassociateWirelessDevice; }
+        if (config.firmwareUpdateImage !== undefined) { this._firmwareUpdateImage = config.firmwareUpdateImage; }
+        if (config.firmwareUpdateRole !== undefined) { this._firmwareUpdateRole = config.firmwareUpdateRole; }
+        if (config.loRaWan !== undefined) { this._loRaWan.internalValue = config.loRaWan; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -465,7 +483,7 @@ export interface LoRaWANProperty {
     /**
     * FUOTA task LoRaWAN RF region
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/iotwireless_fuota_task#rf_region CcFuotaTask#rf_region}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/iotwireless_fuota_task#rf_region CcFuotaTask#rf_region}
     */
     readonly rfRegion: string;
 }
@@ -531,11 +549,11 @@ export class LoRaWANPropertyOutputReference extends cdktn.ComplexObject {
 }
 export interface TagProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/iotwireless_fuota_task#key CcFuotaTask#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/iotwireless_fuota_task#key CcFuotaTask#key}
     */
     readonly key?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/iotwireless_fuota_task#value CcFuotaTask#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/iotwireless_fuota_task#value CcFuotaTask#value}
     */
     readonly value?: string;
 }

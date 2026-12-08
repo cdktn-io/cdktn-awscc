@@ -1,69 +1,70 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/smsvoice_pool
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/smsvoice_pool
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcPoolProps extends cdktn.TerraformMetaArguments {
     /**
     * When set to true the pool can't be deleted. By default this is set to false.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/smsvoice_pool#deletion_protection_enabled CcPool#deletion_protection_enabled}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/smsvoice_pool#deletion_protection_enabled CcPool#deletion_protection_enabled}
     */
     readonly deletionProtectionEnabled?: boolean | cdktn.IResolvable;
     /**
     * A keyword is a word that you can search for on a particular phone number or pool. It is also a specific word or phrase that an end user can send to your number to elicit a response, such as an informational message or a special offer. When your number receives a message that begins with a keyword, AWS End User Messaging SMS and Voice responds with a customizable message. Keywords "HELP" and "STOP" are mandatory keywords
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/smsvoice_pool#mandatory_keywords CcPool#mandatory_keywords}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/smsvoice_pool#mandatory_keywords CcPool#mandatory_keywords}
     */
     readonly mandatoryKeywords: CcPool.MandatoryKeywordsProperty;
     /**
     * The name of the OptOutList to associate with the pool. You can use the OptOutListName or OptOutListArn.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/smsvoice_pool#opt_out_list_name CcPool#opt_out_list_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/smsvoice_pool#opt_out_list_name CcPool#opt_out_list_name}
     */
     readonly optOutListName?: string;
     /**
     * A keyword is a word that you can search for on a particular phone number or pool. It is also a specific word or phrase that an end user can send to your number to elicit a response, such as an informational message or a special offer. When your number receives a message that begins with a keyword, AWS End User Messaging SMS and Voice responds with a customizable message.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/smsvoice_pool#optional_keywords CcPool#optional_keywords}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/smsvoice_pool#optional_keywords CcPool#optional_keywords}
     */
     readonly optionalKeywords?: CcPool.OptionalKeywordProperty[] | cdktn.IResolvable;
     /**
     * The origination identity to use such as a PhoneNumberId, PhoneNumberArn, SenderId or SenderIdArn and it's IsoCountryCode.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/smsvoice_pool#origination_identities CcPool#origination_identities}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/smsvoice_pool#origination_identities CcPool#origination_identities}
     */
     readonly originationIdentities: string[];
     /**
     * By default this is set to false. When an end recipient sends a message that begins with HELP or STOP to one of your dedicated numbers, AWS End User Messaging SMS and Voice automatically replies with a customizable message and adds the end recipient to the OptOutList. When set to true you're responsible for responding to HELP and STOP requests. You're also responsible for tracking and honoring opt-out requests.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/smsvoice_pool#self_managed_opt_outs_enabled CcPool#self_managed_opt_outs_enabled}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/smsvoice_pool#self_managed_opt_outs_enabled CcPool#self_managed_opt_outs_enabled}
     */
     readonly selfManagedOptOutsEnabled?: boolean | cdktn.IResolvable;
     /**
     * Indicates whether shared routes are enabled for the pool.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/smsvoice_pool#shared_routes_enabled CcPool#shared_routes_enabled}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/smsvoice_pool#shared_routes_enabled CcPool#shared_routes_enabled}
     */
     readonly sharedRoutesEnabled?: boolean | cdktn.IResolvable;
     /**
     * An array of key-value pairs to apply to this resource.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/smsvoice_pool#tags CcPool#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/smsvoice_pool#tags CcPool#tags}
     */
     readonly tags?: CcPool.TagProperty[] | cdktn.IResolvable;
     /**
     * When you set up two-way SMS, you can receive incoming messages from your customers. When one of your customers sends a message to your phone number, the message body is sent to an Amazon SNS topic or Amazon Connect for processing.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/smsvoice_pool#two_way CcPool#two_way}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/smsvoice_pool#two_way CcPool#two_way}
     */
     readonly twoWay?: CcPool.TwoWayProperty;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/smsvoice_pool awscc_smsvoice_pool}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/smsvoice_pool awscc_smsvoice_pool}
 */
 export class CcPool extends cdktn.TerraformResource {
 
@@ -79,19 +80,31 @@ export class CcPool extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcPool resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcPool to import
-    * @param importFromId The id of the existing CcPool that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/smsvoice_pool#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcPool that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/smsvoice_pool#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcPool to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_smsvoice_pool", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::SMSVOICE::Pool",l:[
+        {DeletionProtectionEnabled:"b",MandatoryKeywords:"@1",OptOutListName:1,OptionalKeywords:"(@3)",OriginationIdentities:"(s)",SelfManagedOptOutsEnabled:"b",SharedRoutesEnabled:"b",Tags:"(@4)",TwoWay:"@5"},
+        {HELP:"@2",STOP:"@2"},
+        {Message:1},
+        {Action:1,Keyword:1,Message:1},
+        {Key:1,Value:1},
+        {ChannelArn:1,ChannelRole:1,Enabled:"b"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcPool { return cfnRuntime.fromCfn(CcPool, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/smsvoice_pool awscc_smsvoice_pool} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/smsvoice_pool awscc_smsvoice_pool} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -102,7 +115,7 @@ export class CcPool extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_smsvoice_pool',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -112,16 +125,24 @@ export class CcPool extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._deletionProtectionEnabled = config.deletionProtectionEnabled;
-        this._mandatoryKeywords.internalValue = config.mandatoryKeywords;
-        this._optOutListName = config.optOutListName;
-        this._optionalKeywords.internalValue = config.optionalKeywords;
-        this._originationIdentities = config.originationIdentities;
-        this._selfManagedOptOutsEnabled = config.selfManagedOptOutsEnabled;
-        this._sharedRoutesEnabled = config.sharedRoutesEnabled;
-        this._tags.internalValue = config.tags;
-        this._twoWay.internalValue = config.twoWay;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcPoolProps) {
+        if (config.deletionProtectionEnabled !== undefined) { this._deletionProtectionEnabled = config.deletionProtectionEnabled; }
+        if (config.mandatoryKeywords !== undefined) { this._mandatoryKeywords.internalValue = config.mandatoryKeywords; }
+        if (config.optOutListName !== undefined) { this._optOutListName = config.optOutListName; }
+        if (config.optionalKeywords !== undefined) { this._optionalKeywords.internalValue = config.optionalKeywords; }
+        if (config.originationIdentities !== undefined) { this._originationIdentities = config.originationIdentities; }
+        if (config.selfManagedOptOutsEnabled !== undefined) { this._selfManagedOptOutsEnabled = config.selfManagedOptOutsEnabled; }
+        if (config.sharedRoutesEnabled !== undefined) { this._sharedRoutesEnabled = config.sharedRoutesEnabled; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.twoWay !== undefined) { this._twoWay.internalValue = config.twoWay; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -586,7 +607,7 @@ export function ccPoolTwoWayPropertyToHclTerraform(struct?: CcPool.TwoWayPropert
 export namespace CcPool {
 export interface MandatoryKeywordProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/smsvoice_pool#message CcPool#message}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/smsvoice_pool#message CcPool#message}
     */
     readonly message: string;
 }
@@ -647,7 +668,7 @@ export class MandatoryKeywordPropertyOutputReference extends cdktn.ComplexObject
 }
 export interface StopProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/smsvoice_pool#message CcPool#message}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/smsvoice_pool#message CcPool#message}
     */
     readonly message: string;
 }
@@ -710,13 +731,13 @@ export interface MandatoryKeywordsProperty {
     /**
     * A keyword is a word that you can search for on a particular phone number or pool. It is also a specific word or phrase that an end user can send to your number to elicit a response, such as an informational message or a special offer. When your number receives a message that begins with a keyword, AWS End User Messaging SMS and Voice responds with a customizable message. Keywords "HELP" and "STOP" are mandatory keywords
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/smsvoice_pool#help CcPool#help}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/smsvoice_pool#help CcPool#help}
     */
     readonly help: MandatoryKeywordProperty;
     /**
     * A keyword is a word that you can search for on a particular phone number or pool. It is also a specific word or phrase that an end user can send to your number to elicit a response, such as an informational message or a special offer. When your number receives a message that begins with a keyword, AWS End User Messaging SMS and Voice responds with a customizable message. Keywords "HELP" and "STOP" are mandatory keywords
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/smsvoice_pool#stop CcPool#stop}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/smsvoice_pool#stop CcPool#stop}
     */
     readonly stop: StopProperty;
 }
@@ -796,15 +817,15 @@ export class MandatoryKeywordsPropertyOutputReference extends cdktn.ComplexObjec
 }
 export interface OptionalKeywordProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/smsvoice_pool#action CcPool#action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/smsvoice_pool#action CcPool#action}
     */
     readonly action?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/smsvoice_pool#keyword CcPool#keyword}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/smsvoice_pool#keyword CcPool#keyword}
     */
     readonly keyword?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/smsvoice_pool#message CcPool#message}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/smsvoice_pool#message CcPool#message}
     */
     readonly message?: string;
 }
@@ -936,13 +957,13 @@ export interface TagProperty {
     /**
     * The key name of the tag. You can specify a value that is 1 to 128 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/smsvoice_pool#key CcPool#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/smsvoice_pool#key CcPool#key}
     */
     readonly key?: string;
     /**
     * The value for the tag. You can specify a value that is 0 to 256 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/smsvoice_pool#value CcPool#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/smsvoice_pool#value CcPool#value}
     */
     readonly value?: string;
 }
@@ -1052,19 +1073,19 @@ export interface TwoWayProperty {
     /**
     * The Amazon Resource Name (ARN) of the two way channel.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/smsvoice_pool#channel_arn CcPool#channel_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/smsvoice_pool#channel_arn CcPool#channel_arn}
     */
     readonly channelArn?: string;
     /**
     * An optional IAM Role Arn for a service to assume, to be able to post inbound SMS messages.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/smsvoice_pool#channel_role CcPool#channel_role}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/smsvoice_pool#channel_role CcPool#channel_role}
     */
     readonly channelRole?: string;
     /**
     * By default this is set to false. When set to true you can receive incoming text messages from your end recipients.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/smsvoice_pool#enabled CcPool#enabled}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/smsvoice_pool#enabled CcPool#enabled}
     */
     readonly enabled?: boolean | cdktn.IResolvable;
 }

@@ -1,63 +1,64 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_local_gateway_virtual_interface
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_local_gateway_virtual_interface
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcLocalGatewayVirtualInterfaceProps extends cdktn.TerraformMetaArguments {
     /**
     * The local address.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_local_gateway_virtual_interface#local_address CcLocalGatewayVirtualInterface#local_address}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_local_gateway_virtual_interface#local_address CcLocalGatewayVirtualInterface#local_address}
     */
     readonly localAddress: string;
     /**
     * The ID of the virtual interface group
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_local_gateway_virtual_interface#local_gateway_virtual_interface_group_id CcLocalGatewayVirtualInterface#local_gateway_virtual_interface_group_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_local_gateway_virtual_interface#local_gateway_virtual_interface_group_id CcLocalGatewayVirtualInterface#local_gateway_virtual_interface_group_id}
     */
     readonly localGatewayVirtualInterfaceGroupId: string;
     /**
     * The Outpost LAG ID.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_local_gateway_virtual_interface#outpost_lag_id CcLocalGatewayVirtualInterface#outpost_lag_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_local_gateway_virtual_interface#outpost_lag_id CcLocalGatewayVirtualInterface#outpost_lag_id}
     */
     readonly outpostLagId: string;
     /**
     * The peer address.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_local_gateway_virtual_interface#peer_address CcLocalGatewayVirtualInterface#peer_address}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_local_gateway_virtual_interface#peer_address CcLocalGatewayVirtualInterface#peer_address}
     */
     readonly peerAddress: string;
     /**
     * The peer BGP ASN.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_local_gateway_virtual_interface#peer_bgp_asn CcLocalGatewayVirtualInterface#peer_bgp_asn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_local_gateway_virtual_interface#peer_bgp_asn CcLocalGatewayVirtualInterface#peer_bgp_asn}
     */
     readonly peerBgpAsn?: number;
     /**
     * The extended 32-bit ASN of the BGP peer for use with larger ASN values.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_local_gateway_virtual_interface#peer_bgp_asn_extended CcLocalGatewayVirtualInterface#peer_bgp_asn_extended}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_local_gateway_virtual_interface#peer_bgp_asn_extended CcLocalGatewayVirtualInterface#peer_bgp_asn_extended}
     */
     readonly peerBgpAsnExtended?: number;
     /**
     * An array of key-value pairs to apply to this resource.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_local_gateway_virtual_interface#tags CcLocalGatewayVirtualInterface#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_local_gateway_virtual_interface#tags CcLocalGatewayVirtualInterface#tags}
     */
     readonly tags?: CcLocalGatewayVirtualInterface.TagProperty[] | cdktn.IResolvable;
     /**
     * The ID of the VLAN.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_local_gateway_virtual_interface#vlan CcLocalGatewayVirtualInterface#vlan}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_local_gateway_virtual_interface#vlan CcLocalGatewayVirtualInterface#vlan}
     */
     readonly vlan: number;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_local_gateway_virtual_interface awscc_ec2_local_gateway_virtual_interface}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_local_gateway_virtual_interface awscc_ec2_local_gateway_virtual_interface}
 */
 export class CcLocalGatewayVirtualInterface extends cdktn.TerraformResource {
 
@@ -73,19 +74,27 @@ export class CcLocalGatewayVirtualInterface extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcLocalGatewayVirtualInterface resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcLocalGatewayVirtualInterface to import
-    * @param importFromId The id of the existing CcLocalGatewayVirtualInterface that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_local_gateway_virtual_interface#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcLocalGatewayVirtualInterface that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_local_gateway_virtual_interface#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcLocalGatewayVirtualInterface to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_ec2_local_gateway_virtual_interface", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::EC2::LocalGatewayVirtualInterface",l:[
+        {LocalAddress:1,LocalGatewayVirtualInterfaceGroupId:1,OutpostLagId:1,PeerAddress:1,PeerBgpAsn:"n",PeerBgpAsnExtended:"n",Tags:"(@1)",Vlan:"n"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcLocalGatewayVirtualInterface { return cfnRuntime.fromCfn(CcLocalGatewayVirtualInterface, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_local_gateway_virtual_interface awscc_ec2_local_gateway_virtual_interface} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_local_gateway_virtual_interface awscc_ec2_local_gateway_virtual_interface} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -96,7 +105,7 @@ export class CcLocalGatewayVirtualInterface extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_ec2_local_gateway_virtual_interface',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -106,15 +115,23 @@ export class CcLocalGatewayVirtualInterface extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._localAddress = config.localAddress;
-        this._localGatewayVirtualInterfaceGroupId = config.localGatewayVirtualInterfaceGroupId;
-        this._outpostLagId = config.outpostLagId;
-        this._peerAddress = config.peerAddress;
-        this._peerBgpAsn = config.peerBgpAsn;
-        this._peerBgpAsnExtended = config.peerBgpAsnExtended;
-        this._tags.internalValue = config.tags;
-        this._vlan = config.vlan;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcLocalGatewayVirtualInterfaceProps) {
+        if (config.localAddress !== undefined) { this._localAddress = config.localAddress; }
+        if (config.localGatewayVirtualInterfaceGroupId !== undefined) { this._localGatewayVirtualInterfaceGroupId = config.localGatewayVirtualInterfaceGroupId; }
+        if (config.outpostLagId !== undefined) { this._outpostLagId = config.outpostLagId; }
+        if (config.peerAddress !== undefined) { this._peerAddress = config.peerAddress; }
+        if (config.peerBgpAsn !== undefined) { this._peerBgpAsn = config.peerBgpAsn; }
+        if (config.peerBgpAsnExtended !== undefined) { this._peerBgpAsnExtended = config.peerBgpAsnExtended; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.vlan !== undefined) { this._vlan = config.vlan; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -379,13 +396,13 @@ export interface TagProperty {
     /**
     * The key name of the tag. You can specify a value that is 1 to 128 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_local_gateway_virtual_interface#key CcLocalGatewayVirtualInterface#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_local_gateway_virtual_interface#key CcLocalGatewayVirtualInterface#key}
     */
     readonly key?: string;
     /**
     * The value for the tag. You can specify a value that is 0 to 256 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_local_gateway_virtual_interface#value CcLocalGatewayVirtualInterface#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_local_gateway_virtual_interface#value CcLocalGatewayVirtualInterface#value}
     */
     readonly value?: string;
 }

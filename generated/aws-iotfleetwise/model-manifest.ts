@@ -1,39 +1,40 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/iotfleetwise_model_manifest
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/iotfleetwise_model_manifest
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcModelManifestProps extends cdktn.TerraformMetaArguments {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/iotfleetwise_model_manifest#description CcModelManifest#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/iotfleetwise_model_manifest#description CcModelManifest#description}
     */
     readonly description?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/iotfleetwise_model_manifest#name CcModelManifest#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/iotfleetwise_model_manifest#name CcModelManifest#name}
     */
     readonly name: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/iotfleetwise_model_manifest#nodes CcModelManifest#nodes}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/iotfleetwise_model_manifest#nodes CcModelManifest#nodes}
     */
     readonly nodes?: string[];
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/iotfleetwise_model_manifest#signal_catalog_arn CcModelManifest#signal_catalog_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/iotfleetwise_model_manifest#signal_catalog_arn CcModelManifest#signal_catalog_arn}
     */
     readonly signalCatalogArn: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/iotfleetwise_model_manifest#status CcModelManifest#status}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/iotfleetwise_model_manifest#status CcModelManifest#status}
     */
     readonly status?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/iotfleetwise_model_manifest#tags CcModelManifest#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/iotfleetwise_model_manifest#tags CcModelManifest#tags}
     */
     readonly tags?: CcModelManifest.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/iotfleetwise_model_manifest awscc_iotfleetwise_model_manifest}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/iotfleetwise_model_manifest awscc_iotfleetwise_model_manifest}
 */
 export class CcModelManifest extends cdktn.TerraformResource {
 
@@ -49,19 +50,27 @@ export class CcModelManifest extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcModelManifest resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcModelManifest to import
-    * @param importFromId The id of the existing CcModelManifest that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/iotfleetwise_model_manifest#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcModelManifest that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/iotfleetwise_model_manifest#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcModelManifest to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_iotfleetwise_model_manifest", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::IoTFleetWise::ModelManifest",l:[
+        {Description:1,Name:1,Nodes:"(s)",SignalCatalogArn:1,Status:1,Tags:"(@1)"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcModelManifest { return cfnRuntime.fromCfn(CcModelManifest, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/iotfleetwise_model_manifest awscc_iotfleetwise_model_manifest} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/iotfleetwise_model_manifest awscc_iotfleetwise_model_manifest} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -72,7 +81,7 @@ export class CcModelManifest extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_iotfleetwise_model_manifest',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -82,13 +91,21 @@ export class CcModelManifest extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._description = config.description;
-        this._name = config.name;
-        this._nodes = config.nodes;
-        this._signalCatalogArn = config.signalCatalogArn;
-        this._status = config.status;
-        this._tags.internalValue = config.tags;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcModelManifestProps) {
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.nodes !== undefined) { this._nodes = config.nodes; }
+        if (config.signalCatalogArn !== undefined) { this._signalCatalogArn = config.signalCatalogArn; }
+        if (config.status !== undefined) { this._status = config.status; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -304,11 +321,11 @@ export function ccModelManifestTagPropertyToHclTerraform(struct?: CcModelManifes
 export namespace CcModelManifest {
 export interface TagProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/iotfleetwise_model_manifest#key CcModelManifest#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/iotfleetwise_model_manifest#key CcModelManifest#key}
     */
     readonly key?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/iotfleetwise_model_manifest#value CcModelManifest#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/iotfleetwise_model_manifest#value CcModelManifest#value}
     */
     readonly value?: string;
 }

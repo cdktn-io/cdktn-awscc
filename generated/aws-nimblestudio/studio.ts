@@ -1,39 +1,40 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/nimblestudio_studio
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/nimblestudio_studio
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcStudioProps extends cdktn.TerraformMetaArguments {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/nimblestudio_studio#admin_role_arn CcStudio#admin_role_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/nimblestudio_studio#admin_role_arn CcStudio#admin_role_arn}
     */
     readonly adminRoleArn: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/nimblestudio_studio#display_name CcStudio#display_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/nimblestudio_studio#display_name CcStudio#display_name}
     */
     readonly displayName: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/nimblestudio_studio#studio_encryption_configuration CcStudio#studio_encryption_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/nimblestudio_studio#studio_encryption_configuration CcStudio#studio_encryption_configuration}
     */
     readonly studioEncryptionConfiguration?: CcStudio.StudioEncryptionConfigurationProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/nimblestudio_studio#studio_name CcStudio#studio_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/nimblestudio_studio#studio_name CcStudio#studio_name}
     */
     readonly studioName: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/nimblestudio_studio#tags CcStudio#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/nimblestudio_studio#tags CcStudio#tags}
     */
     readonly tags?: { [key: string]: string };
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/nimblestudio_studio#user_role_arn CcStudio#user_role_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/nimblestudio_studio#user_role_arn CcStudio#user_role_arn}
     */
     readonly userRoleArn: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/nimblestudio_studio awscc_nimblestudio_studio}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/nimblestudio_studio awscc_nimblestudio_studio}
 */
 export class CcStudio extends cdktn.TerraformResource {
 
@@ -49,19 +50,27 @@ export class CcStudio extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcStudio resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcStudio to import
-    * @param importFromId The id of the existing CcStudio that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/nimblestudio_studio#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcStudio that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/nimblestudio_studio#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcStudio to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_nimblestudio_studio", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::NimbleStudio::Studio",l:[
+        {AdminRoleArn:1,DisplayName:1,StudioEncryptionConfiguration:"@1",StudioName:1,Tags:"<s>",UserRoleArn:1},
+        {KeyArn:1,KeyType:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcStudio { return cfnRuntime.fromCfn(CcStudio, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/nimblestudio_studio awscc_nimblestudio_studio} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/nimblestudio_studio awscc_nimblestudio_studio} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -72,7 +81,7 @@ export class CcStudio extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_nimblestudio_studio',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -82,13 +91,21 @@ export class CcStudio extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._adminRoleArn = config.adminRoleArn;
-        this._displayName = config.displayName;
-        this._studioEncryptionConfiguration.internalValue = config.studioEncryptionConfiguration;
-        this._studioName = config.studioName;
-        this._tags = config.tags;
-        this._userRoleArn = config.userRoleArn;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcStudioProps) {
+        if (config.adminRoleArn !== undefined) { this._adminRoleArn = config.adminRoleArn; }
+        if (config.displayName !== undefined) { this._displayName = config.displayName; }
+        if (config.studioEncryptionConfiguration !== undefined) { this._studioEncryptionConfiguration.internalValue = config.studioEncryptionConfiguration; }
+        if (config.studioName !== undefined) { this._studioName = config.studioName; }
+        if (config.tags !== undefined) { this._tags = config.tags; }
+        if (config.userRoleArn !== undefined) { this._userRoleArn = config.userRoleArn; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -303,11 +320,11 @@ export function ccStudioStudioEncryptionConfigurationPropertyToHclTerraform(stru
 export namespace CcStudio {
 export interface StudioEncryptionConfigurationProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/nimblestudio_studio#key_arn CcStudio#key_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/nimblestudio_studio#key_arn CcStudio#key_arn}
     */
     readonly keyArn?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/nimblestudio_studio#key_type CcStudio#key_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/nimblestudio_studio#key_type CcStudio#key_type}
     */
     readonly keyType?: string;
 }

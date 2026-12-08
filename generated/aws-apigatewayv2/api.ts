@@ -1,124 +1,125 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/apigatewayv2_api
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apigatewayv2_api
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcApiProps extends cdktn.TerraformMetaArguments {
     /**
     * An API key selection expression. Supported only for WebSocket APIs. See [API Key Selection Expressions](https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-websocket-api-selection-expressions.html#apigateway-websocket-api-apikey-selection-expressions).
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/apigatewayv2_api#api_key_selection_expression CcApi#api_key_selection_expression}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apigatewayv2_api#api_key_selection_expression CcApi#api_key_selection_expression}
     */
     readonly apiKeySelectionExpression?: string;
     /**
     * Specifies how to interpret the base path of the API during import. Valid values are ``ignore``, ``prepend``, and ``split``. The default value is ``ignore``. To learn more, see [Set the OpenAPI basePath Property](https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-import-api-basePath.html). Supported only for HTTP APIs.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/apigatewayv2_api#base_path CcApi#base_path}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apigatewayv2_api#base_path CcApi#base_path}
     */
     readonly basePath?: string;
     /**
     * The OpenAPI definition. Supported only for HTTP APIs. To import an HTTP API, you must specify a ``Body`` or ``BodyS3Location``. If you specify a ``Body`` or ``BodyS3Location``, don't specify CloudFormation resources such as ``AWS::ApiGatewayV2::Authorizer`` or ``AWS::ApiGatewayV2::Route``. API Gateway doesn't support the combination of OpenAPI and CloudFormation resources.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/apigatewayv2_api#body CcApi#body}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apigatewayv2_api#body CcApi#body}
     */
     readonly body?: string;
     /**
     * The S3 location of an OpenAPI definition. Supported only for HTTP APIs. To import an HTTP API, you must specify a ``Body`` or ``BodyS3Location``. If you specify a ``Body`` or ``BodyS3Location``, don't specify CloudFormation resources such as ``AWS::ApiGatewayV2::Authorizer`` or ``AWS::ApiGatewayV2::Route``. API Gateway doesn't support the combination of OpenAPI and CloudFormation resources.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/apigatewayv2_api#body_s3_location CcApi#body_s3_location}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apigatewayv2_api#body_s3_location CcApi#body_s3_location}
     */
     readonly bodyS3Location?: CcApi.BodyS3LocationProperty;
     /**
     * A CORS configuration. Supported only for HTTP APIs. See [Configuring CORS](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-cors.html) for more information.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/apigatewayv2_api#cors_configuration CcApi#cors_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apigatewayv2_api#cors_configuration CcApi#cors_configuration}
     */
     readonly corsConfiguration?: CcApi.CorsProperty;
     /**
     * This property is part of quick create. It specifies the credentials required for the integration, if any. For a Lambda integration, three options are available. To specify an IAM Role for API Gateway to assume, use the role's Amazon Resource Name (ARN). To require that the caller's identity be passed through from the request, specify ``arn:aws:iam::*:user/*``. To use resource-based permissions on supported AWS services, specify ``null``. Currently, this property is not used for HTTP integrations. Supported only for HTTP APIs.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/apigatewayv2_api#credentials_arn CcApi#credentials_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apigatewayv2_api#credentials_arn CcApi#credentials_arn}
     */
     readonly credentialsArn?: string;
     /**
     * The description of the API.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/apigatewayv2_api#description CcApi#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apigatewayv2_api#description CcApi#description}
     */
     readonly description?: string;
     /**
     * Specifies whether clients can invoke your API by using the default ``execute-api`` endpoint. By default, clients can invoke your API with the default https://{api_id}.execute-api.{region}.amazonaws.com endpoint. To require that clients use a custom domain name to invoke your API, disable the default endpoint.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/apigatewayv2_api#disable_execute_api_endpoint CcApi#disable_execute_api_endpoint}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apigatewayv2_api#disable_execute_api_endpoint CcApi#disable_execute_api_endpoint}
     */
     readonly disableExecuteApiEndpoint?: boolean | cdktn.IResolvable;
     /**
     * Avoid validating models when creating a deployment. Supported only for WebSocket APIs.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/apigatewayv2_api#disable_schema_validation CcApi#disable_schema_validation}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apigatewayv2_api#disable_schema_validation CcApi#disable_schema_validation}
     */
     readonly disableSchemaValidation?: boolean | cdktn.IResolvable;
     /**
     * Specifies whether to rollback the API creation when a warning is encountered. By default, API creation continues if a warning is encountered.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/apigatewayv2_api#fail_on_warnings CcApi#fail_on_warnings}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apigatewayv2_api#fail_on_warnings CcApi#fail_on_warnings}
     */
     readonly failOnWarnings?: boolean | cdktn.IResolvable;
     /**
     * The IP address types that can invoke the API. Use ``ipv4`` to allow only IPv4 addresses to invoke your API, or use ``dualstack`` to allow both IPv4 and IPv6 addresses to invoke your API.
     *  Don?t use IP address type for an HTTP API based on an OpenAPI specification. Instead, specify the IP address type in the OpenAPI specification.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/apigatewayv2_api#ip_address_type CcApi#ip_address_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apigatewayv2_api#ip_address_type CcApi#ip_address_type}
     */
     readonly ipAddressType?: string;
     /**
     * The name of the API. Required unless you specify an OpenAPI definition for ``Body`` or ``S3BodyLocation``.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/apigatewayv2_api#name CcApi#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apigatewayv2_api#name CcApi#name}
     */
     readonly name?: string;
     /**
     * The API protocol. Valid values are ``WEBSOCKET`` or ``HTTP``. Required unless you specify an OpenAPI definition for ``Body`` or ``S3BodyLocation``.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/apigatewayv2_api#protocol_type CcApi#protocol_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apigatewayv2_api#protocol_type CcApi#protocol_type}
     */
     readonly protocolType?: string;
     /**
     * This property is part of quick create. If you don't specify a ``routeKey``, a default route of ``$default`` is created. The ``$default`` route acts as a catch-all for any request made to your API, for a particular stage. The ``$default`` route key can't be modified. You can add routes after creating the API, and you can update the route keys of additional routes. Supported only for HTTP APIs.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/apigatewayv2_api#route_key CcApi#route_key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apigatewayv2_api#route_key CcApi#route_key}
     */
     readonly routeKey?: string;
     /**
     * The route selection expression for the API. For HTTP APIs, the ``routeSelectionExpression`` must be ``${request.method} ${request.path}``. If not provided, this will be the default for HTTP APIs. This property is required for WebSocket APIs.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/apigatewayv2_api#route_selection_expression CcApi#route_selection_expression}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apigatewayv2_api#route_selection_expression CcApi#route_selection_expression}
     */
     readonly routeSelectionExpression?: string;
     /**
     * The collection of tags. Each tag element is associated with a given resource.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/apigatewayv2_api#tags CcApi#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apigatewayv2_api#tags CcApi#tags}
     */
     readonly tags?: { [key: string]: string };
     /**
     * This property is part of quick create. Quick create produces an API with an integration, a default catch-all route, and a default stage which is configured to automatically deploy changes. For HTTP integrations, specify a fully qualified URL. For Lambda integrations, specify a function ARN. The type of the integration will be HTTP_PROXY or AWS_PROXY, respectively. Supported only for HTTP APIs.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/apigatewayv2_api#target CcApi#target}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apigatewayv2_api#target CcApi#target}
     */
     readonly target?: string;
     /**
     * A version identifier for the API.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/apigatewayv2_api#version CcApi#version}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apigatewayv2_api#version CcApi#version}
     */
     readonly version?: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/apigatewayv2_api awscc_apigatewayv2_api}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apigatewayv2_api awscc_apigatewayv2_api}
 */
 export class CcApi extends cdktn.TerraformResource {
 
@@ -134,19 +135,28 @@ export class CcApi extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcApi resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcApi to import
-    * @param importFromId The id of the existing CcApi that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/apigatewayv2_api#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcApi that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apigatewayv2_api#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcApi to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_apigatewayv2_api", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::ApiGatewayV2::Api",l:[
+        {ApiKeySelectionExpression:1,BasePath:1,Body:"j",BodyS3Location:"@1",CorsConfiguration:"@2",CredentialsArn:1,Description:1,DisableExecuteApiEndpoint:"b",DisableSchemaValidation:"b",FailOnWarnings:"b",IpAddressType:1,Name:1,ProtocolType:1,RouteKey:1,RouteSelectionExpression:1,Tags:"<s>",Target:1,Version:1},
+        {Bucket:1,Etag:1,Key:1,Version:1},
+        {AllowCredentials:"b",AllowHeaders:"[s]",AllowMethods:"[s]",AllowOrigins:"[s]",ExposeHeaders:"[s]",MaxAge:"n"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcApi { return cfnRuntime.fromCfn(CcApi, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/apigatewayv2_api awscc_apigatewayv2_api} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apigatewayv2_api awscc_apigatewayv2_api} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -157,7 +167,7 @@ export class CcApi extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_apigatewayv2_api',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -167,25 +177,33 @@ export class CcApi extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._apiKeySelectionExpression = config.apiKeySelectionExpression;
-        this._basePath = config.basePath;
-        this._body = config.body;
-        this._bodyS3Location.internalValue = config.bodyS3Location;
-        this._corsConfiguration.internalValue = config.corsConfiguration;
-        this._credentialsArn = config.credentialsArn;
-        this._description = config.description;
-        this._disableExecuteApiEndpoint = config.disableExecuteApiEndpoint;
-        this._disableSchemaValidation = config.disableSchemaValidation;
-        this._failOnWarnings = config.failOnWarnings;
-        this._ipAddressType = config.ipAddressType;
-        this._name = config.name;
-        this._protocolType = config.protocolType;
-        this._routeKey = config.routeKey;
-        this._routeSelectionExpression = config.routeSelectionExpression;
-        this._tags = config.tags;
-        this._target = config.target;
-        this._version = config.version;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcApiProps = {}) {
+        if (config.apiKeySelectionExpression !== undefined) { this._apiKeySelectionExpression = config.apiKeySelectionExpression; }
+        if (config.basePath !== undefined) { this._basePath = config.basePath; }
+        if (config.body !== undefined) { this._body = config.body; }
+        if (config.bodyS3Location !== undefined) { this._bodyS3Location.internalValue = config.bodyS3Location; }
+        if (config.corsConfiguration !== undefined) { this._corsConfiguration.internalValue = config.corsConfiguration; }
+        if (config.credentialsArn !== undefined) { this._credentialsArn = config.credentialsArn; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.disableExecuteApiEndpoint !== undefined) { this._disableExecuteApiEndpoint = config.disableExecuteApiEndpoint; }
+        if (config.disableSchemaValidation !== undefined) { this._disableSchemaValidation = config.disableSchemaValidation; }
+        if (config.failOnWarnings !== undefined) { this._failOnWarnings = config.failOnWarnings; }
+        if (config.ipAddressType !== undefined) { this._ipAddressType = config.ipAddressType; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.protocolType !== undefined) { this._protocolType = config.protocolType; }
+        if (config.routeKey !== undefined) { this._routeKey = config.routeKey; }
+        if (config.routeSelectionExpression !== undefined) { this._routeSelectionExpression = config.routeSelectionExpression; }
+        if (config.tags !== undefined) { this._tags = config.tags; }
+        if (config.target !== undefined) { this._target = config.target; }
+        if (config.version !== undefined) { this._version = config.version; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -764,25 +782,25 @@ export interface BodyS3LocationProperty {
     /**
     * The S3 bucket that contains the OpenAPI definition to import. Required if you specify a ``BodyS3Location`` for an API.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/apigatewayv2_api#bucket CcApi#bucket}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apigatewayv2_api#bucket CcApi#bucket}
     */
     readonly bucket?: string;
     /**
     * The Etag of the S3 object.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/apigatewayv2_api#etag CcApi#etag}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apigatewayv2_api#etag CcApi#etag}
     */
     readonly etag?: string;
     /**
     * The key of the S3 object. Required if you specify a ``BodyS3Location`` for an API.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/apigatewayv2_api#key CcApi#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apigatewayv2_api#key CcApi#key}
     */
     readonly key?: string;
     /**
     * The version of the S3 object.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/apigatewayv2_api#version CcApi#version}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apigatewayv2_api#version CcApi#version}
     */
     readonly version?: string;
 }
@@ -914,37 +932,37 @@ export interface CorsProperty {
     /**
     * Specifies whether credentials are included in the CORS request. Supported only for HTTP APIs.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/apigatewayv2_api#allow_credentials CcApi#allow_credentials}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apigatewayv2_api#allow_credentials CcApi#allow_credentials}
     */
     readonly allowCredentials?: boolean | cdktn.IResolvable;
     /**
     * Represents a collection of allowed headers. Supported only for HTTP APIs.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/apigatewayv2_api#allow_headers CcApi#allow_headers}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apigatewayv2_api#allow_headers CcApi#allow_headers}
     */
     readonly allowHeaders?: string[];
     /**
     * Represents a collection of allowed HTTP methods. Supported only for HTTP APIs.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/apigatewayv2_api#allow_methods CcApi#allow_methods}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apigatewayv2_api#allow_methods CcApi#allow_methods}
     */
     readonly allowMethods?: string[];
     /**
     * Represents a collection of allowed origins. Supported only for HTTP APIs.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/apigatewayv2_api#allow_origins CcApi#allow_origins}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apigatewayv2_api#allow_origins CcApi#allow_origins}
     */
     readonly allowOrigins?: string[];
     /**
     * Represents a collection of exposed headers. Supported only for HTTP APIs.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/apigatewayv2_api#expose_headers CcApi#expose_headers}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apigatewayv2_api#expose_headers CcApi#expose_headers}
     */
     readonly exposeHeaders?: string[];
     /**
     * The number of seconds that the browser should cache preflight request results. Supported only for HTTP APIs.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/apigatewayv2_api#max_age CcApi#max_age}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apigatewayv2_api#max_age CcApi#max_age}
     */
     readonly maxAge?: number;
 }

@@ -1,39 +1,40 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/mediaconnect_bridge_source
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/mediaconnect_bridge_source
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcBridgeSourceProps extends cdktn.TerraformMetaArguments {
     /**
     * The Amazon Resource Number (ARN) of the bridge.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/mediaconnect_bridge_source#bridge_arn CcBridgeSource#bridge_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/mediaconnect_bridge_source#bridge_arn CcBridgeSource#bridge_arn}
     */
     readonly bridgeArn: string;
     /**
     * The source of the bridge. A flow source originates in MediaConnect as an existing cloud flow.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/mediaconnect_bridge_source#flow_source CcBridgeSource#flow_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/mediaconnect_bridge_source#flow_source CcBridgeSource#flow_source}
     */
     readonly flowSource?: CcBridgeSource.BridgeFlowSourceProperty;
     /**
     * The name of the source.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/mediaconnect_bridge_source#name CcBridgeSource#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/mediaconnect_bridge_source#name CcBridgeSource#name}
     */
     readonly name: string;
     /**
     * The source of the bridge. A network source originates at your premises.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/mediaconnect_bridge_source#network_source CcBridgeSource#network_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/mediaconnect_bridge_source#network_source CcBridgeSource#network_source}
     */
     readonly networkSource?: CcBridgeSource.BridgeNetworkSourceProperty;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/mediaconnect_bridge_source awscc_mediaconnect_bridge_source}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/mediaconnect_bridge_source awscc_mediaconnect_bridge_source}
 */
 export class CcBridgeSource extends cdktn.TerraformResource {
 
@@ -49,19 +50,30 @@ export class CcBridgeSource extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcBridgeSource resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcBridgeSource to import
-    * @param importFromId The id of the existing CcBridgeSource that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/mediaconnect_bridge_source#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcBridgeSource that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/mediaconnect_bridge_source#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcBridgeSource to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_mediaconnect_bridge_source", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::MediaConnect::BridgeSource",l:[
+        {BridgeArn:1,FlowSource:"@1",Name:1,NetworkSource:"@3"},
+        {FlowArn:1,FlowVpcInterfaceAttachment:"@2"},
+        {VpcInterfaceName:1},
+        {MulticastIp:1,MulticastSourceSettings:"@4",NetworkName:1,Port:"n",Protocol:1},
+        {MulticastSourceIp:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcBridgeSource { return cfnRuntime.fromCfn(CcBridgeSource, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/mediaconnect_bridge_source awscc_mediaconnect_bridge_source} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/mediaconnect_bridge_source awscc_mediaconnect_bridge_source} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -72,7 +84,7 @@ export class CcBridgeSource extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_mediaconnect_bridge_source',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -82,11 +94,19 @@ export class CcBridgeSource extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._bridgeArn = config.bridgeArn;
-        this._flowSource.internalValue = config.flowSource;
-        this._name = config.name;
-        this._networkSource.internalValue = config.networkSource;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcBridgeSourceProps) {
+        if (config.bridgeArn !== undefined) { this._bridgeArn = config.bridgeArn; }
+        if (config.flowSource !== undefined) { this._flowSource.internalValue = config.flowSource; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.networkSource !== undefined) { this._networkSource.internalValue = config.networkSource; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -361,7 +381,7 @@ export interface VpcInterfaceAttachmentProperty {
     /**
     * The name of the VPC interface to use for this resource.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/mediaconnect_bridge_source#vpc_interface_name CcBridgeSource#vpc_interface_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/mediaconnect_bridge_source#vpc_interface_name CcBridgeSource#vpc_interface_name}
     */
     readonly vpcInterfaceName?: string;
 }
@@ -427,13 +447,13 @@ export interface BridgeFlowSourceProperty {
     /**
     * The ARN of the cloud flow used as a source of this bridge.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/mediaconnect_bridge_source#flow_arn CcBridgeSource#flow_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/mediaconnect_bridge_source#flow_arn CcBridgeSource#flow_arn}
     */
     readonly flowArn?: string;
     /**
     * The name of the VPC interface attachment to use for this source.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/mediaconnect_bridge_source#flow_vpc_interface_attachment CcBridgeSource#flow_vpc_interface_attachment}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/mediaconnect_bridge_source#flow_vpc_interface_attachment CcBridgeSource#flow_vpc_interface_attachment}
     */
     readonly flowVpcInterfaceAttachment?: VpcInterfaceAttachmentProperty;
 }
@@ -521,7 +541,7 @@ export interface MulticastSourceSettingsProperty {
     /**
     * The IP address of the source for source-specific multicast (SSM).
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/mediaconnect_bridge_source#multicast_source_ip CcBridgeSource#multicast_source_ip}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/mediaconnect_bridge_source#multicast_source_ip CcBridgeSource#multicast_source_ip}
     */
     readonly multicastSourceIp?: string;
 }
@@ -587,31 +607,31 @@ export interface BridgeNetworkSourceProperty {
     /**
     * The network source multicast IP.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/mediaconnect_bridge_source#multicast_ip CcBridgeSource#multicast_ip}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/mediaconnect_bridge_source#multicast_ip CcBridgeSource#multicast_ip}
     */
     readonly multicastIp?: string;
     /**
     * The settings related to the multicast source.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/mediaconnect_bridge_source#multicast_source_settings CcBridgeSource#multicast_source_settings}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/mediaconnect_bridge_source#multicast_source_settings CcBridgeSource#multicast_source_settings}
     */
     readonly multicastSourceSettings?: MulticastSourceSettingsProperty;
     /**
     * The network source's gateway network name.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/mediaconnect_bridge_source#network_name CcBridgeSource#network_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/mediaconnect_bridge_source#network_name CcBridgeSource#network_name}
     */
     readonly networkName?: string;
     /**
     * The network source port.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/mediaconnect_bridge_source#port CcBridgeSource#port}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/mediaconnect_bridge_source#port CcBridgeSource#port}
     */
     readonly port?: number;
     /**
     * The network source protocol.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/mediaconnect_bridge_source#protocol CcBridgeSource#protocol}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/mediaconnect_bridge_source#protocol CcBridgeSource#protocol}
     */
     readonly protocol?: string;
 }

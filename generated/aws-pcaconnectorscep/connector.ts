@@ -1,31 +1,32 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/pcaconnectorscep_connector
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/pcaconnectorscep_connector
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcConnectorProps extends cdktn.TerraformMetaArguments {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/pcaconnectorscep_connector#certificate_authority_arn CcConnector#certificate_authority_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/pcaconnectorscep_connector#certificate_authority_arn CcConnector#certificate_authority_arn}
     */
     readonly certificateAuthorityArn: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/pcaconnectorscep_connector#mobile_device_management CcConnector#mobile_device_management}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/pcaconnectorscep_connector#mobile_device_management CcConnector#mobile_device_management}
     */
     readonly mobileDeviceManagement?: CcConnector.MobileDeviceManagementProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/pcaconnectorscep_connector#tags CcConnector#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/pcaconnectorscep_connector#tags CcConnector#tags}
     */
     readonly tags?: { [key: string]: string };
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/pcaconnectorscep_connector#vpc_endpoint_id CcConnector#vpc_endpoint_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/pcaconnectorscep_connector#vpc_endpoint_id CcConnector#vpc_endpoint_id}
     */
     readonly vpcEndpointId?: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/pcaconnectorscep_connector awscc_pcaconnectorscep_connector}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/pcaconnectorscep_connector awscc_pcaconnectorscep_connector}
 */
 export class CcConnector extends cdktn.TerraformResource {
 
@@ -41,19 +42,28 @@ export class CcConnector extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcConnector resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcConnector to import
-    * @param importFromId The id of the existing CcConnector that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/pcaconnectorscep_connector#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcConnector that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/pcaconnectorscep_connector#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcConnector to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_pcaconnectorscep_connector", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::PCAConnectorSCEP::Connector",l:[
+        {CertificateAuthorityArn:1,MobileDeviceManagement:"@1",Tags:"<s>",VpcEndpointId:1},
+        {Intune:"@2"},
+        {AzureApplicationId:1,Domain:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcConnector { return cfnRuntime.fromCfn(CcConnector, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/pcaconnectorscep_connector awscc_pcaconnectorscep_connector} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/pcaconnectorscep_connector awscc_pcaconnectorscep_connector} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -64,7 +74,7 @@ export class CcConnector extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_pcaconnectorscep_connector',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -74,11 +84,19 @@ export class CcConnector extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._certificateAuthorityArn = config.certificateAuthorityArn;
-        this._mobileDeviceManagement.internalValue = config.mobileDeviceManagement;
-        this._tags = config.tags;
-        this._vpcEndpointId = config.vpcEndpointId;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcConnectorProps) {
+        if (config.certificateAuthorityArn !== undefined) { this._certificateAuthorityArn = config.certificateAuthorityArn; }
+        if (config.mobileDeviceManagement !== undefined) { this._mobileDeviceManagement.internalValue = config.mobileDeviceManagement; }
+        if (config.tags !== undefined) { this._tags = config.tags; }
+        if (config.vpcEndpointId !== undefined) { this._vpcEndpointId = config.vpcEndpointId; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -308,11 +326,11 @@ export function ccConnectorOpenIdConfigurationPropertyToHclTerraform(struct?: Cc
 export namespace CcConnector {
 export interface IntuneConfigurationProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/pcaconnectorscep_connector#azure_application_id CcConnector#azure_application_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/pcaconnectorscep_connector#azure_application_id CcConnector#azure_application_id}
     */
     readonly azureApplicationId?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/pcaconnectorscep_connector#domain CcConnector#domain}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/pcaconnectorscep_connector#domain CcConnector#domain}
     */
     readonly domain?: string;
 }
@@ -398,7 +416,7 @@ export class IntuneConfigurationPropertyOutputReference extends cdktn.ComplexObj
 }
 export interface MobileDeviceManagementProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/pcaconnectorscep_connector#intune CcConnector#intune}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/pcaconnectorscep_connector#intune CcConnector#intune}
     */
     readonly intune?: IntuneConfigurationProperty;
 }

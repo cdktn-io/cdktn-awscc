@@ -1,39 +1,40 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/connect_user_hierarchy_group
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/connect_user_hierarchy_group
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcUserHierarchyGroupProps extends cdktn.TerraformMetaArguments {
     /**
     * The identifier of the Amazon Connect instance.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/connect_user_hierarchy_group#instance_arn CcUserHierarchyGroup#instance_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/connect_user_hierarchy_group#instance_arn CcUserHierarchyGroup#instance_arn}
     */
     readonly instanceArn: string;
     /**
     * The name of the user hierarchy group.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/connect_user_hierarchy_group#name CcUserHierarchyGroup#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/connect_user_hierarchy_group#name CcUserHierarchyGroup#name}
     */
     readonly name: string;
     /**
     * The Amazon Resource Name (ARN) for the parent user hierarchy group.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/connect_user_hierarchy_group#parent_group_arn CcUserHierarchyGroup#parent_group_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/connect_user_hierarchy_group#parent_group_arn CcUserHierarchyGroup#parent_group_arn}
     */
     readonly parentGroupArn?: string;
     /**
     * One or more tags.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/connect_user_hierarchy_group#tags CcUserHierarchyGroup#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/connect_user_hierarchy_group#tags CcUserHierarchyGroup#tags}
     */
     readonly tags?: CcUserHierarchyGroup.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/connect_user_hierarchy_group awscc_connect_user_hierarchy_group}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/connect_user_hierarchy_group awscc_connect_user_hierarchy_group}
 */
 export class CcUserHierarchyGroup extends cdktn.TerraformResource {
 
@@ -49,19 +50,27 @@ export class CcUserHierarchyGroup extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcUserHierarchyGroup resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcUserHierarchyGroup to import
-    * @param importFromId The id of the existing CcUserHierarchyGroup that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/connect_user_hierarchy_group#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcUserHierarchyGroup that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/connect_user_hierarchy_group#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcUserHierarchyGroup to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_connect_user_hierarchy_group", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Connect::UserHierarchyGroup",l:[
+        {InstanceArn:1,Name:1,ParentGroupArn:1,Tags:"(@1)"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcUserHierarchyGroup { return cfnRuntime.fromCfn(CcUserHierarchyGroup, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/connect_user_hierarchy_group awscc_connect_user_hierarchy_group} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/connect_user_hierarchy_group awscc_connect_user_hierarchy_group} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -72,7 +81,7 @@ export class CcUserHierarchyGroup extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_connect_user_hierarchy_group',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -82,11 +91,19 @@ export class CcUserHierarchyGroup extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._instanceArn = config.instanceArn;
-        this._name = config.name;
-        this._parentGroupArn = config.parentGroupArn;
-        this._tags.internalValue = config.tags;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcUserHierarchyGroupProps) {
+        if (config.instanceArn !== undefined) { this._instanceArn = config.instanceArn; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.parentGroupArn !== undefined) { this._parentGroupArn = config.parentGroupArn; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -248,13 +265,13 @@ export interface TagProperty {
     /**
     * The key name of the tag. You can specify a value that is 1 to 128 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -. 
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/connect_user_hierarchy_group#key CcUserHierarchyGroup#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/connect_user_hierarchy_group#key CcUserHierarchyGroup#key}
     */
     readonly key?: string;
     /**
     * The value for the tag. You can specify a value that is maximum of 256 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -. 
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/connect_user_hierarchy_group#value CcUserHierarchyGroup#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/connect_user_hierarchy_group#value CcUserHierarchyGroup#value}
     */
     readonly value?: string;
 }

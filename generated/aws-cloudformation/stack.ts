@@ -1,75 +1,76 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cloudformation_stack
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudformation_stack
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcStackProps extends cdktn.TerraformMetaArguments {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cloudformation_stack#capabilities CcStack#capabilities}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudformation_stack#capabilities CcStack#capabilities}
     */
     readonly capabilities?: string[];
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cloudformation_stack#description CcStack#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudformation_stack#description CcStack#description}
     */
     readonly description?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cloudformation_stack#disable_rollback CcStack#disable_rollback}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudformation_stack#disable_rollback CcStack#disable_rollback}
     */
     readonly disableRollback?: boolean | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cloudformation_stack#enable_termination_protection CcStack#enable_termination_protection}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudformation_stack#enable_termination_protection CcStack#enable_termination_protection}
     */
     readonly enableTerminationProtection?: boolean | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cloudformation_stack#notification_ar_ns CcStack#notification_ar_ns}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudformation_stack#notification_ar_ns CcStack#notification_ar_ns}
     */
     readonly notificationArNs?: string[];
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cloudformation_stack#parameters CcStack#parameters}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudformation_stack#parameters CcStack#parameters}
     */
     readonly parameters?: { [key: string]: string };
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cloudformation_stack#role_arn CcStack#role_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudformation_stack#role_arn CcStack#role_arn}
     */
     readonly roleArn?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cloudformation_stack#stack_name CcStack#stack_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudformation_stack#stack_name CcStack#stack_name}
     */
     readonly stackName: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cloudformation_stack#stack_policy_body CcStack#stack_policy_body}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudformation_stack#stack_policy_body CcStack#stack_policy_body}
     */
     readonly stackPolicyBody?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cloudformation_stack#stack_policy_url CcStack#stack_policy_url}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudformation_stack#stack_policy_url CcStack#stack_policy_url}
     */
     readonly stackPolicyUrl?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cloudformation_stack#stack_status_reason CcStack#stack_status_reason}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudformation_stack#stack_status_reason CcStack#stack_status_reason}
     */
     readonly stackStatusReason?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cloudformation_stack#tags CcStack#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudformation_stack#tags CcStack#tags}
     */
     readonly tags?: CcStack.TagProperty[] | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cloudformation_stack#template_body CcStack#template_body}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudformation_stack#template_body CcStack#template_body}
     */
     readonly templateBody?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cloudformation_stack#template_url CcStack#template_url}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudformation_stack#template_url CcStack#template_url}
     */
     readonly templateUrl?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cloudformation_stack#timeout_in_minutes CcStack#timeout_in_minutes}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudformation_stack#timeout_in_minutes CcStack#timeout_in_minutes}
     */
     readonly timeoutInMinutes?: number;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cloudformation_stack awscc_cloudformation_stack}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudformation_stack awscc_cloudformation_stack}
 */
 export class CcStack extends cdktn.TerraformResource {
 
@@ -85,19 +86,27 @@ export class CcStack extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcStack resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcStack to import
-    * @param importFromId The id of the existing CcStack that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cloudformation_stack#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcStack that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudformation_stack#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcStack to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_cloudformation_stack", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::CloudFormation::Stack",l:[
+        {NotificationARNs:"[s]",Parameters:"<s>",Tags:"[@1]",TemplateURL:1,TimeoutInMinutes:"n"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcStack { return cfnRuntime.fromCfn(CcStack, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cloudformation_stack awscc_cloudformation_stack} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudformation_stack awscc_cloudformation_stack} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -108,7 +117,7 @@ export class CcStack extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_cloudformation_stack',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -118,22 +127,30 @@ export class CcStack extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._capabilities = config.capabilities;
-        this._description = config.description;
-        this._disableRollback = config.disableRollback;
-        this._enableTerminationProtection = config.enableTerminationProtection;
-        this._notificationArNs = config.notificationArNs;
-        this._parameters = config.parameters;
-        this._roleArn = config.roleArn;
-        this._stackName = config.stackName;
-        this._stackPolicyBody = config.stackPolicyBody;
-        this._stackPolicyUrl = config.stackPolicyUrl;
-        this._stackStatusReason = config.stackStatusReason;
-        this._tags.internalValue = config.tags;
-        this._templateBody = config.templateBody;
-        this._templateUrl = config.templateUrl;
-        this._timeoutInMinutes = config.timeoutInMinutes;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcStackProps) {
+        if (config.capabilities !== undefined) { this._capabilities = config.capabilities; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.disableRollback !== undefined) { this._disableRollback = config.disableRollback; }
+        if (config.enableTerminationProtection !== undefined) { this._enableTerminationProtection = config.enableTerminationProtection; }
+        if (config.notificationArNs !== undefined) { this._notificationArNs = config.notificationArNs; }
+        if (config.parameters !== undefined) { this._parameters = config.parameters; }
+        if (config.roleArn !== undefined) { this._roleArn = config.roleArn; }
+        if (config.stackName !== undefined) { this._stackName = config.stackName; }
+        if (config.stackPolicyBody !== undefined) { this._stackPolicyBody = config.stackPolicyBody; }
+        if (config.stackPolicyUrl !== undefined) { this._stackPolicyUrl = config.stackPolicyUrl; }
+        if (config.stackStatusReason !== undefined) { this._stackStatusReason = config.stackStatusReason; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.templateBody !== undefined) { this._templateBody = config.templateBody; }
+        if (config.templateUrl !== undefined) { this._templateUrl = config.templateUrl; }
+        if (config.timeoutInMinutes !== undefined) { this._timeoutInMinutes = config.timeoutInMinutes; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -675,11 +692,11 @@ export class OutputsPropertyList extends cdktn.ComplexList {
 }
 export interface TagProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cloudformation_stack#key CcStack#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudformation_stack#key CcStack#key}
     */
     readonly key?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cloudformation_stack#value CcStack#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudformation_stack#value CcStack#value}
     */
     readonly value?: string;
 }

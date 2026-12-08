@@ -1,81 +1,82 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_traffic_mirror_filter_rule
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_traffic_mirror_filter_rule
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcTrafficMirrorFilterRuleProps extends cdktn.TerraformMetaArguments {
     /**
     * The description of the Traffic Mirror Filter rule.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_traffic_mirror_filter_rule#description CcTrafficMirrorFilterRule#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_traffic_mirror_filter_rule#description CcTrafficMirrorFilterRule#description}
     */
     readonly description?: string;
     /**
     * The destination CIDR block to assign to the Traffic Mirror rule.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_traffic_mirror_filter_rule#destination_cidr_block CcTrafficMirrorFilterRule#destination_cidr_block}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_traffic_mirror_filter_rule#destination_cidr_block CcTrafficMirrorFilterRule#destination_cidr_block}
     */
     readonly destinationCidrBlock: string;
     /**
     * The destination port range.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_traffic_mirror_filter_rule#destination_port_range CcTrafficMirrorFilterRule#destination_port_range}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_traffic_mirror_filter_rule#destination_port_range CcTrafficMirrorFilterRule#destination_port_range}
     */
     readonly destinationPortRange?: CcTrafficMirrorFilterRule.TrafficMirrorPortRangeProperty;
     /**
     * The number of protocol, for example 17 (UDP), to assign to the Traffic Mirror rule.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_traffic_mirror_filter_rule#protocol CcTrafficMirrorFilterRule#protocol}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_traffic_mirror_filter_rule#protocol CcTrafficMirrorFilterRule#protocol}
     */
     readonly protocol?: number;
     /**
     * The action to take on the filtered traffic (accept/reject).
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_traffic_mirror_filter_rule#rule_action CcTrafficMirrorFilterRule#rule_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_traffic_mirror_filter_rule#rule_action CcTrafficMirrorFilterRule#rule_action}
     */
     readonly ruleAction: string;
     /**
     * The number of the Traffic Mirror rule.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_traffic_mirror_filter_rule#rule_number CcTrafficMirrorFilterRule#rule_number}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_traffic_mirror_filter_rule#rule_number CcTrafficMirrorFilterRule#rule_number}
     */
     readonly ruleNumber: number;
     /**
     * The source CIDR block to assign to the Traffic Mirror Filter rule.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_traffic_mirror_filter_rule#source_cidr_block CcTrafficMirrorFilterRule#source_cidr_block}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_traffic_mirror_filter_rule#source_cidr_block CcTrafficMirrorFilterRule#source_cidr_block}
     */
     readonly sourceCidrBlock: string;
     /**
     * The source port range.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_traffic_mirror_filter_rule#source_port_range CcTrafficMirrorFilterRule#source_port_range}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_traffic_mirror_filter_rule#source_port_range CcTrafficMirrorFilterRule#source_port_range}
     */
     readonly sourcePortRange?: CcTrafficMirrorFilterRule.SourcePortRangeProperty;
     /**
     * Any tags assigned to the Traffic Mirror Filter rule.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_traffic_mirror_filter_rule#tags CcTrafficMirrorFilterRule#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_traffic_mirror_filter_rule#tags CcTrafficMirrorFilterRule#tags}
     */
     readonly tags?: CcTrafficMirrorFilterRule.TagProperty[] | cdktn.IResolvable;
     /**
     * The direction of traffic (ingress/egress).
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_traffic_mirror_filter_rule#traffic_direction CcTrafficMirrorFilterRule#traffic_direction}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_traffic_mirror_filter_rule#traffic_direction CcTrafficMirrorFilterRule#traffic_direction}
     */
     readonly trafficDirection: string;
     /**
     * The ID of the filter that this rule is associated with.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_traffic_mirror_filter_rule#traffic_mirror_filter_id CcTrafficMirrorFilterRule#traffic_mirror_filter_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_traffic_mirror_filter_rule#traffic_mirror_filter_id CcTrafficMirrorFilterRule#traffic_mirror_filter_id}
     */
     readonly trafficMirrorFilterId: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_traffic_mirror_filter_rule awscc_ec2_traffic_mirror_filter_rule}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_traffic_mirror_filter_rule awscc_ec2_traffic_mirror_filter_rule}
 */
 export class CcTrafficMirrorFilterRule extends cdktn.TerraformResource {
 
@@ -91,19 +92,28 @@ export class CcTrafficMirrorFilterRule extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcTrafficMirrorFilterRule resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcTrafficMirrorFilterRule to import
-    * @param importFromId The id of the existing CcTrafficMirrorFilterRule that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_traffic_mirror_filter_rule#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcTrafficMirrorFilterRule that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_traffic_mirror_filter_rule#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcTrafficMirrorFilterRule to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_ec2_traffic_mirror_filter_rule", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::EC2::TrafficMirrorFilterRule",l:[
+        {Description:1,DestinationCidrBlock:1,DestinationPortRange:"@1",Protocol:"n",RuleAction:1,RuleNumber:"n",SourceCidrBlock:1,SourcePortRange:"@1",Tags:"[@2]",TrafficDirection:1,TrafficMirrorFilterId:1},
+        {FromPort:"n",ToPort:"n"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcTrafficMirrorFilterRule { return cfnRuntime.fromCfn(CcTrafficMirrorFilterRule, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_traffic_mirror_filter_rule awscc_ec2_traffic_mirror_filter_rule} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_traffic_mirror_filter_rule awscc_ec2_traffic_mirror_filter_rule} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -114,7 +124,7 @@ export class CcTrafficMirrorFilterRule extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_ec2_traffic_mirror_filter_rule',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -124,18 +134,26 @@ export class CcTrafficMirrorFilterRule extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._description = config.description;
-        this._destinationCidrBlock = config.destinationCidrBlock;
-        this._destinationPortRange.internalValue = config.destinationPortRange;
-        this._protocol = config.protocol;
-        this._ruleAction = config.ruleAction;
-        this._ruleNumber = config.ruleNumber;
-        this._sourceCidrBlock = config.sourceCidrBlock;
-        this._sourcePortRange.internalValue = config.sourcePortRange;
-        this._tags.internalValue = config.tags;
-        this._trafficDirection = config.trafficDirection;
-        this._trafficMirrorFilterId = config.trafficMirrorFilterId;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcTrafficMirrorFilterRuleProps) {
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.destinationCidrBlock !== undefined) { this._destinationCidrBlock = config.destinationCidrBlock; }
+        if (config.destinationPortRange !== undefined) { this._destinationPortRange.internalValue = config.destinationPortRange; }
+        if (config.protocol !== undefined) { this._protocol = config.protocol; }
+        if (config.ruleAction !== undefined) { this._ruleAction = config.ruleAction; }
+        if (config.ruleNumber !== undefined) { this._ruleNumber = config.ruleNumber; }
+        if (config.sourceCidrBlock !== undefined) { this._sourceCidrBlock = config.sourceCidrBlock; }
+        if (config.sourcePortRange !== undefined) { this._sourcePortRange.internalValue = config.sourcePortRange; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.trafficDirection !== undefined) { this._trafficDirection = config.trafficDirection; }
+        if (config.trafficMirrorFilterId !== undefined) { this._trafficMirrorFilterId = config.trafficMirrorFilterId; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -520,13 +538,13 @@ export interface TrafficMirrorPortRangeProperty {
     /**
     * The first port in the Traffic Mirror port range.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_traffic_mirror_filter_rule#from_port CcTrafficMirrorFilterRule#from_port}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_traffic_mirror_filter_rule#from_port CcTrafficMirrorFilterRule#from_port}
     */
     readonly fromPort?: number;
     /**
     * The last port in the Traffic Mirror port range.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_traffic_mirror_filter_rule#to_port CcTrafficMirrorFilterRule#to_port}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_traffic_mirror_filter_rule#to_port CcTrafficMirrorFilterRule#to_port}
     */
     readonly toPort?: number;
 }
@@ -614,13 +632,13 @@ export interface SourcePortRangeProperty {
     /**
     * The first port in the Traffic Mirror port range.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_traffic_mirror_filter_rule#from_port CcTrafficMirrorFilterRule#from_port}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_traffic_mirror_filter_rule#from_port CcTrafficMirrorFilterRule#from_port}
     */
     readonly fromPort?: number;
     /**
     * The last port in the Traffic Mirror port range.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_traffic_mirror_filter_rule#to_port CcTrafficMirrorFilterRule#to_port}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_traffic_mirror_filter_rule#to_port CcTrafficMirrorFilterRule#to_port}
     */
     readonly toPort?: number;
 }
@@ -706,11 +724,11 @@ export class SourcePortRangePropertyOutputReference extends cdktn.ComplexObject 
 }
 export interface TagProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_traffic_mirror_filter_rule#key CcTrafficMirrorFilterRule#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_traffic_mirror_filter_rule#key CcTrafficMirrorFilterRule#key}
     */
     readonly key?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_traffic_mirror_filter_rule#value CcTrafficMirrorFilterRule#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_traffic_mirror_filter_rule#value CcTrafficMirrorFilterRule#value}
     */
     readonly value?: string;
 }

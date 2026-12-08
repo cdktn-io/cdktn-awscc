@@ -1,0 +1,100 @@
+{
+  "types": {
+    "AWS::IAM::Policy": {
+      "kind": "decompose",
+      "targets": [
+        {
+          "property": "Roles",
+          "tfType": "awscc_iam_role_policy",
+          "principalKey": "role_name",
+          "childCfnType": "AWS::IAM::RolePolicy"
+        },
+        {
+          "property": "Users",
+          "tfType": "awscc_iam_user_policy",
+          "principalKey": "user_name",
+          "childCfnType": "AWS::IAM::UserPolicy"
+        },
+        {
+          "property": "Groups",
+          "tfType": "awscc_iam_group_policy",
+          "principalKey": "group_name",
+          "childCfnType": "AWS::IAM::GroupPolicy"
+        }
+      ],
+      "note": "no awscc_iam_policy exists; one inline document fans out to one child per principal (docs/iam-policy-decomposition.md)",
+      "copiedProperties": [
+        "PolicyDocument",
+        "PolicyName"
+      ],
+      "ref": {
+        "property": "PolicyName"
+      },
+      "noGetAtt": {
+        "names": [
+          "Id"
+        ],
+        "reason": "GetAtt Id is the policy's own stable id; each child has its own, none is the parent's (docs/iam-policy-decomposition.md)"
+      }
+    },
+    "AWS::SQS::QueuePolicy": {
+      "kind": "decompose",
+      "targets": [
+        {
+          "property": "Queues",
+          "tfType": "awscc_sqs_queue_inline_policy",
+          "principalKey": "queue",
+          "childCfnType": "AWS::SQS::QueueInlinePolicy"
+        }
+      ],
+      "note": "no awscc resource for this type; one document fans out to one AWS::SQS::QueueInlinePolicy per queue URL, as AWS::IAM::Policy does per principal",
+      "copiedProperties": [
+        "PolicyDocument"
+      ],
+      "noRef": {
+        "reason": "CloudFormation documents no Ref return value for this type"
+      },
+      "noGetAtt": {
+        "names": [
+          "Id"
+        ],
+        "reason": "GetAtt Id is the parent's provider-assigned id; each child has its own, none is the parent's"
+      }
+    },
+    "AWS::SNS::TopicPolicy": {
+      "kind": "decompose",
+      "targets": [
+        {
+          "property": "Topics",
+          "tfType": "awscc_sns_topic_inline_policy",
+          "principalKey": "topic_arn",
+          "childCfnType": "AWS::SNS::TopicInlinePolicy"
+        }
+      ],
+      "note": "no awscc resource for this type; one document fans out to one AWS::SNS::TopicInlinePolicy per topic ARN, as AWS::IAM::Policy does per principal",
+      "copiedProperties": [
+        "PolicyDocument"
+      ],
+      "noRef": {
+        "reason": "CloudFormation documents no Ref return value for this type"
+      },
+      "noGetAtt": {
+        "names": [
+          "Id"
+        ],
+        "reason": "GetAtt Id is the parent's provider-assigned id; each child has its own, none is the parent's"
+      }
+    }
+  },
+  "refs": {
+    "AWS::CodePipeline::CustomActionType": {
+      "attributes": [
+        "category",
+        "provider_name",
+        "version"
+      ],
+      "composite": true,
+      "note": "awscc renames the reserved CFN property Provider to provider_name; generated mapping cannot find it"
+    }
+  }
+}

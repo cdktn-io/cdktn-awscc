@@ -1,45 +1,46 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/datasync_location_nfs
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/datasync_location_nfs
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcLocationNFSProps extends cdktn.TerraformMetaArguments {
     /**
     * The NFS mount options that DataSync can use to mount your NFS share.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/datasync_location_nfs#mount_options CcLocationNFS#mount_options}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/datasync_location_nfs#mount_options CcLocationNFS#mount_options}
     */
     readonly mountOptions?: CcLocationNFS.MountOptionsProperty;
     /**
     * Contains a list of Amazon Resource Names (ARNs) of agents that are used to connect an NFS server.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/datasync_location_nfs#on_prem_config CcLocationNFS#on_prem_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/datasync_location_nfs#on_prem_config CcLocationNFS#on_prem_config}
     */
     readonly onPremConfig: CcLocationNFS.OnPremConfigProperty;
     /**
     * The name of the NFS server. This value is the IP address or DNS name of the NFS server.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/datasync_location_nfs#server_hostname CcLocationNFS#server_hostname}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/datasync_location_nfs#server_hostname CcLocationNFS#server_hostname}
     */
     readonly serverHostname?: string;
     /**
     * The subdirectory in the NFS file system that is used to read data from the NFS source location or write data to the NFS destination.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/datasync_location_nfs#subdirectory CcLocationNFS#subdirectory}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/datasync_location_nfs#subdirectory CcLocationNFS#subdirectory}
     */
     readonly subdirectory?: string;
     /**
     * An array of key-value pairs to apply to this resource.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/datasync_location_nfs#tags CcLocationNFS#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/datasync_location_nfs#tags CcLocationNFS#tags}
     */
     readonly tags?: CcLocationNFS.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/datasync_location_nfs awscc_datasync_location_nfs}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/datasync_location_nfs awscc_datasync_location_nfs}
 */
 export class CcLocationNFS extends cdktn.TerraformResource {
 
@@ -55,19 +56,29 @@ export class CcLocationNFS extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcLocationNFS resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcLocationNFS to import
-    * @param importFromId The id of the existing CcLocationNFS that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/datasync_location_nfs#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcLocationNFS that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/datasync_location_nfs#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcLocationNFS to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_datasync_location_nfs", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::DataSync::LocationNFS",l:[
+        {MountOptions:"@1",OnPremConfig:"@2",ServerHostname:1,Subdirectory:1,Tags:"(@3)"},
+        {Version:1},
+        {AgentArns:"[s]"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcLocationNFS { return cfnRuntime.fromCfn(CcLocationNFS, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/datasync_location_nfs awscc_datasync_location_nfs} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/datasync_location_nfs awscc_datasync_location_nfs} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -78,7 +89,7 @@ export class CcLocationNFS extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_datasync_location_nfs',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -88,12 +99,20 @@ export class CcLocationNFS extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._mountOptions.internalValue = config.mountOptions;
-        this._onPremConfig.internalValue = config.onPremConfig;
-        this._serverHostname = config.serverHostname;
-        this._subdirectory = config.subdirectory;
-        this._tags.internalValue = config.tags;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcLocationNFSProps) {
+        if (config.mountOptions !== undefined) { this._mountOptions.internalValue = config.mountOptions; }
+        if (config.onPremConfig !== undefined) { this._onPremConfig.internalValue = config.onPremConfig; }
+        if (config.serverHostname !== undefined) { this._serverHostname = config.serverHostname; }
+        if (config.subdirectory !== undefined) { this._subdirectory = config.subdirectory; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -346,7 +365,7 @@ export interface MountOptionsProperty {
     /**
     * The specific NFS version that you want DataSync to use to mount your NFS share.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/datasync_location_nfs#version CcLocationNFS#version}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/datasync_location_nfs#version CcLocationNFS#version}
     */
     readonly version?: string;
 }
@@ -412,7 +431,7 @@ export interface OnPremConfigProperty {
     /**
     * ARN(s) of the agent(s) to use for an NFS location.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/datasync_location_nfs#agent_arns CcLocationNFS#agent_arns}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/datasync_location_nfs#agent_arns CcLocationNFS#agent_arns}
     */
     readonly agentArns: string[];
 }
@@ -475,13 +494,13 @@ export interface TagProperty {
     /**
     * The key for an AWS resource tag.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/datasync_location_nfs#key CcLocationNFS#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/datasync_location_nfs#key CcLocationNFS#key}
     */
     readonly key?: string;
     /**
     * The value for an AWS resource tag.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/datasync_location_nfs#value CcLocationNFS#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/datasync_location_nfs#value CcLocationNFS#value}
     */
     readonly value?: string;
 }

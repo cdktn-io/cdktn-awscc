@@ -17,7 +17,7 @@ import { modulePartsFromNamespace } from "./vendored/spec2cdk/naming/conventions
  * package.json). `modulePartsFromNamespace` itself has no dependency on it.
  */
 
-export const SCOPE_MAP_COMMIT = "6808bb7e04d64a903a73ad56a7879c75019a5908";
+export const SCOPE_MAP_COMMIT = "de532360ea9203cfe43029d3f33083932576fba5";
 
 export interface ScopeMapHit {
   readonly module: string;

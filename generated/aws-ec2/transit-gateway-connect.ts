@@ -1,33 +1,34 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_transit_gateway_connect
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_transit_gateway_connect
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcTransitGatewayConnectProps extends cdktn.TerraformMetaArguments {
     /**
     * The Connect attachment options.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_transit_gateway_connect#options CcTransitGatewayConnect#options}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_transit_gateway_connect#options CcTransitGatewayConnect#options}
     */
     readonly options: CcTransitGatewayConnect.TransitGatewayConnectOptionsProperty;
     /**
     * The tags for the attachment.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_transit_gateway_connect#tags CcTransitGatewayConnect#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_transit_gateway_connect#tags CcTransitGatewayConnect#tags}
     */
     readonly tags?: CcTransitGatewayConnect.TagProperty[] | cdktn.IResolvable;
     /**
     * The ID of the attachment from which the Connect attachment was created.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_transit_gateway_connect#transport_transit_gateway_attachment_id CcTransitGatewayConnect#transport_transit_gateway_attachment_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_transit_gateway_connect#transport_transit_gateway_attachment_id CcTransitGatewayConnect#transport_transit_gateway_attachment_id}
     */
     readonly transportTransitGatewayAttachmentId: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_transit_gateway_connect awscc_ec2_transit_gateway_connect}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_transit_gateway_connect awscc_ec2_transit_gateway_connect}
 */
 export class CcTransitGatewayConnect extends cdktn.TerraformResource {
 
@@ -43,19 +44,28 @@ export class CcTransitGatewayConnect extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcTransitGatewayConnect resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcTransitGatewayConnect to import
-    * @param importFromId The id of the existing CcTransitGatewayConnect that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_transit_gateway_connect#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcTransitGatewayConnect that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_transit_gateway_connect#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcTransitGatewayConnect to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_ec2_transit_gateway_connect", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::EC2::TransitGatewayConnect",l:[
+        {Options:"@1",Tags:"[@2]",TransportTransitGatewayAttachmentId:1},
+        {Protocol:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcTransitGatewayConnect { return cfnRuntime.fromCfn(CcTransitGatewayConnect, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_transit_gateway_connect awscc_ec2_transit_gateway_connect} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_transit_gateway_connect awscc_ec2_transit_gateway_connect} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -66,7 +76,7 @@ export class CcTransitGatewayConnect extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_ec2_transit_gateway_connect',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -76,10 +86,18 @@ export class CcTransitGatewayConnect extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._options.internalValue = config.options;
-        this._tags.internalValue = config.tags;
-        this._transportTransitGatewayAttachmentId = config.transportTransitGatewayAttachmentId;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcTransitGatewayConnectProps) {
+        if (config.options !== undefined) { this._options.internalValue = config.options; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.transportTransitGatewayAttachmentId !== undefined) { this._transportTransitGatewayAttachmentId = config.transportTransitGatewayAttachmentId; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -263,7 +281,7 @@ export interface TransitGatewayConnectOptionsProperty {
     /**
     * The tunnel protocol.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_transit_gateway_connect#protocol CcTransitGatewayConnect#protocol}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_transit_gateway_connect#protocol CcTransitGatewayConnect#protocol}
     */
     readonly protocol?: string;
 }
@@ -329,13 +347,13 @@ export interface TagProperty {
     /**
     * The key of the tag. Constraints: Tag keys are case-sensitive and accept a maximum of 127 Unicode characters. May not begin with aws:.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_transit_gateway_connect#key CcTransitGatewayConnect#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_transit_gateway_connect#key CcTransitGatewayConnect#key}
     */
     readonly key?: string;
     /**
     * The value of the tag. Constraints: Tag values are case-sensitive and accept a maximum of 255 Unicode characters.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_transit_gateway_connect#value CcTransitGatewayConnect#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_transit_gateway_connect#value CcTransitGatewayConnect#value}
     */
     readonly value?: string;
 }

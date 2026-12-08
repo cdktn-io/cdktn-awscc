@@ -1,39 +1,40 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_network_performance_metric_subscription
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_network_performance_metric_subscription
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcNetworkPerformanceMetricSubscriptionProps extends cdktn.TerraformMetaArguments {
     /**
     * The target Region or Availability Zone for the metric to subscribe to.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_network_performance_metric_subscription#destination CcNetworkPerformanceMetricSubscription#destination}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_network_performance_metric_subscription#destination CcNetworkPerformanceMetricSubscription#destination}
     */
     readonly destination: string;
     /**
     * The metric type to subscribe to.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_network_performance_metric_subscription#metric CcNetworkPerformanceMetricSubscription#metric}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_network_performance_metric_subscription#metric CcNetworkPerformanceMetricSubscription#metric}
     */
     readonly metric: string;
     /**
     * The starting Region or Availability Zone for metric to subscribe to.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_network_performance_metric_subscription#source CcNetworkPerformanceMetricSubscription#source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_network_performance_metric_subscription#source CcNetworkPerformanceMetricSubscription#source}
     */
     readonly source: string;
     /**
     * The statistic to subscribe to.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_network_performance_metric_subscription#statistic CcNetworkPerformanceMetricSubscription#statistic}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_network_performance_metric_subscription#statistic CcNetworkPerformanceMetricSubscription#statistic}
     */
     readonly statistic: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_network_performance_metric_subscription awscc_ec2_network_performance_metric_subscription}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_network_performance_metric_subscription awscc_ec2_network_performance_metric_subscription}
 */
 export class CcNetworkPerformanceMetricSubscription extends cdktn.TerraformResource {
 
@@ -49,19 +50,26 @@ export class CcNetworkPerformanceMetricSubscription extends cdktn.TerraformResou
     * Generates CDKTN code for importing a CcNetworkPerformanceMetricSubscription resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcNetworkPerformanceMetricSubscription to import
-    * @param importFromId The id of the existing CcNetworkPerformanceMetricSubscription that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_network_performance_metric_subscription#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcNetworkPerformanceMetricSubscription that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_network_performance_metric_subscription#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcNetworkPerformanceMetricSubscription to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_ec2_network_performance_metric_subscription", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::EC2::NetworkPerformanceMetricSubscription",l:[
+        {Destination:1,Metric:1,Source:1,Statistic:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcNetworkPerformanceMetricSubscription { return cfnRuntime.fromCfn(CcNetworkPerformanceMetricSubscription, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_network_performance_metric_subscription awscc_ec2_network_performance_metric_subscription} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_network_performance_metric_subscription awscc_ec2_network_performance_metric_subscription} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -72,7 +80,7 @@ export class CcNetworkPerformanceMetricSubscription extends cdktn.TerraformResou
             terraformResourceType: 'awscc_ec2_network_performance_metric_subscription',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -82,11 +90,19 @@ export class CcNetworkPerformanceMetricSubscription extends cdktn.TerraformResou
             connection: config.connection,
             forEach: config.forEach
         });
-        this._destination = config.destination;
-        this._metric = config.metric;
-        this._source = config.source;
-        this._statistic = config.statistic;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcNetworkPerformanceMetricSubscriptionProps) {
+        if (config.destination !== undefined) { this._destination = config.destination; }
+        if (config.metric !== undefined) { this._metric = config.metric; }
+        if (config.source !== undefined) { this._source = config.source; }
+        if (config.statistic !== undefined) { this._statistic = config.statistic; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

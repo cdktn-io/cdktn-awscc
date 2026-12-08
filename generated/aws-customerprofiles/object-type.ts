@@ -1,93 +1,94 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/customerprofiles_object_type
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/customerprofiles_object_type
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcObjectTypeProps extends cdktn.TerraformMetaArguments {
     /**
     * Indicates whether a profile should be created when data is received.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/customerprofiles_object_type#allow_profile_creation CcObjectType#allow_profile_creation}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/customerprofiles_object_type#allow_profile_creation CcObjectType#allow_profile_creation}
     */
     readonly allowProfileCreation?: boolean | cdktn.IResolvable;
     /**
     * Description of the profile object type.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/customerprofiles_object_type#description CcObjectType#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/customerprofiles_object_type#description CcObjectType#description}
     */
     readonly description: string;
     /**
     * The unique name of the domain.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/customerprofiles_object_type#domain_name CcObjectType#domain_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/customerprofiles_object_type#domain_name CcObjectType#domain_name}
     */
     readonly domainName: string;
     /**
     * The default encryption key
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/customerprofiles_object_type#encryption_key CcObjectType#encryption_key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/customerprofiles_object_type#encryption_key CcObjectType#encryption_key}
     */
     readonly encryptionKey?: string;
     /**
     * The default number of days until the data within the domain expires.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/customerprofiles_object_type#expiration_days CcObjectType#expiration_days}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/customerprofiles_object_type#expiration_days CcObjectType#expiration_days}
     */
     readonly expirationDays?: number;
     /**
     * A list of the name and ObjectType field.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/customerprofiles_object_type#fields CcObjectType#fields}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/customerprofiles_object_type#fields CcObjectType#fields}
     */
     readonly fields?: CcObjectType.FieldMapProperty[] | cdktn.IResolvable;
     /**
     * A list of unique keys that can be used to map data to the profile.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/customerprofiles_object_type#keys CcObjectType#keys}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/customerprofiles_object_type#keys CcObjectType#keys}
     */
     readonly keys?: CcObjectType.KeyMapProperty[] | cdktn.IResolvable;
     /**
     * The maximum number of profile objects for this object type
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/customerprofiles_object_type#max_profile_object_count CcObjectType#max_profile_object_count}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/customerprofiles_object_type#max_profile_object_count CcObjectType#max_profile_object_count}
     */
     readonly maxProfileObjectCount?: number;
     /**
     * The name of the profile object type.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/customerprofiles_object_type#object_type_name CcObjectType#object_type_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/customerprofiles_object_type#object_type_name CcObjectType#object_type_name}
     */
     readonly objectTypeName: string;
     /**
     * The format of your sourceLastUpdatedTimestamp that was previously set up.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/customerprofiles_object_type#source_last_updated_timestamp_format CcObjectType#source_last_updated_timestamp_format}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/customerprofiles_object_type#source_last_updated_timestamp_format CcObjectType#source_last_updated_timestamp_format}
     */
     readonly sourceLastUpdatedTimestampFormat?: string;
     /**
     * Defines the priority order of object types. Lower value indicates higher priority.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/customerprofiles_object_type#source_priority CcObjectType#source_priority}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/customerprofiles_object_type#source_priority CcObjectType#source_priority}
     */
     readonly sourcePriority?: number;
     /**
     * The tags (keys and values) associated with the integration.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/customerprofiles_object_type#tags CcObjectType#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/customerprofiles_object_type#tags CcObjectType#tags}
     */
     readonly tags?: CcObjectType.TagProperty[] | cdktn.IResolvable;
     /**
     * A unique identifier for the object template.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/customerprofiles_object_type#template_id CcObjectType#template_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/customerprofiles_object_type#template_id CcObjectType#template_id}
     */
     readonly templateId?: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/customerprofiles_object_type awscc_customerprofiles_object_type}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/customerprofiles_object_type awscc_customerprofiles_object_type}
 */
 export class CcObjectType extends cdktn.TerraformResource {
 
@@ -103,19 +104,31 @@ export class CcObjectType extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcObjectType resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcObjectType to import
-    * @param importFromId The id of the existing CcObjectType that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/customerprofiles_object_type#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcObjectType that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/customerprofiles_object_type#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcObjectType to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_customerprofiles_object_type", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::CustomerProfiles::ObjectType",l:[
+        {AllowProfileCreation:"b",Description:1,DomainName:1,EncryptionKey:1,ExpirationDays:"n",Fields:"[@1]",Keys:"[@3]",MaxProfileObjectCount:"n",ObjectTypeName:1,SourceLastUpdatedTimestampFormat:1,SourcePriority:"n",Tags:"[@5]",TemplateId:1},
+        {Name:1,ObjectTypeField:"@2"},
+        {ContentType:1,Source:1,Target:1},
+        {Name:1,ObjectTypeKeyList:"[@4]"},
+        {FieldNames:"[s]",StandardIdentifiers:"[s]"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcObjectType { return cfnRuntime.fromCfn(CcObjectType, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/customerprofiles_object_type awscc_customerprofiles_object_type} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/customerprofiles_object_type awscc_customerprofiles_object_type} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -126,7 +139,7 @@ export class CcObjectType extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_customerprofiles_object_type',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -136,20 +149,28 @@ export class CcObjectType extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._allowProfileCreation = config.allowProfileCreation;
-        this._description = config.description;
-        this._domainName = config.domainName;
-        this._encryptionKey = config.encryptionKey;
-        this._expirationDays = config.expirationDays;
-        this._fields.internalValue = config.fields;
-        this._keys.internalValue = config.keys;
-        this._maxProfileObjectCount = config.maxProfileObjectCount;
-        this._objectTypeName = config.objectTypeName;
-        this._sourceLastUpdatedTimestampFormat = config.sourceLastUpdatedTimestampFormat;
-        this._sourcePriority = config.sourcePriority;
-        this._tags.internalValue = config.tags;
-        this._templateId = config.templateId;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcObjectTypeProps) {
+        if (config.allowProfileCreation !== undefined) { this._allowProfileCreation = config.allowProfileCreation; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.domainName !== undefined) { this._domainName = config.domainName; }
+        if (config.encryptionKey !== undefined) { this._encryptionKey = config.encryptionKey; }
+        if (config.expirationDays !== undefined) { this._expirationDays = config.expirationDays; }
+        if (config.fields !== undefined) { this._fields.internalValue = config.fields; }
+        if (config.keys !== undefined) { this._keys.internalValue = config.keys; }
+        if (config.maxProfileObjectCount !== undefined) { this._maxProfileObjectCount = config.maxProfileObjectCount; }
+        if (config.objectTypeName !== undefined) { this._objectTypeName = config.objectTypeName; }
+        if (config.sourceLastUpdatedTimestampFormat !== undefined) { this._sourceLastUpdatedTimestampFormat = config.sourceLastUpdatedTimestampFormat; }
+        if (config.sourcePriority !== undefined) { this._sourcePriority = config.sourcePriority; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.templateId !== undefined) { this._templateId = config.templateId; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -680,19 +701,19 @@ export interface ObjectTypeFieldProperty {
     /**
     * The content type of the field. Used for determining equality when searching.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/customerprofiles_object_type#content_type CcObjectType#content_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/customerprofiles_object_type#content_type CcObjectType#content_type}
     */
     readonly contentType?: string;
     /**
     * A field of a ProfileObject. For example: _source.FirstName, where "_source" is a ProfileObjectType of a Zendesk user and "FirstName" is a field in that ObjectType.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/customerprofiles_object_type#source CcObjectType#source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/customerprofiles_object_type#source CcObjectType#source}
     */
     readonly source?: string;
     /**
     * The location of the data in the standard ProfileObject model. For example: _profile.Address.PostalCode.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/customerprofiles_object_type#target CcObjectType#target}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/customerprofiles_object_type#target CcObjectType#target}
     */
     readonly target?: string;
 }
@@ -800,13 +821,13 @@ export class ObjectTypeFieldPropertyOutputReference extends cdktn.ComplexObject 
 }
 export interface FieldMapProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/customerprofiles_object_type#name CcObjectType#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/customerprofiles_object_type#name CcObjectType#name}
     */
     readonly name?: string;
     /**
     * Represents a field in a ProfileObjectType.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/customerprofiles_object_type#object_type_field CcObjectType#object_type_field}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/customerprofiles_object_type#object_type_field CcObjectType#object_type_field}
     */
     readonly objectTypeField?: ObjectTypeFieldProperty;
 }
@@ -916,13 +937,13 @@ export interface ObjectTypeKeyProperty {
     /**
     * The reference for the key name of the fields map. 
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/customerprofiles_object_type#field_names CcObjectType#field_names}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/customerprofiles_object_type#field_names CcObjectType#field_names}
     */
     readonly fieldNames?: string[];
     /**
     * The types of keys that a ProfileObject can have. Each ProfileObject can have only 1 UNIQUE key but multiple PROFILE keys. PROFILE means that this key can be used to tie an object to a PROFILE. UNIQUE means that it can be used to uniquely identify an object. If a key a is marked as SECONDARY, it will be used to search for profiles after all other PROFILE keys have been searched. A LOOKUP_ONLY key is only used to match a profile but is not persisted to be used for searching of the profile. A NEW_ONLY key is only used if the profile does not already exist before the object is ingested, otherwise it is only used for matching objects to profiles.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/customerprofiles_object_type#standard_identifiers CcObjectType#standard_identifiers}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/customerprofiles_object_type#standard_identifiers CcObjectType#standard_identifiers}
     */
     readonly standardIdentifiers?: string[];
 }
@@ -1030,11 +1051,11 @@ export class ObjectTypeKeyPropertyList extends cdktn.ComplexList {
 }
 export interface KeyMapProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/customerprofiles_object_type#name CcObjectType#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/customerprofiles_object_type#name CcObjectType#name}
     */
     readonly name?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/customerprofiles_object_type#object_type_key_list CcObjectType#object_type_key_list}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/customerprofiles_object_type#object_type_key_list CcObjectType#object_type_key_list}
     */
     readonly objectTypeKeyList?: ObjectTypeKeyProperty[] | cdktn.IResolvable;
 }
@@ -1142,11 +1163,11 @@ export class KeyMapPropertyList extends cdktn.ComplexList {
 }
 export interface TagProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/customerprofiles_object_type#key CcObjectType#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/customerprofiles_object_type#key CcObjectType#key}
     */
     readonly key?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/customerprofiles_object_type#value CcObjectType#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/customerprofiles_object_type#value CcObjectType#value}
     */
     readonly value?: string;
 }

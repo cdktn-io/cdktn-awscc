@@ -1,35 +1,36 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/quicksight_flow
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_flow
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcFlowProps extends cdktn.TerraformMetaArguments {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/quicksight_flow#aws_account_id CcFlow#aws_account_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_flow#aws_account_id CcFlow#aws_account_id}
     */
     readonly awsAccountId: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/quicksight_flow#description CcFlow#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_flow#description CcFlow#description}
     */
     readonly description?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/quicksight_flow#flow_definition CcFlow#flow_definition}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_flow#flow_definition CcFlow#flow_definition}
     */
     readonly flowDefinition: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/quicksight_flow#name CcFlow#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_flow#name CcFlow#name}
     */
     readonly name: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/quicksight_flow#permissions CcFlow#permissions}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_flow#permissions CcFlow#permissions}
     */
     readonly permissions?: CcFlow.PermissionProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/quicksight_flow awscc_quicksight_flow}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_flow awscc_quicksight_flow}
 */
 export class CcFlow extends cdktn.TerraformResource {
 
@@ -45,19 +46,27 @@ export class CcFlow extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcFlow resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcFlow to import
-    * @param importFromId The id of the existing CcFlow that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/quicksight_flow#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcFlow that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_flow#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcFlow to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_quicksight_flow", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::QuickSight::Flow",l:[
+        {AwsAccountId:1,Description:1,FlowDefinition:"j",Name:1,Permissions:"[@1]"},
+        {Actions:"[s]",Principal:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcFlow { return cfnRuntime.fromCfn(CcFlow, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/quicksight_flow awscc_quicksight_flow} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_flow awscc_quicksight_flow} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -68,7 +77,7 @@ export class CcFlow extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_quicksight_flow',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -78,12 +87,20 @@ export class CcFlow extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._awsAccountId = config.awsAccountId;
-        this._description = config.description;
-        this._flowDefinition = config.flowDefinition;
-        this._name = config.name;
-        this._permissions.internalValue = config.permissions;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcFlowProps) {
+        if (config.awsAccountId !== undefined) { this._awsAccountId = config.awsAccountId; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.flowDefinition !== undefined) { this._flowDefinition = config.flowDefinition; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.permissions !== undefined) { this._permissions.internalValue = config.permissions; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -310,11 +327,11 @@ export function ccFlowStepAliasesPropertyToHclTerraform(struct?: CcFlow.StepAlia
 export namespace CcFlow {
 export interface PermissionProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/quicksight_flow#actions CcFlow#actions}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_flow#actions CcFlow#actions}
     */
     readonly actions?: string[];
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/quicksight_flow#principal CcFlow#principal}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_flow#principal CcFlow#principal}
     */
     readonly principal?: string;
 }

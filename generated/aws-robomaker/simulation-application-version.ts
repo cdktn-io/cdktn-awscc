@@ -1,25 +1,26 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/robomaker_simulation_application_version
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/robomaker_simulation_application_version
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcSimulationApplicationVersionProps extends cdktn.TerraformMetaArguments {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/robomaker_simulation_application_version#application CcSimulationApplicationVersion#application}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/robomaker_simulation_application_version#application CcSimulationApplicationVersion#application}
     */
     readonly application: string;
     /**
     * The revision ID of robot application.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/robomaker_simulation_application_version#current_revision_id CcSimulationApplicationVersion#current_revision_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/robomaker_simulation_application_version#current_revision_id CcSimulationApplicationVersion#current_revision_id}
     */
     readonly currentRevisionId?: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/robomaker_simulation_application_version awscc_robomaker_simulation_application_version}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/robomaker_simulation_application_version awscc_robomaker_simulation_application_version}
 */
 export class CcSimulationApplicationVersion extends cdktn.TerraformResource {
 
@@ -35,19 +36,26 @@ export class CcSimulationApplicationVersion extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcSimulationApplicationVersion resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcSimulationApplicationVersion to import
-    * @param importFromId The id of the existing CcSimulationApplicationVersion that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/robomaker_simulation_application_version#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcSimulationApplicationVersion that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/robomaker_simulation_application_version#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcSimulationApplicationVersion to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_robomaker_simulation_application_version", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::RoboMaker::SimulationApplicationVersion",l:[
+        {Application:1,CurrentRevisionId:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcSimulationApplicationVersion { return cfnRuntime.fromCfn(CcSimulationApplicationVersion, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/robomaker_simulation_application_version awscc_robomaker_simulation_application_version} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/robomaker_simulation_application_version awscc_robomaker_simulation_application_version} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -58,7 +66,7 @@ export class CcSimulationApplicationVersion extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_robomaker_simulation_application_version',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -68,9 +76,17 @@ export class CcSimulationApplicationVersion extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._application = config.application;
-        this._currentRevisionId = config.currentRevisionId;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcSimulationApplicationVersionProps) {
+        if (config.application !== undefined) { this._application = config.application; }
+        if (config.currentRevisionId !== undefined) { this._currentRevisionId = config.currentRevisionId; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

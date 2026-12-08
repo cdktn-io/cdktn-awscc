@@ -1,51 +1,52 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_network_interface_attachment
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_network_interface_attachment
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcNetworkInterfaceAttachmentProps extends cdktn.TerraformMetaArguments {
     /**
     * Whether to delete the network interface when the instance terminates. By default, this value is set to ``true``.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_network_interface_attachment#delete_on_termination CcNetworkInterfaceAttachment#delete_on_termination}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_network_interface_attachment#delete_on_termination CcNetworkInterfaceAttachment#delete_on_termination}
     */
     readonly deleteOnTermination?: boolean | cdktn.IResolvable;
     /**
     * The network interface's position in the attachment order. For example, the first attached network interface has a ``DeviceIndex`` of 0.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_network_interface_attachment#device_index CcNetworkInterfaceAttachment#device_index}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_network_interface_attachment#device_index CcNetworkInterfaceAttachment#device_index}
     */
     readonly deviceIndex: string;
     /**
     * The number of ENA queues created with the instance.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_network_interface_attachment#ena_queue_count CcNetworkInterfaceAttachment#ena_queue_count}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_network_interface_attachment#ena_queue_count CcNetworkInterfaceAttachment#ena_queue_count}
     */
     readonly enaQueueCount?: number;
     /**
     * Configures ENA Express for the network interface that this action attaches to the instance.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_network_interface_attachment#ena_srd_specification CcNetworkInterfaceAttachment#ena_srd_specification}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_network_interface_attachment#ena_srd_specification CcNetworkInterfaceAttachment#ena_srd_specification}
     */
     readonly enaSrdSpecification?: CcNetworkInterfaceAttachment.EnaSrdSpecificationProperty;
     /**
     * The ID of the instance to which you will attach the ENI.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_network_interface_attachment#instance_id CcNetworkInterfaceAttachment#instance_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_network_interface_attachment#instance_id CcNetworkInterfaceAttachment#instance_id}
     */
     readonly instanceId: string;
     /**
     * The ID of the ENI that you want to attach.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_network_interface_attachment#network_interface_id CcNetworkInterfaceAttachment#network_interface_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_network_interface_attachment#network_interface_id CcNetworkInterfaceAttachment#network_interface_id}
     */
     readonly networkInterfaceId: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_network_interface_attachment awscc_ec2_network_interface_attachment}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_network_interface_attachment awscc_ec2_network_interface_attachment}
 */
 export class CcNetworkInterfaceAttachment extends cdktn.TerraformResource {
 
@@ -61,19 +62,28 @@ export class CcNetworkInterfaceAttachment extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcNetworkInterfaceAttachment resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcNetworkInterfaceAttachment to import
-    * @param importFromId The id of the existing CcNetworkInterfaceAttachment that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_network_interface_attachment#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcNetworkInterfaceAttachment that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_network_interface_attachment#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcNetworkInterfaceAttachment to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_ec2_network_interface_attachment", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::EC2::NetworkInterfaceAttachment",l:[
+        {DeleteOnTermination:"b",DeviceIndex:1,EnaQueueCount:"n",EnaSrdSpecification:"@1",InstanceId:1,NetworkInterfaceId:1},
+        {EnaSrdEnabled:"b",EnaSrdUdpSpecification:"@2"},
+        {EnaSrdUdpEnabled:"b"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcNetworkInterfaceAttachment { return cfnRuntime.fromCfn(CcNetworkInterfaceAttachment, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_network_interface_attachment awscc_ec2_network_interface_attachment} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_network_interface_attachment awscc_ec2_network_interface_attachment} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -84,7 +94,7 @@ export class CcNetworkInterfaceAttachment extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_ec2_network_interface_attachment',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -94,13 +104,21 @@ export class CcNetworkInterfaceAttachment extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._deleteOnTermination = config.deleteOnTermination;
-        this._deviceIndex = config.deviceIndex;
-        this._enaQueueCount = config.enaQueueCount;
-        this._enaSrdSpecification.internalValue = config.enaSrdSpecification;
-        this._instanceId = config.instanceId;
-        this._networkInterfaceId = config.networkInterfaceId;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcNetworkInterfaceAttachmentProps) {
+        if (config.deleteOnTermination !== undefined) { this._deleteOnTermination = config.deleteOnTermination; }
+        if (config.deviceIndex !== undefined) { this._deviceIndex = config.deviceIndex; }
+        if (config.enaQueueCount !== undefined) { this._enaQueueCount = config.enaQueueCount; }
+        if (config.enaSrdSpecification !== undefined) { this._enaSrdSpecification.internalValue = config.enaSrdSpecification; }
+        if (config.instanceId !== undefined) { this._instanceId = config.instanceId; }
+        if (config.networkInterfaceId !== undefined) { this._networkInterfaceId = config.networkInterfaceId; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -333,7 +351,7 @@ export function ccNetworkInterfaceAttachmentEnaSrdSpecificationPropertyToHclTerr
 export namespace CcNetworkInterfaceAttachment {
 export interface EnaSrdUdpSpecificationProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_network_interface_attachment#ena_srd_udp_enabled CcNetworkInterfaceAttachment#ena_srd_udp_enabled}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_network_interface_attachment#ena_srd_udp_enabled CcNetworkInterfaceAttachment#ena_srd_udp_enabled}
     */
     readonly enaSrdUdpEnabled?: boolean | cdktn.IResolvable;
 }
@@ -399,13 +417,13 @@ export interface EnaSrdSpecificationProperty {
     /**
     * Indicates whether ENA Express is enabled for the network interface.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_network_interface_attachment#ena_srd_enabled CcNetworkInterfaceAttachment#ena_srd_enabled}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_network_interface_attachment#ena_srd_enabled CcNetworkInterfaceAttachment#ena_srd_enabled}
     */
     readonly enaSrdEnabled?: boolean | cdktn.IResolvable;
     /**
     * Configures ENA Express for UDP network traffic.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_network_interface_attachment#ena_srd_udp_specification CcNetworkInterfaceAttachment#ena_srd_udp_specification}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_network_interface_attachment#ena_srd_udp_specification CcNetworkInterfaceAttachment#ena_srd_udp_specification}
     */
     readonly enaSrdUdpSpecification?: EnaSrdUdpSpecificationProperty;
 }

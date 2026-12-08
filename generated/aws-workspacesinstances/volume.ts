@@ -1,69 +1,70 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/workspacesinstances_volume
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/workspacesinstances_volume
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcVolumeProps extends cdktn.TerraformMetaArguments {
     /**
     * The Availability Zone in which to create the volume
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/workspacesinstances_volume#availability_zone CcVolume#availability_zone}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/workspacesinstances_volume#availability_zone CcVolume#availability_zone}
     */
     readonly availabilityZone: string;
     /**
     * Indicates whether the volume should be encrypted
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/workspacesinstances_volume#encrypted CcVolume#encrypted}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/workspacesinstances_volume#encrypted CcVolume#encrypted}
     */
     readonly encrypted?: boolean | cdktn.IResolvable;
     /**
     * The number of I/O operations per second (IOPS)
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/workspacesinstances_volume#iops CcVolume#iops}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/workspacesinstances_volume#iops CcVolume#iops}
     */
     readonly iops?: number;
     /**
     * The identifier of the AWS Key Management Service (AWS KMS) customer master key (CMK) to use for Amazon EBS encryption
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/workspacesinstances_volume#kms_key_id CcVolume#kms_key_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/workspacesinstances_volume#kms_key_id CcVolume#kms_key_id}
     */
     readonly kmsKeyId?: string;
     /**
     * The size of the volume, in GiBs
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/workspacesinstances_volume#size_in_gb CcVolume#size_in_gb}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/workspacesinstances_volume#size_in_gb CcVolume#size_in_gb}
     */
     readonly sizeInGb?: number;
     /**
     * The snapshot from which to create the volume
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/workspacesinstances_volume#snapshot_id CcVolume#snapshot_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/workspacesinstances_volume#snapshot_id CcVolume#snapshot_id}
     */
     readonly snapshotId?: string;
     /**
     * The tags passed to EBS volume
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/workspacesinstances_volume#tag_specifications CcVolume#tag_specifications}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/workspacesinstances_volume#tag_specifications CcVolume#tag_specifications}
     */
     readonly tagSpecifications?: CcVolume.TagSpecificationProperty[] | cdktn.IResolvable;
     /**
     * The throughput to provision for a volume, with a maximum of 1,000 MiB/s
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/workspacesinstances_volume#throughput CcVolume#throughput}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/workspacesinstances_volume#throughput CcVolume#throughput}
     */
     readonly throughput?: number;
     /**
     * The volume type
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/workspacesinstances_volume#volume_type CcVolume#volume_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/workspacesinstances_volume#volume_type CcVolume#volume_type}
     */
     readonly volumeType?: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/workspacesinstances_volume awscc_workspacesinstances_volume}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/workspacesinstances_volume awscc_workspacesinstances_volume}
 */
 export class CcVolume extends cdktn.TerraformResource {
 
@@ -79,19 +80,28 @@ export class CcVolume extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcVolume resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcVolume to import
-    * @param importFromId The id of the existing CcVolume that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/workspacesinstances_volume#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcVolume that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/workspacesinstances_volume#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcVolume to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_workspacesinstances_volume", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::WorkspacesInstances::Volume",l:[
+        {AvailabilityZone:1,Encrypted:"b",Iops:"n",KmsKeyId:1,SizeInGB:"n",SnapshotId:1,TagSpecifications:"[@1]",Throughput:"n",VolumeType:1},
+        {ResourceType:1,Tags:"[@2]"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcVolume { return cfnRuntime.fromCfn(CcVolume, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/workspacesinstances_volume awscc_workspacesinstances_volume} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/workspacesinstances_volume awscc_workspacesinstances_volume} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -102,7 +112,7 @@ export class CcVolume extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_workspacesinstances_volume',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -112,16 +122,24 @@ export class CcVolume extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._availabilityZone = config.availabilityZone;
-        this._encrypted = config.encrypted;
-        this._iops = config.iops;
-        this._kmsKeyId = config.kmsKeyId;
-        this._sizeInGb = config.sizeInGb;
-        this._snapshotId = config.snapshotId;
-        this._tagSpecifications.internalValue = config.tagSpecifications;
-        this._throughput = config.throughput;
-        this._volumeType = config.volumeType;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcVolumeProps) {
+        if (config.availabilityZone !== undefined) { this._availabilityZone = config.availabilityZone; }
+        if (config.encrypted !== undefined) { this._encrypted = config.encrypted; }
+        if (config.iops !== undefined) { this._iops = config.iops; }
+        if (config.kmsKeyId !== undefined) { this._kmsKeyId = config.kmsKeyId; }
+        if (config.sizeInGb !== undefined) { this._sizeInGb = config.sizeInGb; }
+        if (config.snapshotId !== undefined) { this._snapshotId = config.snapshotId; }
+        if (config.tagSpecifications !== undefined) { this._tagSpecifications.internalValue = config.tagSpecifications; }
+        if (config.throughput !== undefined) { this._throughput = config.throughput; }
+        if (config.volumeType !== undefined) { this._volumeType = config.volumeType; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -438,13 +456,13 @@ export interface TagProperty {
     /**
     * The key name of the tag
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/workspacesinstances_volume#key CcVolume#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/workspacesinstances_volume#key CcVolume#key}
     */
     readonly key?: string;
     /**
     * The value for the tag
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/workspacesinstances_volume#value CcVolume#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/workspacesinstances_volume#value CcVolume#value}
     */
     readonly value?: string;
 }
@@ -552,13 +570,13 @@ export class TagPropertyList extends cdktn.ComplexList {
 }
 export interface TagSpecificationProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/workspacesinstances_volume#resource_type CcVolume#resource_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/workspacesinstances_volume#resource_type CcVolume#resource_type}
     */
     readonly resourceType?: string;
     /**
     * The tags to apply to the resource
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/workspacesinstances_volume#tags CcVolume#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/workspacesinstances_volume#tags CcVolume#tags}
     */
     readonly tags?: TagProperty[] | cdktn.IResolvable;
 }

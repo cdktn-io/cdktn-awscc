@@ -1,27 +1,28 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/servicecatalog_accepted_portfolio_share
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/servicecatalog_accepted_portfolio_share
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcAcceptedPortfolioShareProps extends cdktn.TerraformMetaArguments {
     /**
     * The language code.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/servicecatalog_accepted_portfolio_share#accept_language CcAcceptedPortfolioShare#accept_language}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/servicecatalog_accepted_portfolio_share#accept_language CcAcceptedPortfolioShare#accept_language}
     */
     readonly acceptLanguage?: string;
     /**
     * The portfolio identifier.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/servicecatalog_accepted_portfolio_share#portfolio_id CcAcceptedPortfolioShare#portfolio_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/servicecatalog_accepted_portfolio_share#portfolio_id CcAcceptedPortfolioShare#portfolio_id}
     */
     readonly portfolioId: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/servicecatalog_accepted_portfolio_share awscc_servicecatalog_accepted_portfolio_share}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/servicecatalog_accepted_portfolio_share awscc_servicecatalog_accepted_portfolio_share}
 */
 export class CcAcceptedPortfolioShare extends cdktn.TerraformResource {
 
@@ -37,19 +38,26 @@ export class CcAcceptedPortfolioShare extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcAcceptedPortfolioShare resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcAcceptedPortfolioShare to import
-    * @param importFromId The id of the existing CcAcceptedPortfolioShare that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/servicecatalog_accepted_portfolio_share#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcAcceptedPortfolioShare that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/servicecatalog_accepted_portfolio_share#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcAcceptedPortfolioShare to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_servicecatalog_accepted_portfolio_share", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::ServiceCatalog::AcceptedPortfolioShare",l:[
+        {AcceptLanguage:1,PortfolioId:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcAcceptedPortfolioShare { return cfnRuntime.fromCfn(CcAcceptedPortfolioShare, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/servicecatalog_accepted_portfolio_share awscc_servicecatalog_accepted_portfolio_share} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/servicecatalog_accepted_portfolio_share awscc_servicecatalog_accepted_portfolio_share} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -60,7 +68,7 @@ export class CcAcceptedPortfolioShare extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_servicecatalog_accepted_portfolio_share',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -70,9 +78,17 @@ export class CcAcceptedPortfolioShare extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._acceptLanguage = config.acceptLanguage;
-        this._portfolioId = config.portfolioId;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcAcceptedPortfolioShareProps) {
+        if (config.acceptLanguage !== undefined) { this._acceptLanguage = config.acceptLanguage; }
+        if (config.portfolioId !== undefined) { this._portfolioId = config.portfolioId; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

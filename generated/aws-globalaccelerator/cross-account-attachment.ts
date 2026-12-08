@@ -1,37 +1,38 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/globalaccelerator_cross_account_attachment
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/globalaccelerator_cross_account_attachment
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcCrossAccountAttachmentProps extends cdktn.TerraformMetaArguments {
     /**
     * The Friendly identifier of the attachment.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/globalaccelerator_cross_account_attachment#name CcCrossAccountAttachment#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/globalaccelerator_cross_account_attachment#name CcCrossAccountAttachment#name}
     */
     readonly name: string;
     /**
     * Principals to share the resources with.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/globalaccelerator_cross_account_attachment#principals CcCrossAccountAttachment#principals}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/globalaccelerator_cross_account_attachment#principals CcCrossAccountAttachment#principals}
     */
     readonly principals?: string[];
     /**
     * Resources shared using the attachment.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/globalaccelerator_cross_account_attachment#resources CcCrossAccountAttachment#resources}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/globalaccelerator_cross_account_attachment#resources CcCrossAccountAttachment#resources}
     */
     readonly resources?: CcCrossAccountAttachment.ResourceProperty[] | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/globalaccelerator_cross_account_attachment#tags CcCrossAccountAttachment#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/globalaccelerator_cross_account_attachment#tags CcCrossAccountAttachment#tags}
     */
     readonly tags?: CcCrossAccountAttachment.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/globalaccelerator_cross_account_attachment awscc_globalaccelerator_cross_account_attachment}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/globalaccelerator_cross_account_attachment awscc_globalaccelerator_cross_account_attachment}
 */
 export class CcCrossAccountAttachment extends cdktn.TerraformResource {
 
@@ -47,19 +48,28 @@ export class CcCrossAccountAttachment extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcCrossAccountAttachment resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcCrossAccountAttachment to import
-    * @param importFromId The id of the existing CcCrossAccountAttachment that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/globalaccelerator_cross_account_attachment#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcCrossAccountAttachment that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/globalaccelerator_cross_account_attachment#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcCrossAccountAttachment to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_globalaccelerator_cross_account_attachment", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::GlobalAccelerator::CrossAccountAttachment",l:[
+        {Name:1,Principals:"[s]",Resources:"[@1]",Tags:"[@2]"},
+        {Cidr:1,EndpointId:1,Region:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcCrossAccountAttachment { return cfnRuntime.fromCfn(CcCrossAccountAttachment, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/globalaccelerator_cross_account_attachment awscc_globalaccelerator_cross_account_attachment} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/globalaccelerator_cross_account_attachment awscc_globalaccelerator_cross_account_attachment} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -70,7 +80,7 @@ export class CcCrossAccountAttachment extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_globalaccelerator_cross_account_attachment',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -80,11 +90,19 @@ export class CcCrossAccountAttachment extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._name = config.name;
-        this._principals = config.principals;
-        this._resources.internalValue = config.resources;
-        this._tags.internalValue = config.tags;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcCrossAccountAttachmentProps) {
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.principals !== undefined) { this._principals = config.principals; }
+        if (config.resources !== undefined) { this._resources.internalValue = config.resources; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -291,15 +309,15 @@ export function ccCrossAccountAttachmentTagPropertyToHclTerraform(struct?: CcCro
 export namespace CcCrossAccountAttachment {
 export interface ResourceProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/globalaccelerator_cross_account_attachment#cidr CcCrossAccountAttachment#cidr}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/globalaccelerator_cross_account_attachment#cidr CcCrossAccountAttachment#cidr}
     */
     readonly cidr?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/globalaccelerator_cross_account_attachment#endpoint_id CcCrossAccountAttachment#endpoint_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/globalaccelerator_cross_account_attachment#endpoint_id CcCrossAccountAttachment#endpoint_id}
     */
     readonly endpointId?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/globalaccelerator_cross_account_attachment#region CcCrossAccountAttachment#region}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/globalaccelerator_cross_account_attachment#region CcCrossAccountAttachment#region}
     */
     readonly region?: string;
 }
@@ -431,13 +449,13 @@ export interface TagProperty {
     /**
     * Key of the tag. Value can be 1 to 127 characters.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/globalaccelerator_cross_account_attachment#key CcCrossAccountAttachment#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/globalaccelerator_cross_account_attachment#key CcCrossAccountAttachment#key}
     */
     readonly key?: string;
     /**
     * Value for the tag. Value can be 1 to 255 characters.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/globalaccelerator_cross_account_attachment#value CcCrossAccountAttachment#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/globalaccelerator_cross_account_attachment#value CcCrossAccountAttachment#value}
     */
     readonly value?: string;
 }

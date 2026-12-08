@@ -1,0 +1,32 @@
+{
+  "awsccProviderVersion": "1.111.0",
+  "formatVersion": 1,
+  "module": "aws-codepipeline",
+  "overrides": {},
+  "resources": {
+    "AWS::CodePipeline::CustomActionType": {
+      "attributes": {
+        "Id": "custom_action_type_id"
+      },
+      "binding": "aws_codepipeline.CcCustomActionType",
+      "className": "CcCustomActionType",
+      "coercions": [],
+      "module": "aws-codepipeline",
+      "properties": {
+        "Category": "category",
+        "Version": "version"
+      },
+      "ref": {
+        "attributes": [
+          "category",
+          "provider_name",
+          "version"
+        ],
+        "composite": true,
+        "source": "override",
+        "status": "resolved"
+      },
+      "tfType": "awscc_codepipeline_custom_action_type"
+    }
+  }
+}

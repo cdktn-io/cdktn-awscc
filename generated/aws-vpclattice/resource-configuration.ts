@@ -1,67 +1,72 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/vpclattice_resource_configuration
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/vpclattice_resource_configuration
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcResourceConfigurationProps extends cdktn.TerraformMetaArguments {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/vpclattice_resource_configuration#allow_association_to_sharable_service_network CcResourceConfiguration#allow_association_to_sharable_service_network}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/vpclattice_resource_configuration#allow_association_to_sharable_service_network CcResourceConfiguration#allow_association_to_sharable_service_network}
     */
     readonly allowAssociationToSharableServiceNetwork?: boolean | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/vpclattice_resource_configuration#custom_domain_name CcResourceConfiguration#custom_domain_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/vpclattice_resource_configuration#custom_domain_name CcResourceConfiguration#custom_domain_name}
     */
     readonly customDomainName?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/vpclattice_resource_configuration#domain_verification_id CcResourceConfiguration#domain_verification_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/vpclattice_resource_configuration#domain_verification_id CcResourceConfiguration#domain_verification_id}
     */
     readonly domainVerificationId?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/vpclattice_resource_configuration#group_domain CcResourceConfiguration#group_domain}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/vpclattice_resource_configuration#group_domain CcResourceConfiguration#group_domain}
     */
     readonly groupDomain?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/vpclattice_resource_configuration#name CcResourceConfiguration#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/vpclattice_resource_configuration#name CcResourceConfiguration#name}
     */
     readonly name: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/vpclattice_resource_configuration#port_ranges CcResourceConfiguration#port_ranges}
+    * The port ranges the resource configuration listens on, as single ports or ranges (for example, 80 or 1001-2000). Applies to SINGLE, GROUP, CHILD, and CIDR resource configurations. For a CIDR resource configuration with ProtocolType TCP_UDP, these ranges cover both TCP and UDP traffic, so include port 53 to carry DNS to the network segment.
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/vpclattice_resource_configuration#port_ranges CcResourceConfiguration#port_ranges}
     */
     readonly portRanges?: string[];
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/vpclattice_resource_configuration#protocol_type CcResourceConfiguration#protocol_type}
+    * The protocol the resource configuration accepts. SINGLE and GROUP resource configurations support TCP. CIDR resource configurations support TCP and TCP_UDP; use TCP_UDP to carry UDP traffic such as DNS on port 53.
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/vpclattice_resource_configuration#protocol_type CcResourceConfiguration#protocol_type}
     */
     readonly protocolType?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/vpclattice_resource_configuration#resource_configuration_auth_type CcResourceConfiguration#resource_configuration_auth_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/vpclattice_resource_configuration#resource_configuration_auth_type CcResourceConfiguration#resource_configuration_auth_type}
     */
     readonly resourceConfigurationAuthType?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/vpclattice_resource_configuration#resource_configuration_definition CcResourceConfiguration#resource_configuration_definition}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/vpclattice_resource_configuration#resource_configuration_definition CcResourceConfiguration#resource_configuration_definition}
     */
     readonly resourceConfigurationDefinition?: CcResourceConfiguration.ResourceConfigurationDefinitionProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/vpclattice_resource_configuration#resource_configuration_group_id CcResourceConfiguration#resource_configuration_group_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/vpclattice_resource_configuration#resource_configuration_group_id CcResourceConfiguration#resource_configuration_group_id}
     */
     readonly resourceConfigurationGroupId?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/vpclattice_resource_configuration#resource_configuration_type CcResourceConfiguration#resource_configuration_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/vpclattice_resource_configuration#resource_configuration_type CcResourceConfiguration#resource_configuration_type}
     */
     readonly resourceConfigurationType: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/vpclattice_resource_configuration#resource_gateway_id CcResourceConfiguration#resource_gateway_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/vpclattice_resource_configuration#resource_gateway_id CcResourceConfiguration#resource_gateway_id}
     */
     readonly resourceGatewayId?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/vpclattice_resource_configuration#tags CcResourceConfiguration#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/vpclattice_resource_configuration#tags CcResourceConfiguration#tags}
     */
     readonly tags?: CcResourceConfiguration.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/vpclattice_resource_configuration awscc_vpclattice_resource_configuration}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/vpclattice_resource_configuration awscc_vpclattice_resource_configuration}
 */
 export class CcResourceConfiguration extends cdktn.TerraformResource {
 
@@ -77,19 +82,30 @@ export class CcResourceConfiguration extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcResourceConfiguration resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcResourceConfiguration to import
-    * @param importFromId The id of the existing CcResourceConfiguration that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/vpclattice_resource_configuration#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcResourceConfiguration that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/vpclattice_resource_configuration#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcResourceConfiguration to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_vpclattice_resource_configuration", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::VpcLattice::ResourceConfiguration",l:[
+        {AllowAssociationToSharableServiceNetwork:"b",CustomDomainName:1,DomainVerificationId:1,GroupDomain:1,Name:1,PortRanges:"[s]",ProtocolType:1,ResourceConfigurationAuthType:1,ResourceConfigurationDefinition:"@1",ResourceConfigurationGroupId:1,ResourceConfigurationType:1,ResourceGatewayId:1,Tags:"(@4)"},
+        {ArnResource:1,CidrResource:"@2",DnsResource:"@3",IpResource:1},
+        {CidrRanges:"[s]"},
+        {DomainName:1,IpAddressType:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcResourceConfiguration { return cfnRuntime.fromCfn(CcResourceConfiguration, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/vpclattice_resource_configuration awscc_vpclattice_resource_configuration} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/vpclattice_resource_configuration awscc_vpclattice_resource_configuration} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -100,7 +116,7 @@ export class CcResourceConfiguration extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_vpclattice_resource_configuration',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -110,20 +126,28 @@ export class CcResourceConfiguration extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._allowAssociationToSharableServiceNetwork = config.allowAssociationToSharableServiceNetwork;
-        this._customDomainName = config.customDomainName;
-        this._domainVerificationId = config.domainVerificationId;
-        this._groupDomain = config.groupDomain;
-        this._name = config.name;
-        this._portRanges = config.portRanges;
-        this._protocolType = config.protocolType;
-        this._resourceConfigurationAuthType = config.resourceConfigurationAuthType;
-        this._resourceConfigurationDefinition.internalValue = config.resourceConfigurationDefinition;
-        this._resourceConfigurationGroupId = config.resourceConfigurationGroupId;
-        this._resourceConfigurationType = config.resourceConfigurationType;
-        this._resourceGatewayId = config.resourceGatewayId;
-        this._tags.internalValue = config.tags;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcResourceConfigurationProps) {
+        if (config.allowAssociationToSharableServiceNetwork !== undefined) { this._allowAssociationToSharableServiceNetwork = config.allowAssociationToSharableServiceNetwork; }
+        if (config.customDomainName !== undefined) { this._customDomainName = config.customDomainName; }
+        if (config.domainVerificationId !== undefined) { this._domainVerificationId = config.domainVerificationId; }
+        if (config.groupDomain !== undefined) { this._groupDomain = config.groupDomain; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.portRanges !== undefined) { this._portRanges = config.portRanges; }
+        if (config.protocolType !== undefined) { this._protocolType = config.protocolType; }
+        if (config.resourceConfigurationAuthType !== undefined) { this._resourceConfigurationAuthType = config.resourceConfigurationAuthType; }
+        if (config.resourceConfigurationDefinition !== undefined) { this._resourceConfigurationDefinition.internalValue = config.resourceConfigurationDefinition; }
+        if (config.resourceConfigurationGroupId !== undefined) { this._resourceConfigurationGroupId = config.resourceConfigurationGroupId; }
+        if (config.resourceConfigurationType !== undefined) { this._resourceConfigurationType = config.resourceConfigurationType; }
+        if (config.resourceGatewayId !== undefined) { this._resourceGatewayId = config.resourceGatewayId; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -455,6 +479,36 @@ export class CcResourceConfiguration extends cdktn.TerraformResource {
     }
 }
 
+export function ccResourceConfigurationCidrResourcePropertyToTerraform(struct?: CcResourceConfiguration.CidrResourceProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    return {
+        cidr_ranges: cdktn.listMapper(cdktn.stringToTerraform, false)(struct!.cidrRanges),
+    }
+}
+
+
+export function ccResourceConfigurationCidrResourcePropertyToHclTerraform(struct?: CcResourceConfiguration.CidrResourceProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    const attrs = {
+        cidr_ranges: {
+            value: cdktn.listMapperHcl(cdktn.stringToHclTerraform, false)(struct!.cidrRanges),
+            isBlock: false,
+            type: "list",
+            storageClassType: "stringList",
+        },
+    };
+
+    // remove undefined attributes
+    return Object.fromEntries(Object.entries(attrs).filter(([_, value]) => value !== undefined && value.value !== undefined));
+}
+
+
 export function ccResourceConfigurationDnsResourcePropertyToTerraform(struct?: CcResourceConfiguration.DnsResourceProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
@@ -499,6 +553,7 @@ export function ccResourceConfigurationResourceConfigurationDefinitionPropertyTo
     }
     return {
         arn_resource: cdktn.stringToTerraform(struct!.arnResource),
+        cidr_resource: ccResourceConfigurationCidrResourcePropertyToTerraform(struct!.cidrResource),
         dns_resource: ccResourceConfigurationDnsResourcePropertyToTerraform(struct!.dnsResource),
         ip_resource: cdktn.stringToTerraform(struct!.ipResource),
     }
@@ -516,6 +571,12 @@ export function ccResourceConfigurationResourceConfigurationDefinitionPropertyTo
             isBlock: false,
             type: "simple",
             storageClassType: "string",
+        },
+        cidr_resource: {
+            value: ccResourceConfigurationCidrResourcePropertyToHclTerraform(struct!.cidrResource),
+            isBlock: true,
+            type: "struct",
+            storageClassType: "CidrResourceProperty",
         },
         dns_resource: {
             value: ccResourceConfigurationDnsResourcePropertyToHclTerraform(struct!.dnsResource),
@@ -574,13 +635,79 @@ export function ccResourceConfigurationTagPropertyToHclTerraform(struct?: CcReso
 
 
 export namespace CcResourceConfiguration {
+export interface CidrResourceProperty {
+    /**
+    * The IPv4 CIDR ranges reachable through this resource configuration, in CIDR notation (for example, 10.0.0.0/24).
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/vpclattice_resource_configuration#cidr_ranges CcResourceConfiguration#cidr_ranges}
+    */
+    readonly cidrRanges?: string[];
+}
+export class CidrResourcePropertyOutputReference extends cdktn.ComplexObject {
+    private isEmptyObject = false;
+    private resolvableValue?: cdktn.IResolvable;
+
+    /**
+    * @param terraformResource The parent resource
+    * @param terraformAttribute The attribute on the parent resource this class is referencing
+    */
+    public constructor(terraformResource: cdktn.IInterpolatingParent, terraformAttribute: string) {
+        super(terraformResource, terraformAttribute, false);
+    }
+
+    public get internalValue(): CidrResourceProperty | cdktn.IResolvable | undefined {
+        if (this.resolvableValue) {
+            return this.resolvableValue;
+        }
+        let hasAnyValues = this.isEmptyObject;
+        const internalValueResult: any = {};
+        if (this._cidrRanges !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.cidrRanges = this._cidrRanges;
+        }
+        return hasAnyValues ? internalValueResult : undefined;
+    }
+
+    public set internalValue(value: CidrResourceProperty | cdktn.IResolvable | undefined) {
+        if (value === undefined) {
+            this.isEmptyObject = false;
+            this.resolvableValue = undefined;
+            this._cidrRanges = undefined;
+        }
+        else if (cdktn.Tokenization.isResolvable(value)) {
+            this.isEmptyObject = false;
+            this.resolvableValue = value;
+        }
+        else {
+            this.isEmptyObject = Object.keys(value).length === 0;
+            this.resolvableValue = undefined;
+            this._cidrRanges = value.cidrRanges;
+        }
+    }
+
+    // cidr_ranges - computed: true, optional: true, required: false
+    private _cidrRanges?: string[]; 
+    public get cidrRanges() {
+        return this.getListAttribute('cidr_ranges');
+    }
+    public set cidrRanges(value: string[]) {
+        this._cidrRanges = value;
+    }
+    public resetCidrRanges() {
+        this._cidrRanges = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get cidrRangesInput() {
+        return this._cidrRanges;
+    }
+}
 export interface DnsResourceProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/vpclattice_resource_configuration#domain_name CcResourceConfiguration#domain_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/vpclattice_resource_configuration#domain_name CcResourceConfiguration#domain_name}
     */
     readonly domainName?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/vpclattice_resource_configuration#ip_address_type CcResourceConfiguration#ip_address_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/vpclattice_resource_configuration#ip_address_type CcResourceConfiguration#ip_address_type}
     */
     readonly ipAddressType?: string;
 }
@@ -666,15 +793,21 @@ export class DnsResourcePropertyOutputReference extends cdktn.ComplexObject {
 }
 export interface ResourceConfigurationDefinitionProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/vpclattice_resource_configuration#arn_resource CcResourceConfiguration#arn_resource}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/vpclattice_resource_configuration#arn_resource CcResourceConfiguration#arn_resource}
     */
     readonly arnResource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/vpclattice_resource_configuration#dns_resource CcResourceConfiguration#dns_resource}
+    * The CIDR ranges that make up a CIDR resource configuration. Only valid when ResourceConfigurationType is CIDR, and the resource gateway must have ResourceConfigDnsResolution set to IN_VPC.
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/vpclattice_resource_configuration#cidr_resource CcResourceConfiguration#cidr_resource}
+    */
+    readonly cidrResource?: CidrResourceProperty;
+    /**
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/vpclattice_resource_configuration#dns_resource CcResourceConfiguration#dns_resource}
     */
     readonly dnsResource?: DnsResourceProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/vpclattice_resource_configuration#ip_resource CcResourceConfiguration#ip_resource}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/vpclattice_resource_configuration#ip_resource CcResourceConfiguration#ip_resource}
     */
     readonly ipResource?: string;
 }
@@ -700,6 +833,10 @@ export class ResourceConfigurationDefinitionPropertyOutputReference extends cdkt
             hasAnyValues = true;
             internalValueResult.arnResource = this._arnResource;
         }
+        if (this._cidrResource?.internalValue !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.cidrResource = this._cidrResource?.internalValue;
+        }
         if (this._dnsResource?.internalValue !== undefined) {
             hasAnyValues = true;
             internalValueResult.dnsResource = this._dnsResource?.internalValue;
@@ -716,6 +853,7 @@ export class ResourceConfigurationDefinitionPropertyOutputReference extends cdkt
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
             this._arnResource = undefined;
+            this._cidrResource.internalValue = undefined;
             this._dnsResource.internalValue = undefined;
             this._ipResource = undefined;
         }
@@ -727,6 +865,7 @@ export class ResourceConfigurationDefinitionPropertyOutputReference extends cdkt
             this.isEmptyObject = Object.keys(value).length === 0;
             this.resolvableValue = undefined;
             this._arnResource = value.arnResource;
+            this._cidrResource.internalValue = value.cidrResource;
             this._dnsResource.internalValue = value.dnsResource;
             this._ipResource = value.ipResource;
         }
@@ -746,6 +885,22 @@ export class ResourceConfigurationDefinitionPropertyOutputReference extends cdkt
     // Temporarily expose input value. Use with caution.
     public get arnResourceInput() {
         return this._arnResource;
+    }
+
+    // cidr_resource - computed: true, optional: true, required: false
+    private _cidrResource = new CidrResourcePropertyOutputReference(this, "cidr_resource");
+    public get cidrResource() {
+        return this._cidrResource;
+    }
+    public putCidrResource(value: CidrResourceProperty) {
+        this._cidrResource.internalValue = value;
+    }
+    public resetCidrResource() {
+        this._cidrResource.internalValue = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get cidrResourceInput() {
+        return this._cidrResource.internalValue;
     }
 
     // dns_resource - computed: true, optional: true, required: false
@@ -782,11 +937,11 @@ export class ResourceConfigurationDefinitionPropertyOutputReference extends cdkt
 }
 export interface TagProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/vpclattice_resource_configuration#key CcResourceConfiguration#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/vpclattice_resource_configuration#key CcResourceConfiguration#key}
     */
     readonly key?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/vpclattice_resource_configuration#value CcResourceConfiguration#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/vpclattice_resource_configuration#value CcResourceConfiguration#value}
     */
     readonly value?: string;
 }

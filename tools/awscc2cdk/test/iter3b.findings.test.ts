@@ -283,8 +283,8 @@ describe("finding 4 — .jsiirc.json for auto-extended modules goes through the 
  * at SCOPE_MAP_COMMIT. The committed copy had been JSON-round-tripped (key order changed inside
  * `aws-kinesisanalytics`), which VENDORED.md claimed it had not been.
  */
-const SCOPE_MAP_SHA256 = "24633aa19d9e1076f597c8af470e87d40c0f65bc509c624b2707bdab24dfa2d2";
-const SCOPE_MAP_BYTES = 32677;
+const SCOPE_MAP_SHA256 = "5e50bc72240968914ed23407c6df43b6f44f918b297e5a46d91811cead748886";
+const SCOPE_MAP_BYTES = 34763;
 
 describe("finding 6 — src/vendored/scope-map.json is the upstream bytes", () => {
   it("hashes to the recorded sha256", () => {

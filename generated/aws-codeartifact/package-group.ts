@@ -1,57 +1,58 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/codeartifact_package_group
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/codeartifact_package_group
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcPackageGroupProps extends cdktn.TerraformMetaArguments {
     /**
     * The contact info of the package group.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/codeartifact_package_group#contact_info CcPackageGroup#contact_info}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/codeartifact_package_group#contact_info CcPackageGroup#contact_info}
     */
     readonly contactInfo?: string;
     /**
     * The text description of the package group.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/codeartifact_package_group#description CcPackageGroup#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/codeartifact_package_group#description CcPackageGroup#description}
     */
     readonly description?: string;
     /**
     * The name of the domain that contains the package group.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/codeartifact_package_group#domain_name CcPackageGroup#domain_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/codeartifact_package_group#domain_name CcPackageGroup#domain_name}
     */
     readonly domainName: string;
     /**
     * The 12-digit account ID of the AWS account that owns the domain.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/codeartifact_package_group#domain_owner CcPackageGroup#domain_owner}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/codeartifact_package_group#domain_owner CcPackageGroup#domain_owner}
     */
     readonly domainOwner?: string;
     /**
     * The package origin configuration of the package group.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/codeartifact_package_group#origin_configuration CcPackageGroup#origin_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/codeartifact_package_group#origin_configuration CcPackageGroup#origin_configuration}
     */
     readonly originConfiguration?: CcPackageGroup.OriginConfigurationProperty;
     /**
     * The package group pattern that is used to gather packages.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/codeartifact_package_group#pattern CcPackageGroup#pattern}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/codeartifact_package_group#pattern CcPackageGroup#pattern}
     */
     readonly pattern: string;
     /**
     * An array of key-value pairs to apply to the package group.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/codeartifact_package_group#tags CcPackageGroup#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/codeartifact_package_group#tags CcPackageGroup#tags}
     */
     readonly tags?: CcPackageGroup.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/codeartifact_package_group awscc_codeartifact_package_group}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/codeartifact_package_group awscc_codeartifact_package_group}
 */
 export class CcPackageGroup extends cdktn.TerraformResource {
 
@@ -67,19 +68,30 @@ export class CcPackageGroup extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcPackageGroup resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcPackageGroup to import
-    * @param importFromId The id of the existing CcPackageGroup that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/codeartifact_package_group#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcPackageGroup that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/codeartifact_package_group#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcPackageGroup to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_codeartifact_package_group", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::CodeArtifact::PackageGroup",l:[
+        {ContactInfo:1,Description:1,DomainName:1,DomainOwner:1,OriginConfiguration:"@1",Pattern:1,Tags:"[@4]"},
+        {Restrictions:"@2"},
+        {ExternalUpstream:"@3",InternalUpstream:"@3",Publish:"@3"},
+        {Repositories:"[s]",RestrictionMode:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcPackageGroup { return cfnRuntime.fromCfn(CcPackageGroup, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/codeartifact_package_group awscc_codeartifact_package_group} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/codeartifact_package_group awscc_codeartifact_package_group} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -90,7 +102,7 @@ export class CcPackageGroup extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_codeartifact_package_group',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -100,14 +112,22 @@ export class CcPackageGroup extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._contactInfo = config.contactInfo;
-        this._description = config.description;
-        this._domainName = config.domainName;
-        this._domainOwner = config.domainOwner;
-        this._originConfiguration.internalValue = config.originConfiguration;
-        this._pattern = config.pattern;
-        this._tags.internalValue = config.tags;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcPackageGroupProps) {
+        if (config.contactInfo !== undefined) { this._contactInfo = config.contactInfo; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.domainName !== undefined) { this._domainName = config.domainName; }
+        if (config.domainOwner !== undefined) { this._domainOwner = config.domainOwner; }
+        if (config.originConfiguration !== undefined) { this._originConfiguration.internalValue = config.originConfiguration; }
+        if (config.pattern !== undefined) { this._pattern = config.pattern; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -521,11 +541,11 @@ export function ccPackageGroupTagPropertyToHclTerraform(struct?: CcPackageGroup.
 export namespace CcPackageGroup {
 export interface RestrictionTypeProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/codeartifact_package_group#repositories CcPackageGroup#repositories}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/codeartifact_package_group#repositories CcPackageGroup#repositories}
     */
     readonly repositories?: string[];
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/codeartifact_package_group#restriction_mode CcPackageGroup#restriction_mode}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/codeartifact_package_group#restriction_mode CcPackageGroup#restriction_mode}
     */
     readonly restrictionMode?: string;
 }
@@ -611,11 +631,11 @@ export class RestrictionTypePropertyOutputReference extends cdktn.ComplexObject 
 }
 export interface InternalUpstreamProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/codeartifact_package_group#repositories CcPackageGroup#repositories}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/codeartifact_package_group#repositories CcPackageGroup#repositories}
     */
     readonly repositories?: string[];
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/codeartifact_package_group#restriction_mode CcPackageGroup#restriction_mode}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/codeartifact_package_group#restriction_mode CcPackageGroup#restriction_mode}
     */
     readonly restrictionMode?: string;
 }
@@ -701,11 +721,11 @@ export class InternalUpstreamPropertyOutputReference extends cdktn.ComplexObject
 }
 export interface PublishProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/codeartifact_package_group#repositories CcPackageGroup#repositories}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/codeartifact_package_group#repositories CcPackageGroup#repositories}
     */
     readonly repositories?: string[];
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/codeartifact_package_group#restriction_mode CcPackageGroup#restriction_mode}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/codeartifact_package_group#restriction_mode CcPackageGroup#restriction_mode}
     */
     readonly restrictionMode?: string;
 }
@@ -793,19 +813,19 @@ export interface RestrictionsProperty {
     /**
     * The external upstream restriction determines if new package versions can be ingested or retained from external connections.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/codeartifact_package_group#external_upstream CcPackageGroup#external_upstream}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/codeartifact_package_group#external_upstream CcPackageGroup#external_upstream}
     */
     readonly externalUpstream?: RestrictionTypeProperty;
     /**
     * The internal upstream restriction determines if new package versions can be ingested or retained from upstream repositories.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/codeartifact_package_group#internal_upstream CcPackageGroup#internal_upstream}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/codeartifact_package_group#internal_upstream CcPackageGroup#internal_upstream}
     */
     readonly internalUpstream?: InternalUpstreamProperty;
     /**
     * The publish restriction determines if new package versions can be published.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/codeartifact_package_group#publish CcPackageGroup#publish}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/codeartifact_package_group#publish CcPackageGroup#publish}
     */
     readonly publish?: PublishProperty;
 }
@@ -915,7 +935,7 @@ export interface OriginConfigurationProperty {
     /**
     * The origin configuration that is applied to the package group.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/codeartifact_package_group#restrictions CcPackageGroup#restrictions}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/codeartifact_package_group#restrictions CcPackageGroup#restrictions}
     */
     readonly restrictions?: RestrictionsProperty;
 }
@@ -981,13 +1001,13 @@ export interface TagProperty {
     /**
     * The key name of the tag. You can specify a value that is 1 to 128 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -. 
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/codeartifact_package_group#key CcPackageGroup#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/codeartifact_package_group#key CcPackageGroup#key}
     */
     readonly key?: string;
     /**
     * The value for the tag. You can specify a value that is 1 to 256 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -. 
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/codeartifact_package_group#value CcPackageGroup#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/codeartifact_package_group#value CcPackageGroup#value}
     */
     readonly value?: string;
 }

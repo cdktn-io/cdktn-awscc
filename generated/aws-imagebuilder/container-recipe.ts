@@ -1,105 +1,106 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/imagebuilder_container_recipe
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/imagebuilder_container_recipe
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcContainerRecipeProps extends cdktn.TerraformMetaArguments {
     /**
     * Components for build and test that are included in the container recipe.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/imagebuilder_container_recipe#components CcContainerRecipe#components}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/imagebuilder_container_recipe#components CcContainerRecipe#components}
     */
     readonly components?: CcContainerRecipe.ComponentConfigurationProperty[] | cdktn.IResolvable;
     /**
     * Specifies the type of container, such as Docker.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/imagebuilder_container_recipe#container_type CcContainerRecipe#container_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/imagebuilder_container_recipe#container_type CcContainerRecipe#container_type}
     */
     readonly containerType?: string;
     /**
     * The description of the container recipe.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/imagebuilder_container_recipe#description CcContainerRecipe#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/imagebuilder_container_recipe#description CcContainerRecipe#description}
     */
     readonly description?: string;
     /**
     * Dockerfiles are text documents that are used to build Docker containers, and ensure that they contain all of the elements required by the application running inside. The template data consists of contextual variables where Image Builder places build information or scripts, based on your container image recipe.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/imagebuilder_container_recipe#dockerfile_template_data CcContainerRecipe#dockerfile_template_data}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/imagebuilder_container_recipe#dockerfile_template_data CcContainerRecipe#dockerfile_template_data}
     */
     readonly dockerfileTemplateData?: string;
     /**
     * The S3 URI for the Dockerfile that will be used to build your container image.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/imagebuilder_container_recipe#dockerfile_template_uri CcContainerRecipe#dockerfile_template_uri}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/imagebuilder_container_recipe#dockerfile_template_uri CcContainerRecipe#dockerfile_template_uri}
     */
     readonly dockerfileTemplateUri?: string;
     /**
     * Specifies the operating system version for the source image.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/imagebuilder_container_recipe#image_os_version_override CcContainerRecipe#image_os_version_override}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/imagebuilder_container_recipe#image_os_version_override CcContainerRecipe#image_os_version_override}
     */
     readonly imageOsVersionOverride?: string;
     /**
     * A group of options that can be used to configure an instance for building and testing container images.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/imagebuilder_container_recipe#instance_configuration CcContainerRecipe#instance_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/imagebuilder_container_recipe#instance_configuration CcContainerRecipe#instance_configuration}
     */
     readonly instanceConfiguration?: CcContainerRecipe.InstanceConfigurationProperty;
     /**
     * Identifies which KMS key is used to encrypt the container image.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/imagebuilder_container_recipe#kms_key_id CcContainerRecipe#kms_key_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/imagebuilder_container_recipe#kms_key_id CcContainerRecipe#kms_key_id}
     */
     readonly kmsKeyId?: string;
     /**
     * The name of the container recipe.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/imagebuilder_container_recipe#name CcContainerRecipe#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/imagebuilder_container_recipe#name CcContainerRecipe#name}
     */
     readonly name?: string;
     /**
     * The source image for the container recipe.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/imagebuilder_container_recipe#parent_image CcContainerRecipe#parent_image}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/imagebuilder_container_recipe#parent_image CcContainerRecipe#parent_image}
     */
     readonly parentImage?: string;
     /**
     * Specifies the operating system platform when you use a custom source image.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/imagebuilder_container_recipe#platform_override CcContainerRecipe#platform_override}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/imagebuilder_container_recipe#platform_override CcContainerRecipe#platform_override}
     */
     readonly platformOverride?: string;
     /**
     * Tags that are attached to the container recipe.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/imagebuilder_container_recipe#tags CcContainerRecipe#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/imagebuilder_container_recipe#tags CcContainerRecipe#tags}
     */
     readonly tags?: { [key: string]: string };
     /**
     * The destination repository for the container image.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/imagebuilder_container_recipe#target_repository CcContainerRecipe#target_repository}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/imagebuilder_container_recipe#target_repository CcContainerRecipe#target_repository}
     */
     readonly targetRepository?: CcContainerRecipe.TargetContainerRepositoryProperty;
     /**
     * The semantic version of the container recipe (<major>.<minor>.<patch>).
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/imagebuilder_container_recipe#version CcContainerRecipe#version}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/imagebuilder_container_recipe#version CcContainerRecipe#version}
     */
     readonly version?: string;
     /**
     * The working directory to be used during build and test workflows.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/imagebuilder_container_recipe#working_directory CcContainerRecipe#working_directory}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/imagebuilder_container_recipe#working_directory CcContainerRecipe#working_directory}
     */
     readonly workingDirectory?: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/imagebuilder_container_recipe awscc_imagebuilder_container_recipe}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/imagebuilder_container_recipe awscc_imagebuilder_container_recipe}
 */
 export class CcContainerRecipe extends cdktn.TerraformResource {
 
@@ -115,19 +116,32 @@ export class CcContainerRecipe extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcContainerRecipe resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcContainerRecipe to import
-    * @param importFromId The id of the existing CcContainerRecipe that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/imagebuilder_container_recipe#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcContainerRecipe that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/imagebuilder_container_recipe#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcContainerRecipe to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_imagebuilder_container_recipe", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::ImageBuilder::ContainerRecipe",l:[
+        {Components:"[@1]",ContainerType:1,Description:1,DockerfileTemplateData:1,DockerfileTemplateUri:1,ImageOsVersionOverride:1,InstanceConfiguration:"@3",KmsKeyId:1,Name:1,ParentImage:1,PlatformOverride:1,Tags:"<s>",TargetRepository:"@6",Version:1,WorkingDirectory:1},
+        {ComponentArn:1,Parameters:"[@2]"},
+        {Name:1,Value:"[s]"},
+        {BlockDeviceMappings:"[@4]",Image:1},
+        {DeviceName:1,Ebs:"@5",NoDevice:1,VirtualName:1},
+        {DeleteOnTermination:"b",Encrypted:"b",Iops:"n",KmsKeyId:1,SnapshotId:1,Throughput:"n",VolumeSize:"n",VolumeType:1},
+        {RepositoryName:1,Service:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcContainerRecipe { return cfnRuntime.fromCfn(CcContainerRecipe, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/imagebuilder_container_recipe awscc_imagebuilder_container_recipe} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/imagebuilder_container_recipe awscc_imagebuilder_container_recipe} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -138,7 +152,7 @@ export class CcContainerRecipe extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_imagebuilder_container_recipe',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -148,22 +162,30 @@ export class CcContainerRecipe extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._components.internalValue = config.components;
-        this._containerType = config.containerType;
-        this._description = config.description;
-        this._dockerfileTemplateData = config.dockerfileTemplateData;
-        this._dockerfileTemplateUri = config.dockerfileTemplateUri;
-        this._imageOsVersionOverride = config.imageOsVersionOverride;
-        this._instanceConfiguration.internalValue = config.instanceConfiguration;
-        this._kmsKeyId = config.kmsKeyId;
-        this._name = config.name;
-        this._parentImage = config.parentImage;
-        this._platformOverride = config.platformOverride;
-        this._tags = config.tags;
-        this._targetRepository.internalValue = config.targetRepository;
-        this._version = config.version;
-        this._workingDirectory = config.workingDirectory;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcContainerRecipeProps = {}) {
+        if (config.components !== undefined) { this._components.internalValue = config.components; }
+        if (config.containerType !== undefined) { this._containerType = config.containerType; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.dockerfileTemplateData !== undefined) { this._dockerfileTemplateData = config.dockerfileTemplateData; }
+        if (config.dockerfileTemplateUri !== undefined) { this._dockerfileTemplateUri = config.dockerfileTemplateUri; }
+        if (config.imageOsVersionOverride !== undefined) { this._imageOsVersionOverride = config.imageOsVersionOverride; }
+        if (config.instanceConfiguration !== undefined) { this._instanceConfiguration.internalValue = config.instanceConfiguration; }
+        if (config.kmsKeyId !== undefined) { this._kmsKeyId = config.kmsKeyId; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.parentImage !== undefined) { this._parentImage = config.parentImage; }
+        if (config.platformOverride !== undefined) { this._platformOverride = config.platformOverride; }
+        if (config.tags !== undefined) { this._tags = config.tags; }
+        if (config.targetRepository !== undefined) { this._targetRepository.internalValue = config.targetRepository; }
+        if (config.version !== undefined) { this._version = config.version; }
+        if (config.workingDirectory !== undefined) { this._workingDirectory = config.workingDirectory; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -852,13 +874,13 @@ export interface ComponentParameterProperty {
     /**
     * The name of the component parameter to set.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/imagebuilder_container_recipe#name CcContainerRecipe#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/imagebuilder_container_recipe#name CcContainerRecipe#name}
     */
     readonly name?: string;
     /**
     * Sets the value for the named component parameter.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/imagebuilder_container_recipe#value CcContainerRecipe#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/imagebuilder_container_recipe#value CcContainerRecipe#value}
     */
     readonly value?: string[];
 }
@@ -968,13 +990,13 @@ export interface ComponentConfigurationProperty {
     /**
     * The Amazon Resource Name (ARN) of the component.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/imagebuilder_container_recipe#component_arn CcContainerRecipe#component_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/imagebuilder_container_recipe#component_arn CcContainerRecipe#component_arn}
     */
     readonly componentArn?: string;
     /**
     * A group of parameter settings that are used to configure the component for a specific recipe.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/imagebuilder_container_recipe#parameters CcContainerRecipe#parameters}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/imagebuilder_container_recipe#parameters CcContainerRecipe#parameters}
     */
     readonly parameters?: ComponentParameterProperty[] | cdktn.IResolvable;
 }
@@ -1084,49 +1106,49 @@ export interface EbsInstanceBlockDeviceSpecificationProperty {
     /**
     * Use to configure delete on termination of the associated device.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/imagebuilder_container_recipe#delete_on_termination CcContainerRecipe#delete_on_termination}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/imagebuilder_container_recipe#delete_on_termination CcContainerRecipe#delete_on_termination}
     */
     readonly deleteOnTermination?: boolean | cdktn.IResolvable;
     /**
     * Use to configure device encryption.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/imagebuilder_container_recipe#encrypted CcContainerRecipe#encrypted}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/imagebuilder_container_recipe#encrypted CcContainerRecipe#encrypted}
     */
     readonly encrypted?: boolean | cdktn.IResolvable;
     /**
     * Use to configure device IOPS.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/imagebuilder_container_recipe#iops CcContainerRecipe#iops}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/imagebuilder_container_recipe#iops CcContainerRecipe#iops}
     */
     readonly iops?: number;
     /**
     * Use to configure the KMS key to use when encrypting the device.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/imagebuilder_container_recipe#kms_key_id CcContainerRecipe#kms_key_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/imagebuilder_container_recipe#kms_key_id CcContainerRecipe#kms_key_id}
     */
     readonly kmsKeyId?: string;
     /**
     * The snapshot that defines the device contents.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/imagebuilder_container_recipe#snapshot_id CcContainerRecipe#snapshot_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/imagebuilder_container_recipe#snapshot_id CcContainerRecipe#snapshot_id}
     */
     readonly snapshotId?: string;
     /**
     * For GP3 volumes only - The throughput in MiB/s that the volume supports.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/imagebuilder_container_recipe#throughput CcContainerRecipe#throughput}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/imagebuilder_container_recipe#throughput CcContainerRecipe#throughput}
     */
     readonly throughput?: number;
     /**
     * Use to override the device's volume size.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/imagebuilder_container_recipe#volume_size CcContainerRecipe#volume_size}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/imagebuilder_container_recipe#volume_size CcContainerRecipe#volume_size}
     */
     readonly volumeSize?: number;
     /**
     * Use to override the device's volume type.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/imagebuilder_container_recipe#volume_type CcContainerRecipe#volume_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/imagebuilder_container_recipe#volume_type CcContainerRecipe#volume_type}
     */
     readonly volumeType?: string;
 }
@@ -1346,25 +1368,25 @@ export interface InstanceBlockDeviceMappingProperty {
     /**
     * The device to which these mappings apply.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/imagebuilder_container_recipe#device_name CcContainerRecipe#device_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/imagebuilder_container_recipe#device_name CcContainerRecipe#device_name}
     */
     readonly deviceName?: string;
     /**
     * Use to manage Amazon EBS-specific configuration for this mapping.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/imagebuilder_container_recipe#ebs CcContainerRecipe#ebs}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/imagebuilder_container_recipe#ebs CcContainerRecipe#ebs}
     */
     readonly ebs?: EbsInstanceBlockDeviceSpecificationProperty;
     /**
     * Use to remove a mapping from the parent image.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/imagebuilder_container_recipe#no_device CcContainerRecipe#no_device}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/imagebuilder_container_recipe#no_device CcContainerRecipe#no_device}
     */
     readonly noDevice?: string;
     /**
     * Use to manage instance ephemeral devices.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/imagebuilder_container_recipe#virtual_name CcContainerRecipe#virtual_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/imagebuilder_container_recipe#virtual_name CcContainerRecipe#virtual_name}
     */
     readonly virtualName?: string;
 }
@@ -1518,13 +1540,13 @@ export interface InstanceConfigurationProperty {
     /**
     * Defines the block devices to attach for building an instance from this Image Builder AMI.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/imagebuilder_container_recipe#block_device_mappings CcContainerRecipe#block_device_mappings}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/imagebuilder_container_recipe#block_device_mappings CcContainerRecipe#block_device_mappings}
     */
     readonly blockDeviceMappings?: InstanceBlockDeviceMappingProperty[] | cdktn.IResolvable;
     /**
     * The AMI ID to use as the base image for a container build and test instance. If not specified, Image Builder will use the appropriate ECS-optimized AMI as a base image.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/imagebuilder_container_recipe#image CcContainerRecipe#image}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/imagebuilder_container_recipe#image CcContainerRecipe#image}
     */
     readonly image?: string;
 }
@@ -1660,13 +1682,13 @@ export interface TargetContainerRepositoryProperty {
     /**
     * The name of the container repository where the output container image is stored. This name is prefixed by the repository location.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/imagebuilder_container_recipe#repository_name CcContainerRecipe#repository_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/imagebuilder_container_recipe#repository_name CcContainerRecipe#repository_name}
     */
     readonly repositoryName?: string;
     /**
     * Specifies the service in which this image was registered.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/imagebuilder_container_recipe#service CcContainerRecipe#service}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/imagebuilder_container_recipe#service CcContainerRecipe#service}
     */
     readonly service?: string;
 }

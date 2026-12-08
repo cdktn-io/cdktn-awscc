@@ -13,11 +13,10 @@ import {
 } from "@cdktn/commons";
 import type { ProviderSchema } from "@cdktn/commons";
 import { TerraformProviderGenerator } from "./vendored/cdktn/provider-generator";
-
-const DEFAULT_FQPN = "registry.terraform.io/hashicorp/awscc";
+import { AWSCC_FQPN as DEFAULT_FQPN } from "./provider-address";
 
 export interface GenerateLegacyOptions {
-  /** provider fqpn to generate; default 'registry.terraform.io/hashicorp/awscc' */
+  /** provider fqpn to generate; default AWSCC_FQPN (provider-address.ts) */
   readonly fqpn?: string;
 }
 

@@ -1,93 +1,94 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/servicecatalog_cloudformation_product
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/servicecatalog_cloudformation_product
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcCloudFormationProductProps extends cdktn.TerraformMetaArguments {
     /**
     * The language code.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/servicecatalog_cloudformation_product#accept_language CcCloudFormationProduct#accept_language}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/servicecatalog_cloudformation_product#accept_language CcCloudFormationProduct#accept_language}
     */
     readonly acceptLanguage?: string;
     /**
     * The description of the product.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/servicecatalog_cloudformation_product#description CcCloudFormationProduct#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/servicecatalog_cloudformation_product#description CcCloudFormationProduct#description}
     */
     readonly description?: string;
     /**
     * The distributor of the product.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/servicecatalog_cloudformation_product#distributor CcCloudFormationProduct#distributor}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/servicecatalog_cloudformation_product#distributor CcCloudFormationProduct#distributor}
     */
     readonly distributor?: string;
     /**
     * The name of the product.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/servicecatalog_cloudformation_product#name CcCloudFormationProduct#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/servicecatalog_cloudformation_product#name CcCloudFormationProduct#name}
     */
     readonly name: string;
     /**
     * The owner of the product.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/servicecatalog_cloudformation_product#owner CcCloudFormationProduct#owner}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/servicecatalog_cloudformation_product#owner CcCloudFormationProduct#owner}
     */
     readonly owner: string;
     /**
     * The type of product.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/servicecatalog_cloudformation_product#product_type CcCloudFormationProduct#product_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/servicecatalog_cloudformation_product#product_type CcCloudFormationProduct#product_type}
     */
     readonly productType?: string;
     /**
     * The configuration of the provisioning artifact (also known as a version).
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/servicecatalog_cloudformation_product#provisioning_artifact_parameters CcCloudFormationProduct#provisioning_artifact_parameters}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/servicecatalog_cloudformation_product#provisioning_artifact_parameters CcCloudFormationProduct#provisioning_artifact_parameters}
     */
     readonly provisioningArtifactParameters?: CcCloudFormationProduct.ProvisioningArtifactPropertiesProperty[] | cdktn.IResolvable;
     /**
     * This property is turned off by default. If turned off, you can update provisioning artifacts or product attributes (such as description, distributor, name, owner, and more) and the associated provisioning artifacts will retain the same unique identifier. Provisioning artifacts are matched within the CloudFormationProduct resource, and only those that have been updated will be changed. Provisioning artifacts are matched by a combinaton of provisioning artifact template URL and name.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/servicecatalog_cloudformation_product#replace_provisioning_artifacts CcCloudFormationProduct#replace_provisioning_artifacts}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/servicecatalog_cloudformation_product#replace_provisioning_artifacts CcCloudFormationProduct#replace_provisioning_artifacts}
     */
     readonly replaceProvisioningArtifacts?: boolean | cdktn.IResolvable;
     /**
     * A top level ProductViewDetail response containing details about the product's connection. AWS Service Catalog returns this field for the CreateProduct, UpdateProduct, DescribeProductAsAdmin, and SearchProductAsAdmin APIs. This response contains the same fields as the ConnectionParameters request, with the addition of the LastSync response.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/servicecatalog_cloudformation_product#source_connection CcCloudFormationProduct#source_connection}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/servicecatalog_cloudformation_product#source_connection CcCloudFormationProduct#source_connection}
     */
     readonly sourceConnection?: CcCloudFormationProduct.SourceConnectionProperty;
     /**
     * The support information about the product.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/servicecatalog_cloudformation_product#support_description CcCloudFormationProduct#support_description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/servicecatalog_cloudformation_product#support_description CcCloudFormationProduct#support_description}
     */
     readonly supportDescription?: string;
     /**
     * The contact email for product support.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/servicecatalog_cloudformation_product#support_email CcCloudFormationProduct#support_email}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/servicecatalog_cloudformation_product#support_email CcCloudFormationProduct#support_email}
     */
     readonly supportEmail?: string;
     /**
     * The contact URL for product support.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/servicecatalog_cloudformation_product#support_url CcCloudFormationProduct#support_url}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/servicecatalog_cloudformation_product#support_url CcCloudFormationProduct#support_url}
     */
     readonly supportUrl?: string;
     /**
     * One or more tags.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/servicecatalog_cloudformation_product#tags CcCloudFormationProduct#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/servicecatalog_cloudformation_product#tags CcCloudFormationProduct#tags}
     */
     readonly tags?: CcCloudFormationProduct.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/servicecatalog_cloudformation_product awscc_servicecatalog_cloudformation_product}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/servicecatalog_cloudformation_product awscc_servicecatalog_cloudformation_product}
 */
 export class CcCloudFormationProduct extends cdktn.TerraformResource {
 
@@ -103,19 +104,32 @@ export class CcCloudFormationProduct extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcCloudFormationProduct resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcCloudFormationProduct to import
-    * @param importFromId The id of the existing CcCloudFormationProduct that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/servicecatalog_cloudformation_product#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcCloudFormationProduct that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/servicecatalog_cloudformation_product#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcCloudFormationProduct to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_servicecatalog_cloudformation_product", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::ServiceCatalog::CloudFormationProduct",l:[
+        {AcceptLanguage:1,Description:1,Distributor:1,Name:1,Owner:1,ProductType:1,ProvisioningArtifactParameters:"[@1]",ReplaceProvisioningArtifacts:"b",SourceConnection:"@3",SupportDescription:1,SupportEmail:1,SupportUrl:1,Tags:"[@6]"},
+        {Description:1,DisableTemplateValidation:"b",Info:"@2",Name:1,Type:1},
+        {ImportFromPhysicalId:1,LoadTemplateFromURL:1},
+        {ConnectionParameters:"@4",Type:1},
+        {CodeStar:"@5"},
+        {ArtifactPath:1,Branch:1,ConnectionArn:1,Repository:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcCloudFormationProduct { return cfnRuntime.fromCfn(CcCloudFormationProduct, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/servicecatalog_cloudformation_product awscc_servicecatalog_cloudformation_product} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/servicecatalog_cloudformation_product awscc_servicecatalog_cloudformation_product} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -126,7 +140,7 @@ export class CcCloudFormationProduct extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_servicecatalog_cloudformation_product',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -136,20 +150,28 @@ export class CcCloudFormationProduct extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._acceptLanguage = config.acceptLanguage;
-        this._description = config.description;
-        this._distributor = config.distributor;
-        this._name = config.name;
-        this._owner = config.owner;
-        this._productType = config.productType;
-        this._provisioningArtifactParameters.internalValue = config.provisioningArtifactParameters;
-        this._replaceProvisioningArtifacts = config.replaceProvisioningArtifacts;
-        this._sourceConnection.internalValue = config.sourceConnection;
-        this._supportDescription = config.supportDescription;
-        this._supportEmail = config.supportEmail;
-        this._supportUrl = config.supportUrl;
-        this._tags.internalValue = config.tags;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcCloudFormationProductProps) {
+        if (config.acceptLanguage !== undefined) { this._acceptLanguage = config.acceptLanguage; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.distributor !== undefined) { this._distributor = config.distributor; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.owner !== undefined) { this._owner = config.owner; }
+        if (config.productType !== undefined) { this._productType = config.productType; }
+        if (config.provisioningArtifactParameters !== undefined) { this._provisioningArtifactParameters.internalValue = config.provisioningArtifactParameters; }
+        if (config.replaceProvisioningArtifacts !== undefined) { this._replaceProvisioningArtifacts = config.replaceProvisioningArtifacts; }
+        if (config.sourceConnection !== undefined) { this._sourceConnection.internalValue = config.sourceConnection; }
+        if (config.supportDescription !== undefined) { this._supportDescription = config.supportDescription; }
+        if (config.supportEmail !== undefined) { this._supportEmail = config.supportEmail; }
+        if (config.supportUrl !== undefined) { this._supportUrl = config.supportUrl; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -746,13 +768,13 @@ export interface InfoProperty {
     /**
     * The physical id of the resource that contains the template. Currently only supports AWS CloudFormation stack arn
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/servicecatalog_cloudformation_product#import_from_physical_id CcCloudFormationProduct#import_from_physical_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/servicecatalog_cloudformation_product#import_from_physical_id CcCloudFormationProduct#import_from_physical_id}
     */
     readonly importFromPhysicalId?: string;
     /**
     * The URL of the AWS CloudFormation template in Amazon S3 in JSON format.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/servicecatalog_cloudformation_product#load_template_from_url CcCloudFormationProduct#load_template_from_url}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/servicecatalog_cloudformation_product#load_template_from_url CcCloudFormationProduct#load_template_from_url}
     */
     readonly loadTemplateFromUrl?: string;
 }
@@ -840,13 +862,13 @@ export interface ProvisioningArtifactPropertiesProperty {
     /**
     * The description of the provisioning artifact, including how it differs from the previous provisioning artifact.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/servicecatalog_cloudformation_product#description CcCloudFormationProduct#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/servicecatalog_cloudformation_product#description CcCloudFormationProduct#description}
     */
     readonly description?: string;
     /**
     * If set to true, AWS Service Catalog stops validating the specified provisioning artifact even if it is invalid.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/servicecatalog_cloudformation_product#disable_template_validation CcCloudFormationProduct#disable_template_validation}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/servicecatalog_cloudformation_product#disable_template_validation CcCloudFormationProduct#disable_template_validation}
     */
     readonly disableTemplateValidation?: boolean | cdktn.IResolvable;
     /**
@@ -856,19 +878,19 @@ export interface ProvisioningArtifactPropertiesProperty {
     * 
     * ImportFromPhysicalId: The physical id of the resource that contains the template. Currently only supports AWS CloudFormation stack arn. Specify the physical id in JSON format as follows: ImportFromPhysicalId: "arn:aws:cloudformation:[us-east-1]:[accountId]:stack/[StackName]/[resourceId]
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/servicecatalog_cloudformation_product#info CcCloudFormationProduct#info}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/servicecatalog_cloudformation_product#info CcCloudFormationProduct#info}
     */
     readonly info?: InfoProperty;
     /**
     * The name of the provisioning artifact (for example, v1 v2beta). No spaces are allowed.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/servicecatalog_cloudformation_product#name CcCloudFormationProduct#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/servicecatalog_cloudformation_product#name CcCloudFormationProduct#name}
     */
     readonly name?: string;
     /**
     * The type of provisioning artifact. Valid values are CLOUD_FORMATION_TEMPLATE, TERRAFORM_OPEN_SOURCE, TERRAFORM_CLOUD, EXTERNAL
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/servicecatalog_cloudformation_product#type CcCloudFormationProduct#type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/servicecatalog_cloudformation_product#type CcCloudFormationProduct#type}
     */
     readonly type?: string;
 }
@@ -1044,13 +1066,13 @@ export interface CodeStarParametersProperty {
     /**
     * The absolute path where the artifact resides within the repo and branch, formatted as "folder/file.json".
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/servicecatalog_cloudformation_product#artifact_path CcCloudFormationProduct#artifact_path}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/servicecatalog_cloudformation_product#artifact_path CcCloudFormationProduct#artifact_path}
     */
     readonly artifactPath?: string;
     /**
     * The specific branch where the artifact resides.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/servicecatalog_cloudformation_product#branch CcCloudFormationProduct#branch}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/servicecatalog_cloudformation_product#branch CcCloudFormationProduct#branch}
     */
     readonly branch?: string;
     /**
@@ -1058,13 +1080,13 @@ export interface CodeStarParametersProperty {
     * 
     * 
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/servicecatalog_cloudformation_product#connection_arn CcCloudFormationProduct#connection_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/servicecatalog_cloudformation_product#connection_arn CcCloudFormationProduct#connection_arn}
     */
     readonly connectionArn?: string;
     /**
     * The specific repository where the product's artifact-to-be-synced resides, formatted as "Account/Repo."
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/servicecatalog_cloudformation_product#repository CcCloudFormationProduct#repository}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/servicecatalog_cloudformation_product#repository CcCloudFormationProduct#repository}
     */
     readonly repository?: string;
 }
@@ -1194,7 +1216,7 @@ export class CodeStarParametersPropertyOutputReference extends cdktn.ComplexObje
 }
 export interface ConnectionParametersProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/servicecatalog_cloudformation_product#code_star CcCloudFormationProduct#code_star}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/servicecatalog_cloudformation_product#code_star CcCloudFormationProduct#code_star}
     */
     readonly codeStar?: CodeStarParametersProperty;
 }
@@ -1260,13 +1282,13 @@ export interface SourceConnectionProperty {
     /**
     * The connection details based on the connection Type.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/servicecatalog_cloudformation_product#connection_parameters CcCloudFormationProduct#connection_parameters}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/servicecatalog_cloudformation_product#connection_parameters CcCloudFormationProduct#connection_parameters}
     */
     readonly connectionParameters?: ConnectionParametersProperty;
     /**
     * The only supported SourceConnection type is Codestar.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/servicecatalog_cloudformation_product#type CcCloudFormationProduct#type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/servicecatalog_cloudformation_product#type CcCloudFormationProduct#type}
     */
     readonly type?: string;
 }
@@ -1354,13 +1376,13 @@ export interface TagProperty {
     /**
     * The tag key.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/servicecatalog_cloudformation_product#key CcCloudFormationProduct#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/servicecatalog_cloudformation_product#key CcCloudFormationProduct#key}
     */
     readonly key?: string;
     /**
     * The tag value
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/servicecatalog_cloudformation_product#value CcCloudFormationProduct#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/servicecatalog_cloudformation_product#value CcCloudFormationProduct#value}
     */
     readonly value?: string;
 }

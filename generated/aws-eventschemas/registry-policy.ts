@@ -1,27 +1,24 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/eventschemas_registry_policy
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventschemas_registry_policy
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcRegistryPolicyProps extends cdktn.TerraformMetaArguments {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/eventschemas_registry_policy#policy CcRegistryPolicy#policy}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventschemas_registry_policy#policy CcRegistryPolicy#policy}
     */
     readonly policy: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/eventschemas_registry_policy#registry_name CcRegistryPolicy#registry_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventschemas_registry_policy#registry_name CcRegistryPolicy#registry_name}
     */
     readonly registryName: string;
-    /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/eventschemas_registry_policy#revision_id CcRegistryPolicy#revision_id}
-    */
-    readonly revisionId?: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/eventschemas_registry_policy awscc_eventschemas_registry_policy}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventschemas_registry_policy awscc_eventschemas_registry_policy}
 */
 export class CcRegistryPolicy extends cdktn.TerraformResource {
 
@@ -37,19 +34,26 @@ export class CcRegistryPolicy extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcRegistryPolicy resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcRegistryPolicy to import
-    * @param importFromId The id of the existing CcRegistryPolicy that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/eventschemas_registry_policy#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcRegistryPolicy that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventschemas_registry_policy#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcRegistryPolicy to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_eventschemas_registry_policy", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::EventSchemas::RegistryPolicy",l:[
+        {Policy:"j",RegistryName:1,RevisionId:0}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcRegistryPolicy { return cfnRuntime.fromCfn(CcRegistryPolicy, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/eventschemas_registry_policy awscc_eventschemas_registry_policy} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventschemas_registry_policy awscc_eventschemas_registry_policy} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -60,7 +64,7 @@ export class CcRegistryPolicy extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_eventschemas_registry_policy',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -70,10 +74,17 @@ export class CcRegistryPolicy extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._policy = config.policy;
-        this._registryName = config.registryName;
-        this._revisionId = config.revisionId;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcRegistryPolicyProps) {
+        if (config.policy !== undefined) { this._policy = config.policy; }
+        if (config.registryName !== undefined) { this._registryName = config.registryName; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -115,20 +126,9 @@ export class CcRegistryPolicy extends cdktn.TerraformResource {
         return this.getStringAttribute('registry_policy_id');
     }
 
-    // revision_id - computed: true, optional: true, required: false
-    private _revisionId?: string; 
+    // revision_id - computed: true, optional: false, required: false
     public get revisionId() {
         return this.getStringAttribute('revision_id');
-    }
-    public set revisionId(value: string) {
-        this._revisionId = value;
-    }
-    public resetRevisionId() {
-        this._revisionId = undefined;
-    }
-    // Temporarily expose input value. Use with caution.
-    public get revisionIdInput() {
-        return this._revisionId;
     }
 
     // =========
@@ -139,7 +139,6 @@ export class CcRegistryPolicy extends cdktn.TerraformResource {
         return {
             policy: cdktn.stringToTerraform(this._policy),
             registry_name: cdktn.stringToTerraform(this._registryName),
-            revision_id: cdktn.stringToTerraform(this._revisionId),
         };
     }
 
@@ -153,12 +152,6 @@ export class CcRegistryPolicy extends cdktn.TerraformResource {
             },
             registry_name: {
                 value: cdktn.stringToHclTerraform(this._registryName),
-                isBlock: false,
-                type: "simple",
-                storageClassType: "string",
-            },
-            revision_id: {
-                value: cdktn.stringToHclTerraform(this._revisionId),
                 isBlock: false,
                 type: "simple",
                 storageClassType: "string",

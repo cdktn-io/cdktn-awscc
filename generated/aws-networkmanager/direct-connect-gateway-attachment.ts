@@ -1,57 +1,64 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/networkmanager_direct_connect_gateway_attachment
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkmanager_direct_connect_gateway_attachment
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcDirectConnectGatewayAttachmentProps extends cdktn.TerraformMetaArguments {
     /**
     * The ID of a core network for the Direct Connect Gateway attachment.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/networkmanager_direct_connect_gateway_attachment#core_network_id CcDirectConnectGatewayAttachment#core_network_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkmanager_direct_connect_gateway_attachment#core_network_id CcDirectConnectGatewayAttachment#core_network_id}
     */
     readonly coreNetworkId: string;
     /**
     * The ARN of the Direct Connect Gateway.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/networkmanager_direct_connect_gateway_attachment#direct_connect_gateway_arn CcDirectConnectGatewayAttachment#direct_connect_gateway_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkmanager_direct_connect_gateway_attachment#direct_connect_gateway_arn CcDirectConnectGatewayAttachment#direct_connect_gateway_arn}
     */
     readonly directConnectGatewayArn: string;
     /**
     * The Regions where the edges are located.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/networkmanager_direct_connect_gateway_attachment#edge_locations CcDirectConnectGatewayAttachment#edge_locations}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkmanager_direct_connect_gateway_attachment#edge_locations CcDirectConnectGatewayAttachment#edge_locations}
     */
     readonly edgeLocations: string[];
     /**
-    * The attachment to move from one network function group to another.
+    * The complete set of NAT gateway rules on the attachment. Updating this property replaces the entire rule set, and rules left out of the new value are removed. To remove all rules, specify an empty list or remove this property. NAT gateway support can't be enabled without rules, so it is then disabled unless NatGatewaySupport is specified. Only the core network owner can configure NAT gateway rules. The rules aren't returned when the attachment is read, so drift detection doesn't check them. Not available in AWS GovCloud (US).
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/networkmanager_direct_connect_gateway_attachment#proposed_network_function_group_change CcDirectConnectGatewayAttachment#proposed_network_function_group_change}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkmanager_direct_connect_gateway_attachment#nat_gateway_rules CcDirectConnectGatewayAttachment#nat_gateway_rules}
     */
-    readonly proposedNetworkFunctionGroupChange?: CcDirectConnectGatewayAttachment.ProposedNetworkFunctionGroupChangeProperty;
+    readonly natGatewayRules?: CcDirectConnectGatewayAttachment.NatGatewayRulesProperty[] | cdktn.IResolvable;
     /**
-    * The attachment to move from one segment to another.
+    * Whether NAT gateway support is enabled on the attachment. Required when NatGatewayRules lists rules. Set to DISABLE with NatGatewayRules to keep the rules on the attachment without translating traffic, and set it to ENABLE to activate them again. An attachment that is pending acceptance applies this setting once it is accepted. Only the core network owner can configure or read NAT gateway settings. Not available in AWS GovCloud (US).
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/networkmanager_direct_connect_gateway_attachment#proposed_segment_change CcDirectConnectGatewayAttachment#proposed_segment_change}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkmanager_direct_connect_gateway_attachment#nat_gateway_support CcDirectConnectGatewayAttachment#nat_gateway_support}
     */
-    readonly proposedSegmentChange?: CcDirectConnectGatewayAttachment.ProposedSegmentChangeProperty;
+    readonly natGatewaySupport?: string;
+    /**
+    * Whether system routes are installed for the NAT CIDRs of the attachment's NAT gateway rules. If omitted, a new NAT gateway configuration uses the service default of true and an existing configuration keeps its current value, so removing this property from a template doesn't reset the setting. Only the core network owner can configure this setting. Not available in AWS GovCloud (US).
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkmanager_direct_connect_gateway_attachment#nat_system_route_support CcDirectConnectGatewayAttachment#nat_system_route_support}
+    */
+    readonly natSystemRouteSupport?: boolean | cdktn.IResolvable;
     /**
     * Routing policy label
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/networkmanager_direct_connect_gateway_attachment#routing_policy_label CcDirectConnectGatewayAttachment#routing_policy_label}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkmanager_direct_connect_gateway_attachment#routing_policy_label CcDirectConnectGatewayAttachment#routing_policy_label}
     */
     readonly routingPolicyLabel?: string;
     /**
     * Tags for the attachment.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/networkmanager_direct_connect_gateway_attachment#tags CcDirectConnectGatewayAttachment#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkmanager_direct_connect_gateway_attachment#tags CcDirectConnectGatewayAttachment#tags}
     */
-    readonly tags?: CcDirectConnectGatewayAttachment.TagsProperty[] | cdktn.IResolvable;
+    readonly tags?: CcDirectConnectGatewayAttachment.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/networkmanager_direct_connect_gateway_attachment awscc_networkmanager_direct_connect_gateway_attachment}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkmanager_direct_connect_gateway_attachment awscc_networkmanager_direct_connect_gateway_attachment}
 */
 export class CcDirectConnectGatewayAttachment extends cdktn.TerraformResource {
 
@@ -67,19 +74,27 @@ export class CcDirectConnectGatewayAttachment extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcDirectConnectGatewayAttachment resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcDirectConnectGatewayAttachment to import
-    * @param importFromId The id of the existing CcDirectConnectGatewayAttachment that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/networkmanager_direct_connect_gateway_attachment#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcDirectConnectGatewayAttachment that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkmanager_direct_connect_gateway_attachment#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcDirectConnectGatewayAttachment to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_networkmanager_direct_connect_gateway_attachment", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::NetworkManager::DirectConnectGatewayAttachment",l:[
+        {CoreNetworkId:1,DirectConnectGatewayArn:1,EdgeLocations:"[s]",RoutingPolicyLabel:1,Tags:"(@1)"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcDirectConnectGatewayAttachment { return cfnRuntime.fromCfn(CcDirectConnectGatewayAttachment, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/networkmanager_direct_connect_gateway_attachment awscc_networkmanager_direct_connect_gateway_attachment} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkmanager_direct_connect_gateway_attachment awscc_networkmanager_direct_connect_gateway_attachment} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -90,7 +105,7 @@ export class CcDirectConnectGatewayAttachment extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_networkmanager_direct_connect_gateway_attachment',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -100,14 +115,23 @@ export class CcDirectConnectGatewayAttachment extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._coreNetworkId = config.coreNetworkId;
-        this._directConnectGatewayArn = config.directConnectGatewayArn;
-        this._edgeLocations = config.edgeLocations;
-        this._proposedNetworkFunctionGroupChange.internalValue = config.proposedNetworkFunctionGroupChange;
-        this._proposedSegmentChange.internalValue = config.proposedSegmentChange;
-        this._routingPolicyLabel = config.routingPolicyLabel;
-        this._tags.internalValue = config.tags;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcDirectConnectGatewayAttachmentProps) {
+        if (config.coreNetworkId !== undefined) { this._coreNetworkId = config.coreNetworkId; }
+        if (config.directConnectGatewayArn !== undefined) { this._directConnectGatewayArn = config.directConnectGatewayArn; }
+        if (config.edgeLocations !== undefined) { this._edgeLocations = config.edgeLocations; }
+        if (config.natGatewayRules !== undefined) { this._natGatewayRules.internalValue = config.natGatewayRules; }
+        if (config.natGatewaySupport !== undefined) { this._natGatewaySupport = config.natGatewaySupport; }
+        if (config.natSystemRouteSupport !== undefined) { this._natSystemRouteSupport = config.natSystemRouteSupport; }
+        if (config.routingPolicyLabel !== undefined) { this._routingPolicyLabel = config.routingPolicyLabel; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -187,6 +211,54 @@ export class CcDirectConnectGatewayAttachment extends cdktn.TerraformResource {
         return this.getListAttribute('last_modification_errors');
     }
 
+    // nat_gateway_rules - computed: true, optional: true, required: false
+    private _natGatewayRules = new CcDirectConnectGatewayAttachment.NatGatewayRulesPropertyList(this, "nat_gateway_rules", true);
+    public get natGatewayRules() {
+        return this._natGatewayRules;
+    }
+    public putNatGatewayRules(value: CcDirectConnectGatewayAttachment.NatGatewayRulesProperty[] | cdktn.IResolvable) {
+        this._natGatewayRules.internalValue = value;
+    }
+    public resetNatGatewayRules() {
+        this._natGatewayRules.internalValue = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get natGatewayRulesInput() {
+        return this._natGatewayRules.internalValue;
+    }
+
+    // nat_gateway_support - computed: true, optional: true, required: false
+    private _natGatewaySupport?: string; 
+    public get natGatewaySupport() {
+        return this.getStringAttribute('nat_gateway_support');
+    }
+    public set natGatewaySupport(value: string) {
+        this._natGatewaySupport = value;
+    }
+    public resetNatGatewaySupport() {
+        this._natGatewaySupport = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get natGatewaySupportInput() {
+        return this._natGatewaySupport;
+    }
+
+    // nat_system_route_support - computed: true, optional: true, required: false
+    private _natSystemRouteSupport?: boolean | cdktn.IResolvable; 
+    public get natSystemRouteSupport() {
+        return this.getBooleanAttribute('nat_system_route_support');
+    }
+    public set natSystemRouteSupport(value: boolean | cdktn.IResolvable) {
+        this._natSystemRouteSupport = value;
+    }
+    public resetNatSystemRouteSupport() {
+        this._natSystemRouteSupport = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get natSystemRouteSupportInput() {
+        return this._natSystemRouteSupport;
+    }
+
     // network_function_group_name - computed: true, optional: false, required: false
     public get networkFunctionGroupName() {
         return this.getStringAttribute('network_function_group_name');
@@ -197,36 +269,16 @@ export class CcDirectConnectGatewayAttachment extends cdktn.TerraformResource {
         return this.getStringAttribute('owner_account_id');
     }
 
-    // proposed_network_function_group_change - computed: true, optional: true, required: false
+    // proposed_network_function_group_change - computed: true, optional: false, required: false
     private _proposedNetworkFunctionGroupChange = new CcDirectConnectGatewayAttachment.ProposedNetworkFunctionGroupChangePropertyOutputReference(this, "proposed_network_function_group_change");
     public get proposedNetworkFunctionGroupChange() {
         return this._proposedNetworkFunctionGroupChange;
     }
-    public putProposedNetworkFunctionGroupChange(value: CcDirectConnectGatewayAttachment.ProposedNetworkFunctionGroupChangeProperty) {
-        this._proposedNetworkFunctionGroupChange.internalValue = value;
-    }
-    public resetProposedNetworkFunctionGroupChange() {
-        this._proposedNetworkFunctionGroupChange.internalValue = undefined;
-    }
-    // Temporarily expose input value. Use with caution.
-    public get proposedNetworkFunctionGroupChangeInput() {
-        return this._proposedNetworkFunctionGroupChange.internalValue;
-    }
 
-    // proposed_segment_change - computed: true, optional: true, required: false
+    // proposed_segment_change - computed: true, optional: false, required: false
     private _proposedSegmentChange = new CcDirectConnectGatewayAttachment.ProposedSegmentChangePropertyOutputReference(this, "proposed_segment_change");
     public get proposedSegmentChange() {
         return this._proposedSegmentChange;
-    }
-    public putProposedSegmentChange(value: CcDirectConnectGatewayAttachment.ProposedSegmentChangeProperty) {
-        this._proposedSegmentChange.internalValue = value;
-    }
-    public resetProposedSegmentChange() {
-        this._proposedSegmentChange.internalValue = undefined;
-    }
-    // Temporarily expose input value. Use with caution.
-    public get proposedSegmentChangeInput() {
-        return this._proposedSegmentChange.internalValue;
     }
 
     // resource_arn - computed: true, optional: false, required: false
@@ -261,11 +313,11 @@ export class CcDirectConnectGatewayAttachment extends cdktn.TerraformResource {
     }
 
     // tags - computed: true, optional: true, required: false
-    private _tags = new CcDirectConnectGatewayAttachment.TagsPropertyList(this, "tags", true);
+    private _tags = new CcDirectConnectGatewayAttachment.TagPropertyList(this, "tags", true);
     public get tags() {
         return this._tags;
     }
-    public putTags(value: CcDirectConnectGatewayAttachment.TagsProperty[] | cdktn.IResolvable) {
+    public putTags(value: CcDirectConnectGatewayAttachment.TagProperty[] | cdktn.IResolvable) {
         this._tags.internalValue = value;
     }
     public resetTags() {
@@ -290,10 +342,11 @@ export class CcDirectConnectGatewayAttachment extends cdktn.TerraformResource {
             core_network_id: cdktn.stringToTerraform(this._coreNetworkId),
             direct_connect_gateway_arn: cdktn.stringToTerraform(this._directConnectGatewayArn),
             edge_locations: cdktn.listMapper(cdktn.stringToTerraform, false)(this._edgeLocations),
-            proposed_network_function_group_change: ccDirectConnectGatewayAttachmentProposedNetworkFunctionGroupChangePropertyToTerraform(this._proposedNetworkFunctionGroupChange.internalValue),
-            proposed_segment_change: ccDirectConnectGatewayAttachmentProposedSegmentChangePropertyToTerraform(this._proposedSegmentChange.internalValue),
+            nat_gateway_rules: cdktn.listMapper(ccDirectConnectGatewayAttachmentNatGatewayRulesPropertyToTerraform, false)(this._natGatewayRules.internalValue),
+            nat_gateway_support: cdktn.stringToTerraform(this._natGatewaySupport),
+            nat_system_route_support: cdktn.booleanToTerraform(this._natSystemRouteSupport),
             routing_policy_label: cdktn.stringToTerraform(this._routingPolicyLabel),
-            tags: cdktn.listMapper(ccDirectConnectGatewayAttachmentTagsPropertyToTerraform, false)(this._tags.internalValue),
+            tags: cdktn.listMapper(ccDirectConnectGatewayAttachmentTagPropertyToTerraform, false)(this._tags.internalValue),
         };
     }
 
@@ -317,17 +370,23 @@ export class CcDirectConnectGatewayAttachment extends cdktn.TerraformResource {
                 type: "list",
                 storageClassType: "stringList",
             },
-            proposed_network_function_group_change: {
-                value: ccDirectConnectGatewayAttachmentProposedNetworkFunctionGroupChangePropertyToHclTerraform(this._proposedNetworkFunctionGroupChange.internalValue),
+            nat_gateway_rules: {
+                value: cdktn.listMapperHcl(ccDirectConnectGatewayAttachmentNatGatewayRulesPropertyToHclTerraform, false)(this._natGatewayRules.internalValue),
                 isBlock: true,
-                type: "struct",
-                storageClassType: "CcDirectConnectGatewayAttachment.ProposedNetworkFunctionGroupChangeProperty",
+                type: "set",
+                storageClassType: "CcDirectConnectGatewayAttachment.NatGatewayRulesPropertyList",
             },
-            proposed_segment_change: {
-                value: ccDirectConnectGatewayAttachmentProposedSegmentChangePropertyToHclTerraform(this._proposedSegmentChange.internalValue),
-                isBlock: true,
-                type: "struct",
-                storageClassType: "CcDirectConnectGatewayAttachment.ProposedSegmentChangeProperty",
+            nat_gateway_support: {
+                value: cdktn.stringToHclTerraform(this._natGatewaySupport),
+                isBlock: false,
+                type: "simple",
+                storageClassType: "string",
+            },
+            nat_system_route_support: {
+                value: cdktn.booleanToHclTerraform(this._natSystemRouteSupport),
+                isBlock: false,
+                type: "simple",
+                storageClassType: "boolean",
             },
             routing_policy_label: {
                 value: cdktn.stringToHclTerraform(this._routingPolicyLabel),
@@ -336,10 +395,10 @@ export class CcDirectConnectGatewayAttachment extends cdktn.TerraformResource {
                 storageClassType: "string",
             },
             tags: {
-                value: cdktn.listMapperHcl(ccDirectConnectGatewayAttachmentTagsPropertyToHclTerraform, false)(this._tags.internalValue),
+                value: cdktn.listMapperHcl(ccDirectConnectGatewayAttachmentTagPropertyToHclTerraform, false)(this._tags.internalValue),
                 isBlock: true,
                 type: "set",
-                storageClassType: "CcDirectConnectGatewayAttachment.TagsPropertyList",
+                storageClassType: "CcDirectConnectGatewayAttachment.TagPropertyList",
             },
         };
 
@@ -347,6 +406,134 @@ export class CcDirectConnectGatewayAttachment extends cdktn.TerraformResource {
         return Object.fromEntries(Object.entries(attrs).filter(([_, value]) => value !== undefined && value.value !== undefined ))
     }
 }
+
+export function ccDirectConnectGatewayAttachmentNatGatewayRulesPropertyToTerraform(struct?: CcDirectConnectGatewayAttachment.NatGatewayRulesProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    return {
+        match_source_cidr: cdktn.stringToTerraform(struct!.matchSourceCidr),
+        nat_cidr: cdktn.stringToTerraform(struct!.natCidr),
+        rule_number: cdktn.numberToTerraform(struct!.ruleNumber),
+    }
+}
+
+
+export function ccDirectConnectGatewayAttachmentNatGatewayRulesPropertyToHclTerraform(struct?: CcDirectConnectGatewayAttachment.NatGatewayRulesProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    const attrs = {
+        match_source_cidr: {
+            value: cdktn.stringToHclTerraform(struct!.matchSourceCidr),
+            isBlock: false,
+            type: "simple",
+            storageClassType: "string",
+        },
+        nat_cidr: {
+            value: cdktn.stringToHclTerraform(struct!.natCidr),
+            isBlock: false,
+            type: "simple",
+            storageClassType: "string",
+        },
+        rule_number: {
+            value: cdktn.numberToHclTerraform(struct!.ruleNumber),
+            isBlock: false,
+            type: "simple",
+            storageClassType: "number",
+        },
+    };
+
+    // remove undefined attributes
+    return Object.fromEntries(Object.entries(attrs).filter(([_, value]) => value !== undefined && value.value !== undefined));
+}
+
+
+export function ccDirectConnectGatewayAttachmentProposedNetworkFunctionGroupChangeTagsPropertyToTerraform(struct?: CcDirectConnectGatewayAttachment.ProposedNetworkFunctionGroupChangeTagsProperty): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    return {
+    }
+}
+
+
+export function ccDirectConnectGatewayAttachmentProposedNetworkFunctionGroupChangeTagsPropertyToHclTerraform(struct?: CcDirectConnectGatewayAttachment.ProposedNetworkFunctionGroupChangeTagsProperty): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    const attrs = {
+    };
+    return attrs;
+}
+
+
+export function ccDirectConnectGatewayAttachmentProposedNetworkFunctionGroupChangePropertyToTerraform(struct?: CcDirectConnectGatewayAttachment.ProposedNetworkFunctionGroupChangeProperty): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    return {
+    }
+}
+
+
+export function ccDirectConnectGatewayAttachmentProposedNetworkFunctionGroupChangePropertyToHclTerraform(struct?: CcDirectConnectGatewayAttachment.ProposedNetworkFunctionGroupChangeProperty): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    const attrs = {
+    };
+    return attrs;
+}
+
+
+export function ccDirectConnectGatewayAttachmentProposedSegmentChangeTagsPropertyToTerraform(struct?: CcDirectConnectGatewayAttachment.ProposedSegmentChangeTagsProperty): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    return {
+    }
+}
+
+
+export function ccDirectConnectGatewayAttachmentProposedSegmentChangeTagsPropertyToHclTerraform(struct?: CcDirectConnectGatewayAttachment.ProposedSegmentChangeTagsProperty): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    const attrs = {
+    };
+    return attrs;
+}
+
+
+export function ccDirectConnectGatewayAttachmentProposedSegmentChangePropertyToTerraform(struct?: CcDirectConnectGatewayAttachment.ProposedSegmentChangeProperty): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    return {
+    }
+}
+
+
+export function ccDirectConnectGatewayAttachmentProposedSegmentChangePropertyToHclTerraform(struct?: CcDirectConnectGatewayAttachment.ProposedSegmentChangeProperty): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    const attrs = {
+    };
+    return attrs;
+}
+
 
 export function ccDirectConnectGatewayAttachmentTagPropertyToTerraform(struct?: CcDirectConnectGatewayAttachment.TagProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
@@ -385,180 +572,368 @@ export function ccDirectConnectGatewayAttachmentTagPropertyToHclTerraform(struct
 }
 
 
-export function ccDirectConnectGatewayAttachmentProposedNetworkFunctionGroupChangePropertyToTerraform(struct?: CcDirectConnectGatewayAttachment.ProposedNetworkFunctionGroupChangeProperty | cdktn.IResolvable): any {
-    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
-    if (cdktn.isComplexElement(struct)) {
-        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
-    }
-    return {
-        attachment_policy_rule_number: cdktn.numberToTerraform(struct!.attachmentPolicyRuleNumber),
-        network_function_group_name: cdktn.stringToTerraform(struct!.networkFunctionGroupName),
-        tags: cdktn.listMapper(ccDirectConnectGatewayAttachmentTagPropertyToTerraform, false)(struct!.tags),
-    }
-}
-
-
-export function ccDirectConnectGatewayAttachmentProposedNetworkFunctionGroupChangePropertyToHclTerraform(struct?: CcDirectConnectGatewayAttachment.ProposedNetworkFunctionGroupChangeProperty | cdktn.IResolvable): any {
-    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
-    if (cdktn.isComplexElement(struct)) {
-        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
-    }
-    const attrs = {
-        attachment_policy_rule_number: {
-            value: cdktn.numberToHclTerraform(struct!.attachmentPolicyRuleNumber),
-            isBlock: false,
-            type: "simple",
-            storageClassType: "number",
-        },
-        network_function_group_name: {
-            value: cdktn.stringToHclTerraform(struct!.networkFunctionGroupName),
-            isBlock: false,
-            type: "simple",
-            storageClassType: "string",
-        },
-        tags: {
-            value: cdktn.listMapperHcl(ccDirectConnectGatewayAttachmentTagPropertyToHclTerraform, false)(struct!.tags),
-            isBlock: true,
-            type: "set",
-            storageClassType: "TagPropertyList",
-        },
-    };
-
-    // remove undefined attributes
-    return Object.fromEntries(Object.entries(attrs).filter(([_, value]) => value !== undefined && value.value !== undefined));
-}
-
-
-export function ccDirectConnectGatewayAttachmentProposedSegmentChangeTagsPropertyToTerraform(struct?: CcDirectConnectGatewayAttachment.ProposedSegmentChangeTagsProperty | cdktn.IResolvable): any {
-    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
-    if (cdktn.isComplexElement(struct)) {
-        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
-    }
-    return {
-        key: cdktn.stringToTerraform(struct!.key),
-        value: cdktn.stringToTerraform(struct!.value),
-    }
-}
-
-
-export function ccDirectConnectGatewayAttachmentProposedSegmentChangeTagsPropertyToHclTerraform(struct?: CcDirectConnectGatewayAttachment.ProposedSegmentChangeTagsProperty | cdktn.IResolvable): any {
-    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
-    if (cdktn.isComplexElement(struct)) {
-        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
-    }
-    const attrs = {
-        key: {
-            value: cdktn.stringToHclTerraform(struct!.key),
-            isBlock: false,
-            type: "simple",
-            storageClassType: "string",
-        },
-        value: {
-            value: cdktn.stringToHclTerraform(struct!.value),
-            isBlock: false,
-            type: "simple",
-            storageClassType: "string",
-        },
-    };
-
-    // remove undefined attributes
-    return Object.fromEntries(Object.entries(attrs).filter(([_, value]) => value !== undefined && value.value !== undefined));
-}
-
-
-export function ccDirectConnectGatewayAttachmentProposedSegmentChangePropertyToTerraform(struct?: CcDirectConnectGatewayAttachment.ProposedSegmentChangeProperty | cdktn.IResolvable): any {
-    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
-    if (cdktn.isComplexElement(struct)) {
-        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
-    }
-    return {
-        attachment_policy_rule_number: cdktn.numberToTerraform(struct!.attachmentPolicyRuleNumber),
-        segment_name: cdktn.stringToTerraform(struct!.segmentName),
-        tags: cdktn.listMapper(ccDirectConnectGatewayAttachmentProposedSegmentChangeTagsPropertyToTerraform, false)(struct!.tags),
-    }
-}
-
-
-export function ccDirectConnectGatewayAttachmentProposedSegmentChangePropertyToHclTerraform(struct?: CcDirectConnectGatewayAttachment.ProposedSegmentChangeProperty | cdktn.IResolvable): any {
-    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
-    if (cdktn.isComplexElement(struct)) {
-        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
-    }
-    const attrs = {
-        attachment_policy_rule_number: {
-            value: cdktn.numberToHclTerraform(struct!.attachmentPolicyRuleNumber),
-            isBlock: false,
-            type: "simple",
-            storageClassType: "number",
-        },
-        segment_name: {
-            value: cdktn.stringToHclTerraform(struct!.segmentName),
-            isBlock: false,
-            type: "simple",
-            storageClassType: "string",
-        },
-        tags: {
-            value: cdktn.listMapperHcl(ccDirectConnectGatewayAttachmentProposedSegmentChangeTagsPropertyToHclTerraform, false)(struct!.tags),
-            isBlock: true,
-            type: "set",
-            storageClassType: "ProposedSegmentChangeTagsPropertyList",
-        },
-    };
-
-    // remove undefined attributes
-    return Object.fromEntries(Object.entries(attrs).filter(([_, value]) => value !== undefined && value.value !== undefined));
-}
-
-
-export function ccDirectConnectGatewayAttachmentTagsPropertyToTerraform(struct?: CcDirectConnectGatewayAttachment.TagsProperty | cdktn.IResolvable): any {
-    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
-    if (cdktn.isComplexElement(struct)) {
-        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
-    }
-    return {
-        key: cdktn.stringToTerraform(struct!.key),
-        value: cdktn.stringToTerraform(struct!.value),
-    }
-}
-
-
-export function ccDirectConnectGatewayAttachmentTagsPropertyToHclTerraform(struct?: CcDirectConnectGatewayAttachment.TagsProperty | cdktn.IResolvable): any {
-    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
-    if (cdktn.isComplexElement(struct)) {
-        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
-    }
-    const attrs = {
-        key: {
-            value: cdktn.stringToHclTerraform(struct!.key),
-            isBlock: false,
-            type: "simple",
-            storageClassType: "string",
-        },
-        value: {
-            value: cdktn.stringToHclTerraform(struct!.value),
-            isBlock: false,
-            type: "simple",
-            storageClassType: "string",
-        },
-    };
-
-    // remove undefined attributes
-    return Object.fromEntries(Object.entries(attrs).filter(([_, value]) => value !== undefined && value.value !== undefined));
-}
-
-
 export namespace CcDirectConnectGatewayAttachment {
+export interface NatGatewayRulesProperty {
+    /**
+    * The IPv4 CIDR that source traffic is matched against for translation.
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkmanager_direct_connect_gateway_attachment#match_source_cidr CcDirectConnectGatewayAttachment#match_source_cidr}
+    */
+    readonly matchSourceCidr?: string;
+    /**
+    * The IPv4 CIDR that matched source traffic is translated into. Must have the same prefix length as MatchSourceCidr.
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkmanager_direct_connect_gateway_attachment#nat_cidr CcDirectConnectGatewayAttachment#nat_cidr}
+    */
+    readonly natCidr?: string;
+    /**
+    * The rule number that uniquely identifies the NAT rule on the attachment.
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkmanager_direct_connect_gateway_attachment#rule_number CcDirectConnectGatewayAttachment#rule_number}
+    */
+    readonly ruleNumber?: number;
+}
+export class NatGatewayRulesPropertyOutputReference extends cdktn.ComplexObject {
+    private isEmptyObject = false;
+    private resolvableValue?: cdktn.IResolvable;
+
+    /**
+    * @param terraformResource The parent resource
+    * @param terraformAttribute The attribute on the parent resource this class is referencing
+    * @param complexObjectIndex the index of this item in the list
+    * @param complexObjectIsFromSet whether the list is wrapping a set (will add tolist() to be able to access an item via an index)
+    */
+    public constructor(terraformResource: cdktn.IInterpolatingParent, terraformAttribute: string, complexObjectIndex: number, complexObjectIsFromSet: boolean) {
+        super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
+    }
+
+    public get internalValue(): NatGatewayRulesProperty | cdktn.IResolvable | undefined {
+        if (this.resolvableValue) {
+            return this.resolvableValue;
+        }
+        let hasAnyValues = this.isEmptyObject;
+        const internalValueResult: any = {};
+        if (this._matchSourceCidr !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.matchSourceCidr = this._matchSourceCidr;
+        }
+        if (this._natCidr !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.natCidr = this._natCidr;
+        }
+        if (this._ruleNumber !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.ruleNumber = this._ruleNumber;
+        }
+        return hasAnyValues ? internalValueResult : undefined;
+    }
+
+    public set internalValue(value: NatGatewayRulesProperty | cdktn.IResolvable | undefined) {
+        if (value === undefined) {
+            this.isEmptyObject = false;
+            this.resolvableValue = undefined;
+            this._matchSourceCidr = undefined;
+            this._natCidr = undefined;
+            this._ruleNumber = undefined;
+        }
+        else if (cdktn.Tokenization.isResolvable(value)) {
+            this.isEmptyObject = false;
+            this.resolvableValue = value;
+        }
+        else {
+            this.isEmptyObject = Object.keys(value).length === 0;
+            this.resolvableValue = undefined;
+            this._matchSourceCidr = value.matchSourceCidr;
+            this._natCidr = value.natCidr;
+            this._ruleNumber = value.ruleNumber;
+        }
+    }
+
+    // match_source_cidr - computed: true, optional: true, required: false
+    private _matchSourceCidr?: string; 
+    public get matchSourceCidr() {
+        return this.getStringAttribute('match_source_cidr');
+    }
+    public set matchSourceCidr(value: string) {
+        this._matchSourceCidr = value;
+    }
+    public resetMatchSourceCidr() {
+        this._matchSourceCidr = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get matchSourceCidrInput() {
+        return this._matchSourceCidr;
+    }
+
+    // nat_cidr - computed: true, optional: true, required: false
+    private _natCidr?: string; 
+    public get natCidr() {
+        return this.getStringAttribute('nat_cidr');
+    }
+    public set natCidr(value: string) {
+        this._natCidr = value;
+    }
+    public resetNatCidr() {
+        this._natCidr = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get natCidrInput() {
+        return this._natCidr;
+    }
+
+    // rule_number - computed: true, optional: true, required: false
+    private _ruleNumber?: number; 
+    public get ruleNumber() {
+        return this.getNumberAttribute('rule_number');
+    }
+    public set ruleNumber(value: number) {
+        this._ruleNumber = value;
+    }
+    public resetRuleNumber() {
+        this._ruleNumber = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get ruleNumberInput() {
+        return this._ruleNumber;
+    }
+}
+
+export class NatGatewayRulesPropertyList extends cdktn.ComplexList {
+    public internalValue? : NatGatewayRulesProperty[] | cdktn.IResolvable
+
+    /**
+    * @param terraformResource The parent resource
+    * @param terraformAttribute The attribute on the parent resource this class is referencing
+    * @param wrapsSet whether the list is wrapping a set (will add tolist() to be able to access an item via an index)
+    */
+    constructor(terraformResource: cdktn.IInterpolatingParent, terraformAttribute: string, wrapsSet: boolean) {
+        super(terraformResource, terraformAttribute, wrapsSet);
+    }
+
+    /**
+    * @param index the index of the item to return
+    */
+    public get(index: number): NatGatewayRulesPropertyOutputReference {
+        return new NatGatewayRulesPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    }
+}
+export interface ProposedNetworkFunctionGroupChangeTagsProperty {
+}
+export class ProposedNetworkFunctionGroupChangeTagsPropertyOutputReference extends cdktn.ComplexObject {
+    private isEmptyObject = false;
+
+    /**
+    * @param terraformResource The parent resource
+    * @param terraformAttribute The attribute on the parent resource this class is referencing
+    * @param complexObjectIndex the index of this item in the list
+    * @param complexObjectIsFromSet whether the list is wrapping a set (will add tolist() to be able to access an item via an index)
+    */
+    public constructor(terraformResource: cdktn.IInterpolatingParent, terraformAttribute: string, complexObjectIndex: number, complexObjectIsFromSet: boolean) {
+        super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
+    }
+
+    public get internalValue(): ProposedNetworkFunctionGroupChangeTagsProperty | undefined {
+        let hasAnyValues = this.isEmptyObject;
+        const internalValueResult: any = {};
+        return hasAnyValues ? internalValueResult : undefined;
+    }
+
+    public set internalValue(value: ProposedNetworkFunctionGroupChangeTagsProperty | undefined) {
+        if (value === undefined) {
+            this.isEmptyObject = false;
+        }
+        else {
+            this.isEmptyObject = Object.keys(value).length === 0;
+        }
+    }
+
+    // key - computed: true, optional: false, required: false
+    public get key() {
+        return this.getStringAttribute('key');
+    }
+
+    // value - computed: true, optional: false, required: false
+    public get value() {
+        return this.getStringAttribute('value');
+    }
+}
+
+export class ProposedNetworkFunctionGroupChangeTagsPropertyList extends cdktn.ComplexList {
+
+    /**
+    * @param terraformResource The parent resource
+    * @param terraformAttribute The attribute on the parent resource this class is referencing
+    * @param wrapsSet whether the list is wrapping a set (will add tolist() to be able to access an item via an index)
+    */
+    constructor(terraformResource: cdktn.IInterpolatingParent, terraformAttribute: string, wrapsSet: boolean) {
+        super(terraformResource, terraformAttribute, wrapsSet);
+    }
+
+    /**
+    * @param index the index of the item to return
+    */
+    public get(index: number): ProposedNetworkFunctionGroupChangeTagsPropertyOutputReference {
+        return new ProposedNetworkFunctionGroupChangeTagsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    }
+}
+export interface ProposedNetworkFunctionGroupChangeProperty {
+}
+export class ProposedNetworkFunctionGroupChangePropertyOutputReference extends cdktn.ComplexObject {
+    private isEmptyObject = false;
+
+    /**
+    * @param terraformResource The parent resource
+    * @param terraformAttribute The attribute on the parent resource this class is referencing
+    */
+    public constructor(terraformResource: cdktn.IInterpolatingParent, terraformAttribute: string) {
+        super(terraformResource, terraformAttribute, false);
+    }
+
+    public get internalValue(): ProposedNetworkFunctionGroupChangeProperty | undefined {
+        let hasAnyValues = this.isEmptyObject;
+        const internalValueResult: any = {};
+        return hasAnyValues ? internalValueResult : undefined;
+    }
+
+    public set internalValue(value: ProposedNetworkFunctionGroupChangeProperty | undefined) {
+        if (value === undefined) {
+            this.isEmptyObject = false;
+        }
+        else {
+            this.isEmptyObject = Object.keys(value).length === 0;
+        }
+    }
+
+    // attachment_policy_rule_number - computed: true, optional: false, required: false
+    public get attachmentPolicyRuleNumber() {
+        return this.getNumberAttribute('attachment_policy_rule_number');
+    }
+
+    // network_function_group_name - computed: true, optional: false, required: false
+    public get networkFunctionGroupName() {
+        return this.getStringAttribute('network_function_group_name');
+    }
+
+    // tags - computed: true, optional: false, required: false
+    private _tags = new ProposedNetworkFunctionGroupChangeTagsPropertyList(this, "tags", true);
+    public get tags() {
+        return this._tags;
+    }
+}
+export interface ProposedSegmentChangeTagsProperty {
+}
+export class ProposedSegmentChangeTagsPropertyOutputReference extends cdktn.ComplexObject {
+    private isEmptyObject = false;
+
+    /**
+    * @param terraformResource The parent resource
+    * @param terraformAttribute The attribute on the parent resource this class is referencing
+    * @param complexObjectIndex the index of this item in the list
+    * @param complexObjectIsFromSet whether the list is wrapping a set (will add tolist() to be able to access an item via an index)
+    */
+    public constructor(terraformResource: cdktn.IInterpolatingParent, terraformAttribute: string, complexObjectIndex: number, complexObjectIsFromSet: boolean) {
+        super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
+    }
+
+    public get internalValue(): ProposedSegmentChangeTagsProperty | undefined {
+        let hasAnyValues = this.isEmptyObject;
+        const internalValueResult: any = {};
+        return hasAnyValues ? internalValueResult : undefined;
+    }
+
+    public set internalValue(value: ProposedSegmentChangeTagsProperty | undefined) {
+        if (value === undefined) {
+            this.isEmptyObject = false;
+        }
+        else {
+            this.isEmptyObject = Object.keys(value).length === 0;
+        }
+    }
+
+    // key - computed: true, optional: false, required: false
+    public get key() {
+        return this.getStringAttribute('key');
+    }
+
+    // value - computed: true, optional: false, required: false
+    public get value() {
+        return this.getStringAttribute('value');
+    }
+}
+
+export class ProposedSegmentChangeTagsPropertyList extends cdktn.ComplexList {
+
+    /**
+    * @param terraformResource The parent resource
+    * @param terraformAttribute The attribute on the parent resource this class is referencing
+    * @param wrapsSet whether the list is wrapping a set (will add tolist() to be able to access an item via an index)
+    */
+    constructor(terraformResource: cdktn.IInterpolatingParent, terraformAttribute: string, wrapsSet: boolean) {
+        super(terraformResource, terraformAttribute, wrapsSet);
+    }
+
+    /**
+    * @param index the index of the item to return
+    */
+    public get(index: number): ProposedSegmentChangeTagsPropertyOutputReference {
+        return new ProposedSegmentChangeTagsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    }
+}
+export interface ProposedSegmentChangeProperty {
+}
+export class ProposedSegmentChangePropertyOutputReference extends cdktn.ComplexObject {
+    private isEmptyObject = false;
+
+    /**
+    * @param terraformResource The parent resource
+    * @param terraformAttribute The attribute on the parent resource this class is referencing
+    */
+    public constructor(terraformResource: cdktn.IInterpolatingParent, terraformAttribute: string) {
+        super(terraformResource, terraformAttribute, false);
+    }
+
+    public get internalValue(): ProposedSegmentChangeProperty | undefined {
+        let hasAnyValues = this.isEmptyObject;
+        const internalValueResult: any = {};
+        return hasAnyValues ? internalValueResult : undefined;
+    }
+
+    public set internalValue(value: ProposedSegmentChangeProperty | undefined) {
+        if (value === undefined) {
+            this.isEmptyObject = false;
+        }
+        else {
+            this.isEmptyObject = Object.keys(value).length === 0;
+        }
+    }
+
+    // attachment_policy_rule_number - computed: true, optional: false, required: false
+    public get attachmentPolicyRuleNumber() {
+        return this.getNumberAttribute('attachment_policy_rule_number');
+    }
+
+    // segment_name - computed: true, optional: false, required: false
+    public get segmentName() {
+        return this.getStringAttribute('segment_name');
+    }
+
+    // tags - computed: true, optional: false, required: false
+    private _tags = new ProposedSegmentChangeTagsPropertyList(this, "tags", true);
+    public get tags() {
+        return this._tags;
+    }
+}
 export interface TagProperty {
     /**
     * The key name of the tag. You can specify a value that is 1 to 128 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/networkmanager_direct_connect_gateway_attachment#key CcDirectConnectGatewayAttachment#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkmanager_direct_connect_gateway_attachment#key CcDirectConnectGatewayAttachment#key}
     */
     readonly key?: string;
     /**
     * The value for the tag. You can specify a value that is 0 to 256 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/networkmanager_direct_connect_gateway_attachment#value CcDirectConnectGatewayAttachment#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkmanager_direct_connect_gateway_attachment#value CcDirectConnectGatewayAttachment#value}
     */
     readonly value?: string;
 }
@@ -662,482 +1037,6 @@ export class TagPropertyList extends cdktn.ComplexList {
     */
     public get(index: number): TagPropertyOutputReference {
         return new TagPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
-    }
-}
-export interface ProposedNetworkFunctionGroupChangeProperty {
-    /**
-    * The rule number in the policy document that applies to this change.
-    *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/networkmanager_direct_connect_gateway_attachment#attachment_policy_rule_number CcDirectConnectGatewayAttachment#attachment_policy_rule_number}
-    */
-    readonly attachmentPolicyRuleNumber?: number;
-    /**
-    * The name of the network function group to change.
-    *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/networkmanager_direct_connect_gateway_attachment#network_function_group_name CcDirectConnectGatewayAttachment#network_function_group_name}
-    */
-    readonly networkFunctionGroupName?: string;
-    /**
-    * The key-value tags that changed for the network function group.
-    *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/networkmanager_direct_connect_gateway_attachment#tags CcDirectConnectGatewayAttachment#tags}
-    */
-    readonly tags?: TagProperty[] | cdktn.IResolvable;
-}
-export class ProposedNetworkFunctionGroupChangePropertyOutputReference extends cdktn.ComplexObject {
-    private isEmptyObject = false;
-    private resolvableValue?: cdktn.IResolvable;
-
-    /**
-    * @param terraformResource The parent resource
-    * @param terraformAttribute The attribute on the parent resource this class is referencing
-    */
-    public constructor(terraformResource: cdktn.IInterpolatingParent, terraformAttribute: string) {
-        super(terraformResource, terraformAttribute, false);
-    }
-
-    public get internalValue(): ProposedNetworkFunctionGroupChangeProperty | cdktn.IResolvable | undefined {
-        if (this.resolvableValue) {
-            return this.resolvableValue;
-        }
-        let hasAnyValues = this.isEmptyObject;
-        const internalValueResult: any = {};
-        if (this._attachmentPolicyRuleNumber !== undefined) {
-            hasAnyValues = true;
-            internalValueResult.attachmentPolicyRuleNumber = this._attachmentPolicyRuleNumber;
-        }
-        if (this._networkFunctionGroupName !== undefined) {
-            hasAnyValues = true;
-            internalValueResult.networkFunctionGroupName = this._networkFunctionGroupName;
-        }
-        if (this._tags?.internalValue !== undefined) {
-            hasAnyValues = true;
-            internalValueResult.tags = this._tags?.internalValue;
-        }
-        return hasAnyValues ? internalValueResult : undefined;
-    }
-
-    public set internalValue(value: ProposedNetworkFunctionGroupChangeProperty | cdktn.IResolvable | undefined) {
-        if (value === undefined) {
-            this.isEmptyObject = false;
-            this.resolvableValue = undefined;
-            this._attachmentPolicyRuleNumber = undefined;
-            this._networkFunctionGroupName = undefined;
-            this._tags.internalValue = undefined;
-        }
-        else if (cdktn.Tokenization.isResolvable(value)) {
-            this.isEmptyObject = false;
-            this.resolvableValue = value;
-        }
-        else {
-            this.isEmptyObject = Object.keys(value).length === 0;
-            this.resolvableValue = undefined;
-            this._attachmentPolicyRuleNumber = value.attachmentPolicyRuleNumber;
-            this._networkFunctionGroupName = value.networkFunctionGroupName;
-            this._tags.internalValue = value.tags;
-        }
-    }
-
-    // attachment_policy_rule_number - computed: true, optional: true, required: false
-    private _attachmentPolicyRuleNumber?: number; 
-    public get attachmentPolicyRuleNumber() {
-        return this.getNumberAttribute('attachment_policy_rule_number');
-    }
-    public set attachmentPolicyRuleNumber(value: number) {
-        this._attachmentPolicyRuleNumber = value;
-    }
-    public resetAttachmentPolicyRuleNumber() {
-        this._attachmentPolicyRuleNumber = undefined;
-    }
-    // Temporarily expose input value. Use with caution.
-    public get attachmentPolicyRuleNumberInput() {
-        return this._attachmentPolicyRuleNumber;
-    }
-
-    // network_function_group_name - computed: true, optional: true, required: false
-    private _networkFunctionGroupName?: string; 
-    public get networkFunctionGroupName() {
-        return this.getStringAttribute('network_function_group_name');
-    }
-    public set networkFunctionGroupName(value: string) {
-        this._networkFunctionGroupName = value;
-    }
-    public resetNetworkFunctionGroupName() {
-        this._networkFunctionGroupName = undefined;
-    }
-    // Temporarily expose input value. Use with caution.
-    public get networkFunctionGroupNameInput() {
-        return this._networkFunctionGroupName;
-    }
-
-    // tags - computed: true, optional: true, required: false
-    private _tags = new TagPropertyList(this, "tags", true);
-    public get tags() {
-        return this._tags;
-    }
-    public putTags(value: TagProperty[] | cdktn.IResolvable) {
-        this._tags.internalValue = value;
-    }
-    public resetTags() {
-        this._tags.internalValue = undefined;
-    }
-    // Temporarily expose input value. Use with caution.
-    public get tagsInput() {
-        return this._tags.internalValue;
-    }
-}
-export interface ProposedSegmentChangeTagsProperty {
-    /**
-    * The key name of the tag. You can specify a value that is 1 to 128 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.
-    *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/networkmanager_direct_connect_gateway_attachment#key CcDirectConnectGatewayAttachment#key}
-    */
-    readonly key?: string;
-    /**
-    * The value for the tag. You can specify a value that is 0 to 256 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.
-    *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/networkmanager_direct_connect_gateway_attachment#value CcDirectConnectGatewayAttachment#value}
-    */
-    readonly value?: string;
-}
-export class ProposedSegmentChangeTagsPropertyOutputReference extends cdktn.ComplexObject {
-    private isEmptyObject = false;
-    private resolvableValue?: cdktn.IResolvable;
-
-    /**
-    * @param terraformResource The parent resource
-    * @param terraformAttribute The attribute on the parent resource this class is referencing
-    * @param complexObjectIndex the index of this item in the list
-    * @param complexObjectIsFromSet whether the list is wrapping a set (will add tolist() to be able to access an item via an index)
-    */
-    public constructor(terraformResource: cdktn.IInterpolatingParent, terraformAttribute: string, complexObjectIndex: number, complexObjectIsFromSet: boolean) {
-        super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
-    }
-
-    public get internalValue(): ProposedSegmentChangeTagsProperty | cdktn.IResolvable | undefined {
-        if (this.resolvableValue) {
-            return this.resolvableValue;
-        }
-        let hasAnyValues = this.isEmptyObject;
-        const internalValueResult: any = {};
-        if (this._key !== undefined) {
-            hasAnyValues = true;
-            internalValueResult.key = this._key;
-        }
-        if (this._value !== undefined) {
-            hasAnyValues = true;
-            internalValueResult.value = this._value;
-        }
-        return hasAnyValues ? internalValueResult : undefined;
-    }
-
-    public set internalValue(value: ProposedSegmentChangeTagsProperty | cdktn.IResolvable | undefined) {
-        if (value === undefined) {
-            this.isEmptyObject = false;
-            this.resolvableValue = undefined;
-            this._key = undefined;
-            this._value = undefined;
-        }
-        else if (cdktn.Tokenization.isResolvable(value)) {
-            this.isEmptyObject = false;
-            this.resolvableValue = value;
-        }
-        else {
-            this.isEmptyObject = Object.keys(value).length === 0;
-            this.resolvableValue = undefined;
-            this._key = value.key;
-            this._value = value.value;
-        }
-    }
-
-    // key - computed: true, optional: true, required: false
-    private _key?: string; 
-    public get key() {
-        return this.getStringAttribute('key');
-    }
-    public set key(value: string) {
-        this._key = value;
-    }
-    public resetKey() {
-        this._key = undefined;
-    }
-    // Temporarily expose input value. Use with caution.
-    public get keyInput() {
-        return this._key;
-    }
-
-    // value - computed: true, optional: true, required: false
-    private _value?: string; 
-    public get value() {
-        return this.getStringAttribute('value');
-    }
-    public set value(value: string) {
-        this._value = value;
-    }
-    public resetValue() {
-        this._value = undefined;
-    }
-    // Temporarily expose input value. Use with caution.
-    public get valueInput() {
-        return this._value;
-    }
-}
-
-export class ProposedSegmentChangeTagsPropertyList extends cdktn.ComplexList {
-    public internalValue? : ProposedSegmentChangeTagsProperty[] | cdktn.IResolvable
-
-    /**
-    * @param terraformResource The parent resource
-    * @param terraformAttribute The attribute on the parent resource this class is referencing
-    * @param wrapsSet whether the list is wrapping a set (will add tolist() to be able to access an item via an index)
-    */
-    constructor(terraformResource: cdktn.IInterpolatingParent, terraformAttribute: string, wrapsSet: boolean) {
-        super(terraformResource, terraformAttribute, wrapsSet);
-    }
-
-    /**
-    * @param index the index of the item to return
-    */
-    public get(index: number): ProposedSegmentChangeTagsPropertyOutputReference {
-        return new ProposedSegmentChangeTagsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
-    }
-}
-export interface ProposedSegmentChangeProperty {
-    /**
-    * The rule number in the policy document that applies to this change.
-    *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/networkmanager_direct_connect_gateway_attachment#attachment_policy_rule_number CcDirectConnectGatewayAttachment#attachment_policy_rule_number}
-    */
-    readonly attachmentPolicyRuleNumber?: number;
-    /**
-    * The name of the segment to change.
-    *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/networkmanager_direct_connect_gateway_attachment#segment_name CcDirectConnectGatewayAttachment#segment_name}
-    */
-    readonly segmentName?: string;
-    /**
-    * The key-value tags that changed for the segment.
-    *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/networkmanager_direct_connect_gateway_attachment#tags CcDirectConnectGatewayAttachment#tags}
-    */
-    readonly tags?: ProposedSegmentChangeTagsProperty[] | cdktn.IResolvable;
-}
-export class ProposedSegmentChangePropertyOutputReference extends cdktn.ComplexObject {
-    private isEmptyObject = false;
-    private resolvableValue?: cdktn.IResolvable;
-
-    /**
-    * @param terraformResource The parent resource
-    * @param terraformAttribute The attribute on the parent resource this class is referencing
-    */
-    public constructor(terraformResource: cdktn.IInterpolatingParent, terraformAttribute: string) {
-        super(terraformResource, terraformAttribute, false);
-    }
-
-    public get internalValue(): ProposedSegmentChangeProperty | cdktn.IResolvable | undefined {
-        if (this.resolvableValue) {
-            return this.resolvableValue;
-        }
-        let hasAnyValues = this.isEmptyObject;
-        const internalValueResult: any = {};
-        if (this._attachmentPolicyRuleNumber !== undefined) {
-            hasAnyValues = true;
-            internalValueResult.attachmentPolicyRuleNumber = this._attachmentPolicyRuleNumber;
-        }
-        if (this._segmentName !== undefined) {
-            hasAnyValues = true;
-            internalValueResult.segmentName = this._segmentName;
-        }
-        if (this._tags?.internalValue !== undefined) {
-            hasAnyValues = true;
-            internalValueResult.tags = this._tags?.internalValue;
-        }
-        return hasAnyValues ? internalValueResult : undefined;
-    }
-
-    public set internalValue(value: ProposedSegmentChangeProperty | cdktn.IResolvable | undefined) {
-        if (value === undefined) {
-            this.isEmptyObject = false;
-            this.resolvableValue = undefined;
-            this._attachmentPolicyRuleNumber = undefined;
-            this._segmentName = undefined;
-            this._tags.internalValue = undefined;
-        }
-        else if (cdktn.Tokenization.isResolvable(value)) {
-            this.isEmptyObject = false;
-            this.resolvableValue = value;
-        }
-        else {
-            this.isEmptyObject = Object.keys(value).length === 0;
-            this.resolvableValue = undefined;
-            this._attachmentPolicyRuleNumber = value.attachmentPolicyRuleNumber;
-            this._segmentName = value.segmentName;
-            this._tags.internalValue = value.tags;
-        }
-    }
-
-    // attachment_policy_rule_number - computed: true, optional: true, required: false
-    private _attachmentPolicyRuleNumber?: number; 
-    public get attachmentPolicyRuleNumber() {
-        return this.getNumberAttribute('attachment_policy_rule_number');
-    }
-    public set attachmentPolicyRuleNumber(value: number) {
-        this._attachmentPolicyRuleNumber = value;
-    }
-    public resetAttachmentPolicyRuleNumber() {
-        this._attachmentPolicyRuleNumber = undefined;
-    }
-    // Temporarily expose input value. Use with caution.
-    public get attachmentPolicyRuleNumberInput() {
-        return this._attachmentPolicyRuleNumber;
-    }
-
-    // segment_name - computed: true, optional: true, required: false
-    private _segmentName?: string; 
-    public get segmentName() {
-        return this.getStringAttribute('segment_name');
-    }
-    public set segmentName(value: string) {
-        this._segmentName = value;
-    }
-    public resetSegmentName() {
-        this._segmentName = undefined;
-    }
-    // Temporarily expose input value. Use with caution.
-    public get segmentNameInput() {
-        return this._segmentName;
-    }
-
-    // tags - computed: true, optional: true, required: false
-    private _tags = new ProposedSegmentChangeTagsPropertyList(this, "tags", true);
-    public get tags() {
-        return this._tags;
-    }
-    public putTags(value: ProposedSegmentChangeTagsProperty[] | cdktn.IResolvable) {
-        this._tags.internalValue = value;
-    }
-    public resetTags() {
-        this._tags.internalValue = undefined;
-    }
-    // Temporarily expose input value. Use with caution.
-    public get tagsInput() {
-        return this._tags.internalValue;
-    }
-}
-export interface TagsProperty {
-    /**
-    * The key name of the tag. You can specify a value that is 1 to 128 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.
-    *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/networkmanager_direct_connect_gateway_attachment#key CcDirectConnectGatewayAttachment#key}
-    */
-    readonly key?: string;
-    /**
-    * The value for the tag. You can specify a value that is 0 to 256 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.
-    *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/networkmanager_direct_connect_gateway_attachment#value CcDirectConnectGatewayAttachment#value}
-    */
-    readonly value?: string;
-}
-export class TagsPropertyOutputReference extends cdktn.ComplexObject {
-    private isEmptyObject = false;
-    private resolvableValue?: cdktn.IResolvable;
-
-    /**
-    * @param terraformResource The parent resource
-    * @param terraformAttribute The attribute on the parent resource this class is referencing
-    * @param complexObjectIndex the index of this item in the list
-    * @param complexObjectIsFromSet whether the list is wrapping a set (will add tolist() to be able to access an item via an index)
-    */
-    public constructor(terraformResource: cdktn.IInterpolatingParent, terraformAttribute: string, complexObjectIndex: number, complexObjectIsFromSet: boolean) {
-        super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
-    }
-
-    public get internalValue(): TagsProperty | cdktn.IResolvable | undefined {
-        if (this.resolvableValue) {
-            return this.resolvableValue;
-        }
-        let hasAnyValues = this.isEmptyObject;
-        const internalValueResult: any = {};
-        if (this._key !== undefined) {
-            hasAnyValues = true;
-            internalValueResult.key = this._key;
-        }
-        if (this._value !== undefined) {
-            hasAnyValues = true;
-            internalValueResult.value = this._value;
-        }
-        return hasAnyValues ? internalValueResult : undefined;
-    }
-
-    public set internalValue(value: TagsProperty | cdktn.IResolvable | undefined) {
-        if (value === undefined) {
-            this.isEmptyObject = false;
-            this.resolvableValue = undefined;
-            this._key = undefined;
-            this._value = undefined;
-        }
-        else if (cdktn.Tokenization.isResolvable(value)) {
-            this.isEmptyObject = false;
-            this.resolvableValue = value;
-        }
-        else {
-            this.isEmptyObject = Object.keys(value).length === 0;
-            this.resolvableValue = undefined;
-            this._key = value.key;
-            this._value = value.value;
-        }
-    }
-
-    // key - computed: true, optional: true, required: false
-    private _key?: string; 
-    public get key() {
-        return this.getStringAttribute('key');
-    }
-    public set key(value: string) {
-        this._key = value;
-    }
-    public resetKey() {
-        this._key = undefined;
-    }
-    // Temporarily expose input value. Use with caution.
-    public get keyInput() {
-        return this._key;
-    }
-
-    // value - computed: true, optional: true, required: false
-    private _value?: string; 
-    public get value() {
-        return this.getStringAttribute('value');
-    }
-    public set value(value: string) {
-        this._value = value;
-    }
-    public resetValue() {
-        this._value = undefined;
-    }
-    // Temporarily expose input value. Use with caution.
-    public get valueInput() {
-        return this._value;
-    }
-}
-
-export class TagsPropertyList extends cdktn.ComplexList {
-    public internalValue? : TagsProperty[] | cdktn.IResolvable
-
-    /**
-    * @param terraformResource The parent resource
-    * @param terraformAttribute The attribute on the parent resource this class is referencing
-    * @param wrapsSet whether the list is wrapping a set (will add tolist() to be able to access an item via an index)
-    */
-    constructor(terraformResource: cdktn.IInterpolatingParent, terraformAttribute: string, wrapsSet: boolean) {
-        super(terraformResource, terraformAttribute, wrapsSet);
-    }
-
-    /**
-    * @param index the index of the item to return
-    */
-    public get(index: number): TagsPropertyOutputReference {
-        return new TagsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
 }

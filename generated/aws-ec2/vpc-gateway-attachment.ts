@@ -1,33 +1,34 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_vpc_gateway_attachment
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_vpc_gateway_attachment
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcVPCGatewayAttachmentProps extends cdktn.TerraformMetaArguments {
     /**
     * The ID of the internet gateway. You must specify either InternetGatewayId or VpnGatewayId, but not both.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_vpc_gateway_attachment#internet_gateway_id CcVPCGatewayAttachment#internet_gateway_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_vpc_gateway_attachment#internet_gateway_id CcVPCGatewayAttachment#internet_gateway_id}
     */
     readonly internetGatewayId?: string;
     /**
     * The ID of the VPC.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_vpc_gateway_attachment#vpc_id CcVPCGatewayAttachment#vpc_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_vpc_gateway_attachment#vpc_id CcVPCGatewayAttachment#vpc_id}
     */
     readonly vpcId: string;
     /**
     * The ID of the virtual private gateway. You must specify either InternetGatewayId or VpnGatewayId, but not both.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_vpc_gateway_attachment#vpn_gateway_id CcVPCGatewayAttachment#vpn_gateway_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_vpc_gateway_attachment#vpn_gateway_id CcVPCGatewayAttachment#vpn_gateway_id}
     */
     readonly vpnGatewayId?: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_vpc_gateway_attachment awscc_ec2_vpc_gateway_attachment}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_vpc_gateway_attachment awscc_ec2_vpc_gateway_attachment}
 */
 export class CcVPCGatewayAttachment extends cdktn.TerraformResource {
 
@@ -43,19 +44,26 @@ export class CcVPCGatewayAttachment extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcVPCGatewayAttachment resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcVPCGatewayAttachment to import
-    * @param importFromId The id of the existing CcVPCGatewayAttachment that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_vpc_gateway_attachment#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcVPCGatewayAttachment that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_vpc_gateway_attachment#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcVPCGatewayAttachment to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_ec2_vpc_gateway_attachment", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::EC2::VPCGatewayAttachment",l:[
+        {InternetGatewayId:1,VpcId:1,VpnGatewayId:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcVPCGatewayAttachment { return cfnRuntime.fromCfn(CcVPCGatewayAttachment, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_vpc_gateway_attachment awscc_ec2_vpc_gateway_attachment} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_vpc_gateway_attachment awscc_ec2_vpc_gateway_attachment} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -66,7 +74,7 @@ export class CcVPCGatewayAttachment extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_ec2_vpc_gateway_attachment',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -76,10 +84,18 @@ export class CcVPCGatewayAttachment extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._internetGatewayId = config.internetGatewayId;
-        this._vpcId = config.vpcId;
-        this._vpnGatewayId = config.vpnGatewayId;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcVPCGatewayAttachmentProps) {
+        if (config.internetGatewayId !== undefined) { this._internetGatewayId = config.internetGatewayId; }
+        if (config.vpcId !== undefined) { this._vpcId = config.vpcId; }
+        if (config.vpnGatewayId !== undefined) { this._vpnGatewayId = config.vpnGatewayId; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

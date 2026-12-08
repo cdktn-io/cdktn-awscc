@@ -1,51 +1,52 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/route53resolver_firewall_rule_group_association
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/route53resolver_firewall_rule_group_association
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcFirewallRuleGroupAssociationProps extends cdktn.TerraformMetaArguments {
     /**
     * FirewallRuleGroupId
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/route53resolver_firewall_rule_group_association#firewall_rule_group_id CcFirewallRuleGroupAssociation#firewall_rule_group_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/route53resolver_firewall_rule_group_association#firewall_rule_group_id CcFirewallRuleGroupAssociation#firewall_rule_group_id}
     */
     readonly firewallRuleGroupId: string;
     /**
     * MutationProtectionStatus
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/route53resolver_firewall_rule_group_association#mutation_protection CcFirewallRuleGroupAssociation#mutation_protection}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/route53resolver_firewall_rule_group_association#mutation_protection CcFirewallRuleGroupAssociation#mutation_protection}
     */
     readonly mutationProtection?: string;
     /**
     * FirewallRuleGroupAssociationName
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/route53resolver_firewall_rule_group_association#name CcFirewallRuleGroupAssociation#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/route53resolver_firewall_rule_group_association#name CcFirewallRuleGroupAssociation#name}
     */
     readonly name?: string;
     /**
     * Priority
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/route53resolver_firewall_rule_group_association#priority CcFirewallRuleGroupAssociation#priority}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/route53resolver_firewall_rule_group_association#priority CcFirewallRuleGroupAssociation#priority}
     */
     readonly priority: number;
     /**
     * Tags
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/route53resolver_firewall_rule_group_association#tags CcFirewallRuleGroupAssociation#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/route53resolver_firewall_rule_group_association#tags CcFirewallRuleGroupAssociation#tags}
     */
     readonly tags?: CcFirewallRuleGroupAssociation.TagProperty[] | cdktn.IResolvable;
     /**
     * VpcId
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/route53resolver_firewall_rule_group_association#vpc_id CcFirewallRuleGroupAssociation#vpc_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/route53resolver_firewall_rule_group_association#vpc_id CcFirewallRuleGroupAssociation#vpc_id}
     */
     readonly vpcId: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/route53resolver_firewall_rule_group_association awscc_route53resolver_firewall_rule_group_association}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/route53resolver_firewall_rule_group_association awscc_route53resolver_firewall_rule_group_association}
 */
 export class CcFirewallRuleGroupAssociation extends cdktn.TerraformResource {
 
@@ -61,19 +62,27 @@ export class CcFirewallRuleGroupAssociation extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcFirewallRuleGroupAssociation resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcFirewallRuleGroupAssociation to import
-    * @param importFromId The id of the existing CcFirewallRuleGroupAssociation that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/route53resolver_firewall_rule_group_association#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcFirewallRuleGroupAssociation that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/route53resolver_firewall_rule_group_association#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcFirewallRuleGroupAssociation to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_route53resolver_firewall_rule_group_association", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Route53Resolver::FirewallRuleGroupAssociation",l:[
+        {FirewallRuleGroupId:1,MutationProtection:1,Name:1,Priority:"n",Tags:"(@1)",VpcId:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcFirewallRuleGroupAssociation { return cfnRuntime.fromCfn(CcFirewallRuleGroupAssociation, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/route53resolver_firewall_rule_group_association awscc_route53resolver_firewall_rule_group_association} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/route53resolver_firewall_rule_group_association awscc_route53resolver_firewall_rule_group_association} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -84,7 +93,7 @@ export class CcFirewallRuleGroupAssociation extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_route53resolver_firewall_rule_group_association',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -94,13 +103,21 @@ export class CcFirewallRuleGroupAssociation extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._firewallRuleGroupId = config.firewallRuleGroupId;
-        this._mutationProtection = config.mutationProtection;
-        this._name = config.name;
-        this._priority = config.priority;
-        this._tags.internalValue = config.tags;
-        this._vpcId = config.vpcId;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcFirewallRuleGroupAssociationProps) {
+        if (config.firewallRuleGroupId !== undefined) { this._firewallRuleGroupId = config.firewallRuleGroupId; }
+        if (config.mutationProtection !== undefined) { this._mutationProtection = config.mutationProtection; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.priority !== undefined) { this._priority = config.priority; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.vpcId !== undefined) { this._vpcId = config.vpcId; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -340,13 +357,13 @@ export interface TagProperty {
     /**
     * The key name of the tag. You can specify a value that is 1 to 127 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/route53resolver_firewall_rule_group_association#key CcFirewallRuleGroupAssociation#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/route53resolver_firewall_rule_group_association#key CcFirewallRuleGroupAssociation#key}
     */
     readonly key?: string;
     /**
     * The value for the tag. You can specify a value that is 1 to 255 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/route53resolver_firewall_rule_group_association#value CcFirewallRuleGroupAssociation#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/route53resolver_firewall_rule_group_association#value CcFirewallRuleGroupAssociation#value}
     */
     readonly value?: string;
 }

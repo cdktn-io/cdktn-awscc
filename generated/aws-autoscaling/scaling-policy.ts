@@ -1,81 +1,82 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/autoscaling_scaling_policy
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscaling_scaling_policy
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcScalingPolicyProps extends cdktn.TerraformMetaArguments {
     /**
     * Specifies how the scaling adjustment is interpreted. The valid values are ChangeInCapacity, ExactCapacity, and PercentChangeInCapacity.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/autoscaling_scaling_policy#adjustment_type CcScalingPolicy#adjustment_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscaling_scaling_policy#adjustment_type CcScalingPolicy#adjustment_type}
     */
     readonly adjustmentType?: string;
     /**
     * The name of the Auto Scaling group.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/autoscaling_scaling_policy#auto_scaling_group_name CcScalingPolicy#auto_scaling_group_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscaling_scaling_policy#auto_scaling_group_name CcScalingPolicy#auto_scaling_group_name}
     */
     readonly autoScalingGroupName: string;
     /**
     * The duration of the policy's cooldown period, in seconds. When a cooldown period is specified here, it overrides the default cooldown period defined for the Auto Scaling group.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/autoscaling_scaling_policy#cooldown CcScalingPolicy#cooldown}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscaling_scaling_policy#cooldown CcScalingPolicy#cooldown}
     */
     readonly cooldown?: string;
     /**
     * The estimated time, in seconds, until a newly launched instance can contribute to the CloudWatch metrics. If not provided, the default is to use the value from the default cooldown period for the Auto Scaling group. Valid only if the policy type is TargetTrackingScaling or StepScaling.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/autoscaling_scaling_policy#estimated_instance_warmup CcScalingPolicy#estimated_instance_warmup}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscaling_scaling_policy#estimated_instance_warmup CcScalingPolicy#estimated_instance_warmup}
     */
     readonly estimatedInstanceWarmup?: number;
     /**
     * The aggregation type for the CloudWatch metrics. The valid values are Minimum, Maximum, and Average. If the aggregation type is null, the value is treated as Average. Valid only if the policy type is StepScaling.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/autoscaling_scaling_policy#metric_aggregation_type CcScalingPolicy#metric_aggregation_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscaling_scaling_policy#metric_aggregation_type CcScalingPolicy#metric_aggregation_type}
     */
     readonly metricAggregationType?: string;
     /**
     * The minimum value to scale by when the adjustment type is PercentChangeInCapacity. For example, suppose that you create a step scaling policy to scale out an Auto Scaling group by 25 percent and you specify a MinAdjustmentMagnitude of 2. If the group has 4 instances and the scaling policy is performed, 25 percent of 4 is 1. However, because you specified a MinAdjustmentMagnitude of 2, Amazon EC2 Auto Scaling scales out the group by 2 instances.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/autoscaling_scaling_policy#min_adjustment_magnitude CcScalingPolicy#min_adjustment_magnitude}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscaling_scaling_policy#min_adjustment_magnitude CcScalingPolicy#min_adjustment_magnitude}
     */
     readonly minAdjustmentMagnitude?: number;
     /**
     * One of the following policy types: TargetTrackingScaling, StepScaling, SimpleScaling (default), PredictiveScaling
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/autoscaling_scaling_policy#policy_type CcScalingPolicy#policy_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscaling_scaling_policy#policy_type CcScalingPolicy#policy_type}
     */
     readonly policyType?: string;
     /**
     * A predictive scaling policy. Includes support for predefined metrics only.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/autoscaling_scaling_policy#predictive_scaling_configuration CcScalingPolicy#predictive_scaling_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscaling_scaling_policy#predictive_scaling_configuration CcScalingPolicy#predictive_scaling_configuration}
     */
     readonly predictiveScalingConfiguration?: CcScalingPolicy.PredictiveScalingConfigurationProperty;
     /**
     * The amount by which to scale, based on the specified adjustment type. A positive value adds to the current capacity while a negative number removes from the current capacity. For exact capacity, you must specify a positive value. Required if the policy type is SimpleScaling. (Not used with any other policy type.)
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/autoscaling_scaling_policy#scaling_adjustment CcScalingPolicy#scaling_adjustment}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscaling_scaling_policy#scaling_adjustment CcScalingPolicy#scaling_adjustment}
     */
     readonly scalingAdjustment?: number;
     /**
     * A set of adjustments that enable you to scale based on the size of the alarm breach. Required if the policy type is StepScaling. (Not used with any other policy type.)
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/autoscaling_scaling_policy#step_adjustments CcScalingPolicy#step_adjustments}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscaling_scaling_policy#step_adjustments CcScalingPolicy#step_adjustments}
     */
     readonly stepAdjustments?: CcScalingPolicy.StepAdjustmentProperty[] | cdktn.IResolvable;
     /**
     * A target tracking scaling policy. Includes support for predefined or customized metrics.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/autoscaling_scaling_policy#target_tracking_configuration CcScalingPolicy#target_tracking_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscaling_scaling_policy#target_tracking_configuration CcScalingPolicy#target_tracking_configuration}
     */
     readonly targetTrackingConfiguration?: CcScalingPolicy.TargetTrackingConfigurationProperty;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/autoscaling_scaling_policy awscc_autoscaling_scaling_policy}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscaling_scaling_policy awscc_autoscaling_scaling_policy}
 */
 export class CcScalingPolicy extends cdktn.TerraformResource {
 
@@ -91,19 +92,39 @@ export class CcScalingPolicy extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcScalingPolicy resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcScalingPolicy to import
-    * @param importFromId The id of the existing CcScalingPolicy that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/autoscaling_scaling_policy#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcScalingPolicy that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscaling_scaling_policy#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcScalingPolicy to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_autoscaling_scaling_policy", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::AutoScaling::ScalingPolicy",l:[
+        {AdjustmentType:1,AutoScalingGroupName:1,Cooldown:1,EstimatedInstanceWarmup:"n",MetricAggregationType:1,MinAdjustmentMagnitude:"n",PolicyType:1,PredictiveScalingConfiguration:"@1",ScalingAdjustment:"n",StepAdjustments:"(@9)",TargetTrackingConfiguration:"@10"},
+        {MaxCapacityBreachBehavior:1,MaxCapacityBuffer:"n",MetricSpecifications:"(@2)",Mode:1,SchedulingBufferTime:"n"},
+        {CustomizedCapacityMetricSpecification:"@3",CustomizedLoadMetricSpecification:"@3",CustomizedScalingMetricSpecification:"@3",PredefinedLoadMetricSpecification:"@8",PredefinedMetricPairSpecification:"@8",PredefinedScalingMetricSpecification:"@8",TargetValue:"n"},
+        {MetricDataQueries:"(@4)"},
+        {Expression:1,Id:1,Label:1,MetricStat:"@5",ReturnData:"b"},
+        {Metric:"@6",Stat:1,Unit:1},
+        {Dimensions:"(@7)",MetricName:1,Namespace:1},
+        {Name:1,Value:1},
+        {PredefinedMetricType:1,ResourceLabel:1},
+        {MetricIntervalLowerBound:"n",MetricIntervalUpperBound:"n",ScalingAdjustment:"n"},
+        {CustomizedMetricSpecification:"@11",DisableScaleIn:"b",PredefinedMetricSpecification:"@8",TargetValue:"n"},
+        {Dimensions:"(@7)",MetricName:1,Metrics:"(@12)",Namespace:1,Period:"n",Statistic:1,Unit:1},
+        {Expression:1,Id:1,Label:1,MetricStat:"@13",Period:"n",ReturnData:"b"},
+        {Metric:"@6",Period:"n",Stat:1,Unit:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcScalingPolicy { return cfnRuntime.fromCfn(CcScalingPolicy, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/autoscaling_scaling_policy awscc_autoscaling_scaling_policy} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscaling_scaling_policy awscc_autoscaling_scaling_policy} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -114,7 +135,7 @@ export class CcScalingPolicy extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_autoscaling_scaling_policy',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -124,18 +145,26 @@ export class CcScalingPolicy extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._adjustmentType = config.adjustmentType;
-        this._autoScalingGroupName = config.autoScalingGroupName;
-        this._cooldown = config.cooldown;
-        this._estimatedInstanceWarmup = config.estimatedInstanceWarmup;
-        this._metricAggregationType = config.metricAggregationType;
-        this._minAdjustmentMagnitude = config.minAdjustmentMagnitude;
-        this._policyType = config.policyType;
-        this._predictiveScalingConfiguration.internalValue = config.predictiveScalingConfiguration;
-        this._scalingAdjustment = config.scalingAdjustment;
-        this._stepAdjustments.internalValue = config.stepAdjustments;
-        this._targetTrackingConfiguration.internalValue = config.targetTrackingConfiguration;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcScalingPolicyProps) {
+        if (config.adjustmentType !== undefined) { this._adjustmentType = config.adjustmentType; }
+        if (config.autoScalingGroupName !== undefined) { this._autoScalingGroupName = config.autoScalingGroupName; }
+        if (config.cooldown !== undefined) { this._cooldown = config.cooldown; }
+        if (config.estimatedInstanceWarmup !== undefined) { this._estimatedInstanceWarmup = config.estimatedInstanceWarmup; }
+        if (config.metricAggregationType !== undefined) { this._metricAggregationType = config.metricAggregationType; }
+        if (config.minAdjustmentMagnitude !== undefined) { this._minAdjustmentMagnitude = config.minAdjustmentMagnitude; }
+        if (config.policyType !== undefined) { this._policyType = config.policyType; }
+        if (config.predictiveScalingConfiguration !== undefined) { this._predictiveScalingConfiguration.internalValue = config.predictiveScalingConfiguration; }
+        if (config.scalingAdjustment !== undefined) { this._scalingAdjustment = config.scalingAdjustment; }
+        if (config.stepAdjustments !== undefined) { this._stepAdjustments.internalValue = config.stepAdjustments; }
+        if (config.targetTrackingConfiguration !== undefined) { this._targetTrackingConfiguration.internalValue = config.targetTrackingConfiguration; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -1745,11 +1774,11 @@ export function ccScalingPolicyTargetTrackingConfigurationPropertyToHclTerraform
 export namespace CcScalingPolicy {
 export interface MetricDimensionProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/autoscaling_scaling_policy#name CcScalingPolicy#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscaling_scaling_policy#name CcScalingPolicy#name}
     */
     readonly name?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/autoscaling_scaling_policy#value CcScalingPolicy#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscaling_scaling_policy#value CcScalingPolicy#value}
     */
     readonly value?: string;
 }
@@ -1857,15 +1886,15 @@ export class MetricDimensionPropertyList extends cdktn.ComplexList {
 }
 export interface MetricProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/autoscaling_scaling_policy#dimensions CcScalingPolicy#dimensions}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscaling_scaling_policy#dimensions CcScalingPolicy#dimensions}
     */
     readonly dimensions?: MetricDimensionProperty[] | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/autoscaling_scaling_policy#metric_name CcScalingPolicy#metric_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscaling_scaling_policy#metric_name CcScalingPolicy#metric_name}
     */
     readonly metricName?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/autoscaling_scaling_policy#namespace CcScalingPolicy#namespace}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscaling_scaling_policy#namespace CcScalingPolicy#namespace}
     */
     readonly namespace?: string;
 }
@@ -1973,15 +2002,15 @@ export class MetricPropertyOutputReference extends cdktn.ComplexObject {
 }
 export interface MetricStatProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/autoscaling_scaling_policy#metric CcScalingPolicy#metric}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscaling_scaling_policy#metric CcScalingPolicy#metric}
     */
     readonly metric?: MetricProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/autoscaling_scaling_policy#stat CcScalingPolicy#stat}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscaling_scaling_policy#stat CcScalingPolicy#stat}
     */
     readonly stat?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/autoscaling_scaling_policy#unit CcScalingPolicy#unit}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscaling_scaling_policy#unit CcScalingPolicy#unit}
     */
     readonly unit?: string;
 }
@@ -2089,26 +2118,26 @@ export class MetricStatPropertyOutputReference extends cdktn.ComplexObject {
 }
 export interface MetricDataQueryProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/autoscaling_scaling_policy#expression CcScalingPolicy#expression}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscaling_scaling_policy#expression CcScalingPolicy#expression}
     */
     readonly expression?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/autoscaling_scaling_policy#id CcScalingPolicy#id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscaling_scaling_policy#id CcScalingPolicy#id}
     *
     * Please be aware that the id field is automatically added to all resources in Terraform providers using a Terraform provider SDK version below 2.
     * If you experience problems setting this value it might not be settable. Please take a look at the provider documentation to ensure it should be settable.
     */
     readonly id?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/autoscaling_scaling_policy#label CcScalingPolicy#label}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscaling_scaling_policy#label CcScalingPolicy#label}
     */
     readonly label?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/autoscaling_scaling_policy#metric_stat CcScalingPolicy#metric_stat}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscaling_scaling_policy#metric_stat CcScalingPolicy#metric_stat}
     */
     readonly metricStat?: MetricStatProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/autoscaling_scaling_policy#return_data CcScalingPolicy#return_data}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscaling_scaling_policy#return_data CcScalingPolicy#return_data}
     */
     readonly returnData?: boolean | cdktn.IResolvable;
 }
@@ -2282,7 +2311,7 @@ export class MetricDataQueryPropertyList extends cdktn.ComplexList {
 }
 export interface PredictiveScalingCustomizedCapacityMetricProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/autoscaling_scaling_policy#metric_data_queries CcScalingPolicy#metric_data_queries}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscaling_scaling_policy#metric_data_queries CcScalingPolicy#metric_data_queries}
     */
     readonly metricDataQueries?: MetricDataQueryProperty[] | cdktn.IResolvable;
 }
@@ -2346,11 +2375,11 @@ export class PredictiveScalingCustomizedCapacityMetricPropertyOutputReference ex
 }
 export interface PredictiveScalingConfigurationMetricSpecificationsCustomizedLoadMetricSpecificationMetricDataQueriesMetricStatMetricDimensionsProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/autoscaling_scaling_policy#name CcScalingPolicy#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscaling_scaling_policy#name CcScalingPolicy#name}
     */
     readonly name?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/autoscaling_scaling_policy#value CcScalingPolicy#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscaling_scaling_policy#value CcScalingPolicy#value}
     */
     readonly value?: string;
 }
@@ -2458,15 +2487,15 @@ export class PredictiveScalingConfigurationMetricSpecificationsCustomizedLoadMet
 }
 export interface PredictiveScalingConfigurationMetricSpecificationsCustomizedLoadMetricSpecificationMetricDataQueriesMetricStatMetricProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/autoscaling_scaling_policy#dimensions CcScalingPolicy#dimensions}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscaling_scaling_policy#dimensions CcScalingPolicy#dimensions}
     */
     readonly dimensions?: PredictiveScalingConfigurationMetricSpecificationsCustomizedLoadMetricSpecificationMetricDataQueriesMetricStatMetricDimensionsProperty[] | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/autoscaling_scaling_policy#metric_name CcScalingPolicy#metric_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscaling_scaling_policy#metric_name CcScalingPolicy#metric_name}
     */
     readonly metricName?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/autoscaling_scaling_policy#namespace CcScalingPolicy#namespace}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscaling_scaling_policy#namespace CcScalingPolicy#namespace}
     */
     readonly namespace?: string;
 }
@@ -2574,15 +2603,15 @@ export class PredictiveScalingConfigurationMetricSpecificationsCustomizedLoadMet
 }
 export interface PredictiveScalingConfigurationMetricSpecificationsCustomizedLoadMetricSpecificationMetricDataQueriesMetricStatProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/autoscaling_scaling_policy#metric CcScalingPolicy#metric}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscaling_scaling_policy#metric CcScalingPolicy#metric}
     */
     readonly metric?: PredictiveScalingConfigurationMetricSpecificationsCustomizedLoadMetricSpecificationMetricDataQueriesMetricStatMetricProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/autoscaling_scaling_policy#stat CcScalingPolicy#stat}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscaling_scaling_policy#stat CcScalingPolicy#stat}
     */
     readonly stat?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/autoscaling_scaling_policy#unit CcScalingPolicy#unit}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscaling_scaling_policy#unit CcScalingPolicy#unit}
     */
     readonly unit?: string;
 }
@@ -2690,26 +2719,26 @@ export class PredictiveScalingConfigurationMetricSpecificationsCustomizedLoadMet
 }
 export interface PredictiveScalingConfigurationMetricSpecificationsCustomizedLoadMetricSpecificationMetricDataQueriesProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/autoscaling_scaling_policy#expression CcScalingPolicy#expression}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscaling_scaling_policy#expression CcScalingPolicy#expression}
     */
     readonly expression?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/autoscaling_scaling_policy#id CcScalingPolicy#id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscaling_scaling_policy#id CcScalingPolicy#id}
     *
     * Please be aware that the id field is automatically added to all resources in Terraform providers using a Terraform provider SDK version below 2.
     * If you experience problems setting this value it might not be settable. Please take a look at the provider documentation to ensure it should be settable.
     */
     readonly id?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/autoscaling_scaling_policy#label CcScalingPolicy#label}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscaling_scaling_policy#label CcScalingPolicy#label}
     */
     readonly label?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/autoscaling_scaling_policy#metric_stat CcScalingPolicy#metric_stat}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscaling_scaling_policy#metric_stat CcScalingPolicy#metric_stat}
     */
     readonly metricStat?: PredictiveScalingConfigurationMetricSpecificationsCustomizedLoadMetricSpecificationMetricDataQueriesMetricStatProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/autoscaling_scaling_policy#return_data CcScalingPolicy#return_data}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscaling_scaling_policy#return_data CcScalingPolicy#return_data}
     */
     readonly returnData?: boolean | cdktn.IResolvable;
 }
@@ -2883,7 +2912,7 @@ export class PredictiveScalingConfigurationMetricSpecificationsCustomizedLoadMet
 }
 export interface PredictiveScalingCustomizedLoadMetricProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/autoscaling_scaling_policy#metric_data_queries CcScalingPolicy#metric_data_queries}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscaling_scaling_policy#metric_data_queries CcScalingPolicy#metric_data_queries}
     */
     readonly metricDataQueries?: PredictiveScalingConfigurationMetricSpecificationsCustomizedLoadMetricSpecificationMetricDataQueriesProperty[] | cdktn.IResolvable;
 }
@@ -2947,11 +2976,11 @@ export class PredictiveScalingCustomizedLoadMetricPropertyOutputReference extend
 }
 export interface PredictiveScalingConfigurationMetricSpecificationsCustomizedScalingMetricSpecificationMetricDataQueriesMetricStatMetricDimensionsProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/autoscaling_scaling_policy#name CcScalingPolicy#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscaling_scaling_policy#name CcScalingPolicy#name}
     */
     readonly name?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/autoscaling_scaling_policy#value CcScalingPolicy#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscaling_scaling_policy#value CcScalingPolicy#value}
     */
     readonly value?: string;
 }
@@ -3059,15 +3088,15 @@ export class PredictiveScalingConfigurationMetricSpecificationsCustomizedScaling
 }
 export interface PredictiveScalingConfigurationMetricSpecificationsCustomizedScalingMetricSpecificationMetricDataQueriesMetricStatMetricProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/autoscaling_scaling_policy#dimensions CcScalingPolicy#dimensions}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscaling_scaling_policy#dimensions CcScalingPolicy#dimensions}
     */
     readonly dimensions?: PredictiveScalingConfigurationMetricSpecificationsCustomizedScalingMetricSpecificationMetricDataQueriesMetricStatMetricDimensionsProperty[] | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/autoscaling_scaling_policy#metric_name CcScalingPolicy#metric_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscaling_scaling_policy#metric_name CcScalingPolicy#metric_name}
     */
     readonly metricName?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/autoscaling_scaling_policy#namespace CcScalingPolicy#namespace}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscaling_scaling_policy#namespace CcScalingPolicy#namespace}
     */
     readonly namespace?: string;
 }
@@ -3175,15 +3204,15 @@ export class PredictiveScalingConfigurationMetricSpecificationsCustomizedScaling
 }
 export interface PredictiveScalingConfigurationMetricSpecificationsCustomizedScalingMetricSpecificationMetricDataQueriesMetricStatProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/autoscaling_scaling_policy#metric CcScalingPolicy#metric}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscaling_scaling_policy#metric CcScalingPolicy#metric}
     */
     readonly metric?: PredictiveScalingConfigurationMetricSpecificationsCustomizedScalingMetricSpecificationMetricDataQueriesMetricStatMetricProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/autoscaling_scaling_policy#stat CcScalingPolicy#stat}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscaling_scaling_policy#stat CcScalingPolicy#stat}
     */
     readonly stat?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/autoscaling_scaling_policy#unit CcScalingPolicy#unit}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscaling_scaling_policy#unit CcScalingPolicy#unit}
     */
     readonly unit?: string;
 }
@@ -3291,26 +3320,26 @@ export class PredictiveScalingConfigurationMetricSpecificationsCustomizedScaling
 }
 export interface PredictiveScalingConfigurationMetricSpecificationsCustomizedScalingMetricSpecificationMetricDataQueriesProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/autoscaling_scaling_policy#expression CcScalingPolicy#expression}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscaling_scaling_policy#expression CcScalingPolicy#expression}
     */
     readonly expression?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/autoscaling_scaling_policy#id CcScalingPolicy#id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscaling_scaling_policy#id CcScalingPolicy#id}
     *
     * Please be aware that the id field is automatically added to all resources in Terraform providers using a Terraform provider SDK version below 2.
     * If you experience problems setting this value it might not be settable. Please take a look at the provider documentation to ensure it should be settable.
     */
     readonly id?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/autoscaling_scaling_policy#label CcScalingPolicy#label}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscaling_scaling_policy#label CcScalingPolicy#label}
     */
     readonly label?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/autoscaling_scaling_policy#metric_stat CcScalingPolicy#metric_stat}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscaling_scaling_policy#metric_stat CcScalingPolicy#metric_stat}
     */
     readonly metricStat?: PredictiveScalingConfigurationMetricSpecificationsCustomizedScalingMetricSpecificationMetricDataQueriesMetricStatProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/autoscaling_scaling_policy#return_data CcScalingPolicy#return_data}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscaling_scaling_policy#return_data CcScalingPolicy#return_data}
     */
     readonly returnData?: boolean | cdktn.IResolvable;
 }
@@ -3484,7 +3513,7 @@ export class PredictiveScalingConfigurationMetricSpecificationsCustomizedScaling
 }
 export interface PredictiveScalingCustomizedScalingMetricProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/autoscaling_scaling_policy#metric_data_queries CcScalingPolicy#metric_data_queries}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscaling_scaling_policy#metric_data_queries CcScalingPolicy#metric_data_queries}
     */
     readonly metricDataQueries?: PredictiveScalingConfigurationMetricSpecificationsCustomizedScalingMetricSpecificationMetricDataQueriesProperty[] | cdktn.IResolvable;
 }
@@ -3548,11 +3577,11 @@ export class PredictiveScalingCustomizedScalingMetricPropertyOutputReference ext
 }
 export interface PredictiveScalingPredefinedLoadMetricProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/autoscaling_scaling_policy#predefined_metric_type CcScalingPolicy#predefined_metric_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscaling_scaling_policy#predefined_metric_type CcScalingPolicy#predefined_metric_type}
     */
     readonly predefinedMetricType?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/autoscaling_scaling_policy#resource_label CcScalingPolicy#resource_label}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscaling_scaling_policy#resource_label CcScalingPolicy#resource_label}
     */
     readonly resourceLabel?: string;
 }
@@ -3638,11 +3667,11 @@ export class PredictiveScalingPredefinedLoadMetricPropertyOutputReference extend
 }
 export interface PredictiveScalingPredefinedMetricPairProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/autoscaling_scaling_policy#predefined_metric_type CcScalingPolicy#predefined_metric_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscaling_scaling_policy#predefined_metric_type CcScalingPolicy#predefined_metric_type}
     */
     readonly predefinedMetricType?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/autoscaling_scaling_policy#resource_label CcScalingPolicy#resource_label}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscaling_scaling_policy#resource_label CcScalingPolicy#resource_label}
     */
     readonly resourceLabel?: string;
 }
@@ -3728,11 +3757,11 @@ export class PredictiveScalingPredefinedMetricPairPropertyOutputReference extend
 }
 export interface PredictiveScalingPredefinedScalingMetricProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/autoscaling_scaling_policy#predefined_metric_type CcScalingPolicy#predefined_metric_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscaling_scaling_policy#predefined_metric_type CcScalingPolicy#predefined_metric_type}
     */
     readonly predefinedMetricType?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/autoscaling_scaling_policy#resource_label CcScalingPolicy#resource_label}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscaling_scaling_policy#resource_label CcScalingPolicy#resource_label}
     */
     readonly resourceLabel?: string;
 }
@@ -3818,31 +3847,31 @@ export class PredictiveScalingPredefinedScalingMetricPropertyOutputReference ext
 }
 export interface PredictiveScalingMetricSpecificationProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/autoscaling_scaling_policy#customized_capacity_metric_specification CcScalingPolicy#customized_capacity_metric_specification}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscaling_scaling_policy#customized_capacity_metric_specification CcScalingPolicy#customized_capacity_metric_specification}
     */
     readonly customizedCapacityMetricSpecification?: PredictiveScalingCustomizedCapacityMetricProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/autoscaling_scaling_policy#customized_load_metric_specification CcScalingPolicy#customized_load_metric_specification}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscaling_scaling_policy#customized_load_metric_specification CcScalingPolicy#customized_load_metric_specification}
     */
     readonly customizedLoadMetricSpecification?: PredictiveScalingCustomizedLoadMetricProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/autoscaling_scaling_policy#customized_scaling_metric_specification CcScalingPolicy#customized_scaling_metric_specification}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscaling_scaling_policy#customized_scaling_metric_specification CcScalingPolicy#customized_scaling_metric_specification}
     */
     readonly customizedScalingMetricSpecification?: PredictiveScalingCustomizedScalingMetricProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/autoscaling_scaling_policy#predefined_load_metric_specification CcScalingPolicy#predefined_load_metric_specification}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscaling_scaling_policy#predefined_load_metric_specification CcScalingPolicy#predefined_load_metric_specification}
     */
     readonly predefinedLoadMetricSpecification?: PredictiveScalingPredefinedLoadMetricProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/autoscaling_scaling_policy#predefined_metric_pair_specification CcScalingPolicy#predefined_metric_pair_specification}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscaling_scaling_policy#predefined_metric_pair_specification CcScalingPolicy#predefined_metric_pair_specification}
     */
     readonly predefinedMetricPairSpecification?: PredictiveScalingPredefinedMetricPairProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/autoscaling_scaling_policy#predefined_scaling_metric_specification CcScalingPolicy#predefined_scaling_metric_specification}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscaling_scaling_policy#predefined_scaling_metric_specification CcScalingPolicy#predefined_scaling_metric_specification}
     */
     readonly predefinedScalingMetricSpecification?: PredictiveScalingPredefinedScalingMetricProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/autoscaling_scaling_policy#target_value CcScalingPolicy#target_value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscaling_scaling_policy#target_value CcScalingPolicy#target_value}
     */
     readonly targetValue?: number;
 }
@@ -4060,23 +4089,23 @@ export class PredictiveScalingMetricSpecificationPropertyList extends cdktn.Comp
 }
 export interface PredictiveScalingConfigurationProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/autoscaling_scaling_policy#max_capacity_breach_behavior CcScalingPolicy#max_capacity_breach_behavior}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscaling_scaling_policy#max_capacity_breach_behavior CcScalingPolicy#max_capacity_breach_behavior}
     */
     readonly maxCapacityBreachBehavior?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/autoscaling_scaling_policy#max_capacity_buffer CcScalingPolicy#max_capacity_buffer}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscaling_scaling_policy#max_capacity_buffer CcScalingPolicy#max_capacity_buffer}
     */
     readonly maxCapacityBuffer?: number;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/autoscaling_scaling_policy#metric_specifications CcScalingPolicy#metric_specifications}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscaling_scaling_policy#metric_specifications CcScalingPolicy#metric_specifications}
     */
     readonly metricSpecifications?: PredictiveScalingMetricSpecificationProperty[] | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/autoscaling_scaling_policy#mode CcScalingPolicy#mode}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscaling_scaling_policy#mode CcScalingPolicy#mode}
     */
     readonly mode?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/autoscaling_scaling_policy#scheduling_buffer_time CcScalingPolicy#scheduling_buffer_time}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscaling_scaling_policy#scheduling_buffer_time CcScalingPolicy#scheduling_buffer_time}
     */
     readonly schedulingBufferTime?: number;
 }
@@ -4228,15 +4257,15 @@ export class PredictiveScalingConfigurationPropertyOutputReference extends cdktn
 }
 export interface StepAdjustmentProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/autoscaling_scaling_policy#metric_interval_lower_bound CcScalingPolicy#metric_interval_lower_bound}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscaling_scaling_policy#metric_interval_lower_bound CcScalingPolicy#metric_interval_lower_bound}
     */
     readonly metricIntervalLowerBound?: number;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/autoscaling_scaling_policy#metric_interval_upper_bound CcScalingPolicy#metric_interval_upper_bound}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscaling_scaling_policy#metric_interval_upper_bound CcScalingPolicy#metric_interval_upper_bound}
     */
     readonly metricIntervalUpperBound?: number;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/autoscaling_scaling_policy#scaling_adjustment CcScalingPolicy#scaling_adjustment}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscaling_scaling_policy#scaling_adjustment CcScalingPolicy#scaling_adjustment}
     */
     readonly scalingAdjustment?: number;
 }
@@ -4366,11 +4395,11 @@ export class StepAdjustmentPropertyList extends cdktn.ComplexList {
 }
 export interface TargetTrackingConfigurationCustomizedMetricSpecificationDimensionsProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/autoscaling_scaling_policy#name CcScalingPolicy#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscaling_scaling_policy#name CcScalingPolicy#name}
     */
     readonly name?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/autoscaling_scaling_policy#value CcScalingPolicy#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscaling_scaling_policy#value CcScalingPolicy#value}
     */
     readonly value?: string;
 }
@@ -4478,11 +4507,11 @@ export class TargetTrackingConfigurationCustomizedMetricSpecificationDimensionsP
 }
 export interface TargetTrackingConfigurationCustomizedMetricSpecificationMetricsMetricStatMetricDimensionsProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/autoscaling_scaling_policy#name CcScalingPolicy#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscaling_scaling_policy#name CcScalingPolicy#name}
     */
     readonly name?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/autoscaling_scaling_policy#value CcScalingPolicy#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscaling_scaling_policy#value CcScalingPolicy#value}
     */
     readonly value?: string;
 }
@@ -4590,15 +4619,15 @@ export class TargetTrackingConfigurationCustomizedMetricSpecificationMetricsMetr
 }
 export interface TargetTrackingConfigurationCustomizedMetricSpecificationMetricsMetricStatMetricProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/autoscaling_scaling_policy#dimensions CcScalingPolicy#dimensions}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscaling_scaling_policy#dimensions CcScalingPolicy#dimensions}
     */
     readonly dimensions?: TargetTrackingConfigurationCustomizedMetricSpecificationMetricsMetricStatMetricDimensionsProperty[] | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/autoscaling_scaling_policy#metric_name CcScalingPolicy#metric_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscaling_scaling_policy#metric_name CcScalingPolicy#metric_name}
     */
     readonly metricName?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/autoscaling_scaling_policy#namespace CcScalingPolicy#namespace}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscaling_scaling_policy#namespace CcScalingPolicy#namespace}
     */
     readonly namespace?: string;
 }
@@ -4706,19 +4735,19 @@ export class TargetTrackingConfigurationCustomizedMetricSpecificationMetricsMetr
 }
 export interface TargetTrackingMetricStatProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/autoscaling_scaling_policy#metric CcScalingPolicy#metric}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscaling_scaling_policy#metric CcScalingPolicy#metric}
     */
     readonly metric?: TargetTrackingConfigurationCustomizedMetricSpecificationMetricsMetricStatMetricProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/autoscaling_scaling_policy#period CcScalingPolicy#period}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscaling_scaling_policy#period CcScalingPolicy#period}
     */
     readonly period?: number;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/autoscaling_scaling_policy#stat CcScalingPolicy#stat}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscaling_scaling_policy#stat CcScalingPolicy#stat}
     */
     readonly stat?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/autoscaling_scaling_policy#unit CcScalingPolicy#unit}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscaling_scaling_policy#unit CcScalingPolicy#unit}
     */
     readonly unit?: string;
 }
@@ -4848,30 +4877,30 @@ export class TargetTrackingMetricStatPropertyOutputReference extends cdktn.Compl
 }
 export interface TargetTrackingMetricDataQueryProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/autoscaling_scaling_policy#expression CcScalingPolicy#expression}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscaling_scaling_policy#expression CcScalingPolicy#expression}
     */
     readonly expression?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/autoscaling_scaling_policy#id CcScalingPolicy#id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscaling_scaling_policy#id CcScalingPolicy#id}
     *
     * Please be aware that the id field is automatically added to all resources in Terraform providers using a Terraform provider SDK version below 2.
     * If you experience problems setting this value it might not be settable. Please take a look at the provider documentation to ensure it should be settable.
     */
     readonly id?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/autoscaling_scaling_policy#label CcScalingPolicy#label}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscaling_scaling_policy#label CcScalingPolicy#label}
     */
     readonly label?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/autoscaling_scaling_policy#metric_stat CcScalingPolicy#metric_stat}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscaling_scaling_policy#metric_stat CcScalingPolicy#metric_stat}
     */
     readonly metricStat?: TargetTrackingMetricStatProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/autoscaling_scaling_policy#period CcScalingPolicy#period}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscaling_scaling_policy#period CcScalingPolicy#period}
     */
     readonly period?: number;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/autoscaling_scaling_policy#return_data CcScalingPolicy#return_data}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscaling_scaling_policy#return_data CcScalingPolicy#return_data}
     */
     readonly returnData?: boolean | cdktn.IResolvable;
 }
@@ -5067,31 +5096,31 @@ export class TargetTrackingMetricDataQueryPropertyList extends cdktn.ComplexList
 }
 export interface CustomizedMetricSpecificationProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/autoscaling_scaling_policy#dimensions CcScalingPolicy#dimensions}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscaling_scaling_policy#dimensions CcScalingPolicy#dimensions}
     */
     readonly dimensions?: TargetTrackingConfigurationCustomizedMetricSpecificationDimensionsProperty[] | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/autoscaling_scaling_policy#metric_name CcScalingPolicy#metric_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscaling_scaling_policy#metric_name CcScalingPolicy#metric_name}
     */
     readonly metricName?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/autoscaling_scaling_policy#metrics CcScalingPolicy#metrics}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscaling_scaling_policy#metrics CcScalingPolicy#metrics}
     */
     readonly metrics?: TargetTrackingMetricDataQueryProperty[] | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/autoscaling_scaling_policy#namespace CcScalingPolicy#namespace}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscaling_scaling_policy#namespace CcScalingPolicy#namespace}
     */
     readonly namespace?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/autoscaling_scaling_policy#period CcScalingPolicy#period}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscaling_scaling_policy#period CcScalingPolicy#period}
     */
     readonly period?: number;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/autoscaling_scaling_policy#statistic CcScalingPolicy#statistic}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscaling_scaling_policy#statistic CcScalingPolicy#statistic}
     */
     readonly statistic?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/autoscaling_scaling_policy#unit CcScalingPolicy#unit}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscaling_scaling_policy#unit CcScalingPolicy#unit}
     */
     readonly unit?: string;
 }
@@ -5287,11 +5316,11 @@ export class CustomizedMetricSpecificationPropertyOutputReference extends cdktn.
 }
 export interface PredefinedMetricSpecificationProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/autoscaling_scaling_policy#predefined_metric_type CcScalingPolicy#predefined_metric_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscaling_scaling_policy#predefined_metric_type CcScalingPolicy#predefined_metric_type}
     */
     readonly predefinedMetricType?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/autoscaling_scaling_policy#resource_label CcScalingPolicy#resource_label}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscaling_scaling_policy#resource_label CcScalingPolicy#resource_label}
     */
     readonly resourceLabel?: string;
 }
@@ -5377,19 +5406,19 @@ export class PredefinedMetricSpecificationPropertyOutputReference extends cdktn.
 }
 export interface TargetTrackingConfigurationProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/autoscaling_scaling_policy#customized_metric_specification CcScalingPolicy#customized_metric_specification}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscaling_scaling_policy#customized_metric_specification CcScalingPolicy#customized_metric_specification}
     */
     readonly customizedMetricSpecification?: CustomizedMetricSpecificationProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/autoscaling_scaling_policy#disable_scale_in CcScalingPolicy#disable_scale_in}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscaling_scaling_policy#disable_scale_in CcScalingPolicy#disable_scale_in}
     */
     readonly disableScaleIn?: boolean | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/autoscaling_scaling_policy#predefined_metric_specification CcScalingPolicy#predefined_metric_specification}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscaling_scaling_policy#predefined_metric_specification CcScalingPolicy#predefined_metric_specification}
     */
     readonly predefinedMetricSpecification?: PredefinedMetricSpecificationProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/autoscaling_scaling_policy#target_value CcScalingPolicy#target_value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscaling_scaling_policy#target_value CcScalingPolicy#target_value}
     */
     readonly targetValue?: number;
 }

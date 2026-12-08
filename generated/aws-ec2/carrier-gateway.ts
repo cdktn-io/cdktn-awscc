@@ -1,27 +1,28 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_carrier_gateway
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_carrier_gateway
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcCarrierGatewayProps extends cdktn.TerraformMetaArguments {
     /**
     * The tags for the carrier gateway.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_carrier_gateway#tags CcCarrierGateway#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_carrier_gateway#tags CcCarrierGateway#tags}
     */
     readonly tags?: CcCarrierGateway.TagProperty[] | cdktn.IResolvable;
     /**
     * The ID of the VPC.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_carrier_gateway#vpc_id CcCarrierGateway#vpc_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_carrier_gateway#vpc_id CcCarrierGateway#vpc_id}
     */
     readonly vpcId: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_carrier_gateway awscc_ec2_carrier_gateway}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_carrier_gateway awscc_ec2_carrier_gateway}
 */
 export class CcCarrierGateway extends cdktn.TerraformResource {
 
@@ -37,19 +38,27 @@ export class CcCarrierGateway extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcCarrierGateway resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcCarrierGateway to import
-    * @param importFromId The id of the existing CcCarrierGateway that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_carrier_gateway#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcCarrierGateway that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_carrier_gateway#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcCarrierGateway to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_ec2_carrier_gateway", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::EC2::CarrierGateway",l:[
+        {Tags:"(@1)",VpcId:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcCarrierGateway { return cfnRuntime.fromCfn(CcCarrierGateway, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_carrier_gateway awscc_ec2_carrier_gateway} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_carrier_gateway awscc_ec2_carrier_gateway} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -60,7 +69,7 @@ export class CcCarrierGateway extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_ec2_carrier_gateway',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -70,9 +79,17 @@ export class CcCarrierGateway extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._tags.internalValue = config.tags;
-        this._vpcId = config.vpcId;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcCarrierGatewayProps) {
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.vpcId !== undefined) { this._vpcId = config.vpcId; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -199,11 +216,11 @@ export function ccCarrierGatewayTagPropertyToHclTerraform(struct?: CcCarrierGate
 export namespace CcCarrierGateway {
 export interface TagProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_carrier_gateway#key CcCarrierGateway#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_carrier_gateway#key CcCarrierGateway#key}
     */
     readonly key?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_carrier_gateway#value CcCarrierGateway#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_carrier_gateway#value CcCarrierGateway#value}
     */
     readonly value?: string;
 }

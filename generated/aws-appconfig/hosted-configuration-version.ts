@@ -1,57 +1,58 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/appconfig_hosted_configuration_version
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/appconfig_hosted_configuration_version
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcHostedConfigurationVersionProps extends cdktn.TerraformMetaArguments {
     /**
     * The application ID.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/appconfig_hosted_configuration_version#application_id CcHostedConfigurationVersion#application_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/appconfig_hosted_configuration_version#application_id CcHostedConfigurationVersion#application_id}
     */
     readonly applicationId: string;
     /**
     * The configuration profile ID.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/appconfig_hosted_configuration_version#configuration_profile_id CcHostedConfigurationVersion#configuration_profile_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/appconfig_hosted_configuration_version#configuration_profile_id CcHostedConfigurationVersion#configuration_profile_id}
     */
     readonly configurationProfileId: string;
     /**
     * The content of the configuration or the configuration data.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/appconfig_hosted_configuration_version#content CcHostedConfigurationVersion#content}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/appconfig_hosted_configuration_version#content CcHostedConfigurationVersion#content}
     */
     readonly content: string;
     /**
     * A standard MIME type describing the format of the configuration content.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/appconfig_hosted_configuration_version#content_type CcHostedConfigurationVersion#content_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/appconfig_hosted_configuration_version#content_type CcHostedConfigurationVersion#content_type}
     */
     readonly contentType: string;
     /**
     * A description of the hosted configuration version.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/appconfig_hosted_configuration_version#description CcHostedConfigurationVersion#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/appconfig_hosted_configuration_version#description CcHostedConfigurationVersion#description}
     */
     readonly description?: string;
     /**
     * An optional locking token used to prevent race conditions from overwriting configuration updates when creating a new version. To ensure your data is not overwritten when creating multiple hosted configuration versions in rapid succession, specify the version number of the latest hosted configuration version.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/appconfig_hosted_configuration_version#latest_version_number CcHostedConfigurationVersion#latest_version_number}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/appconfig_hosted_configuration_version#latest_version_number CcHostedConfigurationVersion#latest_version_number}
     */
     readonly latestVersionNumber?: number;
     /**
     * A user-defined label for an AWS AppConfig hosted configuration version.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/appconfig_hosted_configuration_version#version_label CcHostedConfigurationVersion#version_label}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/appconfig_hosted_configuration_version#version_label CcHostedConfigurationVersion#version_label}
     */
     readonly versionLabel?: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/appconfig_hosted_configuration_version awscc_appconfig_hosted_configuration_version}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/appconfig_hosted_configuration_version awscc_appconfig_hosted_configuration_version}
 */
 export class CcHostedConfigurationVersion extends cdktn.TerraformResource {
 
@@ -67,19 +68,26 @@ export class CcHostedConfigurationVersion extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcHostedConfigurationVersion resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcHostedConfigurationVersion to import
-    * @param importFromId The id of the existing CcHostedConfigurationVersion that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/appconfig_hosted_configuration_version#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcHostedConfigurationVersion that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/appconfig_hosted_configuration_version#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcHostedConfigurationVersion to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_appconfig_hosted_configuration_version", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::AppConfig::HostedConfigurationVersion",l:[
+        {ApplicationId:1,ConfigurationProfileId:1,Content:1,ContentType:1,Description:1,LatestVersionNumber:"n",VersionLabel:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcHostedConfigurationVersion { return cfnRuntime.fromCfn(CcHostedConfigurationVersion, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/appconfig_hosted_configuration_version awscc_appconfig_hosted_configuration_version} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/appconfig_hosted_configuration_version awscc_appconfig_hosted_configuration_version} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -90,7 +98,7 @@ export class CcHostedConfigurationVersion extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_appconfig_hosted_configuration_version',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -100,14 +108,22 @@ export class CcHostedConfigurationVersion extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._applicationId = config.applicationId;
-        this._configurationProfileId = config.configurationProfileId;
-        this._content = config.content;
-        this._contentType = config.contentType;
-        this._description = config.description;
-        this._latestVersionNumber = config.latestVersionNumber;
-        this._versionLabel = config.versionLabel;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcHostedConfigurationVersionProps) {
+        if (config.applicationId !== undefined) { this._applicationId = config.applicationId; }
+        if (config.configurationProfileId !== undefined) { this._configurationProfileId = config.configurationProfileId; }
+        if (config.content !== undefined) { this._content = config.content; }
+        if (config.contentType !== undefined) { this._contentType = config.contentType; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.latestVersionNumber !== undefined) { this._latestVersionNumber = config.latestVersionNumber; }
+        if (config.versionLabel !== undefined) { this._versionLabel = config.versionLabel; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

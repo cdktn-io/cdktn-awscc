@@ -1,27 +1,28 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/s3tables_table_policy
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/s3tables_table_policy
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcTablePolicyProps extends cdktn.TerraformMetaArguments {
     /**
     * A policy document containing permissions to add to the specified table. In IAM, you must provide policy documents in JSON format. However, in CloudFormation you can provide the policy in JSON or YAML format because CloudFormation converts YAML to JSON before submitting it to IAM.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/s3tables_table_policy#resource_policy CcTablePolicy#resource_policy}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/s3tables_table_policy#resource_policy CcTablePolicy#resource_policy}
     */
     readonly resourcePolicy: string;
     /**
     * The Amazon Resource Name (ARN) of the specified table.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/s3tables_table_policy#table_arn CcTablePolicy#table_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/s3tables_table_policy#table_arn CcTablePolicy#table_arn}
     */
     readonly tableArn: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/s3tables_table_policy awscc_s3tables_table_policy}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/s3tables_table_policy awscc_s3tables_table_policy}
 */
 export class CcTablePolicy extends cdktn.TerraformResource {
 
@@ -37,19 +38,26 @@ export class CcTablePolicy extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcTablePolicy resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcTablePolicy to import
-    * @param importFromId The id of the existing CcTablePolicy that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/s3tables_table_policy#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcTablePolicy that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/s3tables_table_policy#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcTablePolicy to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_s3tables_table_policy", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::S3Tables::TablePolicy",l:[
+        {ResourcePolicy:"j",TableARN:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcTablePolicy { return cfnRuntime.fromCfn(CcTablePolicy, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/s3tables_table_policy awscc_s3tables_table_policy} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/s3tables_table_policy awscc_s3tables_table_policy} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -60,7 +68,7 @@ export class CcTablePolicy extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_s3tables_table_policy',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -70,9 +78,17 @@ export class CcTablePolicy extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._resourcePolicy = config.resourcePolicy;
-        this._tableArn = config.tableArn;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcTablePolicyProps) {
+        if (config.resourcePolicy !== undefined) { this._resourcePolicy = config.resourcePolicy; }
+        if (config.tableArn !== undefined) { this._tableArn = config.tableArn; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

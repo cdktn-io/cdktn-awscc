@@ -1,29 +1,30 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/shield_proactive_engagement
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/shield_proactive_engagement
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcProactiveEngagementProps extends cdktn.TerraformMetaArguments {
     /**
     * A list of email addresses and phone numbers that the Shield Response Team (SRT) can use to contact you for escalations to the SRT and to initiate proactive customer support.
     * To enable proactive engagement, the contact list must include at least one phone number.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/shield_proactive_engagement#emergency_contact_list CcProactiveEngagement#emergency_contact_list}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/shield_proactive_engagement#emergency_contact_list CcProactiveEngagement#emergency_contact_list}
     */
     readonly emergencyContactList: CcProactiveEngagement.EmergencyContactProperty[] | cdktn.IResolvable;
     /**
     * If `ENABLED`, the Shield Response Team (SRT) will use email and phone to notify contacts about escalations to the SRT and to initiate proactive customer support.
     * If `DISABLED`, the SRT will not proactively notify contacts about escalations or to initiate proactive customer support.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/shield_proactive_engagement#proactive_engagement_status CcProactiveEngagement#proactive_engagement_status}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/shield_proactive_engagement#proactive_engagement_status CcProactiveEngagement#proactive_engagement_status}
     */
     readonly proactiveEngagementStatus: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/shield_proactive_engagement awscc_shield_proactive_engagement}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/shield_proactive_engagement awscc_shield_proactive_engagement}
 */
 export class CcProactiveEngagement extends cdktn.TerraformResource {
 
@@ -39,19 +40,27 @@ export class CcProactiveEngagement extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcProactiveEngagement resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcProactiveEngagement to import
-    * @param importFromId The id of the existing CcProactiveEngagement that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/shield_proactive_engagement#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcProactiveEngagement that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/shield_proactive_engagement#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcProactiveEngagement to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_shield_proactive_engagement", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Shield::ProactiveEngagement",l:[
+        {EmergencyContactList:"[@1]",ProactiveEngagementStatus:1},
+        {ContactNotes:1,EmailAddress:1,PhoneNumber:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcProactiveEngagement { return cfnRuntime.fromCfn(CcProactiveEngagement, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/shield_proactive_engagement awscc_shield_proactive_engagement} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/shield_proactive_engagement awscc_shield_proactive_engagement} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -62,7 +71,7 @@ export class CcProactiveEngagement extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_shield_proactive_engagement',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -72,9 +81,17 @@ export class CcProactiveEngagement extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._emergencyContactList.internalValue = config.emergencyContactList;
-        this._proactiveEngagementStatus = config.proactiveEngagementStatus;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcProactiveEngagementProps) {
+        if (config.emergencyContactList !== undefined) { this._emergencyContactList.internalValue = config.emergencyContactList; }
+        if (config.proactiveEngagementStatus !== undefined) { this._proactiveEngagementStatus = config.proactiveEngagementStatus; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -197,19 +214,19 @@ export interface EmergencyContactProperty {
     /**
     * Additional notes regarding the contact.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/shield_proactive_engagement#contact_notes CcProactiveEngagement#contact_notes}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/shield_proactive_engagement#contact_notes CcProactiveEngagement#contact_notes}
     */
     readonly contactNotes?: string;
     /**
     * The email address for the contact.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/shield_proactive_engagement#email_address CcProactiveEngagement#email_address}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/shield_proactive_engagement#email_address CcProactiveEngagement#email_address}
     */
     readonly emailAddress: string;
     /**
     * The phone number for the contact
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/shield_proactive_engagement#phone_number CcProactiveEngagement#phone_number}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/shield_proactive_engagement#phone_number CcProactiveEngagement#phone_number}
     */
     readonly phoneNumber?: string;
 }

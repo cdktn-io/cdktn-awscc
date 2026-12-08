@@ -1,40 +1,41 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/iotevents_input
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/iotevents_input
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcInputProps extends cdktn.TerraformMetaArguments {
     /**
     * The definition of the input.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/iotevents_input#input_definition CcInput#input_definition}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/iotevents_input#input_definition CcInput#input_definition}
     */
     readonly inputDefinition: CcInput.InputDefinitionProperty;
     /**
     * A brief description of the input.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/iotevents_input#input_description CcInput#input_description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/iotevents_input#input_description CcInput#input_description}
     */
     readonly inputDescription?: string;
     /**
     * The name of the input.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/iotevents_input#input_name CcInput#input_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/iotevents_input#input_name CcInput#input_name}
     */
     readonly inputName?: string;
     /**
     * An array of key-value pairs to apply to this resource.
     *  For more information, see [Tag](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-resource-tags.html).
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/iotevents_input#tags CcInput#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/iotevents_input#tags CcInput#tags}
     */
     readonly tags?: CcInput.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/iotevents_input awscc_iotevents_input}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/iotevents_input awscc_iotevents_input}
 */
 export class CcInput extends cdktn.TerraformResource {
 
@@ -50,19 +51,29 @@ export class CcInput extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcInput resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcInput to import
-    * @param importFromId The id of the existing CcInput that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/iotevents_input#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcInput that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/iotevents_input#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcInput to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_iotevents_input", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::IoTEvents::Input",l:[
+        {InputDefinition:"@1",InputDescription:1,InputName:1,Tags:"[@3]"},
+        {Attributes:"(@2)"},
+        {JsonPath:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcInput { return cfnRuntime.fromCfn(CcInput, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/iotevents_input awscc_iotevents_input} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/iotevents_input awscc_iotevents_input} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -73,7 +84,7 @@ export class CcInput extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_iotevents_input',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -83,11 +94,19 @@ export class CcInput extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._inputDefinition.internalValue = config.inputDefinition;
-        this._inputDescription = config.inputDescription;
-        this._inputName = config.inputName;
-        this._tags.internalValue = config.tags;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcInputProps) {
+        if (config.inputDefinition !== undefined) { this._inputDefinition.internalValue = config.inputDefinition; }
+        if (config.inputDescription !== undefined) { this._inputDescription = config.inputDescription; }
+        if (config.inputName !== undefined) { this._inputName = config.inputName; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -308,7 +327,7 @@ export interface AttributeProperty {
     * An expression that specifies an attribute-value pair in a JSON structure. Use this to specify an attribute from the JSON payload that is made available by the input. Inputs are derived from messages sent to ITE (``BatchPutMessage``). Each such message contains a JSON payload. The attribute (and its paired value) specified here are available for use in the ``condition`` expressions used by detectors. 
     *  Syntax: ``<field-name>.<field-name>...``
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/iotevents_input#json_path CcInput#json_path}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/iotevents_input#json_path CcInput#json_path}
     */
     readonly jsonPath: string;
 }
@@ -393,7 +412,7 @@ export interface InputDefinitionProperty {
     /**
     * The attributes from the JSON payload that are made available by the input. Inputs are derived from messages sent to the ITE system using ``BatchPutMessage``. Each such message contains a JSON payload, and those attributes (and their paired values) specified here are available for use in the ``condition`` expressions used by detectors that monitor this input.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/iotevents_input#attributes CcInput#attributes}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/iotevents_input#attributes CcInput#attributes}
     */
     readonly attributes: AttributeProperty[] | cdktn.IResolvable;
 }
@@ -456,13 +475,13 @@ export interface TagProperty {
     /**
     * The tag's key.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/iotevents_input#key CcInput#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/iotevents_input#key CcInput#key}
     */
     readonly key?: string;
     /**
     * The tag's value.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/iotevents_input#value CcInput#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/iotevents_input#value CcInput#value}
     */
     readonly value?: string;
 }

@@ -1,72 +1,73 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/apigateway_method
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apigateway_method
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcMethodProps extends cdktn.TerraformMetaArguments {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/apigateway_method#api_key_required CcMethod#api_key_required}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apigateway_method#api_key_required CcMethod#api_key_required}
     */
     readonly apiKeyRequired?: boolean | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/apigateway_method#authorization_scopes CcMethod#authorization_scopes}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apigateway_method#authorization_scopes CcMethod#authorization_scopes}
     */
     readonly authorizationScopes?: string[];
     /**
     * The method's authorization type. This parameter is required. For valid values, see [Method](https://docs.aws.amazon.com/apigateway/latest/api/API_Method.html) in the *API Gateway API Reference*.
-    *   If you specify the ``AuthorizerId`` property, specify ``CUSTOM`` or ``COGNITO_USER_POOLS`` for this property.
+    *   If you specify the ``AuthorizerId`` property, specify ``CUSTOM``, ``COGNITO_USER_POOLS``, or ``JWT`` for this property.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/apigateway_method#authorization_type CcMethod#authorization_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apigateway_method#authorization_type CcMethod#authorization_type}
     */
     readonly authorizationType?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/apigateway_method#authorizer_id CcMethod#authorizer_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apigateway_method#authorizer_id CcMethod#authorizer_id}
     */
     readonly authorizerId?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/apigateway_method#http_method CcMethod#http_method}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apigateway_method#http_method CcMethod#http_method}
     */
     readonly httpMethod: string;
     /**
     * ``Integration`` is a property of the [AWS::ApiGateway::Method](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-apigateway-method.html) resource that specifies information about the target backend that a method calls.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/apigateway_method#integration CcMethod#integration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apigateway_method#integration CcMethod#integration}
     */
     readonly integration?: CcMethod.IntegrationProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/apigateway_method#method_responses CcMethod#method_responses}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apigateway_method#method_responses CcMethod#method_responses}
     */
     readonly methodResponses?: CcMethod.MethodResponseProperty[] | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/apigateway_method#operation_name CcMethod#operation_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apigateway_method#operation_name CcMethod#operation_name}
     */
     readonly operationName?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/apigateway_method#request_models CcMethod#request_models}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apigateway_method#request_models CcMethod#request_models}
     */
     readonly requestModels?: { [key: string]: string };
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/apigateway_method#request_parameters CcMethod#request_parameters}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apigateway_method#request_parameters CcMethod#request_parameters}
     */
     readonly requestParameters?: { [key: string]: (boolean | cdktn.IResolvable) };
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/apigateway_method#request_validator_id CcMethod#request_validator_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apigateway_method#request_validator_id CcMethod#request_validator_id}
     */
     readonly requestValidatorId?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/apigateway_method#resource_id CcMethod#resource_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apigateway_method#resource_id CcMethod#resource_id}
     */
     readonly resourceId: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/apigateway_method#rest_api_id CcMethod#rest_api_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apigateway_method#rest_api_id CcMethod#rest_api_id}
     */
     readonly restApiId: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/apigateway_method awscc_apigateway_method}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apigateway_method awscc_apigateway_method}
 */
 export class CcMethod extends cdktn.TerraformResource {
 
@@ -82,19 +83,29 @@ export class CcMethod extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcMethod resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcMethod to import
-    * @param importFromId The id of the existing CcMethod that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/apigateway_method#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcMethod that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apigateway_method#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcMethod to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_apigateway_method", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::ApiGateway::Method",l:[
+        {ApiKeyRequired:"b",AuthorizationScopes:"[s]",AuthorizationType:1,AuthorizerId:1,HttpMethod:1,Integration:"@1",MethodResponses:"[@3]",OperationName:1,RequestModels:"<s>",RequestParameters:"<b>",RequestValidatorId:1,ResourceId:1,RestApiId:1},
+        {CacheKeyParameters:"[s]",CacheNamespace:1,ConnectionId:1,ConnectionType:1,ContentHandling:1,Credentials:1,IntegrationHttpMethod:1,IntegrationResponses:"[@2]",IntegrationTarget:1,PassthroughBehavior:1,RequestParameters:"<s>",RequestTemplates:"<s>",ResponseTransferMode:1,TimeoutInMillis:"n",Type:1,Uri:1},
+        {ContentHandling:1,ResponseParameters:"<s>",ResponseTemplates:"<s>",SelectionPattern:1,StatusCode:1},
+        {ResponseModels:"<s>",ResponseParameters:"<b>",StatusCode:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcMethod { return cfnRuntime.fromCfn(CcMethod, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/apigateway_method awscc_apigateway_method} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apigateway_method awscc_apigateway_method} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -105,7 +116,7 @@ export class CcMethod extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_apigateway_method',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -115,20 +126,28 @@ export class CcMethod extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._apiKeyRequired = config.apiKeyRequired;
-        this._authorizationScopes = config.authorizationScopes;
-        this._authorizationType = config.authorizationType;
-        this._authorizerId = config.authorizerId;
-        this._httpMethod = config.httpMethod;
-        this._integration.internalValue = config.integration;
-        this._methodResponses.internalValue = config.methodResponses;
-        this._operationName = config.operationName;
-        this._requestModels = config.requestModels;
-        this._requestParameters = config.requestParameters;
-        this._requestValidatorId = config.requestValidatorId;
-        this._resourceId = config.resourceId;
-        this._restApiId = config.restApiId;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcMethodProps) {
+        if (config.apiKeyRequired !== undefined) { this._apiKeyRequired = config.apiKeyRequired; }
+        if (config.authorizationScopes !== undefined) { this._authorizationScopes = config.authorizationScopes; }
+        if (config.authorizationType !== undefined) { this._authorizationType = config.authorizationType; }
+        if (config.authorizerId !== undefined) { this._authorizerId = config.authorizerId; }
+        if (config.httpMethod !== undefined) { this._httpMethod = config.httpMethod; }
+        if (config.integration !== undefined) { this._integration.internalValue = config.integration; }
+        if (config.methodResponses !== undefined) { this._methodResponses.internalValue = config.methodResponses; }
+        if (config.operationName !== undefined) { this._operationName = config.operationName; }
+        if (config.requestModels !== undefined) { this._requestModels = config.requestModels; }
+        if (config.requestParameters !== undefined) { this._requestParameters = config.requestParameters; }
+        if (config.requestValidatorId !== undefined) { this._requestValidatorId = config.requestValidatorId; }
+        if (config.resourceId !== undefined) { this._resourceId = config.resourceId; }
+        if (config.restApiId !== undefined) { this._restApiId = config.restApiId; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -687,23 +706,23 @@ export function ccMethodMethodResponsePropertyToHclTerraform(struct?: CcMethod.M
 export namespace CcMethod {
 export interface IntegrationResponseProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/apigateway_method#content_handling CcMethod#content_handling}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apigateway_method#content_handling CcMethod#content_handling}
     */
     readonly contentHandling?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/apigateway_method#response_parameters CcMethod#response_parameters}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apigateway_method#response_parameters CcMethod#response_parameters}
     */
     readonly responseParameters?: { [key: string]: string };
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/apigateway_method#response_templates CcMethod#response_templates}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apigateway_method#response_templates CcMethod#response_templates}
     */
     readonly responseTemplates?: { [key: string]: string };
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/apigateway_method#selection_pattern CcMethod#selection_pattern}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apigateway_method#selection_pattern CcMethod#selection_pattern}
     */
     readonly selectionPattern?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/apigateway_method#status_code CcMethod#status_code}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apigateway_method#status_code CcMethod#status_code}
     */
     readonly statusCode?: string;
 }
@@ -877,67 +896,67 @@ export class IntegrationResponsePropertyList extends cdktn.ComplexList {
 }
 export interface IntegrationProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/apigateway_method#cache_key_parameters CcMethod#cache_key_parameters}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apigateway_method#cache_key_parameters CcMethod#cache_key_parameters}
     */
     readonly cacheKeyParameters?: string[];
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/apigateway_method#cache_namespace CcMethod#cache_namespace}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apigateway_method#cache_namespace CcMethod#cache_namespace}
     */
     readonly cacheNamespace?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/apigateway_method#connection_id CcMethod#connection_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apigateway_method#connection_id CcMethod#connection_id}
     */
     readonly connectionId?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/apigateway_method#connection_type CcMethod#connection_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apigateway_method#connection_type CcMethod#connection_type}
     */
     readonly connectionType?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/apigateway_method#content_handling CcMethod#content_handling}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apigateway_method#content_handling CcMethod#content_handling}
     */
     readonly contentHandling?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/apigateway_method#credentials CcMethod#credentials}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apigateway_method#credentials CcMethod#credentials}
     */
     readonly credentials?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/apigateway_method#integration_http_method CcMethod#integration_http_method}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apigateway_method#integration_http_method CcMethod#integration_http_method}
     */
     readonly integrationHttpMethod?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/apigateway_method#integration_responses CcMethod#integration_responses}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apigateway_method#integration_responses CcMethod#integration_responses}
     */
     readonly integrationResponses?: IntegrationResponseProperty[] | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/apigateway_method#integration_target CcMethod#integration_target}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apigateway_method#integration_target CcMethod#integration_target}
     */
     readonly integrationTarget?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/apigateway_method#passthrough_behavior CcMethod#passthrough_behavior}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apigateway_method#passthrough_behavior CcMethod#passthrough_behavior}
     */
     readonly passthroughBehavior?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/apigateway_method#request_parameters CcMethod#request_parameters}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apigateway_method#request_parameters CcMethod#request_parameters}
     */
     readonly requestParameters?: { [key: string]: string };
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/apigateway_method#request_templates CcMethod#request_templates}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apigateway_method#request_templates CcMethod#request_templates}
     */
     readonly requestTemplates?: { [key: string]: string };
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/apigateway_method#response_transfer_mode CcMethod#response_transfer_mode}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apigateway_method#response_transfer_mode CcMethod#response_transfer_mode}
     */
     readonly responseTransferMode?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/apigateway_method#timeout_in_millis CcMethod#timeout_in_millis}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apigateway_method#timeout_in_millis CcMethod#timeout_in_millis}
     */
     readonly timeoutInMillis?: number;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/apigateway_method#type CcMethod#type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apigateway_method#type CcMethod#type}
     */
     readonly type?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/apigateway_method#uri CcMethod#uri}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apigateway_method#uri CcMethod#uri}
     */
     readonly uri?: string;
 }
@@ -1331,15 +1350,15 @@ export class IntegrationPropertyOutputReference extends cdktn.ComplexObject {
 }
 export interface MethodResponseProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/apigateway_method#response_models CcMethod#response_models}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apigateway_method#response_models CcMethod#response_models}
     */
     readonly responseModels?: { [key: string]: string };
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/apigateway_method#response_parameters CcMethod#response_parameters}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apigateway_method#response_parameters CcMethod#response_parameters}
     */
     readonly responseParameters?: { [key: string]: (boolean | cdktn.IResolvable) };
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/apigateway_method#status_code CcMethod#status_code}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apigateway_method#status_code CcMethod#status_code}
     */
     readonly statusCode?: string;
 }

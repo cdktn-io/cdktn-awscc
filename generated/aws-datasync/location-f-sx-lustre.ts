@@ -1,39 +1,40 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/datasync_location_fsx_lustre
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/datasync_location_fsx_lustre
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcLocationFSxLustreProps extends cdktn.TerraformMetaArguments {
     /**
     * The Amazon Resource Name (ARN) for the FSx for Lustre file system.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/datasync_location_fsx_lustre#fsx_filesystem_arn CcLocationFSxLustre#fsx_filesystem_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/datasync_location_fsx_lustre#fsx_filesystem_arn CcLocationFSxLustre#fsx_filesystem_arn}
     */
     readonly fsxFilesystemArn?: string;
     /**
     * The ARNs of the security groups that are to use to configure the FSx for Lustre file system.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/datasync_location_fsx_lustre#security_group_arns CcLocationFSxLustre#security_group_arns}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/datasync_location_fsx_lustre#security_group_arns CcLocationFSxLustre#security_group_arns}
     */
     readonly securityGroupArns: string[];
     /**
     * A subdirectory in the location's path.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/datasync_location_fsx_lustre#subdirectory CcLocationFSxLustre#subdirectory}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/datasync_location_fsx_lustre#subdirectory CcLocationFSxLustre#subdirectory}
     */
     readonly subdirectory?: string;
     /**
     * An array of key-value pairs to apply to this resource.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/datasync_location_fsx_lustre#tags CcLocationFSxLustre#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/datasync_location_fsx_lustre#tags CcLocationFSxLustre#tags}
     */
     readonly tags?: CcLocationFSxLustre.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/datasync_location_fsx_lustre awscc_datasync_location_fsx_lustre}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/datasync_location_fsx_lustre awscc_datasync_location_fsx_lustre}
 */
 export class CcLocationFSxLustre extends cdktn.TerraformResource {
 
@@ -49,19 +50,27 @@ export class CcLocationFSxLustre extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcLocationFSxLustre resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcLocationFSxLustre to import
-    * @param importFromId The id of the existing CcLocationFSxLustre that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/datasync_location_fsx_lustre#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcLocationFSxLustre that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/datasync_location_fsx_lustre#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcLocationFSxLustre to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_datasync_location_fsx_lustre", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::DataSync::LocationFSxLustre",l:[
+        {FsxFilesystemArn:1,SecurityGroupArns:"[s]",Subdirectory:1,Tags:"(@1)"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcLocationFSxLustre { return cfnRuntime.fromCfn(CcLocationFSxLustre, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/datasync_location_fsx_lustre awscc_datasync_location_fsx_lustre} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/datasync_location_fsx_lustre awscc_datasync_location_fsx_lustre} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -72,7 +81,7 @@ export class CcLocationFSxLustre extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_datasync_location_fsx_lustre',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -82,11 +91,19 @@ export class CcLocationFSxLustre extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._fsxFilesystemArn = config.fsxFilesystemArn;
-        this._securityGroupArns = config.securityGroupArns;
-        this._subdirectory = config.subdirectory;
-        this._tags.internalValue = config.tags;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcLocationFSxLustreProps) {
+        if (config.fsxFilesystemArn !== undefined) { this._fsxFilesystemArn = config.fsxFilesystemArn; }
+        if (config.securityGroupArns !== undefined) { this._securityGroupArns = config.securityGroupArns; }
+        if (config.subdirectory !== undefined) { this._subdirectory = config.subdirectory; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -256,13 +273,13 @@ export interface TagProperty {
     /**
     * The key for an AWS resource tag.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/datasync_location_fsx_lustre#key CcLocationFSxLustre#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/datasync_location_fsx_lustre#key CcLocationFSxLustre#key}
     */
     readonly key?: string;
     /**
     * The value for an AWS resource tag.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/datasync_location_fsx_lustre#value CcLocationFSxLustre#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/datasync_location_fsx_lustre#value CcLocationFSxLustre#value}
     */
     readonly value?: string;
 }

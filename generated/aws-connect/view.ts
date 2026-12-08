@@ -1,51 +1,52 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/connect_view
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/connect_view
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcViewProps extends cdktn.TerraformMetaArguments {
     /**
     * The actions of the view in an array.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/connect_view#actions CcView#actions}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/connect_view#actions CcView#actions}
     */
     readonly actions: string[];
     /**
     * The description of the view.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/connect_view#description CcView#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/connect_view#description CcView#description}
     */
     readonly description?: string;
     /**
     * The Amazon Resource Name (ARN) of the instance.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/connect_view#instance_arn CcView#instance_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/connect_view#instance_arn CcView#instance_arn}
     */
     readonly instanceArn: string;
     /**
     * The name of the view.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/connect_view#name CcView#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/connect_view#name CcView#name}
     */
     readonly name: string;
     /**
     * One or more tags.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/connect_view#tags CcView#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/connect_view#tags CcView#tags}
     */
     readonly tags?: CcView.TagProperty[] | cdktn.IResolvable;
     /**
     * The template of the view as JSON.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/connect_view#template CcView#template}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/connect_view#template CcView#template}
     */
     readonly template: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/connect_view awscc_connect_view}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/connect_view awscc_connect_view}
 */
 export class CcView extends cdktn.TerraformResource {
 
@@ -61,19 +62,27 @@ export class CcView extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcView resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcView to import
-    * @param importFromId The id of the existing CcView that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/connect_view#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcView that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/connect_view#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcView to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_connect_view", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Connect::View",l:[
+        {Actions:"[s]",Description:1,InstanceArn:1,Name:1,Tags:"(@1)",Template:"j"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcView { return cfnRuntime.fromCfn(CcView, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/connect_view awscc_connect_view} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/connect_view awscc_connect_view} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -84,7 +93,7 @@ export class CcView extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_connect_view',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -94,13 +103,21 @@ export class CcView extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._actions = config.actions;
-        this._description = config.description;
-        this._instanceArn = config.instanceArn;
-        this._name = config.name;
-        this._tags.internalValue = config.tags;
-        this._template = config.template;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcViewProps) {
+        if (config.actions !== undefined) { this._actions = config.actions; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.instanceArn !== undefined) { this._instanceArn = config.instanceArn; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.template !== undefined) { this._template = config.template; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -312,13 +329,13 @@ export interface TagProperty {
     /**
     * The key name of the tag. You can specify a value that is 1 to 128 Unicode characters
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/connect_view#key CcView#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/connect_view#key CcView#key}
     */
     readonly key?: string;
     /**
     * The value for the tag. . You can specify a value that is maximum of 256 Unicode characters
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/connect_view#value CcView#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/connect_view#value CcView#value}
     */
     readonly value?: string;
 }

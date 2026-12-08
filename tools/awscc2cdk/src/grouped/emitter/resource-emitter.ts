@@ -12,6 +12,7 @@ import { CodeMaker } from "codemaker";
 import { ResourceModel } from "../models";
 import { AttributesEmitter } from "./attributes-emitter";
 import { sanitizedComment } from "../sanitized-comments";
+import { renderCfnShape } from "../cfn-shape";
 
 export class ResourceEmitter {
   attributesEmitter: AttributesEmitter;
@@ -33,6 +34,7 @@ export class ResourceEmitter {
 
     this.emitHeader("STATIC Methods");
     this.emitStaticMethods(resource);
+    this.emitCfnShape(resource);
 
     this.emitHeader("INITIALIZER");
     this.emitInitializer(resource);
@@ -129,6 +131,25 @@ export class ResourceEmitter {
     this.code.close(`};`);
   }
 
+  /**
+   * Internal CloudFormation entry points (coupling ledger rows 4-5), underscore + `@internal` so
+   * jsii keeps them out of every binding: `_CFN_SHAPE` (per-level table, a getter so unused classes
+   * pay nothing at load), `_fromCfn` (loss-free build from rendered CFN Properties) and, in the
+   * initializer section, `_hydrate`/`_hydrateFromCfn` (the same into a props-less handle).
+   */
+  private emitCfnShape(resource: ResourceModel) {
+    const shape = resource.cfnShape;
+    if (!shape) return;
+    const cls = resource.className;
+    this.code.line();
+    this.code.line(`/** @internal */`);
+    this.code.line(`public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return ${renderCfnShape(shape)}; }`);
+    this.code.line(`/** @internal */`);
+    this.code.line(
+      `public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): ${cls} { return cfnRuntime.fromCfn(${cls}, scope, id, props, options); }`,
+    );
+  }
+
   private emitStaticMethods(resource: ResourceModel) {
     const comment = sanitizedComment(this.code);
     comment.line(
@@ -213,16 +234,29 @@ export class ResourceEmitter {
     );
 
     this.emitResourceSuper(resource);
+    this.code.line(`this._hydrate(config);`);
+    this.code.closeBlock();
 
-    for (const att of resource.configStruct.assignableAttributes) {
+    this.code.line();
+    this.code.line(`/** @internal */`);
+    const assignable = resource.configStruct.assignableAttributes;
+    // jsii compiles with noUnusedParameters: a resource with nothing settable leaves the parameter unread
+    this.code.openBlock(`public _hydrate(${assignable.length > 0 ? "config" : "_config"}: ${resource.configStruct.attributeType})`);
+    for (const att of assignable) {
+      // only keys that are present: a props-less handle hydrated later keeps what was set before
       if (att.setterType._type === "stored_class") {
-        this.code.line(`this.${att.storageName}.internalValue = config.${att.name};`);
+        this.code.line(`if (config.${att.name} !== undefined) { this.${att.storageName}.internalValue = config.${att.name}; }`);
       } else {
-        this.code.line(`this.${att.storageName} = config.${att.name};`);
+        this.code.line(`if (config.${att.name} !== undefined) { this.${att.storageName} = config.${att.name}; }`);
       }
     }
-
     this.code.closeBlock();
+
+    this.code.line();
+    this.code.line(`/** @internal */`);
+    this.code.line(
+      `public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }`,
+    );
   }
 
   private emitResourceSuper(resource: ResourceModel) {

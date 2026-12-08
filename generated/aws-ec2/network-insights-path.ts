@@ -1,51 +1,52 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_network_insights_path
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_network_insights_path
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcNetworkInsightsPathProps extends cdktn.TerraformMetaArguments {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_network_insights_path#destination CcNetworkInsightsPath#destination}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_network_insights_path#destination CcNetworkInsightsPath#destination}
     */
     readonly destination?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_network_insights_path#destination_ip CcNetworkInsightsPath#destination_ip}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_network_insights_path#destination_ip CcNetworkInsightsPath#destination_ip}
     */
     readonly destinationIp?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_network_insights_path#destination_port CcNetworkInsightsPath#destination_port}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_network_insights_path#destination_port CcNetworkInsightsPath#destination_port}
     */
     readonly destinationPort?: number;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_network_insights_path#filter_at_destination CcNetworkInsightsPath#filter_at_destination}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_network_insights_path#filter_at_destination CcNetworkInsightsPath#filter_at_destination}
     */
     readonly filterAtDestination?: CcNetworkInsightsPath.PathFilterProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_network_insights_path#filter_at_source CcNetworkInsightsPath#filter_at_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_network_insights_path#filter_at_source CcNetworkInsightsPath#filter_at_source}
     */
     readonly filterAtSource?: CcNetworkInsightsPath.FilterAtSourceProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_network_insights_path#protocol CcNetworkInsightsPath#protocol}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_network_insights_path#protocol CcNetworkInsightsPath#protocol}
     */
     readonly protocol: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_network_insights_path#source CcNetworkInsightsPath#source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_network_insights_path#source CcNetworkInsightsPath#source}
     */
     readonly source: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_network_insights_path#source_ip CcNetworkInsightsPath#source_ip}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_network_insights_path#source_ip CcNetworkInsightsPath#source_ip}
     */
     readonly sourceIp?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_network_insights_path#tags CcNetworkInsightsPath#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_network_insights_path#tags CcNetworkInsightsPath#tags}
     */
     readonly tags?: CcNetworkInsightsPath.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_network_insights_path awscc_ec2_network_insights_path}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_network_insights_path awscc_ec2_network_insights_path}
 */
 export class CcNetworkInsightsPath extends cdktn.TerraformResource {
 
@@ -61,19 +62,29 @@ export class CcNetworkInsightsPath extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcNetworkInsightsPath resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcNetworkInsightsPath to import
-    * @param importFromId The id of the existing CcNetworkInsightsPath that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_network_insights_path#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcNetworkInsightsPath that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_network_insights_path#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcNetworkInsightsPath to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_ec2_network_insights_path", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::EC2::NetworkInsightsPath",l:[
+        {Destination:1,DestinationIp:1,DestinationPort:"n",FilterAtDestination:"@1",FilterAtSource:"@1",Protocol:1,Source:1,SourceIp:1,Tags:"[@3]"},
+        {DestinationAddress:1,DestinationPortRange:"@2",SourceAddress:1,SourcePortRange:"@2"},
+        {FromPort:"n",ToPort:"n"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcNetworkInsightsPath { return cfnRuntime.fromCfn(CcNetworkInsightsPath, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_network_insights_path awscc_ec2_network_insights_path} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_network_insights_path awscc_ec2_network_insights_path} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -84,7 +95,7 @@ export class CcNetworkInsightsPath extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_ec2_network_insights_path',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -94,16 +105,24 @@ export class CcNetworkInsightsPath extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._destination = config.destination;
-        this._destinationIp = config.destinationIp;
-        this._destinationPort = config.destinationPort;
-        this._filterAtDestination.internalValue = config.filterAtDestination;
-        this._filterAtSource.internalValue = config.filterAtSource;
-        this._protocol = config.protocol;
-        this._source = config.source;
-        this._sourceIp = config.sourceIp;
-        this._tags.internalValue = config.tags;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcNetworkInsightsPathProps) {
+        if (config.destination !== undefined) { this._destination = config.destination; }
+        if (config.destinationIp !== undefined) { this._destinationIp = config.destinationIp; }
+        if (config.destinationPort !== undefined) { this._destinationPort = config.destinationPort; }
+        if (config.filterAtDestination !== undefined) { this._filterAtDestination.internalValue = config.filterAtDestination; }
+        if (config.filterAtSource !== undefined) { this._filterAtSource.internalValue = config.filterAtSource; }
+        if (config.protocol !== undefined) { this._protocol = config.protocol; }
+        if (config.source !== undefined) { this._source = config.source; }
+        if (config.sourceIp !== undefined) { this._sourceIp = config.sourceIp; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -648,11 +667,11 @@ export function ccNetworkInsightsPathTagPropertyToHclTerraform(struct?: CcNetwor
 export namespace CcNetworkInsightsPath {
 export interface FilterPortRangeProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_network_insights_path#from_port CcNetworkInsightsPath#from_port}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_network_insights_path#from_port CcNetworkInsightsPath#from_port}
     */
     readonly fromPort?: number;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_network_insights_path#to_port CcNetworkInsightsPath#to_port}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_network_insights_path#to_port CcNetworkInsightsPath#to_port}
     */
     readonly toPort?: number;
 }
@@ -738,11 +757,11 @@ export class FilterPortRangePropertyOutputReference extends cdktn.ComplexObject 
 }
 export interface FilterAtDestinationSourcePortRangeProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_network_insights_path#from_port CcNetworkInsightsPath#from_port}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_network_insights_path#from_port CcNetworkInsightsPath#from_port}
     */
     readonly fromPort?: number;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_network_insights_path#to_port CcNetworkInsightsPath#to_port}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_network_insights_path#to_port CcNetworkInsightsPath#to_port}
     */
     readonly toPort?: number;
 }
@@ -828,19 +847,19 @@ export class FilterAtDestinationSourcePortRangePropertyOutputReference extends c
 }
 export interface PathFilterProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_network_insights_path#destination_address CcNetworkInsightsPath#destination_address}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_network_insights_path#destination_address CcNetworkInsightsPath#destination_address}
     */
     readonly destinationAddress?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_network_insights_path#destination_port_range CcNetworkInsightsPath#destination_port_range}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_network_insights_path#destination_port_range CcNetworkInsightsPath#destination_port_range}
     */
     readonly destinationPortRange?: FilterPortRangeProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_network_insights_path#source_address CcNetworkInsightsPath#source_address}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_network_insights_path#source_address CcNetworkInsightsPath#source_address}
     */
     readonly sourceAddress?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_network_insights_path#source_port_range CcNetworkInsightsPath#source_port_range}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_network_insights_path#source_port_range CcNetworkInsightsPath#source_port_range}
     */
     readonly sourcePortRange?: FilterAtDestinationSourcePortRangeProperty;
 }
@@ -970,11 +989,11 @@ export class PathFilterPropertyOutputReference extends cdktn.ComplexObject {
 }
 export interface DestinationPortRangeProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_network_insights_path#from_port CcNetworkInsightsPath#from_port}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_network_insights_path#from_port CcNetworkInsightsPath#from_port}
     */
     readonly fromPort?: number;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_network_insights_path#to_port CcNetworkInsightsPath#to_port}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_network_insights_path#to_port CcNetworkInsightsPath#to_port}
     */
     readonly toPort?: number;
 }
@@ -1060,11 +1079,11 @@ export class DestinationPortRangePropertyOutputReference extends cdktn.ComplexOb
 }
 export interface FilterAtSourceSourcePortRangeProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_network_insights_path#from_port CcNetworkInsightsPath#from_port}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_network_insights_path#from_port CcNetworkInsightsPath#from_port}
     */
     readonly fromPort?: number;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_network_insights_path#to_port CcNetworkInsightsPath#to_port}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_network_insights_path#to_port CcNetworkInsightsPath#to_port}
     */
     readonly toPort?: number;
 }
@@ -1150,19 +1169,19 @@ export class FilterAtSourceSourcePortRangePropertyOutputReference extends cdktn.
 }
 export interface FilterAtSourceProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_network_insights_path#destination_address CcNetworkInsightsPath#destination_address}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_network_insights_path#destination_address CcNetworkInsightsPath#destination_address}
     */
     readonly destinationAddress?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_network_insights_path#destination_port_range CcNetworkInsightsPath#destination_port_range}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_network_insights_path#destination_port_range CcNetworkInsightsPath#destination_port_range}
     */
     readonly destinationPortRange?: DestinationPortRangeProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_network_insights_path#source_address CcNetworkInsightsPath#source_address}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_network_insights_path#source_address CcNetworkInsightsPath#source_address}
     */
     readonly sourceAddress?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_network_insights_path#source_port_range CcNetworkInsightsPath#source_port_range}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_network_insights_path#source_port_range CcNetworkInsightsPath#source_port_range}
     */
     readonly sourcePortRange?: FilterAtSourceSourcePortRangeProperty;
 }
@@ -1292,11 +1311,11 @@ export class FilterAtSourcePropertyOutputReference extends cdktn.ComplexObject {
 }
 export interface TagProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_network_insights_path#key CcNetworkInsightsPath#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_network_insights_path#key CcNetworkInsightsPath#key}
     */
     readonly key?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_network_insights_path#value CcNetworkInsightsPath#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_network_insights_path#value CcNetworkInsightsPath#value}
     */
     readonly value?: string;
 }

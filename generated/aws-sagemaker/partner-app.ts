@@ -1,93 +1,94 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/sagemaker_partner_app
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_partner_app
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcPartnerAppProps extends cdktn.TerraformMetaArguments {
     /**
     * The version of the PartnerApp.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/sagemaker_partner_app#app_version CcPartnerApp#app_version}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_partner_app#app_version CcPartnerApp#app_version}
     */
     readonly appVersion?: string;
     /**
     * A collection of settings that specify the maintenance schedule for the PartnerApp.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/sagemaker_partner_app#application_config CcPartnerApp#application_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_partner_app#application_config CcPartnerApp#application_config}
     */
     readonly applicationConfig?: CcPartnerApp.PartnerAppConfigProperty;
     /**
     * The Auth type of PartnerApp.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/sagemaker_partner_app#auth_type CcPartnerApp#auth_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_partner_app#auth_type CcPartnerApp#auth_type}
     */
     readonly authType: string;
     /**
     * The client token for the PartnerApp.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/sagemaker_partner_app#client_token CcPartnerApp#client_token}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_partner_app#client_token CcPartnerApp#client_token}
     */
     readonly clientToken?: string;
     /**
     * Enables automatic minor version upgrades for the PartnerApp.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/sagemaker_partner_app#enable_auto_minor_version_upgrade CcPartnerApp#enable_auto_minor_version_upgrade}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_partner_app#enable_auto_minor_version_upgrade CcPartnerApp#enable_auto_minor_version_upgrade}
     */
     readonly enableAutoMinorVersionUpgrade?: boolean | cdktn.IResolvable;
     /**
     * Enables IAM Session based Identity for PartnerApp.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/sagemaker_partner_app#enable_iam_session_based_identity CcPartnerApp#enable_iam_session_based_identity}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_partner_app#enable_iam_session_based_identity CcPartnerApp#enable_iam_session_based_identity}
     */
     readonly enableIamSessionBasedIdentity?: boolean | cdktn.IResolvable;
     /**
     * The execution role for the user.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/sagemaker_partner_app#execution_role_arn CcPartnerApp#execution_role_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_partner_app#execution_role_arn CcPartnerApp#execution_role_arn}
     */
     readonly executionRoleArn: string;
     /**
     * The AWS KMS customer managed key used to encrypt the data associated with the PartnerApp.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/sagemaker_partner_app#kms_key_id CcPartnerApp#kms_key_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_partner_app#kms_key_id CcPartnerApp#kms_key_id}
     */
     readonly kmsKeyId?: string;
     /**
     * A collection of settings that specify the maintenance schedule for the PartnerApp.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/sagemaker_partner_app#maintenance_config CcPartnerApp#maintenance_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_partner_app#maintenance_config CcPartnerApp#maintenance_config}
     */
     readonly maintenanceConfig?: CcPartnerApp.PartnerAppMaintenanceConfigProperty;
     /**
     * A name for the PartnerApp.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/sagemaker_partner_app#name CcPartnerApp#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_partner_app#name CcPartnerApp#name}
     */
     readonly name: string;
     /**
     * A list of tags to apply to the PartnerApp.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/sagemaker_partner_app#tags CcPartnerApp#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_partner_app#tags CcPartnerApp#tags}
     */
     readonly tags?: CcPartnerApp.TagProperty[] | cdktn.IResolvable;
     /**
     * The tier of the PartnerApp.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/sagemaker_partner_app#tier CcPartnerApp#tier}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_partner_app#tier CcPartnerApp#tier}
     */
     readonly tier: string;
     /**
     * The type of PartnerApp.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/sagemaker_partner_app#type CcPartnerApp#type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_partner_app#type CcPartnerApp#type}
     */
     readonly type: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/sagemaker_partner_app awscc_sagemaker_partner_app}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_partner_app awscc_sagemaker_partner_app}
 */
 export class CcPartnerApp extends cdktn.TerraformResource {
 
@@ -103,19 +104,29 @@ export class CcPartnerApp extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcPartnerApp resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcPartnerApp to import
-    * @param importFromId The id of the existing CcPartnerApp that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/sagemaker_partner_app#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcPartnerApp that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_partner_app#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcPartnerApp to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_sagemaker_partner_app", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::SageMaker::PartnerApp",l:[
+        {AppVersion:1,ApplicationConfig:"@1",AuthType:1,ClientToken:1,EnableAutoMinorVersionUpgrade:"b",EnableIamSessionBasedIdentity:"b",ExecutionRoleArn:1,KmsKeyId:1,MaintenanceConfig:"@2",Name:1,Tags:"[@3]",Tier:1,Type:1},
+        {AdminUsers:"(s)",Arguments:"<s>"},
+        {MaintenanceWindowStart:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcPartnerApp { return cfnRuntime.fromCfn(CcPartnerApp, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/sagemaker_partner_app awscc_sagemaker_partner_app} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_partner_app awscc_sagemaker_partner_app} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -126,7 +137,7 @@ export class CcPartnerApp extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_sagemaker_partner_app',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -136,20 +147,28 @@ export class CcPartnerApp extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._appVersion = config.appVersion;
-        this._applicationConfig.internalValue = config.applicationConfig;
-        this._authType = config.authType;
-        this._clientToken = config.clientToken;
-        this._enableAutoMinorVersionUpgrade = config.enableAutoMinorVersionUpgrade;
-        this._enableIamSessionBasedIdentity = config.enableIamSessionBasedIdentity;
-        this._executionRoleArn = config.executionRoleArn;
-        this._kmsKeyId = config.kmsKeyId;
-        this._maintenanceConfig.internalValue = config.maintenanceConfig;
-        this._name = config.name;
-        this._tags.internalValue = config.tags;
-        this._tier = config.tier;
-        this._type = config.type;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcPartnerAppProps) {
+        if (config.appVersion !== undefined) { this._appVersion = config.appVersion; }
+        if (config.applicationConfig !== undefined) { this._applicationConfig.internalValue = config.applicationConfig; }
+        if (config.authType !== undefined) { this._authType = config.authType; }
+        if (config.clientToken !== undefined) { this._clientToken = config.clientToken; }
+        if (config.enableAutoMinorVersionUpgrade !== undefined) { this._enableAutoMinorVersionUpgrade = config.enableAutoMinorVersionUpgrade; }
+        if (config.enableIamSessionBasedIdentity !== undefined) { this._enableIamSessionBasedIdentity = config.enableIamSessionBasedIdentity; }
+        if (config.executionRoleArn !== undefined) { this._executionRoleArn = config.executionRoleArn; }
+        if (config.kmsKeyId !== undefined) { this._kmsKeyId = config.kmsKeyId; }
+        if (config.maintenanceConfig !== undefined) { this._maintenanceConfig.internalValue = config.maintenanceConfig; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.tier !== undefined) { this._tier = config.tier; }
+        if (config.type !== undefined) { this._type = config.type; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -586,13 +605,13 @@ export interface PartnerAppConfigProperty {
     /**
     * A list of users with administrator privileges for the PartnerApp.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/sagemaker_partner_app#admin_users CcPartnerApp#admin_users}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_partner_app#admin_users CcPartnerApp#admin_users}
     */
     readonly adminUsers?: string[];
     /**
     * A list of arguments to pass to the PartnerApp.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/sagemaker_partner_app#arguments CcPartnerApp#arguments}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_partner_app#arguments CcPartnerApp#arguments}
     */
     readonly arguments?: { [key: string]: string };
 }
@@ -680,7 +699,7 @@ export interface PartnerAppMaintenanceConfigProperty {
     /**
     * The maintenance window start day and time for the PartnerApp.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/sagemaker_partner_app#maintenance_window_start CcPartnerApp#maintenance_window_start}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_partner_app#maintenance_window_start CcPartnerApp#maintenance_window_start}
     */
     readonly maintenanceWindowStart?: string;
 }
@@ -744,11 +763,11 @@ export class PartnerAppMaintenanceConfigPropertyOutputReference extends cdktn.Co
 }
 export interface TagProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/sagemaker_partner_app#key CcPartnerApp#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_partner_app#key CcPartnerApp#key}
     */
     readonly key?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/sagemaker_partner_app#value CcPartnerApp#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_partner_app#value CcPartnerApp#value}
     */
     readonly value?: string;
 }

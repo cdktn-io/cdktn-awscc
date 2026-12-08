@@ -1,23 +1,24 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_key_pair
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_key_pair
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcKeyPairProps extends cdktn.TerraformMetaArguments {
     /**
     * The format of the key pair.
     *  Default: ``pem``
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_key_pair#key_format CcKeyPair#key_format}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_key_pair#key_format CcKeyPair#key_format}
     */
     readonly keyFormat?: string;
     /**
     * A unique name for the key pair.
     *  Constraints: Up to 255 ASCII characters
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_key_pair#key_name CcKeyPair#key_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_key_pair#key_name CcKeyPair#key_name}
     */
     readonly keyName: string;
     /**
@@ -25,25 +26,25 @@ export interface CcKeyPairProps extends cdktn.TerraformMetaArguments {
     *  If the ``PublicKeyMaterial`` property is specified, the ``KeyType`` property is ignored, and the key type is inferred from the ``PublicKeyMaterial`` value.
     *  Default: ``rsa``
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_key_pair#key_type CcKeyPair#key_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_key_pair#key_type CcKeyPair#key_type}
     */
     readonly keyType?: string;
     /**
     * The public key material. The ``PublicKeyMaterial`` property is used to import a key pair. If this property is not specified, then a new key pair will be created.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_key_pair#public_key_material CcKeyPair#public_key_material}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_key_pair#public_key_material CcKeyPair#public_key_material}
     */
     readonly publicKeyMaterial?: string;
     /**
     * The tags to apply to the key pair.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_key_pair#tags CcKeyPair#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_key_pair#tags CcKeyPair#tags}
     */
     readonly tags?: CcKeyPair.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_key_pair awscc_ec2_key_pair}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_key_pair awscc_ec2_key_pair}
 */
 export class CcKeyPair extends cdktn.TerraformResource {
 
@@ -59,19 +60,27 @@ export class CcKeyPair extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcKeyPair resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcKeyPair to import
-    * @param importFromId The id of the existing CcKeyPair that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_key_pair#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcKeyPair that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_key_pair#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcKeyPair to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_ec2_key_pair", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::EC2::KeyPair",l:[
+        {KeyFormat:1,KeyName:1,KeyType:1,PublicKeyMaterial:1,Tags:"(@1)"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcKeyPair { return cfnRuntime.fromCfn(CcKeyPair, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_key_pair awscc_ec2_key_pair} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_key_pair awscc_ec2_key_pair} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -82,7 +91,7 @@ export class CcKeyPair extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_ec2_key_pair',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -92,12 +101,20 @@ export class CcKeyPair extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._keyFormat = config.keyFormat;
-        this._keyName = config.keyName;
-        this._keyType = config.keyType;
-        this._publicKeyMaterial = config.publicKeyMaterial;
-        this._tags.internalValue = config.tags;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcKeyPairProps) {
+        if (config.keyFormat !== undefined) { this._keyFormat = config.keyFormat; }
+        if (config.keyName !== undefined) { this._keyName = config.keyName; }
+        if (config.keyType !== undefined) { this._keyType = config.keyType; }
+        if (config.publicKeyMaterial !== undefined) { this._publicKeyMaterial = config.publicKeyMaterial; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -290,13 +307,13 @@ export interface TagProperty {
     /**
     * The tag key.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_key_pair#key CcKeyPair#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_key_pair#key CcKeyPair#key}
     */
     readonly key?: string;
     /**
     * The tag value.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_key_pair#value CcKeyPair#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_key_pair#value CcKeyPair#value}
     */
     readonly value?: string;
 }

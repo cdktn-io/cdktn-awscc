@@ -1,63 +1,64 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/sagemaker_mlflow_tracking_server
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_mlflow_tracking_server
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcMlflowTrackingServerProps extends cdktn.TerraformMetaArguments {
     /**
     * The Amazon S3 URI for MLFlow Tracking Server artifacts.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/sagemaker_mlflow_tracking_server#artifact_store_uri CcMlflowTrackingServer#artifact_store_uri}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_mlflow_tracking_server#artifact_store_uri CcMlflowTrackingServer#artifact_store_uri}
     */
     readonly artifactStoreUri: string;
     /**
     * A flag to enable Automatic SageMaker Model Registration.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/sagemaker_mlflow_tracking_server#automatic_model_registration CcMlflowTrackingServer#automatic_model_registration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_mlflow_tracking_server#automatic_model_registration CcMlflowTrackingServer#automatic_model_registration}
     */
     readonly automaticModelRegistration?: boolean | cdktn.IResolvable;
     /**
     * The MLFlow Version used on the MLFlow Tracking Server.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/sagemaker_mlflow_tracking_server#mlflow_version CcMlflowTrackingServer#mlflow_version}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_mlflow_tracking_server#mlflow_version CcMlflowTrackingServer#mlflow_version}
     */
     readonly mlflowVersion?: string;
     /**
     * The Amazon Resource Name (ARN) of an IAM role that enables Amazon SageMaker to perform tasks on behalf of the customer.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/sagemaker_mlflow_tracking_server#role_arn CcMlflowTrackingServer#role_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_mlflow_tracking_server#role_arn CcMlflowTrackingServer#role_arn}
     */
     readonly roleArn: string;
     /**
     * An array of key-value pairs to apply to this resource.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/sagemaker_mlflow_tracking_server#tags CcMlflowTrackingServer#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_mlflow_tracking_server#tags CcMlflowTrackingServer#tags}
     */
     readonly tags?: CcMlflowTrackingServer.TagProperty[] | cdktn.IResolvable;
     /**
     * The name of the MLFlow Tracking Server.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/sagemaker_mlflow_tracking_server#tracking_server_name CcMlflowTrackingServer#tracking_server_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_mlflow_tracking_server#tracking_server_name CcMlflowTrackingServer#tracking_server_name}
     */
     readonly trackingServerName: string;
     /**
     * The size of the MLFlow Tracking Server.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/sagemaker_mlflow_tracking_server#tracking_server_size CcMlflowTrackingServer#tracking_server_size}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_mlflow_tracking_server#tracking_server_size CcMlflowTrackingServer#tracking_server_size}
     */
     readonly trackingServerSize?: string;
     /**
     * The start of the time window for maintenance of the MLFlow Tracking Server in UTC time.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/sagemaker_mlflow_tracking_server#weekly_maintenance_window_start CcMlflowTrackingServer#weekly_maintenance_window_start}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_mlflow_tracking_server#weekly_maintenance_window_start CcMlflowTrackingServer#weekly_maintenance_window_start}
     */
     readonly weeklyMaintenanceWindowStart?: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/sagemaker_mlflow_tracking_server awscc_sagemaker_mlflow_tracking_server}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_mlflow_tracking_server awscc_sagemaker_mlflow_tracking_server}
 */
 export class CcMlflowTrackingServer extends cdktn.TerraformResource {
 
@@ -73,19 +74,27 @@ export class CcMlflowTrackingServer extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcMlflowTrackingServer resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcMlflowTrackingServer to import
-    * @param importFromId The id of the existing CcMlflowTrackingServer that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/sagemaker_mlflow_tracking_server#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcMlflowTrackingServer that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_mlflow_tracking_server#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcMlflowTrackingServer to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_sagemaker_mlflow_tracking_server", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::SageMaker::MlflowTrackingServer",l:[
+        {ArtifactStoreUri:1,AutomaticModelRegistration:"b",MlflowVersion:1,RoleArn:1,Tags:"[@1]",TrackingServerName:1,TrackingServerSize:1,WeeklyMaintenanceWindowStart:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcMlflowTrackingServer { return cfnRuntime.fromCfn(CcMlflowTrackingServer, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/sagemaker_mlflow_tracking_server awscc_sagemaker_mlflow_tracking_server} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_mlflow_tracking_server awscc_sagemaker_mlflow_tracking_server} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -96,7 +105,7 @@ export class CcMlflowTrackingServer extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_sagemaker_mlflow_tracking_server',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -106,15 +115,23 @@ export class CcMlflowTrackingServer extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._artifactStoreUri = config.artifactStoreUri;
-        this._automaticModelRegistration = config.automaticModelRegistration;
-        this._mlflowVersion = config.mlflowVersion;
-        this._roleArn = config.roleArn;
-        this._tags.internalValue = config.tags;
-        this._trackingServerName = config.trackingServerName;
-        this._trackingServerSize = config.trackingServerSize;
-        this._weeklyMaintenanceWindowStart = config.weeklyMaintenanceWindowStart;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcMlflowTrackingServerProps) {
+        if (config.artifactStoreUri !== undefined) { this._artifactStoreUri = config.artifactStoreUri; }
+        if (config.automaticModelRegistration !== undefined) { this._automaticModelRegistration = config.automaticModelRegistration; }
+        if (config.mlflowVersion !== undefined) { this._mlflowVersion = config.mlflowVersion; }
+        if (config.roleArn !== undefined) { this._roleArn = config.roleArn; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.trackingServerName !== undefined) { this._trackingServerName = config.trackingServerName; }
+        if (config.trackingServerSize !== undefined) { this._trackingServerSize = config.trackingServerSize; }
+        if (config.weeklyMaintenanceWindowStart !== undefined) { this._weeklyMaintenanceWindowStart = config.weeklyMaintenanceWindowStart; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -365,13 +382,13 @@ export interface TagProperty {
     /**
     * The key name of the tag. You can specify a value that is 1 to 127 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -. 
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/sagemaker_mlflow_tracking_server#key CcMlflowTrackingServer#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_mlflow_tracking_server#key CcMlflowTrackingServer#key}
     */
     readonly key?: string;
     /**
     * The value for the tag. You can specify a value that is 1 to 255 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -. 
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/sagemaker_mlflow_tracking_server#value CcMlflowTrackingServer#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_mlflow_tracking_server#value CcMlflowTrackingServer#value}
     */
     readonly value?: string;
 }

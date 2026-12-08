@@ -1,49 +1,50 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cleanrooms_configured_table
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cleanrooms_configured_table
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcConfiguredTableProps extends cdktn.TerraformMetaArguments {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cleanrooms_configured_table#allowed_columns CcConfiguredTable#allowed_columns}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cleanrooms_configured_table#allowed_columns CcConfiguredTable#allowed_columns}
     */
     readonly allowedColumns: string[];
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cleanrooms_configured_table#analysis_method CcConfiguredTable#analysis_method}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cleanrooms_configured_table#analysis_method CcConfiguredTable#analysis_method}
     */
     readonly analysisMethod: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cleanrooms_configured_table#analysis_rules CcConfiguredTable#analysis_rules}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cleanrooms_configured_table#analysis_rules CcConfiguredTable#analysis_rules}
     */
     readonly analysisRules?: CcConfiguredTable.AnalysisRuleProperty[] | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cleanrooms_configured_table#description CcConfiguredTable#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cleanrooms_configured_table#description CcConfiguredTable#description}
     */
     readonly description?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cleanrooms_configured_table#name CcConfiguredTable#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cleanrooms_configured_table#name CcConfiguredTable#name}
     */
     readonly name: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cleanrooms_configured_table#selected_analysis_methods CcConfiguredTable#selected_analysis_methods}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cleanrooms_configured_table#selected_analysis_methods CcConfiguredTable#selected_analysis_methods}
     */
     readonly selectedAnalysisMethods?: string[];
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cleanrooms_configured_table#table_reference CcConfiguredTable#table_reference}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cleanrooms_configured_table#table_reference CcConfiguredTable#table_reference}
     */
     readonly tableReference: CcConfiguredTable.TableReferenceProperty;
     /**
     * An arbitrary set of tags (key-value pairs) for this cleanrooms collaboration.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cleanrooms_configured_table#tags CcConfiguredTable#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cleanrooms_configured_table#tags CcConfiguredTable#tags}
     */
     readonly tags?: CcConfiguredTable.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cleanrooms_configured_table awscc_cleanrooms_configured_table}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cleanrooms_configured_table awscc_cleanrooms_configured_table}
 */
 export class CcConfiguredTable extends cdktn.TerraformResource {
 
@@ -59,19 +60,46 @@ export class CcConfiguredTable extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcConfiguredTable resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcConfiguredTable to import
-    * @param importFromId The id of the existing CcConfiguredTable that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cleanrooms_configured_table#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcConfiguredTable that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cleanrooms_configured_table#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcConfiguredTable to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_cleanrooms_configured_table", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::CleanRooms::ConfiguredTable",l:[
+        {AllowedColumns:"[s]",AnalysisMethod:1,AnalysisRules:"[@1]",Description:1,Name:1,SelectedAnalysisMethods:"[s]",TableReference:"@14",Tags:"(@20)"},
+        {Policy:"@2",Type:1},
+        {V1:"@3"},
+        {Aggregation:"@4",Custom:"@7",List:"@13"},
+        {AdditionalAnalyses:1,AggregateColumns:"[@5]",AllowedJoinOperators:"[s]",DimensionColumns:"[s]",JoinColumns:"[s]",JoinRequired:1,OutputConstraints:"[@6]",ScalarFunctions:"[s]"},
+        {ColumnNames:"[s]",Function:1},
+        {ColumnName:1,Minimum:"n",Type:1},
+        {AdditionalAnalyses:1,AggregationThresholds:"[@8]",AllowedAnalyses:"[s]",AllowedAnalysisProviders:"[s]",ComparisonControls:"@10",DifferentialPrivacy:"@11",DisallowedOutputColumns:"[s]"},
+        {AllowedAggregateExpressionType:1,IdentityColumns:"[s]",MinimumIdentityCount:"n",OutputColumnThresholds:"[@9]",Type:1},
+        {MinimumIdentityCount:"n",OutputColumnName:1},
+        {AllowedColumnComparisonColumns:"[s]",AllowedLiteralComparisonColumns:"[s]"},
+        {Columns:"[@12]"},
+        {Name:1},
+        {AdditionalAnalyses:1,AllowedJoinOperators:"[s]",JoinColumns:"[s]",ListColumns:"[s]"},
+        {Athena:"@15",Glue:"@16",Snowflake:"@17"},
+        {CatalogName:1,DatabaseName:1,OutputLocation:1,Region:1,TableName:1,WorkGroup:1},
+        {DatabaseName:1,Region:1,TableName:1},
+        {AccountIdentifier:1,DatabaseName:1,SchemaName:1,SecretArn:1,TableName:1,TableSchema:"@18"},
+        {V1:"[@19]"},
+        {ColumnName:1,ColumnType:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcConfiguredTable { return cfnRuntime.fromCfn(CcConfiguredTable, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cleanrooms_configured_table awscc_cleanrooms_configured_table} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cleanrooms_configured_table awscc_cleanrooms_configured_table} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -82,7 +110,7 @@ export class CcConfiguredTable extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_cleanrooms_configured_table',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -92,15 +120,23 @@ export class CcConfiguredTable extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._allowedColumns = config.allowedColumns;
-        this._analysisMethod = config.analysisMethod;
-        this._analysisRules.internalValue = config.analysisRules;
-        this._description = config.description;
-        this._name = config.name;
-        this._selectedAnalysisMethods = config.selectedAnalysisMethods;
-        this._tableReference.internalValue = config.tableReference;
-        this._tags.internalValue = config.tags;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcConfiguredTableProps) {
+        if (config.allowedColumns !== undefined) { this._allowedColumns = config.allowedColumns; }
+        if (config.analysisMethod !== undefined) { this._analysisMethod = config.analysisMethod; }
+        if (config.analysisRules !== undefined) { this._analysisRules.internalValue = config.analysisRules; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.selectedAnalysisMethods !== undefined) { this._selectedAnalysisMethods = config.selectedAnalysisMethods; }
+        if (config.tableReference !== undefined) { this._tableReference.internalValue = config.tableReference; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -471,6 +507,138 @@ export function ccConfiguredTableAnalysisRuleAggregationPropertyToHclTerraform(s
 }
 
 
+export function ccConfiguredTableOutputColumnThresholdPropertyToTerraform(struct?: CcConfiguredTable.OutputColumnThresholdProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    return {
+        minimum_identity_count: cdktn.numberToTerraform(struct!.minimumIdentityCount),
+        output_column_name: cdktn.stringToTerraform(struct!.outputColumnName),
+    }
+}
+
+
+export function ccConfiguredTableOutputColumnThresholdPropertyToHclTerraform(struct?: CcConfiguredTable.OutputColumnThresholdProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    const attrs = {
+        minimum_identity_count: {
+            value: cdktn.numberToHclTerraform(struct!.minimumIdentityCount),
+            isBlock: false,
+            type: "simple",
+            storageClassType: "number",
+        },
+        output_column_name: {
+            value: cdktn.stringToHclTerraform(struct!.outputColumnName),
+            isBlock: false,
+            type: "simple",
+            storageClassType: "string",
+        },
+    };
+
+    // remove undefined attributes
+    return Object.fromEntries(Object.entries(attrs).filter(([_, value]) => value !== undefined && value.value !== undefined));
+}
+
+
+export function ccConfiguredTableAggregationThresholdPropertyToTerraform(struct?: CcConfiguredTable.AggregationThresholdProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    return {
+        allowed_aggregate_expression_type: cdktn.stringToTerraform(struct!.allowedAggregateExpressionType),
+        identity_columns: cdktn.listMapper(cdktn.stringToTerraform, false)(struct!.identityColumns),
+        minimum_identity_count: cdktn.numberToTerraform(struct!.minimumIdentityCount),
+        output_column_thresholds: cdktn.listMapper(ccConfiguredTableOutputColumnThresholdPropertyToTerraform, false)(struct!.outputColumnThresholds),
+        type: cdktn.stringToTerraform(struct!.type),
+    }
+}
+
+
+export function ccConfiguredTableAggregationThresholdPropertyToHclTerraform(struct?: CcConfiguredTable.AggregationThresholdProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    const attrs = {
+        allowed_aggregate_expression_type: {
+            value: cdktn.stringToHclTerraform(struct!.allowedAggregateExpressionType),
+            isBlock: false,
+            type: "simple",
+            storageClassType: "string",
+        },
+        identity_columns: {
+            value: cdktn.listMapperHcl(cdktn.stringToHclTerraform, false)(struct!.identityColumns),
+            isBlock: false,
+            type: "list",
+            storageClassType: "stringList",
+        },
+        minimum_identity_count: {
+            value: cdktn.numberToHclTerraform(struct!.minimumIdentityCount),
+            isBlock: false,
+            type: "simple",
+            storageClassType: "number",
+        },
+        output_column_thresholds: {
+            value: cdktn.listMapperHcl(ccConfiguredTableOutputColumnThresholdPropertyToHclTerraform, false)(struct!.outputColumnThresholds),
+            isBlock: true,
+            type: "list",
+            storageClassType: "OutputColumnThresholdPropertyList",
+        },
+        type: {
+            value: cdktn.stringToHclTerraform(struct!.type),
+            isBlock: false,
+            type: "simple",
+            storageClassType: "string",
+        },
+    };
+
+    // remove undefined attributes
+    return Object.fromEntries(Object.entries(attrs).filter(([_, value]) => value !== undefined && value.value !== undefined));
+}
+
+
+export function ccConfiguredTableComparisonControlsPropertyToTerraform(struct?: CcConfiguredTable.ComparisonControlsProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    return {
+        allowed_column_comparison_columns: cdktn.listMapper(cdktn.stringToTerraform, false)(struct!.allowedColumnComparisonColumns),
+        allowed_literal_comparison_columns: cdktn.listMapper(cdktn.stringToTerraform, false)(struct!.allowedLiteralComparisonColumns),
+    }
+}
+
+
+export function ccConfiguredTableComparisonControlsPropertyToHclTerraform(struct?: CcConfiguredTable.ComparisonControlsProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    const attrs = {
+        allowed_column_comparison_columns: {
+            value: cdktn.listMapperHcl(cdktn.stringToHclTerraform, false)(struct!.allowedColumnComparisonColumns),
+            isBlock: false,
+            type: "list",
+            storageClassType: "stringList",
+        },
+        allowed_literal_comparison_columns: {
+            value: cdktn.listMapperHcl(cdktn.stringToHclTerraform, false)(struct!.allowedLiteralComparisonColumns),
+            isBlock: false,
+            type: "list",
+            storageClassType: "stringList",
+        },
+    };
+
+    // remove undefined attributes
+    return Object.fromEntries(Object.entries(attrs).filter(([_, value]) => value !== undefined && value.value !== undefined));
+}
+
+
 export function ccConfiguredTableDifferentialPrivacyColumnPropertyToTerraform(struct?: CcConfiguredTable.DifferentialPrivacyColumnProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
@@ -538,8 +706,10 @@ export function ccConfiguredTableAnalysisRuleCustomPropertyToTerraform(struct?: 
     }
     return {
         additional_analyses: cdktn.stringToTerraform(struct!.additionalAnalyses),
+        aggregation_thresholds: cdktn.listMapper(ccConfiguredTableAggregationThresholdPropertyToTerraform, false)(struct!.aggregationThresholds),
         allowed_analyses: cdktn.listMapper(cdktn.stringToTerraform, false)(struct!.allowedAnalyses),
         allowed_analysis_providers: cdktn.listMapper(cdktn.stringToTerraform, false)(struct!.allowedAnalysisProviders),
+        comparison_controls: ccConfiguredTableComparisonControlsPropertyToTerraform(struct!.comparisonControls),
         differential_privacy: ccConfiguredTableDifferentialPrivacyPropertyToTerraform(struct!.differentialPrivacy),
         disallowed_output_columns: cdktn.listMapper(cdktn.stringToTerraform, false)(struct!.disallowedOutputColumns),
     }
@@ -558,6 +728,12 @@ export function ccConfiguredTableAnalysisRuleCustomPropertyToHclTerraform(struct
             type: "simple",
             storageClassType: "string",
         },
+        aggregation_thresholds: {
+            value: cdktn.listMapperHcl(ccConfiguredTableAggregationThresholdPropertyToHclTerraform, false)(struct!.aggregationThresholds),
+            isBlock: true,
+            type: "list",
+            storageClassType: "AggregationThresholdPropertyList",
+        },
         allowed_analyses: {
             value: cdktn.listMapperHcl(cdktn.stringToHclTerraform, false)(struct!.allowedAnalyses),
             isBlock: false,
@@ -569,6 +745,12 @@ export function ccConfiguredTableAnalysisRuleCustomPropertyToHclTerraform(struct
             isBlock: false,
             type: "list",
             storageClassType: "stringList",
+        },
+        comparison_controls: {
+            value: ccConfiguredTableComparisonControlsPropertyToHclTerraform(struct!.comparisonControls),
+            isBlock: true,
+            type: "struct",
+            storageClassType: "ComparisonControlsProperty",
         },
         differential_privacy: {
             value: ccConfiguredTableDifferentialPrivacyPropertyToHclTerraform(struct!.differentialPrivacy),
@@ -816,6 +998,124 @@ export function ccConfiguredTableAthenaTableReferencePropertyToHclTerraform(stru
 }
 
 
+export function ccConfiguredTableDeltaSharingPropertyToTerraform(struct?: CcConfiguredTable.DeltaSharingProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    return {
+        delta_share_endpoint: cdktn.stringToTerraform(struct!.deltaShareEndpoint),
+        share_name: cdktn.stringToTerraform(struct!.shareName),
+    }
+}
+
+
+export function ccConfiguredTableDeltaSharingPropertyToHclTerraform(struct?: CcConfiguredTable.DeltaSharingProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    const attrs = {
+        delta_share_endpoint: {
+            value: cdktn.stringToHclTerraform(struct!.deltaShareEndpoint),
+            isBlock: false,
+            type: "simple",
+            storageClassType: "string",
+        },
+        share_name: {
+            value: cdktn.stringToHclTerraform(struct!.shareName),
+            isBlock: false,
+            type: "simple",
+            storageClassType: "string",
+        },
+    };
+
+    // remove undefined attributes
+    return Object.fromEntries(Object.entries(attrs).filter(([_, value]) => value !== undefined && value.value !== undefined));
+}
+
+
+export function ccConfiguredTableConnectionTypePropertyToTerraform(struct?: CcConfiguredTable.ConnectionTypeProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    return {
+        delta_sharing: ccConfiguredTableDeltaSharingPropertyToTerraform(struct!.deltaSharing),
+    }
+}
+
+
+export function ccConfiguredTableConnectionTypePropertyToHclTerraform(struct?: CcConfiguredTable.ConnectionTypeProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    const attrs = {
+        delta_sharing: {
+            value: ccConfiguredTableDeltaSharingPropertyToHclTerraform(struct!.deltaSharing),
+            isBlock: true,
+            type: "struct",
+            storageClassType: "DeltaSharingProperty",
+        },
+    };
+
+    // remove undefined attributes
+    return Object.fromEntries(Object.entries(attrs).filter(([_, value]) => value !== undefined && value.value !== undefined));
+}
+
+
+export function ccConfiguredTableDatabricksPropertyToTerraform(struct?: CcConfiguredTable.DatabricksProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    return {
+        connection_type: ccConfiguredTableConnectionTypePropertyToTerraform(struct!.connectionType),
+        schema_name: cdktn.stringToTerraform(struct!.schemaName),
+        table_name: cdktn.stringToTerraform(struct!.tableName),
+        workspace_url: cdktn.stringToTerraform(struct!.workspaceUrl),
+    }
+}
+
+
+export function ccConfiguredTableDatabricksPropertyToHclTerraform(struct?: CcConfiguredTable.DatabricksProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    const attrs = {
+        connection_type: {
+            value: ccConfiguredTableConnectionTypePropertyToHclTerraform(struct!.connectionType),
+            isBlock: true,
+            type: "struct",
+            storageClassType: "ConnectionTypeProperty",
+        },
+        schema_name: {
+            value: cdktn.stringToHclTerraform(struct!.schemaName),
+            isBlock: false,
+            type: "simple",
+            storageClassType: "string",
+        },
+        table_name: {
+            value: cdktn.stringToHclTerraform(struct!.tableName),
+            isBlock: false,
+            type: "simple",
+            storageClassType: "string",
+        },
+        workspace_url: {
+            value: cdktn.stringToHclTerraform(struct!.workspaceUrl),
+            isBlock: false,
+            type: "simple",
+            storageClassType: "string",
+        },
+    };
+
+    // remove undefined attributes
+    return Object.fromEntries(Object.entries(attrs).filter(([_, value]) => value !== undefined && value.value !== undefined));
+}
+
+
 export function ccConfiguredTableGlueTableReferencePropertyToTerraform(struct?: CcConfiguredTable.GlueTableReferenceProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
@@ -999,6 +1299,7 @@ export function ccConfiguredTableTableReferencePropertyToTerraform(struct?: CcCo
     }
     return {
         athena: ccConfiguredTableAthenaTableReferencePropertyToTerraform(struct!.athena),
+        databricks: ccConfiguredTableDatabricksPropertyToTerraform(struct!.databricks),
         glue: ccConfiguredTableGlueTableReferencePropertyToTerraform(struct!.glue),
         snowflake: ccConfiguredTableSnowflakeTableReferencePropertyToTerraform(struct!.snowflake),
     }
@@ -1016,6 +1317,12 @@ export function ccConfiguredTableTableReferencePropertyToHclTerraform(struct?: C
             isBlock: true,
             type: "struct",
             storageClassType: "AthenaTableReferenceProperty",
+        },
+        databricks: {
+            value: ccConfiguredTableDatabricksPropertyToHclTerraform(struct!.databricks),
+            isBlock: true,
+            type: "struct",
+            storageClassType: "DatabricksProperty",
         },
         glue: {
             value: ccConfiguredTableGlueTableReferencePropertyToHclTerraform(struct!.glue),
@@ -1076,11 +1383,11 @@ export function ccConfiguredTableTagPropertyToHclTerraform(struct?: CcConfigured
 export namespace CcConfiguredTable {
 export interface AggregateColumnProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cleanrooms_configured_table#column_names CcConfiguredTable#column_names}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cleanrooms_configured_table#column_names CcConfiguredTable#column_names}
     */
     readonly columnNames?: string[];
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cleanrooms_configured_table#function CcConfiguredTable#function}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cleanrooms_configured_table#function CcConfiguredTable#function}
     */
     readonly function?: string;
 }
@@ -1188,15 +1495,15 @@ export class AggregateColumnPropertyList extends cdktn.ComplexList {
 }
 export interface AggregationConstraintProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cleanrooms_configured_table#column_name CcConfiguredTable#column_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cleanrooms_configured_table#column_name CcConfiguredTable#column_name}
     */
     readonly columnName?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cleanrooms_configured_table#minimum CcConfiguredTable#minimum}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cleanrooms_configured_table#minimum CcConfiguredTable#minimum}
     */
     readonly minimum?: number;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cleanrooms_configured_table#type CcConfiguredTable#type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cleanrooms_configured_table#type CcConfiguredTable#type}
     */
     readonly type?: string;
 }
@@ -1326,35 +1633,35 @@ export class AggregationConstraintPropertyList extends cdktn.ComplexList {
 }
 export interface AnalysisRuleAggregationProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cleanrooms_configured_table#additional_analyses CcConfiguredTable#additional_analyses}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cleanrooms_configured_table#additional_analyses CcConfiguredTable#additional_analyses}
     */
     readonly additionalAnalyses?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cleanrooms_configured_table#aggregate_columns CcConfiguredTable#aggregate_columns}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cleanrooms_configured_table#aggregate_columns CcConfiguredTable#aggregate_columns}
     */
     readonly aggregateColumns?: AggregateColumnProperty[] | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cleanrooms_configured_table#allowed_join_operators CcConfiguredTable#allowed_join_operators}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cleanrooms_configured_table#allowed_join_operators CcConfiguredTable#allowed_join_operators}
     */
     readonly allowedJoinOperators?: string[];
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cleanrooms_configured_table#dimension_columns CcConfiguredTable#dimension_columns}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cleanrooms_configured_table#dimension_columns CcConfiguredTable#dimension_columns}
     */
     readonly dimensionColumns?: string[];
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cleanrooms_configured_table#join_columns CcConfiguredTable#join_columns}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cleanrooms_configured_table#join_columns CcConfiguredTable#join_columns}
     */
     readonly joinColumns?: string[];
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cleanrooms_configured_table#join_required CcConfiguredTable#join_required}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cleanrooms_configured_table#join_required CcConfiguredTable#join_required}
     */
     readonly joinRequired?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cleanrooms_configured_table#output_constraints CcConfiguredTable#output_constraints}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cleanrooms_configured_table#output_constraints CcConfiguredTable#output_constraints}
     */
     readonly outputConstraints?: AggregationConstraintProperty[] | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cleanrooms_configured_table#scalar_functions CcConfiguredTable#scalar_functions}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cleanrooms_configured_table#scalar_functions CcConfiguredTable#scalar_functions}
     */
     readonly scalarFunctions?: string[];
 }
@@ -1570,9 +1877,401 @@ export class AnalysisRuleAggregationPropertyOutputReference extends cdktn.Comple
         return this._scalarFunctions;
     }
 }
+export interface OutputColumnThresholdProperty {
+    /**
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cleanrooms_configured_table#minimum_identity_count CcConfiguredTable#minimum_identity_count}
+    */
+    readonly minimumIdentityCount?: number;
+    /**
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cleanrooms_configured_table#output_column_name CcConfiguredTable#output_column_name}
+    */
+    readonly outputColumnName?: string;
+}
+export class OutputColumnThresholdPropertyOutputReference extends cdktn.ComplexObject {
+    private isEmptyObject = false;
+    private resolvableValue?: cdktn.IResolvable;
+
+    /**
+    * @param terraformResource The parent resource
+    * @param terraformAttribute The attribute on the parent resource this class is referencing
+    * @param complexObjectIndex the index of this item in the list
+    * @param complexObjectIsFromSet whether the list is wrapping a set (will add tolist() to be able to access an item via an index)
+    */
+    public constructor(terraformResource: cdktn.IInterpolatingParent, terraformAttribute: string, complexObjectIndex: number, complexObjectIsFromSet: boolean) {
+        super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
+    }
+
+    public get internalValue(): OutputColumnThresholdProperty | cdktn.IResolvable | undefined {
+        if (this.resolvableValue) {
+            return this.resolvableValue;
+        }
+        let hasAnyValues = this.isEmptyObject;
+        const internalValueResult: any = {};
+        if (this._minimumIdentityCount !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.minimumIdentityCount = this._minimumIdentityCount;
+        }
+        if (this._outputColumnName !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.outputColumnName = this._outputColumnName;
+        }
+        return hasAnyValues ? internalValueResult : undefined;
+    }
+
+    public set internalValue(value: OutputColumnThresholdProperty | cdktn.IResolvable | undefined) {
+        if (value === undefined) {
+            this.isEmptyObject = false;
+            this.resolvableValue = undefined;
+            this._minimumIdentityCount = undefined;
+            this._outputColumnName = undefined;
+        }
+        else if (cdktn.Tokenization.isResolvable(value)) {
+            this.isEmptyObject = false;
+            this.resolvableValue = value;
+        }
+        else {
+            this.isEmptyObject = Object.keys(value).length === 0;
+            this.resolvableValue = undefined;
+            this._minimumIdentityCount = value.minimumIdentityCount;
+            this._outputColumnName = value.outputColumnName;
+        }
+    }
+
+    // minimum_identity_count - computed: true, optional: true, required: false
+    private _minimumIdentityCount?: number; 
+    public get minimumIdentityCount() {
+        return this.getNumberAttribute('minimum_identity_count');
+    }
+    public set minimumIdentityCount(value: number) {
+        this._minimumIdentityCount = value;
+    }
+    public resetMinimumIdentityCount() {
+        this._minimumIdentityCount = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get minimumIdentityCountInput() {
+        return this._minimumIdentityCount;
+    }
+
+    // output_column_name - computed: true, optional: true, required: false
+    private _outputColumnName?: string; 
+    public get outputColumnName() {
+        return this.getStringAttribute('output_column_name');
+    }
+    public set outputColumnName(value: string) {
+        this._outputColumnName = value;
+    }
+    public resetOutputColumnName() {
+        this._outputColumnName = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get outputColumnNameInput() {
+        return this._outputColumnName;
+    }
+}
+
+export class OutputColumnThresholdPropertyList extends cdktn.ComplexList {
+    public internalValue? : OutputColumnThresholdProperty[] | cdktn.IResolvable
+
+    /**
+    * @param terraformResource The parent resource
+    * @param terraformAttribute The attribute on the parent resource this class is referencing
+    * @param wrapsSet whether the list is wrapping a set (will add tolist() to be able to access an item via an index)
+    */
+    constructor(terraformResource: cdktn.IInterpolatingParent, terraformAttribute: string, wrapsSet: boolean) {
+        super(terraformResource, terraformAttribute, wrapsSet);
+    }
+
+    /**
+    * @param index the index of the item to return
+    */
+    public get(index: number): OutputColumnThresholdPropertyOutputReference {
+        return new OutputColumnThresholdPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    }
+}
+export interface AggregationThresholdProperty {
+    /**
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cleanrooms_configured_table#allowed_aggregate_expression_type CcConfiguredTable#allowed_aggregate_expression_type}
+    */
+    readonly allowedAggregateExpressionType?: string;
+    /**
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cleanrooms_configured_table#identity_columns CcConfiguredTable#identity_columns}
+    */
+    readonly identityColumns?: string[];
+    /**
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cleanrooms_configured_table#minimum_identity_count CcConfiguredTable#minimum_identity_count}
+    */
+    readonly minimumIdentityCount?: number;
+    /**
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cleanrooms_configured_table#output_column_thresholds CcConfiguredTable#output_column_thresholds}
+    */
+    readonly outputColumnThresholds?: OutputColumnThresholdProperty[] | cdktn.IResolvable;
+    /**
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cleanrooms_configured_table#type CcConfiguredTable#type}
+    */
+    readonly type?: string;
+}
+export class AggregationThresholdPropertyOutputReference extends cdktn.ComplexObject {
+    private isEmptyObject = false;
+    private resolvableValue?: cdktn.IResolvable;
+
+    /**
+    * @param terraformResource The parent resource
+    * @param terraformAttribute The attribute on the parent resource this class is referencing
+    * @param complexObjectIndex the index of this item in the list
+    * @param complexObjectIsFromSet whether the list is wrapping a set (will add tolist() to be able to access an item via an index)
+    */
+    public constructor(terraformResource: cdktn.IInterpolatingParent, terraformAttribute: string, complexObjectIndex: number, complexObjectIsFromSet: boolean) {
+        super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
+    }
+
+    public get internalValue(): AggregationThresholdProperty | cdktn.IResolvable | undefined {
+        if (this.resolvableValue) {
+            return this.resolvableValue;
+        }
+        let hasAnyValues = this.isEmptyObject;
+        const internalValueResult: any = {};
+        if (this._allowedAggregateExpressionType !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.allowedAggregateExpressionType = this._allowedAggregateExpressionType;
+        }
+        if (this._identityColumns !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.identityColumns = this._identityColumns;
+        }
+        if (this._minimumIdentityCount !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.minimumIdentityCount = this._minimumIdentityCount;
+        }
+        if (this._outputColumnThresholds?.internalValue !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.outputColumnThresholds = this._outputColumnThresholds?.internalValue;
+        }
+        if (this._type !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.type = this._type;
+        }
+        return hasAnyValues ? internalValueResult : undefined;
+    }
+
+    public set internalValue(value: AggregationThresholdProperty | cdktn.IResolvable | undefined) {
+        if (value === undefined) {
+            this.isEmptyObject = false;
+            this.resolvableValue = undefined;
+            this._allowedAggregateExpressionType = undefined;
+            this._identityColumns = undefined;
+            this._minimumIdentityCount = undefined;
+            this._outputColumnThresholds.internalValue = undefined;
+            this._type = undefined;
+        }
+        else if (cdktn.Tokenization.isResolvable(value)) {
+            this.isEmptyObject = false;
+            this.resolvableValue = value;
+        }
+        else {
+            this.isEmptyObject = Object.keys(value).length === 0;
+            this.resolvableValue = undefined;
+            this._allowedAggregateExpressionType = value.allowedAggregateExpressionType;
+            this._identityColumns = value.identityColumns;
+            this._minimumIdentityCount = value.minimumIdentityCount;
+            this._outputColumnThresholds.internalValue = value.outputColumnThresholds;
+            this._type = value.type;
+        }
+    }
+
+    // allowed_aggregate_expression_type - computed: true, optional: true, required: false
+    private _allowedAggregateExpressionType?: string; 
+    public get allowedAggregateExpressionType() {
+        return this.getStringAttribute('allowed_aggregate_expression_type');
+    }
+    public set allowedAggregateExpressionType(value: string) {
+        this._allowedAggregateExpressionType = value;
+    }
+    public resetAllowedAggregateExpressionType() {
+        this._allowedAggregateExpressionType = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get allowedAggregateExpressionTypeInput() {
+        return this._allowedAggregateExpressionType;
+    }
+
+    // identity_columns - computed: true, optional: true, required: false
+    private _identityColumns?: string[]; 
+    public get identityColumns() {
+        return this.getListAttribute('identity_columns');
+    }
+    public set identityColumns(value: string[]) {
+        this._identityColumns = value;
+    }
+    public resetIdentityColumns() {
+        this._identityColumns = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get identityColumnsInput() {
+        return this._identityColumns;
+    }
+
+    // minimum_identity_count - computed: true, optional: true, required: false
+    private _minimumIdentityCount?: number; 
+    public get minimumIdentityCount() {
+        return this.getNumberAttribute('minimum_identity_count');
+    }
+    public set minimumIdentityCount(value: number) {
+        this._minimumIdentityCount = value;
+    }
+    public resetMinimumIdentityCount() {
+        this._minimumIdentityCount = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get minimumIdentityCountInput() {
+        return this._minimumIdentityCount;
+    }
+
+    // output_column_thresholds - computed: true, optional: true, required: false
+    private _outputColumnThresholds = new OutputColumnThresholdPropertyList(this, "output_column_thresholds", false);
+    public get outputColumnThresholds() {
+        return this._outputColumnThresholds;
+    }
+    public putOutputColumnThresholds(value: OutputColumnThresholdProperty[] | cdktn.IResolvable) {
+        this._outputColumnThresholds.internalValue = value;
+    }
+    public resetOutputColumnThresholds() {
+        this._outputColumnThresholds.internalValue = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get outputColumnThresholdsInput() {
+        return this._outputColumnThresholds.internalValue;
+    }
+
+    // type - computed: true, optional: true, required: false
+    private _type?: string; 
+    public get type() {
+        return this.getStringAttribute('type');
+    }
+    public set type(value: string) {
+        this._type = value;
+    }
+    public resetType() {
+        this._type = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get typeInput() {
+        return this._type;
+    }
+}
+
+export class AggregationThresholdPropertyList extends cdktn.ComplexList {
+    public internalValue? : AggregationThresholdProperty[] | cdktn.IResolvable
+
+    /**
+    * @param terraformResource The parent resource
+    * @param terraformAttribute The attribute on the parent resource this class is referencing
+    * @param wrapsSet whether the list is wrapping a set (will add tolist() to be able to access an item via an index)
+    */
+    constructor(terraformResource: cdktn.IInterpolatingParent, terraformAttribute: string, wrapsSet: boolean) {
+        super(terraformResource, terraformAttribute, wrapsSet);
+    }
+
+    /**
+    * @param index the index of the item to return
+    */
+    public get(index: number): AggregationThresholdPropertyOutputReference {
+        return new AggregationThresholdPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    }
+}
+export interface ComparisonControlsProperty {
+    /**
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cleanrooms_configured_table#allowed_column_comparison_columns CcConfiguredTable#allowed_column_comparison_columns}
+    */
+    readonly allowedColumnComparisonColumns?: string[];
+    /**
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cleanrooms_configured_table#allowed_literal_comparison_columns CcConfiguredTable#allowed_literal_comparison_columns}
+    */
+    readonly allowedLiteralComparisonColumns?: string[];
+}
+export class ComparisonControlsPropertyOutputReference extends cdktn.ComplexObject {
+    private isEmptyObject = false;
+    private resolvableValue?: cdktn.IResolvable;
+
+    /**
+    * @param terraformResource The parent resource
+    * @param terraformAttribute The attribute on the parent resource this class is referencing
+    */
+    public constructor(terraformResource: cdktn.IInterpolatingParent, terraformAttribute: string) {
+        super(terraformResource, terraformAttribute, false);
+    }
+
+    public get internalValue(): ComparisonControlsProperty | cdktn.IResolvable | undefined {
+        if (this.resolvableValue) {
+            return this.resolvableValue;
+        }
+        let hasAnyValues = this.isEmptyObject;
+        const internalValueResult: any = {};
+        if (this._allowedColumnComparisonColumns !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.allowedColumnComparisonColumns = this._allowedColumnComparisonColumns;
+        }
+        if (this._allowedLiteralComparisonColumns !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.allowedLiteralComparisonColumns = this._allowedLiteralComparisonColumns;
+        }
+        return hasAnyValues ? internalValueResult : undefined;
+    }
+
+    public set internalValue(value: ComparisonControlsProperty | cdktn.IResolvable | undefined) {
+        if (value === undefined) {
+            this.isEmptyObject = false;
+            this.resolvableValue = undefined;
+            this._allowedColumnComparisonColumns = undefined;
+            this._allowedLiteralComparisonColumns = undefined;
+        }
+        else if (cdktn.Tokenization.isResolvable(value)) {
+            this.isEmptyObject = false;
+            this.resolvableValue = value;
+        }
+        else {
+            this.isEmptyObject = Object.keys(value).length === 0;
+            this.resolvableValue = undefined;
+            this._allowedColumnComparisonColumns = value.allowedColumnComparisonColumns;
+            this._allowedLiteralComparisonColumns = value.allowedLiteralComparisonColumns;
+        }
+    }
+
+    // allowed_column_comparison_columns - computed: true, optional: true, required: false
+    private _allowedColumnComparisonColumns?: string[]; 
+    public get allowedColumnComparisonColumns() {
+        return this.getListAttribute('allowed_column_comparison_columns');
+    }
+    public set allowedColumnComparisonColumns(value: string[]) {
+        this._allowedColumnComparisonColumns = value;
+    }
+    public resetAllowedColumnComparisonColumns() {
+        this._allowedColumnComparisonColumns = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get allowedColumnComparisonColumnsInput() {
+        return this._allowedColumnComparisonColumns;
+    }
+
+    // allowed_literal_comparison_columns - computed: true, optional: true, required: false
+    private _allowedLiteralComparisonColumns?: string[]; 
+    public get allowedLiteralComparisonColumns() {
+        return this.getListAttribute('allowed_literal_comparison_columns');
+    }
+    public set allowedLiteralComparisonColumns(value: string[]) {
+        this._allowedLiteralComparisonColumns = value;
+    }
+    public resetAllowedLiteralComparisonColumns() {
+        this._allowedLiteralComparisonColumns = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get allowedLiteralComparisonColumnsInput() {
+        return this._allowedLiteralComparisonColumns;
+    }
+}
 export interface DifferentialPrivacyColumnProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cleanrooms_configured_table#name CcConfiguredTable#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cleanrooms_configured_table#name CcConfiguredTable#name}
     */
     readonly name?: string;
 }
@@ -1658,7 +2357,7 @@ export class DifferentialPrivacyColumnPropertyList extends cdktn.ComplexList {
 }
 export interface DifferentialPrivacyProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cleanrooms_configured_table#columns CcConfiguredTable#columns}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cleanrooms_configured_table#columns CcConfiguredTable#columns}
     */
     readonly columns?: DifferentialPrivacyColumnProperty[] | cdktn.IResolvable;
 }
@@ -1722,23 +2421,31 @@ export class DifferentialPrivacyPropertyOutputReference extends cdktn.ComplexObj
 }
 export interface AnalysisRuleCustomProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cleanrooms_configured_table#additional_analyses CcConfiguredTable#additional_analyses}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cleanrooms_configured_table#additional_analyses CcConfiguredTable#additional_analyses}
     */
     readonly additionalAnalyses?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cleanrooms_configured_table#allowed_analyses CcConfiguredTable#allowed_analyses}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cleanrooms_configured_table#aggregation_thresholds CcConfiguredTable#aggregation_thresholds}
+    */
+    readonly aggregationThresholds?: AggregationThresholdProperty[] | cdktn.IResolvable;
+    /**
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cleanrooms_configured_table#allowed_analyses CcConfiguredTable#allowed_analyses}
     */
     readonly allowedAnalyses?: string[];
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cleanrooms_configured_table#allowed_analysis_providers CcConfiguredTable#allowed_analysis_providers}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cleanrooms_configured_table#allowed_analysis_providers CcConfiguredTable#allowed_analysis_providers}
     */
     readonly allowedAnalysisProviders?: string[];
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cleanrooms_configured_table#differential_privacy CcConfiguredTable#differential_privacy}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cleanrooms_configured_table#comparison_controls CcConfiguredTable#comparison_controls}
+    */
+    readonly comparisonControls?: ComparisonControlsProperty;
+    /**
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cleanrooms_configured_table#differential_privacy CcConfiguredTable#differential_privacy}
     */
     readonly differentialPrivacy?: DifferentialPrivacyProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cleanrooms_configured_table#disallowed_output_columns CcConfiguredTable#disallowed_output_columns}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cleanrooms_configured_table#disallowed_output_columns CcConfiguredTable#disallowed_output_columns}
     */
     readonly disallowedOutputColumns?: string[];
 }
@@ -1764,6 +2471,10 @@ export class AnalysisRuleCustomPropertyOutputReference extends cdktn.ComplexObje
             hasAnyValues = true;
             internalValueResult.additionalAnalyses = this._additionalAnalyses;
         }
+        if (this._aggregationThresholds?.internalValue !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.aggregationThresholds = this._aggregationThresholds?.internalValue;
+        }
         if (this._allowedAnalyses !== undefined) {
             hasAnyValues = true;
             internalValueResult.allowedAnalyses = this._allowedAnalyses;
@@ -1771,6 +2482,10 @@ export class AnalysisRuleCustomPropertyOutputReference extends cdktn.ComplexObje
         if (this._allowedAnalysisProviders !== undefined) {
             hasAnyValues = true;
             internalValueResult.allowedAnalysisProviders = this._allowedAnalysisProviders;
+        }
+        if (this._comparisonControls?.internalValue !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.comparisonControls = this._comparisonControls?.internalValue;
         }
         if (this._differentialPrivacy?.internalValue !== undefined) {
             hasAnyValues = true;
@@ -1788,8 +2503,10 @@ export class AnalysisRuleCustomPropertyOutputReference extends cdktn.ComplexObje
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
             this._additionalAnalyses = undefined;
+            this._aggregationThresholds.internalValue = undefined;
             this._allowedAnalyses = undefined;
             this._allowedAnalysisProviders = undefined;
+            this._comparisonControls.internalValue = undefined;
             this._differentialPrivacy.internalValue = undefined;
             this._disallowedOutputColumns = undefined;
         }
@@ -1801,8 +2518,10 @@ export class AnalysisRuleCustomPropertyOutputReference extends cdktn.ComplexObje
             this.isEmptyObject = Object.keys(value).length === 0;
             this.resolvableValue = undefined;
             this._additionalAnalyses = value.additionalAnalyses;
+            this._aggregationThresholds.internalValue = value.aggregationThresholds;
             this._allowedAnalyses = value.allowedAnalyses;
             this._allowedAnalysisProviders = value.allowedAnalysisProviders;
+            this._comparisonControls.internalValue = value.comparisonControls;
             this._differentialPrivacy.internalValue = value.differentialPrivacy;
             this._disallowedOutputColumns = value.disallowedOutputColumns;
         }
@@ -1822,6 +2541,22 @@ export class AnalysisRuleCustomPropertyOutputReference extends cdktn.ComplexObje
     // Temporarily expose input value. Use with caution.
     public get additionalAnalysesInput() {
         return this._additionalAnalyses;
+    }
+
+    // aggregation_thresholds - computed: true, optional: true, required: false
+    private _aggregationThresholds = new AggregationThresholdPropertyList(this, "aggregation_thresholds", false);
+    public get aggregationThresholds() {
+        return this._aggregationThresholds;
+    }
+    public putAggregationThresholds(value: AggregationThresholdProperty[] | cdktn.IResolvable) {
+        this._aggregationThresholds.internalValue = value;
+    }
+    public resetAggregationThresholds() {
+        this._aggregationThresholds.internalValue = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get aggregationThresholdsInput() {
+        return this._aggregationThresholds.internalValue;
     }
 
     // allowed_analyses - computed: true, optional: true, required: false
@@ -1854,6 +2589,22 @@ export class AnalysisRuleCustomPropertyOutputReference extends cdktn.ComplexObje
     // Temporarily expose input value. Use with caution.
     public get allowedAnalysisProvidersInput() {
         return this._allowedAnalysisProviders;
+    }
+
+    // comparison_controls - computed: true, optional: true, required: false
+    private _comparisonControls = new ComparisonControlsPropertyOutputReference(this, "comparison_controls");
+    public get comparisonControls() {
+        return this._comparisonControls;
+    }
+    public putComparisonControls(value: ComparisonControlsProperty) {
+        this._comparisonControls.internalValue = value;
+    }
+    public resetComparisonControls() {
+        this._comparisonControls.internalValue = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get comparisonControlsInput() {
+        return this._comparisonControls.internalValue;
     }
 
     // differential_privacy - computed: true, optional: true, required: false
@@ -1890,19 +2641,19 @@ export class AnalysisRuleCustomPropertyOutputReference extends cdktn.ComplexObje
 }
 export interface AnalysisRuleListProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cleanrooms_configured_table#additional_analyses CcConfiguredTable#additional_analyses}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cleanrooms_configured_table#additional_analyses CcConfiguredTable#additional_analyses}
     */
     readonly additionalAnalyses?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cleanrooms_configured_table#allowed_join_operators CcConfiguredTable#allowed_join_operators}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cleanrooms_configured_table#allowed_join_operators CcConfiguredTable#allowed_join_operators}
     */
     readonly allowedJoinOperators?: string[];
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cleanrooms_configured_table#join_columns CcConfiguredTable#join_columns}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cleanrooms_configured_table#join_columns CcConfiguredTable#join_columns}
     */
     readonly joinColumns?: string[];
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cleanrooms_configured_table#list_columns CcConfiguredTable#list_columns}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cleanrooms_configured_table#list_columns CcConfiguredTable#list_columns}
     */
     readonly listColumns?: string[];
 }
@@ -2032,15 +2783,15 @@ export class AnalysisRuleListPropertyOutputReference extends cdktn.ComplexObject
 }
 export interface ConfiguredTableAnalysisRulePolicyV1Property {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cleanrooms_configured_table#aggregation CcConfiguredTable#aggregation}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cleanrooms_configured_table#aggregation CcConfiguredTable#aggregation}
     */
     readonly aggregation?: AnalysisRuleAggregationProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cleanrooms_configured_table#custom CcConfiguredTable#custom}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cleanrooms_configured_table#custom CcConfiguredTable#custom}
     */
     readonly custom?: AnalysisRuleCustomProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cleanrooms_configured_table#list CcConfiguredTable#list}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cleanrooms_configured_table#list CcConfiguredTable#list}
     */
     readonly list?: AnalysisRuleListProperty;
 }
@@ -2148,7 +2899,7 @@ export class ConfiguredTableAnalysisRulePolicyV1PropertyOutputReference extends 
 }
 export interface ConfiguredTableAnalysisRulePolicyProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cleanrooms_configured_table#v1 CcConfiguredTable#v1}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cleanrooms_configured_table#v1 CcConfiguredTable#v1}
     */
     readonly v1?: ConfiguredTableAnalysisRulePolicyV1Property;
 }
@@ -2212,11 +2963,11 @@ export class ConfiguredTableAnalysisRulePolicyPropertyOutputReference extends cd
 }
 export interface AnalysisRuleProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cleanrooms_configured_table#policy CcConfiguredTable#policy}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cleanrooms_configured_table#policy CcConfiguredTable#policy}
     */
     readonly policy?: ConfiguredTableAnalysisRulePolicyProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cleanrooms_configured_table#type CcConfiguredTable#type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cleanrooms_configured_table#type CcConfiguredTable#type}
     */
     readonly type?: string;
 }
@@ -2324,27 +3075,27 @@ export class AnalysisRulePropertyList extends cdktn.ComplexList {
 }
 export interface AthenaTableReferenceProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cleanrooms_configured_table#catalog_name CcConfiguredTable#catalog_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cleanrooms_configured_table#catalog_name CcConfiguredTable#catalog_name}
     */
     readonly catalogName?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cleanrooms_configured_table#database_name CcConfiguredTable#database_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cleanrooms_configured_table#database_name CcConfiguredTable#database_name}
     */
     readonly databaseName?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cleanrooms_configured_table#output_location CcConfiguredTable#output_location}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cleanrooms_configured_table#output_location CcConfiguredTable#output_location}
     */
     readonly outputLocation?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cleanrooms_configured_table#region CcConfiguredTable#region}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cleanrooms_configured_table#region CcConfiguredTable#region}
     */
     readonly region?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cleanrooms_configured_table#table_name CcConfiguredTable#table_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cleanrooms_configured_table#table_name CcConfiguredTable#table_name}
     */
     readonly tableName?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cleanrooms_configured_table#work_group CcConfiguredTable#work_group}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cleanrooms_configured_table#work_group CcConfiguredTable#work_group}
     */
     readonly workGroup?: string;
 }
@@ -2516,17 +3267,313 @@ export class AthenaTableReferencePropertyOutputReference extends cdktn.ComplexOb
         return this._workGroup;
     }
 }
+export interface DeltaSharingProperty {
+    /**
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cleanrooms_configured_table#delta_share_endpoint CcConfiguredTable#delta_share_endpoint}
+    */
+    readonly deltaShareEndpoint?: string;
+    /**
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cleanrooms_configured_table#share_name CcConfiguredTable#share_name}
+    */
+    readonly shareName?: string;
+}
+export class DeltaSharingPropertyOutputReference extends cdktn.ComplexObject {
+    private isEmptyObject = false;
+    private resolvableValue?: cdktn.IResolvable;
+
+    /**
+    * @param terraformResource The parent resource
+    * @param terraformAttribute The attribute on the parent resource this class is referencing
+    */
+    public constructor(terraformResource: cdktn.IInterpolatingParent, terraformAttribute: string) {
+        super(terraformResource, terraformAttribute, false);
+    }
+
+    public get internalValue(): DeltaSharingProperty | cdktn.IResolvable | undefined {
+        if (this.resolvableValue) {
+            return this.resolvableValue;
+        }
+        let hasAnyValues = this.isEmptyObject;
+        const internalValueResult: any = {};
+        if (this._deltaShareEndpoint !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.deltaShareEndpoint = this._deltaShareEndpoint;
+        }
+        if (this._shareName !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.shareName = this._shareName;
+        }
+        return hasAnyValues ? internalValueResult : undefined;
+    }
+
+    public set internalValue(value: DeltaSharingProperty | cdktn.IResolvable | undefined) {
+        if (value === undefined) {
+            this.isEmptyObject = false;
+            this.resolvableValue = undefined;
+            this._deltaShareEndpoint = undefined;
+            this._shareName = undefined;
+        }
+        else if (cdktn.Tokenization.isResolvable(value)) {
+            this.isEmptyObject = false;
+            this.resolvableValue = value;
+        }
+        else {
+            this.isEmptyObject = Object.keys(value).length === 0;
+            this.resolvableValue = undefined;
+            this._deltaShareEndpoint = value.deltaShareEndpoint;
+            this._shareName = value.shareName;
+        }
+    }
+
+    // delta_share_endpoint - computed: true, optional: true, required: false
+    private _deltaShareEndpoint?: string; 
+    public get deltaShareEndpoint() {
+        return this.getStringAttribute('delta_share_endpoint');
+    }
+    public set deltaShareEndpoint(value: string) {
+        this._deltaShareEndpoint = value;
+    }
+    public resetDeltaShareEndpoint() {
+        this._deltaShareEndpoint = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get deltaShareEndpointInput() {
+        return this._deltaShareEndpoint;
+    }
+
+    // share_name - computed: true, optional: true, required: false
+    private _shareName?: string; 
+    public get shareName() {
+        return this.getStringAttribute('share_name');
+    }
+    public set shareName(value: string) {
+        this._shareName = value;
+    }
+    public resetShareName() {
+        this._shareName = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get shareNameInput() {
+        return this._shareName;
+    }
+}
+export interface ConnectionTypeProperty {
+    /**
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cleanrooms_configured_table#delta_sharing CcConfiguredTable#delta_sharing}
+    */
+    readonly deltaSharing?: DeltaSharingProperty;
+}
+export class ConnectionTypePropertyOutputReference extends cdktn.ComplexObject {
+    private isEmptyObject = false;
+    private resolvableValue?: cdktn.IResolvable;
+
+    /**
+    * @param terraformResource The parent resource
+    * @param terraformAttribute The attribute on the parent resource this class is referencing
+    */
+    public constructor(terraformResource: cdktn.IInterpolatingParent, terraformAttribute: string) {
+        super(terraformResource, terraformAttribute, false);
+    }
+
+    public get internalValue(): ConnectionTypeProperty | cdktn.IResolvable | undefined {
+        if (this.resolvableValue) {
+            return this.resolvableValue;
+        }
+        let hasAnyValues = this.isEmptyObject;
+        const internalValueResult: any = {};
+        if (this._deltaSharing?.internalValue !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.deltaSharing = this._deltaSharing?.internalValue;
+        }
+        return hasAnyValues ? internalValueResult : undefined;
+    }
+
+    public set internalValue(value: ConnectionTypeProperty | cdktn.IResolvable | undefined) {
+        if (value === undefined) {
+            this.isEmptyObject = false;
+            this.resolvableValue = undefined;
+            this._deltaSharing.internalValue = undefined;
+        }
+        else if (cdktn.Tokenization.isResolvable(value)) {
+            this.isEmptyObject = false;
+            this.resolvableValue = value;
+        }
+        else {
+            this.isEmptyObject = Object.keys(value).length === 0;
+            this.resolvableValue = undefined;
+            this._deltaSharing.internalValue = value.deltaSharing;
+        }
+    }
+
+    // delta_sharing - computed: true, optional: true, required: false
+    private _deltaSharing = new DeltaSharingPropertyOutputReference(this, "delta_sharing");
+    public get deltaSharing() {
+        return this._deltaSharing;
+    }
+    public putDeltaSharing(value: DeltaSharingProperty) {
+        this._deltaSharing.internalValue = value;
+    }
+    public resetDeltaSharing() {
+        this._deltaSharing.internalValue = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get deltaSharingInput() {
+        return this._deltaSharing.internalValue;
+    }
+}
+export interface DatabricksProperty {
+    /**
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cleanrooms_configured_table#connection_type CcConfiguredTable#connection_type}
+    */
+    readonly connectionType?: ConnectionTypeProperty;
+    /**
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cleanrooms_configured_table#schema_name CcConfiguredTable#schema_name}
+    */
+    readonly schemaName?: string;
+    /**
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cleanrooms_configured_table#table_name CcConfiguredTable#table_name}
+    */
+    readonly tableName?: string;
+    /**
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cleanrooms_configured_table#workspace_url CcConfiguredTable#workspace_url}
+    */
+    readonly workspaceUrl?: string;
+}
+export class DatabricksPropertyOutputReference extends cdktn.ComplexObject {
+    private isEmptyObject = false;
+    private resolvableValue?: cdktn.IResolvable;
+
+    /**
+    * @param terraformResource The parent resource
+    * @param terraformAttribute The attribute on the parent resource this class is referencing
+    */
+    public constructor(terraformResource: cdktn.IInterpolatingParent, terraformAttribute: string) {
+        super(terraformResource, terraformAttribute, false);
+    }
+
+    public get internalValue(): DatabricksProperty | cdktn.IResolvable | undefined {
+        if (this.resolvableValue) {
+            return this.resolvableValue;
+        }
+        let hasAnyValues = this.isEmptyObject;
+        const internalValueResult: any = {};
+        if (this._connectionType?.internalValue !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.connectionType = this._connectionType?.internalValue;
+        }
+        if (this._schemaName !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.schemaName = this._schemaName;
+        }
+        if (this._tableName !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.tableName = this._tableName;
+        }
+        if (this._workspaceUrl !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.workspaceUrl = this._workspaceUrl;
+        }
+        return hasAnyValues ? internalValueResult : undefined;
+    }
+
+    public set internalValue(value: DatabricksProperty | cdktn.IResolvable | undefined) {
+        if (value === undefined) {
+            this.isEmptyObject = false;
+            this.resolvableValue = undefined;
+            this._connectionType.internalValue = undefined;
+            this._schemaName = undefined;
+            this._tableName = undefined;
+            this._workspaceUrl = undefined;
+        }
+        else if (cdktn.Tokenization.isResolvable(value)) {
+            this.isEmptyObject = false;
+            this.resolvableValue = value;
+        }
+        else {
+            this.isEmptyObject = Object.keys(value).length === 0;
+            this.resolvableValue = undefined;
+            this._connectionType.internalValue = value.connectionType;
+            this._schemaName = value.schemaName;
+            this._tableName = value.tableName;
+            this._workspaceUrl = value.workspaceUrl;
+        }
+    }
+
+    // connection_type - computed: true, optional: true, required: false
+    private _connectionType = new ConnectionTypePropertyOutputReference(this, "connection_type");
+    public get connectionType() {
+        return this._connectionType;
+    }
+    public putConnectionType(value: ConnectionTypeProperty) {
+        this._connectionType.internalValue = value;
+    }
+    public resetConnectionType() {
+        this._connectionType.internalValue = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get connectionTypeInput() {
+        return this._connectionType.internalValue;
+    }
+
+    // schema_name - computed: true, optional: true, required: false
+    private _schemaName?: string; 
+    public get schemaName() {
+        return this.getStringAttribute('schema_name');
+    }
+    public set schemaName(value: string) {
+        this._schemaName = value;
+    }
+    public resetSchemaName() {
+        this._schemaName = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get schemaNameInput() {
+        return this._schemaName;
+    }
+
+    // table_name - computed: true, optional: true, required: false
+    private _tableName?: string; 
+    public get tableName() {
+        return this.getStringAttribute('table_name');
+    }
+    public set tableName(value: string) {
+        this._tableName = value;
+    }
+    public resetTableName() {
+        this._tableName = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get tableNameInput() {
+        return this._tableName;
+    }
+
+    // workspace_url - computed: true, optional: true, required: false
+    private _workspaceUrl?: string; 
+    public get workspaceUrl() {
+        return this.getStringAttribute('workspace_url');
+    }
+    public set workspaceUrl(value: string) {
+        this._workspaceUrl = value;
+    }
+    public resetWorkspaceUrl() {
+        this._workspaceUrl = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get workspaceUrlInput() {
+        return this._workspaceUrl;
+    }
+}
 export interface GlueTableReferenceProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cleanrooms_configured_table#database_name CcConfiguredTable#database_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cleanrooms_configured_table#database_name CcConfiguredTable#database_name}
     */
     readonly databaseName?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cleanrooms_configured_table#region CcConfiguredTable#region}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cleanrooms_configured_table#region CcConfiguredTable#region}
     */
     readonly region?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cleanrooms_configured_table#table_name CcConfiguredTable#table_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cleanrooms_configured_table#table_name CcConfiguredTable#table_name}
     */
     readonly tableName?: string;
 }
@@ -2634,11 +3681,11 @@ export class GlueTableReferencePropertyOutputReference extends cdktn.ComplexObje
 }
 export interface SnowflakeTableSchemaV1Property {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cleanrooms_configured_table#column_name CcConfiguredTable#column_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cleanrooms_configured_table#column_name CcConfiguredTable#column_name}
     */
     readonly columnName?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cleanrooms_configured_table#column_type CcConfiguredTable#column_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cleanrooms_configured_table#column_type CcConfiguredTable#column_type}
     */
     readonly columnType?: string;
 }
@@ -2746,7 +3793,7 @@ export class SnowflakeTableSchemaV1PropertyList extends cdktn.ComplexList {
 }
 export interface SnowflakeTableSchemaProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cleanrooms_configured_table#v1 CcConfiguredTable#v1}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cleanrooms_configured_table#v1 CcConfiguredTable#v1}
     */
     readonly v1?: SnowflakeTableSchemaV1Property[] | cdktn.IResolvable;
 }
@@ -2810,27 +3857,27 @@ export class SnowflakeTableSchemaPropertyOutputReference extends cdktn.ComplexOb
 }
 export interface SnowflakeTableReferenceProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cleanrooms_configured_table#account_identifier CcConfiguredTable#account_identifier}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cleanrooms_configured_table#account_identifier CcConfiguredTable#account_identifier}
     */
     readonly accountIdentifier?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cleanrooms_configured_table#database_name CcConfiguredTable#database_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cleanrooms_configured_table#database_name CcConfiguredTable#database_name}
     */
     readonly databaseName?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cleanrooms_configured_table#schema_name CcConfiguredTable#schema_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cleanrooms_configured_table#schema_name CcConfiguredTable#schema_name}
     */
     readonly schemaName?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cleanrooms_configured_table#secret_arn CcConfiguredTable#secret_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cleanrooms_configured_table#secret_arn CcConfiguredTable#secret_arn}
     */
     readonly secretArn?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cleanrooms_configured_table#table_name CcConfiguredTable#table_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cleanrooms_configured_table#table_name CcConfiguredTable#table_name}
     */
     readonly tableName?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cleanrooms_configured_table#table_schema CcConfiguredTable#table_schema}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cleanrooms_configured_table#table_schema CcConfiguredTable#table_schema}
     */
     readonly tableSchema?: SnowflakeTableSchemaProperty;
 }
@@ -3004,15 +4051,19 @@ export class SnowflakeTableReferencePropertyOutputReference extends cdktn.Comple
 }
 export interface TableReferenceProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cleanrooms_configured_table#athena CcConfiguredTable#athena}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cleanrooms_configured_table#athena CcConfiguredTable#athena}
     */
     readonly athena?: AthenaTableReferenceProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cleanrooms_configured_table#glue CcConfiguredTable#glue}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cleanrooms_configured_table#databricks CcConfiguredTable#databricks}
+    */
+    readonly databricks?: DatabricksProperty;
+    /**
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cleanrooms_configured_table#glue CcConfiguredTable#glue}
     */
     readonly glue?: GlueTableReferenceProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cleanrooms_configured_table#snowflake CcConfiguredTable#snowflake}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cleanrooms_configured_table#snowflake CcConfiguredTable#snowflake}
     */
     readonly snowflake?: SnowflakeTableReferenceProperty;
 }
@@ -3038,6 +4089,10 @@ export class TableReferencePropertyOutputReference extends cdktn.ComplexObject {
             hasAnyValues = true;
             internalValueResult.athena = this._athena?.internalValue;
         }
+        if (this._databricks?.internalValue !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.databricks = this._databricks?.internalValue;
+        }
         if (this._glue?.internalValue !== undefined) {
             hasAnyValues = true;
             internalValueResult.glue = this._glue?.internalValue;
@@ -3054,6 +4109,7 @@ export class TableReferencePropertyOutputReference extends cdktn.ComplexObject {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
             this._athena.internalValue = undefined;
+            this._databricks.internalValue = undefined;
             this._glue.internalValue = undefined;
             this._snowflake.internalValue = undefined;
         }
@@ -3065,6 +4121,7 @@ export class TableReferencePropertyOutputReference extends cdktn.ComplexObject {
             this.isEmptyObject = Object.keys(value).length === 0;
             this.resolvableValue = undefined;
             this._athena.internalValue = value.athena;
+            this._databricks.internalValue = value.databricks;
             this._glue.internalValue = value.glue;
             this._snowflake.internalValue = value.snowflake;
         }
@@ -3084,6 +4141,22 @@ export class TableReferencePropertyOutputReference extends cdktn.ComplexObject {
     // Temporarily expose input value. Use with caution.
     public get athenaInput() {
         return this._athena.internalValue;
+    }
+
+    // databricks - computed: true, optional: true, required: false
+    private _databricks = new DatabricksPropertyOutputReference(this, "databricks");
+    public get databricks() {
+        return this._databricks;
+    }
+    public putDatabricks(value: DatabricksProperty) {
+        this._databricks.internalValue = value;
+    }
+    public resetDatabricks() {
+        this._databricks.internalValue = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get databricksInput() {
+        return this._databricks.internalValue;
     }
 
     // glue - computed: true, optional: true, required: false
@@ -3120,11 +4193,11 @@ export class TableReferencePropertyOutputReference extends cdktn.ComplexObject {
 }
 export interface TagProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cleanrooms_configured_table#key CcConfiguredTable#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cleanrooms_configured_table#key CcConfiguredTable#key}
     */
     readonly key?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cleanrooms_configured_table#value CcConfiguredTable#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cleanrooms_configured_table#value CcConfiguredTable#value}
     */
     readonly value?: string;
 }

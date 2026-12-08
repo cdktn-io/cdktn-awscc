@@ -1,37 +1,38 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/omics_reference_store
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/omics_reference_store
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcReferenceStoreProps extends cdktn.TerraformMetaArguments {
     /**
     * A description for the store.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/omics_reference_store#description CcReferenceStore#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/omics_reference_store#description CcReferenceStore#description}
     */
     readonly description?: string;
     /**
     * A name for the store.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/omics_reference_store#name CcReferenceStore#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/omics_reference_store#name CcReferenceStore#name}
     */
     readonly name: string;
     /**
     * Server-side encryption (SSE) settings for a store.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/omics_reference_store#sse_config CcReferenceStore#sse_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/omics_reference_store#sse_config CcReferenceStore#sse_config}
     */
     readonly sseConfig?: CcReferenceStore.SseConfigProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/omics_reference_store#tags CcReferenceStore#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/omics_reference_store#tags CcReferenceStore#tags}
     */
     readonly tags?: { [key: string]: string };
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/omics_reference_store awscc_omics_reference_store}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/omics_reference_store awscc_omics_reference_store}
 */
 export class CcReferenceStore extends cdktn.TerraformResource {
 
@@ -47,19 +48,27 @@ export class CcReferenceStore extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcReferenceStore resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcReferenceStore to import
-    * @param importFromId The id of the existing CcReferenceStore that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/omics_reference_store#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcReferenceStore that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/omics_reference_store#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcReferenceStore to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_omics_reference_store", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Omics::ReferenceStore",l:[
+        {Description:1,Name:1,SseConfig:"@1",Tags:"<s>"},
+        {KeyArn:1,Type:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcReferenceStore { return cfnRuntime.fromCfn(CcReferenceStore, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/omics_reference_store awscc_omics_reference_store} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/omics_reference_store awscc_omics_reference_store} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -70,7 +79,7 @@ export class CcReferenceStore extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_omics_reference_store',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -80,11 +89,19 @@ export class CcReferenceStore extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._description = config.description;
-        this._name = config.name;
-        this._sseConfig.internalValue = config.sseConfig;
-        this._tags = config.tags;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcReferenceStoreProps) {
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.sseConfig !== undefined) { this._sseConfig.internalValue = config.sseConfig; }
+        if (config.tags !== undefined) { this._tags = config.tags; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -259,11 +276,11 @@ export interface SseConfigProperty {
     /**
     * An encryption key ARN.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/omics_reference_store#key_arn CcReferenceStore#key_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/omics_reference_store#key_arn CcReferenceStore#key_arn}
     */
     readonly keyArn?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/omics_reference_store#type CcReferenceStore#type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/omics_reference_store#type CcReferenceStore#type}
     */
     readonly type?: string;
 }

@@ -1,35 +1,36 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ses_mail_manager_relay
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ses_mail_manager_relay
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcMailManagerRelayProps extends cdktn.TerraformMetaArguments {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ses_mail_manager_relay#authentication CcMailManagerRelay#authentication}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ses_mail_manager_relay#authentication CcMailManagerRelay#authentication}
     */
     readonly authentication: CcMailManagerRelay.RelayAuthenticationProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ses_mail_manager_relay#relay_name CcMailManagerRelay#relay_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ses_mail_manager_relay#relay_name CcMailManagerRelay#relay_name}
     */
     readonly relayName?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ses_mail_manager_relay#server_name CcMailManagerRelay#server_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ses_mail_manager_relay#server_name CcMailManagerRelay#server_name}
     */
     readonly serverName: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ses_mail_manager_relay#server_port CcMailManagerRelay#server_port}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ses_mail_manager_relay#server_port CcMailManagerRelay#server_port}
     */
     readonly serverPort: number;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ses_mail_manager_relay#tags CcMailManagerRelay#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ses_mail_manager_relay#tags CcMailManagerRelay#tags}
     */
     readonly tags?: CcMailManagerRelay.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ses_mail_manager_relay awscc_ses_mail_manager_relay}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ses_mail_manager_relay awscc_ses_mail_manager_relay}
 */
 export class CcMailManagerRelay extends cdktn.TerraformResource {
 
@@ -45,19 +46,28 @@ export class CcMailManagerRelay extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcMailManagerRelay resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcMailManagerRelay to import
-    * @param importFromId The id of the existing CcMailManagerRelay that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ses_mail_manager_relay#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcMailManagerRelay that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ses_mail_manager_relay#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcMailManagerRelay to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_ses_mail_manager_relay", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::SES::MailManagerRelay",l:[
+        {Authentication:"@1",RelayName:1,ServerName:1,ServerPort:"n",Tags:"[@2]"},
+        {NoAuthentication:"j",SecretArn:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcMailManagerRelay { return cfnRuntime.fromCfn(CcMailManagerRelay, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ses_mail_manager_relay awscc_ses_mail_manager_relay} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ses_mail_manager_relay awscc_ses_mail_manager_relay} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -68,7 +78,7 @@ export class CcMailManagerRelay extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_ses_mail_manager_relay',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -78,12 +88,20 @@ export class CcMailManagerRelay extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._authentication.internalValue = config.authentication;
-        this._relayName = config.relayName;
-        this._serverName = config.serverName;
-        this._serverPort = config.serverPort;
-        this._tags.internalValue = config.tags;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcMailManagerRelayProps) {
+        if (config.authentication !== undefined) { this._authentication.internalValue = config.authentication; }
+        if (config.relayName !== undefined) { this._relayName = config.relayName; }
+        if (config.serverName !== undefined) { this._serverName = config.serverName; }
+        if (config.serverPort !== undefined) { this._serverPort = config.serverPort; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -305,11 +323,11 @@ export function ccMailManagerRelayTagPropertyToHclTerraform(struct?: CcMailManag
 export namespace CcMailManagerRelay {
 export interface RelayAuthenticationProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ses_mail_manager_relay#no_authentication CcMailManagerRelay#no_authentication}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ses_mail_manager_relay#no_authentication CcMailManagerRelay#no_authentication}
     */
     readonly noAuthentication?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ses_mail_manager_relay#secret_arn CcMailManagerRelay#secret_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ses_mail_manager_relay#secret_arn CcMailManagerRelay#secret_arn}
     */
     readonly secretArn?: string;
 }
@@ -395,11 +413,11 @@ export class RelayAuthenticationPropertyOutputReference extends cdktn.ComplexObj
 }
 export interface TagProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ses_mail_manager_relay#key CcMailManagerRelay#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ses_mail_manager_relay#key CcMailManagerRelay#key}
     */
     readonly key?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ses_mail_manager_relay#value CcMailManagerRelay#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ses_mail_manager_relay#value CcMailManagerRelay#value}
     */
     readonly value?: string;
 }

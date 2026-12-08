@@ -1,31 +1,32 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/pcaconnectorad_template_group_access_control_entry
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/pcaconnectorad_template_group_access_control_entry
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcTemplateGroupAccessControlEntryProps extends cdktn.TerraformMetaArguments {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/pcaconnectorad_template_group_access_control_entry#access_rights CcTemplateGroupAccessControlEntry#access_rights}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/pcaconnectorad_template_group_access_control_entry#access_rights CcTemplateGroupAccessControlEntry#access_rights}
     */
     readonly accessRights: CcTemplateGroupAccessControlEntry.AccessRightsProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/pcaconnectorad_template_group_access_control_entry#group_display_name CcTemplateGroupAccessControlEntry#group_display_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/pcaconnectorad_template_group_access_control_entry#group_display_name CcTemplateGroupAccessControlEntry#group_display_name}
     */
     readonly groupDisplayName: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/pcaconnectorad_template_group_access_control_entry#group_security_identifier CcTemplateGroupAccessControlEntry#group_security_identifier}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/pcaconnectorad_template_group_access_control_entry#group_security_identifier CcTemplateGroupAccessControlEntry#group_security_identifier}
     */
     readonly groupSecurityIdentifier: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/pcaconnectorad_template_group_access_control_entry#template_arn CcTemplateGroupAccessControlEntry#template_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/pcaconnectorad_template_group_access_control_entry#template_arn CcTemplateGroupAccessControlEntry#template_arn}
     */
     readonly templateArn: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/pcaconnectorad_template_group_access_control_entry awscc_pcaconnectorad_template_group_access_control_entry}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/pcaconnectorad_template_group_access_control_entry awscc_pcaconnectorad_template_group_access_control_entry}
 */
 export class CcTemplateGroupAccessControlEntry extends cdktn.TerraformResource {
 
@@ -41,19 +42,27 @@ export class CcTemplateGroupAccessControlEntry extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcTemplateGroupAccessControlEntry resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcTemplateGroupAccessControlEntry to import
-    * @param importFromId The id of the existing CcTemplateGroupAccessControlEntry that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/pcaconnectorad_template_group_access_control_entry#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcTemplateGroupAccessControlEntry that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/pcaconnectorad_template_group_access_control_entry#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcTemplateGroupAccessControlEntry to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_pcaconnectorad_template_group_access_control_entry", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::PCAConnectorAD::TemplateGroupAccessControlEntry",l:[
+        {AccessRights:"@1",GroupDisplayName:1,GroupSecurityIdentifier:1,TemplateArn:1},
+        {AutoEnroll:1,Enroll:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcTemplateGroupAccessControlEntry { return cfnRuntime.fromCfn(CcTemplateGroupAccessControlEntry, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/pcaconnectorad_template_group_access_control_entry awscc_pcaconnectorad_template_group_access_control_entry} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/pcaconnectorad_template_group_access_control_entry awscc_pcaconnectorad_template_group_access_control_entry} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -64,7 +73,7 @@ export class CcTemplateGroupAccessControlEntry extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_pcaconnectorad_template_group_access_control_entry',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -74,11 +83,19 @@ export class CcTemplateGroupAccessControlEntry extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._accessRights.internalValue = config.accessRights;
-        this._groupDisplayName = config.groupDisplayName;
-        this._groupSecurityIdentifier = config.groupSecurityIdentifier;
-        this._templateArn = config.templateArn;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcTemplateGroupAccessControlEntryProps) {
+        if (config.accessRights !== undefined) { this._accessRights.internalValue = config.accessRights; }
+        if (config.groupDisplayName !== undefined) { this._groupDisplayName = config.groupDisplayName; }
+        if (config.groupSecurityIdentifier !== undefined) { this._groupSecurityIdentifier = config.groupSecurityIdentifier; }
+        if (config.templateArn !== undefined) { this._templateArn = config.templateArn; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -227,11 +244,11 @@ export function ccTemplateGroupAccessControlEntryAccessRightsPropertyToHclTerraf
 export namespace CcTemplateGroupAccessControlEntry {
 export interface AccessRightsProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/pcaconnectorad_template_group_access_control_entry#auto_enroll CcTemplateGroupAccessControlEntry#auto_enroll}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/pcaconnectorad_template_group_access_control_entry#auto_enroll CcTemplateGroupAccessControlEntry#auto_enroll}
     */
     readonly autoEnroll?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/pcaconnectorad_template_group_access_control_entry#enroll CcTemplateGroupAccessControlEntry#enroll}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/pcaconnectorad_template_group_access_control_entry#enroll CcTemplateGroupAccessControlEntry#enroll}
     */
     readonly enroll?: string;
 }

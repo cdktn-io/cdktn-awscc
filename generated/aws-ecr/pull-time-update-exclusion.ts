@@ -1,21 +1,22 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ecr_pull_time_update_exclusion
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ecr_pull_time_update_exclusion
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcPullTimeUpdateExclusionProps extends cdktn.TerraformMetaArguments {
     /**
     * The ARN of the IAM principal to remove from the pull time update exclusion list.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ecr_pull_time_update_exclusion#principal_arn CcPullTimeUpdateExclusion#principal_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ecr_pull_time_update_exclusion#principal_arn CcPullTimeUpdateExclusion#principal_arn}
     */
     readonly principalArn: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ecr_pull_time_update_exclusion awscc_ecr_pull_time_update_exclusion}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ecr_pull_time_update_exclusion awscc_ecr_pull_time_update_exclusion}
 */
 export class CcPullTimeUpdateExclusion extends cdktn.TerraformResource {
 
@@ -31,19 +32,26 @@ export class CcPullTimeUpdateExclusion extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcPullTimeUpdateExclusion resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcPullTimeUpdateExclusion to import
-    * @param importFromId The id of the existing CcPullTimeUpdateExclusion that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ecr_pull_time_update_exclusion#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcPullTimeUpdateExclusion that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ecr_pull_time_update_exclusion#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcPullTimeUpdateExclusion to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_ecr_pull_time_update_exclusion", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::ECR::PullTimeUpdateExclusion",l:[
+        {PrincipalArn:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcPullTimeUpdateExclusion { return cfnRuntime.fromCfn(CcPullTimeUpdateExclusion, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ecr_pull_time_update_exclusion awscc_ecr_pull_time_update_exclusion} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ecr_pull_time_update_exclusion awscc_ecr_pull_time_update_exclusion} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -54,7 +62,7 @@ export class CcPullTimeUpdateExclusion extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_ecr_pull_time_update_exclusion',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -64,8 +72,16 @@ export class CcPullTimeUpdateExclusion extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._principalArn = config.principalArn;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcPullTimeUpdateExclusionProps) {
+        if (config.principalArn !== undefined) { this._principalArn = config.principalArn; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

@@ -1,35 +1,36 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/deadline_limit
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/deadline_limit
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcLimitProps extends cdktn.TerraformMetaArguments {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/deadline_limit#amount_requirement_name CcLimit#amount_requirement_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/deadline_limit#amount_requirement_name CcLimit#amount_requirement_name}
     */
     readonly amountRequirementName: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/deadline_limit#description CcLimit#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/deadline_limit#description CcLimit#description}
     */
     readonly description?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/deadline_limit#display_name CcLimit#display_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/deadline_limit#display_name CcLimit#display_name}
     */
     readonly displayName: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/deadline_limit#farm_id CcLimit#farm_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/deadline_limit#farm_id CcLimit#farm_id}
     */
     readonly farmId: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/deadline_limit#max_count CcLimit#max_count}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/deadline_limit#max_count CcLimit#max_count}
     */
     readonly maxCount: number;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/deadline_limit awscc_deadline_limit}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/deadline_limit awscc_deadline_limit}
 */
 export class CcLimit extends cdktn.TerraformResource {
 
@@ -45,19 +46,26 @@ export class CcLimit extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcLimit resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcLimit to import
-    * @param importFromId The id of the existing CcLimit that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/deadline_limit#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcLimit that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/deadline_limit#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcLimit to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_deadline_limit", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Deadline::Limit",l:[
+        {AmountRequirementName:1,Description:1,DisplayName:1,FarmId:1,MaxCount:"n"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcLimit { return cfnRuntime.fromCfn(CcLimit, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/deadline_limit awscc_deadline_limit} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/deadline_limit awscc_deadline_limit} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -68,7 +76,7 @@ export class CcLimit extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_deadline_limit',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -78,12 +86,20 @@ export class CcLimit extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._amountRequirementName = config.amountRequirementName;
-        this._description = config.description;
-        this._displayName = config.displayName;
-        this._farmId = config.farmId;
-        this._maxCount = config.maxCount;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcLimitProps) {
+        if (config.amountRequirementName !== undefined) { this._amountRequirementName = config.amountRequirementName; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.displayName !== undefined) { this._displayName = config.displayName; }
+        if (config.farmId !== undefined) { this._farmId = config.farmId; }
+        if (config.maxCount !== undefined) { this._maxCount = config.maxCount; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

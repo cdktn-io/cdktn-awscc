@@ -1,0 +1,35 @@
+{
+  "awsccProviderVersion": "1.111.0",
+  "formatVersion": 1,
+  "module": "aws-iotevents",
+  "overrides": {},
+  "resources": {
+    "AWS::IoTEvents::AlarmModel": {
+      "attributes": {
+        "Id": "id"
+      },
+      "binding": "aws_iotevents.CcAlarmModel",
+      "className": "CcAlarmModel",
+      "coercions": [],
+      "module": "aws-iotevents",
+      "properties": {
+        "AlarmModelName": "alarm_model_name",
+        "AlarmRule": "alarm_rule",
+        "ComparisonOperator": "comparison_operator",
+        "InputProperty": "input_property",
+        "RoleArn": "role_arn",
+        "SimpleRule": "simple_rule",
+        "Threshold": "threshold"
+      },
+      "ref": {
+        "attributes": [
+          "id"
+        ],
+        "composite": false,
+        "source": "primaryIdentifier",
+        "status": "resolved"
+      },
+      "tfType": "awscc_iotevents_alarm_model"
+    }
+  }
+}

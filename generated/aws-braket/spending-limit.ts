@@ -1,39 +1,40 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/braket_spending_limit
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/braket_spending_limit
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcSpendingLimitProps extends cdktn.TerraformMetaArguments {
     /**
     * The Amazon Resource Name (ARN) of the quantum device to apply the spending limit to.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/braket_spending_limit#device_arn CcSpendingLimit#device_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/braket_spending_limit#device_arn CcSpendingLimit#device_arn}
     */
     readonly deviceArn: string;
     /**
     * The maximum amount that can be spent on the specified device, in USD.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/braket_spending_limit#spending_limit CcSpendingLimit#spending_limit}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/braket_spending_limit#spending_limit CcSpendingLimit#spending_limit}
     */
     readonly spendingLimit: string;
     /**
     * The tags to apply to the spending limit.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/braket_spending_limit#tags CcSpendingLimit#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/braket_spending_limit#tags CcSpendingLimit#tags}
     */
     readonly tags?: CcSpendingLimit.TagProperty[] | cdktn.IResolvable;
     /**
     * Defines a time range for spending limits, specifying when the limit is active.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/braket_spending_limit#time_period CcSpendingLimit#time_period}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/braket_spending_limit#time_period CcSpendingLimit#time_period}
     */
     readonly timePeriod?: CcSpendingLimit.TimePeriodProperty;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/braket_spending_limit awscc_braket_spending_limit}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/braket_spending_limit awscc_braket_spending_limit}
 */
 export class CcSpendingLimit extends cdktn.TerraformResource {
 
@@ -49,19 +50,28 @@ export class CcSpendingLimit extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcSpendingLimit resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcSpendingLimit to import
-    * @param importFromId The id of the existing CcSpendingLimit that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/braket_spending_limit#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcSpendingLimit that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/braket_spending_limit#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcSpendingLimit to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_braket_spending_limit", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Braket::SpendingLimit",l:[
+        {DeviceArn:1,SpendingLimit:1,Tags:"(@1)",TimePeriod:"@2"},
+        {Key:1,Value:1},
+        {EndAt:1,StartAt:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcSpendingLimit { return cfnRuntime.fromCfn(CcSpendingLimit, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/braket_spending_limit awscc_braket_spending_limit} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/braket_spending_limit awscc_braket_spending_limit} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -72,7 +82,7 @@ export class CcSpendingLimit extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_braket_spending_limit',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -82,11 +92,19 @@ export class CcSpendingLimit extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._deviceArn = config.deviceArn;
-        this._spendingLimit = config.spendingLimit;
-        this._tags.internalValue = config.tags;
-        this._timePeriod.internalValue = config.timePeriod;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcSpendingLimitProps) {
+        if (config.deviceArn !== undefined) { this._deviceArn = config.deviceArn; }
+        if (config.spendingLimit !== undefined) { this._spendingLimit = config.spendingLimit; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.timePeriod !== undefined) { this._timePeriod.internalValue = config.timePeriod; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -305,13 +323,13 @@ export interface TagProperty {
     /**
     * The key name of the tag.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/braket_spending_limit#key CcSpendingLimit#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/braket_spending_limit#key CcSpendingLimit#key}
     */
     readonly key?: string;
     /**
     * The value for the tag.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/braket_spending_limit#value CcSpendingLimit#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/braket_spending_limit#value CcSpendingLimit#value}
     */
     readonly value?: string;
 }
@@ -421,13 +439,13 @@ export interface TimePeriodProperty {
     /**
     * The end date and time for the spending limit period, in ISO 8601 format.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/braket_spending_limit#end_at CcSpendingLimit#end_at}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/braket_spending_limit#end_at CcSpendingLimit#end_at}
     */
     readonly endAt?: string;
     /**
     * The start date and time for the spending limit period, in ISO 8601 format.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/braket_spending_limit#start_at CcSpendingLimit#start_at}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/braket_spending_limit#start_at CcSpendingLimit#start_at}
     */
     readonly startAt?: string;
 }

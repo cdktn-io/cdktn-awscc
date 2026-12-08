@@ -1,39 +1,40 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/batch_scheduling_policy
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/batch_scheduling_policy
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcSchedulingPolicyProps extends cdktn.TerraformMetaArguments {
     /**
     * Fair Share Policy for the Job Queue.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/batch_scheduling_policy#fairshare_policy CcSchedulingPolicy#fairshare_policy}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/batch_scheduling_policy#fairshare_policy CcSchedulingPolicy#fairshare_policy}
     */
     readonly fairsharePolicy?: CcSchedulingPolicy.FairsharePolicyProperty;
     /**
     * Name of Scheduling Policy.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/batch_scheduling_policy#name CcSchedulingPolicy#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/batch_scheduling_policy#name CcSchedulingPolicy#name}
     */
     readonly name?: string;
     /**
     * Quota Share Policy for the Job Queue.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/batch_scheduling_policy#quota_share_policy CcSchedulingPolicy#quota_share_policy}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/batch_scheduling_policy#quota_share_policy CcSchedulingPolicy#quota_share_policy}
     */
     readonly quotaSharePolicy?: CcSchedulingPolicy.QuotaSharePolicyProperty;
     /**
     * A key-value pair to associate with a resource.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/batch_scheduling_policy#tags CcSchedulingPolicy#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/batch_scheduling_policy#tags CcSchedulingPolicy#tags}
     */
     readonly tags?: { [key: string]: string };
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/batch_scheduling_policy awscc_batch_scheduling_policy}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/batch_scheduling_policy awscc_batch_scheduling_policy}
 */
 export class CcSchedulingPolicy extends cdktn.TerraformResource {
 
@@ -49,19 +50,29 @@ export class CcSchedulingPolicy extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcSchedulingPolicy resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcSchedulingPolicy to import
-    * @param importFromId The id of the existing CcSchedulingPolicy that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/batch_scheduling_policy#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcSchedulingPolicy that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/batch_scheduling_policy#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcSchedulingPolicy to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_batch_scheduling_policy", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Batch::SchedulingPolicy",l:[
+        {FairsharePolicy:"@1",Name:1,QuotaSharePolicy:"@3",Tags:"<s>"},
+        {ComputeReservation:"n",ShareDecaySeconds:"n",ShareDistribution:"[@2]"},
+        {ShareIdentifier:1,WeightFactor:"n"},
+        {IdleResourceAssignmentStrategy:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcSchedulingPolicy { return cfnRuntime.fromCfn(CcSchedulingPolicy, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/batch_scheduling_policy awscc_batch_scheduling_policy} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/batch_scheduling_policy awscc_batch_scheduling_policy} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -72,7 +83,7 @@ export class CcSchedulingPolicy extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_batch_scheduling_policy',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -82,11 +93,19 @@ export class CcSchedulingPolicy extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._fairsharePolicy.internalValue = config.fairsharePolicy;
-        this._name = config.name;
-        this._quotaSharePolicy.internalValue = config.quotaSharePolicy;
-        this._tags = config.tags;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcSchedulingPolicyProps = {}) {
+        if (config.fairsharePolicy !== undefined) { this._fairsharePolicy.internalValue = config.fairsharePolicy; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.quotaSharePolicy !== undefined) { this._quotaSharePolicy.internalValue = config.quotaSharePolicy; }
+        if (config.tags !== undefined) { this._tags = config.tags; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -326,11 +345,11 @@ export function ccSchedulingPolicyQuotaSharePolicyPropertyToHclTerraform(struct?
 export namespace CcSchedulingPolicy {
 export interface ShareAttributesProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/batch_scheduling_policy#share_identifier CcSchedulingPolicy#share_identifier}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/batch_scheduling_policy#share_identifier CcSchedulingPolicy#share_identifier}
     */
     readonly shareIdentifier?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/batch_scheduling_policy#weight_factor CcSchedulingPolicy#weight_factor}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/batch_scheduling_policy#weight_factor CcSchedulingPolicy#weight_factor}
     */
     readonly weightFactor?: number;
 }
@@ -438,17 +457,17 @@ export class ShareAttributesPropertyList extends cdktn.ComplexList {
 }
 export interface FairsharePolicyProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/batch_scheduling_policy#compute_reservation CcSchedulingPolicy#compute_reservation}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/batch_scheduling_policy#compute_reservation CcSchedulingPolicy#compute_reservation}
     */
     readonly computeReservation?: number;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/batch_scheduling_policy#share_decay_seconds CcSchedulingPolicy#share_decay_seconds}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/batch_scheduling_policy#share_decay_seconds CcSchedulingPolicy#share_decay_seconds}
     */
     readonly shareDecaySeconds?: number;
     /**
     * List of Share Attributes
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/batch_scheduling_policy#share_distribution CcSchedulingPolicy#share_distribution}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/batch_scheduling_policy#share_distribution CcSchedulingPolicy#share_distribution}
     */
     readonly shareDistribution?: ShareAttributesProperty[] | cdktn.IResolvable;
 }
@@ -556,7 +575,7 @@ export class FairsharePolicyPropertyOutputReference extends cdktn.ComplexObject 
 }
 export interface QuotaSharePolicyProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/batch_scheduling_policy#idle_resource_assignment_strategy CcSchedulingPolicy#idle_resource_assignment_strategy}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/batch_scheduling_policy#idle_resource_assignment_strategy CcSchedulingPolicy#idle_resource_assignment_strategy}
     */
     readonly idleResourceAssignmentStrategy?: string;
 }

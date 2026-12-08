@@ -27,7 +27,7 @@ export const outDir = path.join(testRoot, "out");
 /** fetched by `pnpm schema:fetch` (`scripts/update-provider-schema.ts`) into the package itself —
  * gitignored, not a sibling-workspace path — so a standalone clone is self-contained. */
 export const fullSchemaPath = path.join(packageRoot, "schemas", "schema.json");
-export const AWSCC_FQPN = "registry.terraform.io/hashicorp/awscc";
+export { AWSCC_FQPN } from "../../src/provider-address";
 
 /* ---- iteration 2 ---- */
 

@@ -1,45 +1,46 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/msk_topic
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/msk_topic
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcTopicProps extends cdktn.TerraformMetaArguments {
     /**
     * The Amazon Resource Name (ARN) of the MSK cluster
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/msk_topic#cluster_arn CcTopic#cluster_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/msk_topic#cluster_arn CcTopic#cluster_arn}
     */
     readonly clusterArn: string;
     /**
     * Base64 encoded configuration properties of the topic
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/msk_topic#configs CcTopic#configs}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/msk_topic#configs CcTopic#configs}
     */
     readonly configs?: string;
     /**
     * The number of partitions for the topic
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/msk_topic#partition_count CcTopic#partition_count}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/msk_topic#partition_count CcTopic#partition_count}
     */
     readonly partitionCount: number;
     /**
     * The replication factor for the topic
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/msk_topic#replication_factor CcTopic#replication_factor}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/msk_topic#replication_factor CcTopic#replication_factor}
     */
     readonly replicationFactor: number;
     /**
     * The name of the topic
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/msk_topic#topic_name CcTopic#topic_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/msk_topic#topic_name CcTopic#topic_name}
     */
     readonly topicName: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/msk_topic awscc_msk_topic}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/msk_topic awscc_msk_topic}
 */
 export class CcTopic extends cdktn.TerraformResource {
 
@@ -55,19 +56,26 @@ export class CcTopic extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcTopic resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcTopic to import
-    * @param importFromId The id of the existing CcTopic that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/msk_topic#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcTopic that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/msk_topic#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcTopic to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_msk_topic", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::MSK::Topic",l:[
+        {ClusterArn:1,Configs:1,PartitionCount:"n",ReplicationFactor:"n",TopicName:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcTopic { return cfnRuntime.fromCfn(CcTopic, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/msk_topic awscc_msk_topic} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/msk_topic awscc_msk_topic} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -78,7 +86,7 @@ export class CcTopic extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_msk_topic',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -88,12 +96,20 @@ export class CcTopic extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._clusterArn = config.clusterArn;
-        this._configs = config.configs;
-        this._partitionCount = config.partitionCount;
-        this._replicationFactor = config.replicationFactor;
-        this._topicName = config.topicName;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcTopicProps) {
+        if (config.clusterArn !== undefined) { this._clusterArn = config.clusterArn; }
+        if (config.configs !== undefined) { this._configs = config.configs; }
+        if (config.partitionCount !== undefined) { this._partitionCount = config.partitionCount; }
+        if (config.replicationFactor !== undefined) { this._replicationFactor = config.replicationFactor; }
+        if (config.topicName !== undefined) { this._topicName = config.topicName; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

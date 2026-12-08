@@ -1,63 +1,64 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/codepipeline_custom_action_type
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/codepipeline_custom_action_type
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcCustomActionTypeProps extends cdktn.TerraformMetaArguments {
     /**
     * The category of the custom action, such as a build action or a test action.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/codepipeline_custom_action_type#category CcCustomActionType#category}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/codepipeline_custom_action_type#category CcCustomActionType#category}
     */
     readonly category: string;
     /**
     * The configuration properties for the custom action.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/codepipeline_custom_action_type#configuration_properties CcCustomActionType#configuration_properties}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/codepipeline_custom_action_type#configuration_properties CcCustomActionType#configuration_properties}
     */
     readonly configurationProperties?: CcCustomActionType.ConfigurationPropertiesProperty[] | cdktn.IResolvable;
     /**
     * The details of the input artifact for the action, such as its commit ID.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/codepipeline_custom_action_type#input_artifact_details CcCustomActionType#input_artifact_details}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/codepipeline_custom_action_type#input_artifact_details CcCustomActionType#input_artifact_details}
     */
     readonly inputArtifactDetails: CcCustomActionType.ArtifactDetailsProperty;
     /**
     * The details of the output artifact of the action, such as its commit ID.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/codepipeline_custom_action_type#output_artifact_details CcCustomActionType#output_artifact_details}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/codepipeline_custom_action_type#output_artifact_details CcCustomActionType#output_artifact_details}
     */
     readonly outputArtifactDetails: CcCustomActionType.OutputArtifactDetailsProperty;
     /**
     * The provider of the service used in the custom action, such as AWS CodeDeploy.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/codepipeline_custom_action_type#provider_name CcCustomActionType#provider_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/codepipeline_custom_action_type#provider_name CcCustomActionType#provider_name}
     */
     readonly providerName: string;
     /**
     * URLs that provide users information about this custom action.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/codepipeline_custom_action_type#settings CcCustomActionType#settings}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/codepipeline_custom_action_type#settings CcCustomActionType#settings}
     */
     readonly settings?: CcCustomActionType.SettingsProperty;
     /**
     * Any tags assigned to the custom action.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/codepipeline_custom_action_type#tags CcCustomActionType#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/codepipeline_custom_action_type#tags CcCustomActionType#tags}
     */
     readonly tags?: CcCustomActionType.TagProperty[] | cdktn.IResolvable;
     /**
     * The version identifier of the custom action.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/codepipeline_custom_action_type#version CcCustomActionType#version}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/codepipeline_custom_action_type#version CcCustomActionType#version}
     */
     readonly version: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/codepipeline_custom_action_type awscc_codepipeline_custom_action_type}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/codepipeline_custom_action_type awscc_codepipeline_custom_action_type}
 */
 export class CcCustomActionType extends cdktn.TerraformResource {
 
@@ -73,19 +74,30 @@ export class CcCustomActionType extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcCustomActionType resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcCustomActionType to import
-    * @param importFromId The id of the existing CcCustomActionType that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/codepipeline_custom_action_type#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcCustomActionType that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/codepipeline_custom_action_type#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcCustomActionType to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_codepipeline_custom_action_type", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::CodePipeline::CustomActionType",l:[
+        {Category:1,ConfigurationProperties:"(@1)",InputArtifactDetails:"@2",OutputArtifactDetails:"@2",Provider:0,Settings:"@3",Tags:"[@4]",Version:1},
+        {Description:1,Key:"b",Name:1,Queryable:"b",Required:"b",Secret:"b",Type:1},
+        {MaximumCount:"n",MinimumCount:"n"},
+        {EntityUrlTemplate:1,ExecutionUrlTemplate:1,RevisionUrlTemplate:1,ThirdPartyConfigurationUrl:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcCustomActionType { return cfnRuntime.fromCfn(CcCustomActionType, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/codepipeline_custom_action_type awscc_codepipeline_custom_action_type} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/codepipeline_custom_action_type awscc_codepipeline_custom_action_type} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -96,7 +108,7 @@ export class CcCustomActionType extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_codepipeline_custom_action_type',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -106,15 +118,23 @@ export class CcCustomActionType extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._category = config.category;
-        this._configurationProperties.internalValue = config.configurationProperties;
-        this._inputArtifactDetails.internalValue = config.inputArtifactDetails;
-        this._outputArtifactDetails.internalValue = config.outputArtifactDetails;
-        this._providerName = config.providerName;
-        this._settings.internalValue = config.settings;
-        this._tags.internalValue = config.tags;
-        this._version = config.version;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcCustomActionTypeProps) {
+        if (config.category !== undefined) { this._category = config.category; }
+        if (config.configurationProperties !== undefined) { this._configurationProperties.internalValue = config.configurationProperties; }
+        if (config.inputArtifactDetails !== undefined) { this._inputArtifactDetails.internalValue = config.inputArtifactDetails; }
+        if (config.outputArtifactDetails !== undefined) { this._outputArtifactDetails.internalValue = config.outputArtifactDetails; }
+        if (config.providerName !== undefined) { this._providerName = config.providerName; }
+        if (config.settings !== undefined) { this._settings.internalValue = config.settings; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.version !== undefined) { this._version = config.version; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -556,43 +576,43 @@ export interface ConfigurationPropertiesProperty {
     /**
     * The description of the action configuration property that is displayed to users. 
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/codepipeline_custom_action_type#description CcCustomActionType#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/codepipeline_custom_action_type#description CcCustomActionType#description}
     */
     readonly description?: string;
     /**
     * Whether the configuration property is a key.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/codepipeline_custom_action_type#key CcCustomActionType#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/codepipeline_custom_action_type#key CcCustomActionType#key}
     */
     readonly key?: boolean | cdktn.IResolvable;
     /**
     * The name of the action configuration property.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/codepipeline_custom_action_type#name CcCustomActionType#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/codepipeline_custom_action_type#name CcCustomActionType#name}
     */
     readonly name?: string;
     /**
     * Indicates that the property is used with PollForJobs. When creating a custom action, an action can have up to one queryable property. If it has one, that property must be both required and not secret.If you create a pipeline with a custom action type, and that custom action contains a queryable property, the value for that configuration property is subject to other restrictions. The value must be less than or equal to twenty (20) characters. The value can contain only alphanumeric characters, underscores, and hyphens. 
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/codepipeline_custom_action_type#queryable CcCustomActionType#queryable}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/codepipeline_custom_action_type#queryable CcCustomActionType#queryable}
     */
     readonly queryable?: boolean | cdktn.IResolvable;
     /**
     * Whether the configuration property is a required value.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/codepipeline_custom_action_type#required CcCustomActionType#required}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/codepipeline_custom_action_type#required CcCustomActionType#required}
     */
     readonly required?: boolean | cdktn.IResolvable;
     /**
     * Whether the configuration property is secret. Secrets are hidden from all calls except for GetJobDetails, GetThirdPartyJobDetails, PollForJobs, and PollForThirdPartyJobs.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/codepipeline_custom_action_type#secret CcCustomActionType#secret}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/codepipeline_custom_action_type#secret CcCustomActionType#secret}
     */
     readonly secret?: boolean | cdktn.IResolvable;
     /**
     * The type of the configuration property.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/codepipeline_custom_action_type#type CcCustomActionType#type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/codepipeline_custom_action_type#type CcCustomActionType#type}
     */
     readonly type?: string;
 }
@@ -812,13 +832,13 @@ export interface ArtifactDetailsProperty {
     /**
     * The maximum number of artifacts allowed for the action type.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/codepipeline_custom_action_type#maximum_count CcCustomActionType#maximum_count}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/codepipeline_custom_action_type#maximum_count CcCustomActionType#maximum_count}
     */
     readonly maximumCount: number;
     /**
     * The minimum number of artifacts allowed for the action type.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/codepipeline_custom_action_type#minimum_count CcCustomActionType#minimum_count}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/codepipeline_custom_action_type#minimum_count CcCustomActionType#minimum_count}
     */
     readonly minimumCount: number;
 }
@@ -900,13 +920,13 @@ export interface OutputArtifactDetailsProperty {
     /**
     * The maximum number of artifacts allowed for the action type.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/codepipeline_custom_action_type#maximum_count CcCustomActionType#maximum_count}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/codepipeline_custom_action_type#maximum_count CcCustomActionType#maximum_count}
     */
     readonly maximumCount: number;
     /**
     * The minimum number of artifacts allowed for the action type.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/codepipeline_custom_action_type#minimum_count CcCustomActionType#minimum_count}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/codepipeline_custom_action_type#minimum_count CcCustomActionType#minimum_count}
     */
     readonly minimumCount: number;
 }
@@ -988,25 +1008,25 @@ export interface SettingsProperty {
     /**
     * The URL returned to the AWS CodePipeline console that provides a deep link to the resources of the external system, such as the configuration page for an AWS CodeDeploy deployment group. This link is provided as part of the action display in the pipeline. 
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/codepipeline_custom_action_type#entity_url_template CcCustomActionType#entity_url_template}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/codepipeline_custom_action_type#entity_url_template CcCustomActionType#entity_url_template}
     */
     readonly entityUrlTemplate?: string;
     /**
     * The URL returned to the AWS CodePipeline console that contains a link to the top-level landing page for the external system, such as the console page for AWS CodeDeploy. This link is shown on the pipeline view page in the AWS CodePipeline console and provides a link to the execution entity of the external action. 
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/codepipeline_custom_action_type#execution_url_template CcCustomActionType#execution_url_template}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/codepipeline_custom_action_type#execution_url_template CcCustomActionType#execution_url_template}
     */
     readonly executionUrlTemplate?: string;
     /**
     * The URL returned to the AWS CodePipeline console that contains a link to the page where customers can update or change the configuration of the external action. 
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/codepipeline_custom_action_type#revision_url_template CcCustomActionType#revision_url_template}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/codepipeline_custom_action_type#revision_url_template CcCustomActionType#revision_url_template}
     */
     readonly revisionUrlTemplate?: string;
     /**
     * The URL of a sign-up page where users can sign up for an external service and perform initial configuration of the action provided by that service.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/codepipeline_custom_action_type#third_party_configuration_url CcCustomActionType#third_party_configuration_url}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/codepipeline_custom_action_type#third_party_configuration_url CcCustomActionType#third_party_configuration_url}
     */
     readonly thirdPartyConfigurationUrl?: string;
 }
@@ -1136,11 +1156,11 @@ export class SettingsPropertyOutputReference extends cdktn.ComplexObject {
 }
 export interface TagProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/codepipeline_custom_action_type#key CcCustomActionType#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/codepipeline_custom_action_type#key CcCustomActionType#key}
     */
     readonly key?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/codepipeline_custom_action_type#value CcCustomActionType#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/codepipeline_custom_action_type#value CcCustomActionType#value}
     */
     readonly value?: string;
 }

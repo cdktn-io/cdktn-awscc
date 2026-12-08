@@ -1,39 +1,40 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/datazone_owner
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/datazone_owner
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcOwnerProps extends cdktn.TerraformMetaArguments {
     /**
     * The ID of the domain in which you want to add the entity owner.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/datazone_owner#domain_identifier CcOwner#domain_identifier}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/datazone_owner#domain_identifier CcOwner#domain_identifier}
     */
     readonly domainIdentifier: string;
     /**
     * The ID of the entity to which you want to add an owner.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/datazone_owner#entity_identifier CcOwner#entity_identifier}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/datazone_owner#entity_identifier CcOwner#entity_identifier}
     */
     readonly entityIdentifier: string;
     /**
     * The type of an entity.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/datazone_owner#entity_type CcOwner#entity_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/datazone_owner#entity_type CcOwner#entity_type}
     */
     readonly entityType: string;
     /**
     * The owner that you want to add to the entity.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/datazone_owner#owner CcOwner#owner}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/datazone_owner#owner CcOwner#owner}
     */
     readonly owner: CcOwner.OwnerPropertiesProperty;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/datazone_owner awscc_datazone_owner}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/datazone_owner awscc_datazone_owner}
 */
 export class CcOwner extends cdktn.TerraformResource {
 
@@ -49,19 +50,29 @@ export class CcOwner extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcOwner resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcOwner to import
-    * @param importFromId The id of the existing CcOwner that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/datazone_owner#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcOwner that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/datazone_owner#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcOwner to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_datazone_owner", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::DataZone::Owner",l:[
+        {DomainIdentifier:1,EntityIdentifier:1,EntityType:1,Owner:"@1"},
+        {Group:"@2",User:"@3"},
+        {GroupIdentifier:1},
+        {UserIdentifier:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcOwner { return cfnRuntime.fromCfn(CcOwner, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/datazone_owner awscc_datazone_owner} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/datazone_owner awscc_datazone_owner} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -72,7 +83,7 @@ export class CcOwner extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_datazone_owner',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -82,11 +93,19 @@ export class CcOwner extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._domainIdentifier = config.domainIdentifier;
-        this._entityIdentifier = config.entityIdentifier;
-        this._entityType = config.entityType;
-        this._owner.internalValue = config.owner;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcOwnerProps) {
+        if (config.domainIdentifier !== undefined) { this._domainIdentifier = config.domainIdentifier; }
+        if (config.entityIdentifier !== undefined) { this._entityIdentifier = config.entityIdentifier; }
+        if (config.entityType !== undefined) { this._entityType = config.entityType; }
+        if (config.owner !== undefined) { this._owner.internalValue = config.owner; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -307,7 +326,7 @@ export interface OwnerGroupPropertiesProperty {
     /**
     * The ID of the domain unit owners group.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/datazone_owner#group_identifier CcOwner#group_identifier}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/datazone_owner#group_identifier CcOwner#group_identifier}
     */
     readonly groupIdentifier?: string;
 }
@@ -373,7 +392,7 @@ export interface OwnerUserPropertiesProperty {
     /**
     * The ID of the owner user.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/datazone_owner#user_identifier CcOwner#user_identifier}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/datazone_owner#user_identifier CcOwner#user_identifier}
     */
     readonly userIdentifier?: string;
 }
@@ -439,13 +458,13 @@ export interface OwnerPropertiesProperty {
     /**
     * The properties of the domain unit owners group.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/datazone_owner#group CcOwner#group}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/datazone_owner#group CcOwner#group}
     */
     readonly group?: OwnerGroupPropertiesProperty;
     /**
     * The properties of the owner user.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/datazone_owner#user CcOwner#user}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/datazone_owner#user CcOwner#user}
     */
     readonly user?: OwnerUserPropertiesProperty;
 }

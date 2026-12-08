@@ -1,45 +1,46 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_route_server
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_route_server
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcRouteServerProps extends cdktn.TerraformMetaArguments {
     /**
     * The Amazon-side ASN of the Route Server.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_route_server#amazon_side_asn CcRouteServer#amazon_side_asn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_route_server#amazon_side_asn CcRouteServer#amazon_side_asn}
     */
     readonly amazonSideAsn: number;
     /**
     * Whether to enable persistent routes
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_route_server#persist_routes CcRouteServer#persist_routes}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_route_server#persist_routes CcRouteServer#persist_routes}
     */
     readonly persistRoutes?: string;
     /**
     * The duration of persistent routes in minutes
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_route_server#persist_routes_duration CcRouteServer#persist_routes_duration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_route_server#persist_routes_duration CcRouteServer#persist_routes_duration}
     */
     readonly persistRoutesDuration?: number;
     /**
     * Whether to enable SNS notifications
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_route_server#sns_notifications_enabled CcRouteServer#sns_notifications_enabled}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_route_server#sns_notifications_enabled CcRouteServer#sns_notifications_enabled}
     */
     readonly snsNotificationsEnabled?: boolean | cdktn.IResolvable;
     /**
     * An array of key-value pairs to apply to this resource.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_route_server#tags CcRouteServer#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_route_server#tags CcRouteServer#tags}
     */
     readonly tags?: CcRouteServer.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_route_server awscc_ec2_route_server}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_route_server awscc_ec2_route_server}
 */
 export class CcRouteServer extends cdktn.TerraformResource {
 
@@ -55,19 +56,27 @@ export class CcRouteServer extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcRouteServer resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcRouteServer to import
-    * @param importFromId The id of the existing CcRouteServer that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_route_server#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcRouteServer that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_route_server#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcRouteServer to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_ec2_route_server", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::EC2::RouteServer",l:[
+        {AmazonSideAsn:"n",PersistRoutes:1,PersistRoutesDuration:"n",SnsNotificationsEnabled:"b",Tags:"[@1]"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcRouteServer { return cfnRuntime.fromCfn(CcRouteServer, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_route_server awscc_ec2_route_server} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_route_server awscc_ec2_route_server} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -78,7 +87,7 @@ export class CcRouteServer extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_ec2_route_server',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -88,12 +97,20 @@ export class CcRouteServer extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._amazonSideAsn = config.amazonSideAsn;
-        this._persistRoutes = config.persistRoutes;
-        this._persistRoutesDuration = config.persistRoutesDuration;
-        this._snsNotificationsEnabled = config.snsNotificationsEnabled;
-        this._tags.internalValue = config.tags;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcRouteServerProps) {
+        if (config.amazonSideAsn !== undefined) { this._amazonSideAsn = config.amazonSideAsn; }
+        if (config.persistRoutes !== undefined) { this._persistRoutes = config.persistRoutes; }
+        if (config.persistRoutesDuration !== undefined) { this._persistRoutesDuration = config.persistRoutesDuration; }
+        if (config.snsNotificationsEnabled !== undefined) { this._snsNotificationsEnabled = config.snsNotificationsEnabled; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -286,13 +303,13 @@ export interface TagProperty {
     /**
     * The key name of the tag. You can specify a value that is 1 to 128 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_route_server#key CcRouteServer#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_route_server#key CcRouteServer#key}
     */
     readonly key?: string;
     /**
     * The value for the tag. You can specify a value that is 0 to 256 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_route_server#value CcRouteServer#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_route_server#value CcRouteServer#value}
     */
     readonly value?: string;
 }

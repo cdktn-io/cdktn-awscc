@@ -1,0 +1,14 @@
+[
+  {"Version":"2012-10-17","Statement":[{"Effect":"Allow","Principal":{"Service":"lambda.amazonaws.com"},"Action":"sts:AssumeRole"}]},
+  {"Version":"2012-10-17","Statement":[{"Effect":"Allow","Principal":{"Service":"sns.amazonaws.com"},"Action":["sqs:SendMessage","sqs:GetQueueAttributes","sqs:GetQueueUrl"],"Resource":"arn:aws:sqs:us-east-1:111111111111:q","Condition":{"ArnLike":{"aws:SourceArn":["arn:b","arn:a"]}}}]},
+  {"Statement":[{"Action":["sts:TagSession","sts:AssumeRole","sts:AssumeRole"],"NotAction":["b","B","a","A","_","é","😀","\ue000","\uffff"],"Resource":["arn:2","arn:10","arn:1"],"NotResource":["z"],"Principal":{"AWS":["arn:aws:iam::2:root","arn:aws:iam::1:root"],"Service":["b.amazonaws.com","a.amazonaws.com"]},"Effect":"Deny","Sid":"s"}]},
+  {"Statement":{"Effect":"Allow","Action":["b","a","b"],"Resource":["y","x"]}},
+  {"Version":"2012-10-17","Id":"top","Statement":[{"Action":["b","a"]},{"Action":["d","c"],"Nested":[{"Inner":["z","y"]},{"Key":"k2","V":["2","1"]}],"Deep":{"Arr":["q","p"]}}],"TopList":["b","a","b"]},
+  {"Statement":[{"Numbers":[10,9,1000000,100000,0.5,-1,1e-05,10,1e21,1.5e300,1234567,123456.789,0.0001,1.5e-05,5e-324,-0.001,99999.5]},{"Mixed":["a",1,"b"]},{"Bools":[true,false]},{"Nulls":["b",null,"a"]},{"Lists":[["b","a"],["d","c"]]},{"Empty":[]}]},
+  {"Statement":[{"Tags":[{"Key":"b","Value":"2"},{"Key":"a","Value":"1"},{"Key":"b","Value":"3"}],"Lower":[{"key":"y"},{"key":"x"}],"NullKey":[{"Key":"b"},{"Key":null},{"Key":"a"}],"NumKey":[{"Key":2,"V":"x"},{"Key":1,"V":"y"}]}]},
+  {"Statement":[{"Action":["<a&b>","x\u2028y","x\u2029y","\b\f\u0001\u001f\u007f","\"q\"\\"],"é":"ü","😀":1,"\ue000":2,"A":3,"a":4}],"Big":1e21,"Small":1e-07,"Frac":0.1,"Int":9007199254740993,"Neg":-1e-07,"Zero":0},
+  {"Statement":[]},
+  {"Statement":"not a policy","Action":["b","a"]},
+  {"NotAPolicy":[{"Action":["b","a"]}],"Keys":{"b":1,"a":2,"B":3}},
+  [{"Statement":[{"Action":["b","a"]}]}]
+]

@@ -1,45 +1,46 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/codestarconnections_repository_link
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/codestarconnections_repository_link
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcRepositoryLinkProps extends cdktn.TerraformMetaArguments {
     /**
     * The Amazon Resource Name (ARN) of the CodeStarConnection. The ARN is used as the connection reference when the connection is shared between AWS services.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/codestarconnections_repository_link#connection_arn CcRepositoryLink#connection_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/codestarconnections_repository_link#connection_arn CcRepositoryLink#connection_arn}
     */
     readonly connectionArn: string;
     /**
     * The ARN of the KMS key that the customer can optionally specify to use to encrypt RepositoryLink properties. If not specified, a default key will be used.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/codestarconnections_repository_link#encryption_key_arn CcRepositoryLink#encryption_key_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/codestarconnections_repository_link#encryption_key_arn CcRepositoryLink#encryption_key_arn}
     */
     readonly encryptionKeyArn?: string;
     /**
     * the ID of the entity that owns the repository.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/codestarconnections_repository_link#owner_id CcRepositoryLink#owner_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/codestarconnections_repository_link#owner_id CcRepositoryLink#owner_id}
     */
     readonly ownerId: string;
     /**
     * The repository for which the link is being created.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/codestarconnections_repository_link#repository_name CcRepositoryLink#repository_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/codestarconnections_repository_link#repository_name CcRepositoryLink#repository_name}
     */
     readonly repositoryName: string;
     /**
     * Specifies the tags applied to a RepositoryLink.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/codestarconnections_repository_link#tags CcRepositoryLink#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/codestarconnections_repository_link#tags CcRepositoryLink#tags}
     */
     readonly tags?: CcRepositoryLink.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/codestarconnections_repository_link awscc_codestarconnections_repository_link}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/codestarconnections_repository_link awscc_codestarconnections_repository_link}
 */
 export class CcRepositoryLink extends cdktn.TerraformResource {
 
@@ -55,19 +56,27 @@ export class CcRepositoryLink extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcRepositoryLink resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcRepositoryLink to import
-    * @param importFromId The id of the existing CcRepositoryLink that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/codestarconnections_repository_link#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcRepositoryLink that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/codestarconnections_repository_link#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcRepositoryLink to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_codestarconnections_repository_link", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::CodeStarConnections::RepositoryLink",l:[
+        {ConnectionArn:1,EncryptionKeyArn:1,OwnerId:1,RepositoryName:1,Tags:"[@1]"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcRepositoryLink { return cfnRuntime.fromCfn(CcRepositoryLink, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/codestarconnections_repository_link awscc_codestarconnections_repository_link} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/codestarconnections_repository_link awscc_codestarconnections_repository_link} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -78,7 +87,7 @@ export class CcRepositoryLink extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_codestarconnections_repository_link',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -88,12 +97,20 @@ export class CcRepositoryLink extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._connectionArn = config.connectionArn;
-        this._encryptionKeyArn = config.encryptionKeyArn;
-        this._ownerId = config.ownerId;
-        this._repositoryName = config.repositoryName;
-        this._tags.internalValue = config.tags;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcRepositoryLinkProps) {
+        if (config.connectionArn !== undefined) { this._connectionArn = config.connectionArn; }
+        if (config.encryptionKeyArn !== undefined) { this._encryptionKeyArn = config.encryptionKeyArn; }
+        if (config.ownerId !== undefined) { this._ownerId = config.ownerId; }
+        if (config.repositoryName !== undefined) { this._repositoryName = config.repositoryName; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -285,13 +302,13 @@ export interface TagProperty {
     /**
     * The key name of the tag. You can specify a value that is 1 to 128 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, , ., /, =, +, and -. 
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/codestarconnections_repository_link#key CcRepositoryLink#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/codestarconnections_repository_link#key CcRepositoryLink#key}
     */
     readonly key?: string;
     /**
     * The value for the tag. You can specify a value that is 0 to 256 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, , ., /, =, +, and -. 
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/codestarconnections_repository_link#value CcRepositoryLink#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/codestarconnections_repository_link#value CcRepositoryLink#value}
     */
     readonly value?: string;
 }

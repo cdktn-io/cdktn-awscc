@@ -1,39 +1,40 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrock_data_automation_library
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrock_data_automation_library
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcDataAutomationLibraryProps extends cdktn.TerraformMetaArguments {
     /**
     * KMS Encryption Configuration
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrock_data_automation_library#encryption_configuration CcDataAutomationLibrary#encryption_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrock_data_automation_library#encryption_configuration CcDataAutomationLibrary#encryption_configuration}
     */
     readonly encryptionConfiguration?: CcDataAutomationLibrary.EncryptionConfigurationProperty;
     /**
     * Description of the DataAutomationLibrary
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrock_data_automation_library#library_description CcDataAutomationLibrary#library_description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrock_data_automation_library#library_description CcDataAutomationLibrary#library_description}
     */
     readonly libraryDescription?: string;
     /**
     * Name of the DataAutomationLibrary
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrock_data_automation_library#library_name CcDataAutomationLibrary#library_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrock_data_automation_library#library_name CcDataAutomationLibrary#library_name}
     */
     readonly libraryName: string;
     /**
     * List of tags
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrock_data_automation_library#tags CcDataAutomationLibrary#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrock_data_automation_library#tags CcDataAutomationLibrary#tags}
     */
     readonly tags?: CcDataAutomationLibrary.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrock_data_automation_library awscc_bedrock_data_automation_library}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrock_data_automation_library awscc_bedrock_data_automation_library}
 */
 export class CcDataAutomationLibrary extends cdktn.TerraformResource {
 
@@ -49,19 +50,28 @@ export class CcDataAutomationLibrary extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcDataAutomationLibrary resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcDataAutomationLibrary to import
-    * @param importFromId The id of the existing CcDataAutomationLibrary that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrock_data_automation_library#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcDataAutomationLibrary that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrock_data_automation_library#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcDataAutomationLibrary to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_bedrock_data_automation_library", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Bedrock::DataAutomationLibrary",l:[
+        {EncryptionConfiguration:"@1",LibraryDescription:1,LibraryName:1,Tags:"[@2]"},
+        {KmsEncryptionContext:"<s>",KmsKeyId:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcDataAutomationLibrary { return cfnRuntime.fromCfn(CcDataAutomationLibrary, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrock_data_automation_library awscc_bedrock_data_automation_library} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrock_data_automation_library awscc_bedrock_data_automation_library} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -72,7 +82,7 @@ export class CcDataAutomationLibrary extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_bedrock_data_automation_library',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -82,11 +92,19 @@ export class CcDataAutomationLibrary extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._encryptionConfiguration.internalValue = config.encryptionConfiguration;
-        this._libraryDescription = config.libraryDescription;
-        this._libraryName = config.libraryName;
-        this._tags.internalValue = config.tags;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcDataAutomationLibraryProps) {
+        if (config.encryptionConfiguration !== undefined) { this._encryptionConfiguration.internalValue = config.encryptionConfiguration; }
+        if (config.libraryDescription !== undefined) { this._libraryDescription = config.libraryDescription; }
+        if (config.libraryName !== undefined) { this._libraryName = config.libraryName; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -325,13 +343,13 @@ export interface EncryptionConfigurationProperty {
     /**
     * KMS Encryption Context
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrock_data_automation_library#kms_encryption_context CcDataAutomationLibrary#kms_encryption_context}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrock_data_automation_library#kms_encryption_context CcDataAutomationLibrary#kms_encryption_context}
     */
     readonly kmsEncryptionContext?: { [key: string]: string };
     /**
     * KMS Key Identifier
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrock_data_automation_library#kms_key_id CcDataAutomationLibrary#kms_key_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrock_data_automation_library#kms_key_id CcDataAutomationLibrary#kms_key_id}
     */
     readonly kmsKeyId?: string;
 }
@@ -478,13 +496,13 @@ export interface TagProperty {
     /**
     * Tag key
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrock_data_automation_library#key CcDataAutomationLibrary#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrock_data_automation_library#key CcDataAutomationLibrary#key}
     */
     readonly key?: string;
     /**
     * Tag value
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrock_data_automation_library#value CcDataAutomationLibrary#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrock_data_automation_library#value CcDataAutomationLibrary#value}
     */
     readonly value?: string;
 }

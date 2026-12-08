@@ -1,27 +1,28 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/deadline_queue_fleet_association
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/deadline_queue_fleet_association
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcQueueFleetAssociationProps extends cdktn.TerraformMetaArguments {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/deadline_queue_fleet_association#farm_id CcQueueFleetAssociation#farm_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/deadline_queue_fleet_association#farm_id CcQueueFleetAssociation#farm_id}
     */
     readonly farmId: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/deadline_queue_fleet_association#fleet_id CcQueueFleetAssociation#fleet_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/deadline_queue_fleet_association#fleet_id CcQueueFleetAssociation#fleet_id}
     */
     readonly fleetId: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/deadline_queue_fleet_association#queue_id CcQueueFleetAssociation#queue_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/deadline_queue_fleet_association#queue_id CcQueueFleetAssociation#queue_id}
     */
     readonly queueId: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/deadline_queue_fleet_association awscc_deadline_queue_fleet_association}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/deadline_queue_fleet_association awscc_deadline_queue_fleet_association}
 */
 export class CcQueueFleetAssociation extends cdktn.TerraformResource {
 
@@ -37,19 +38,26 @@ export class CcQueueFleetAssociation extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcQueueFleetAssociation resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcQueueFleetAssociation to import
-    * @param importFromId The id of the existing CcQueueFleetAssociation that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/deadline_queue_fleet_association#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcQueueFleetAssociation that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/deadline_queue_fleet_association#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcQueueFleetAssociation to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_deadline_queue_fleet_association", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Deadline::QueueFleetAssociation",l:[
+        {FarmId:1,FleetId:1,QueueId:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcQueueFleetAssociation { return cfnRuntime.fromCfn(CcQueueFleetAssociation, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/deadline_queue_fleet_association awscc_deadline_queue_fleet_association} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/deadline_queue_fleet_association awscc_deadline_queue_fleet_association} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -60,7 +68,7 @@ export class CcQueueFleetAssociation extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_deadline_queue_fleet_association',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -70,10 +78,18 @@ export class CcQueueFleetAssociation extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._farmId = config.farmId;
-        this._fleetId = config.fleetId;
-        this._queueId = config.queueId;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcQueueFleetAssociationProps) {
+        if (config.farmId !== undefined) { this._farmId = config.farmId; }
+        if (config.fleetId !== undefined) { this._fleetId = config.fleetId; }
+        if (config.queueId !== undefined) { this._queueId = config.queueId; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

@@ -1,55 +1,62 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/resiliencehubv2_policy
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/resiliencehubv2_policy
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcPolicyProps extends cdktn.TerraformMetaArguments {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/resiliencehubv2_policy#availability_slo CcPolicy#availability_slo}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/resiliencehubv2_policy#availability_slo CcPolicy#availability_slo}
     */
     readonly availabilitySlo?: CcPolicy.AvailabilitySloProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/resiliencehubv2_policy#data_recovery CcPolicy#data_recovery}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/resiliencehubv2_policy#data_recovery CcPolicy#data_recovery}
     */
     readonly dataRecovery?: CcPolicy.DataRecoveryTargetsProperty;
     /**
     * The description of the policy.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/resiliencehubv2_policy#description CcPolicy#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/resiliencehubv2_policy#description CcPolicy#description}
     */
     readonly description?: string;
     /**
     * The KMS key ID for encrypting policy data.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/resiliencehubv2_policy#kms_key_id CcPolicy#kms_key_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/resiliencehubv2_policy#kms_key_id CcPolicy#kms_key_id}
     */
     readonly kmsKeyId?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/resiliencehubv2_policy#multi_az CcPolicy#multi_az}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/resiliencehubv2_policy#multi_az CcPolicy#multi_az}
     */
     readonly multiAz?: CcPolicy.MultiAzTargetsProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/resiliencehubv2_policy#multi_region CcPolicy#multi_region}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/resiliencehubv2_policy#multi_region CcPolicy#multi_region}
     */
     readonly multiRegion?: CcPolicy.MultiRegionTargetsProperty;
     /**
     * The name of the policy.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/resiliencehubv2_policy#name CcPolicy#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/resiliencehubv2_policy#name CcPolicy#name}
     */
     readonly name: string;
     /**
+    * Whether the policy is enabled to be shared with other members of the Organization. Only applicable if the policy owner is a management account or delegated admin.
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/resiliencehubv2_policy#sharing_enabled CcPolicy#sharing_enabled}
+    */
+    readonly sharingEnabled?: boolean | cdktn.IResolvable;
+    /**
     * Tags assigned to the policy.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/resiliencehubv2_policy#tags CcPolicy#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/resiliencehubv2_policy#tags CcPolicy#tags}
     */
     readonly tags?: CcPolicy.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/resiliencehubv2_policy awscc_resiliencehubv2_policy}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/resiliencehubv2_policy awscc_resiliencehubv2_policy}
 */
 export class CcPolicy extends cdktn.TerraformResource {
 
@@ -65,19 +72,30 @@ export class CcPolicy extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcPolicy resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcPolicy to import
-    * @param importFromId The id of the existing CcPolicy that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/resiliencehubv2_policy#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcPolicy that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/resiliencehubv2_policy#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcPolicy to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_resiliencehubv2_policy", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::ResilienceHubV2::Policy",l:[
+        {AvailabilitySlo:"@1",DataRecovery:"@2",Description:1,KmsKeyId:1,MultiAz:"@3",MultiRegion:"@3",Name:1,SharingEnabled:"b",Tags:"[@4]"},
+        {Target:"n"},
+        {TimeBetweenBackupsInMinutes:"n"},
+        {DisasterRecoveryApproach:1,RpoInMinutes:"n",RtoInMinutes:"n"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcPolicy { return cfnRuntime.fromCfn(CcPolicy, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/resiliencehubv2_policy awscc_resiliencehubv2_policy} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/resiliencehubv2_policy awscc_resiliencehubv2_policy} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -88,7 +106,7 @@ export class CcPolicy extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_resiliencehubv2_policy',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -98,15 +116,24 @@ export class CcPolicy extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._availabilitySlo.internalValue = config.availabilitySlo;
-        this._dataRecovery.internalValue = config.dataRecovery;
-        this._description = config.description;
-        this._kmsKeyId = config.kmsKeyId;
-        this._multiAz.internalValue = config.multiAz;
-        this._multiRegion.internalValue = config.multiRegion;
-        this._name = config.name;
-        this._tags.internalValue = config.tags;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcPolicyProps) {
+        if (config.availabilitySlo !== undefined) { this._availabilitySlo.internalValue = config.availabilitySlo; }
+        if (config.dataRecovery !== undefined) { this._dataRecovery.internalValue = config.dataRecovery; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.kmsKeyId !== undefined) { this._kmsKeyId = config.kmsKeyId; }
+        if (config.multiAz !== undefined) { this._multiAz.internalValue = config.multiAz; }
+        if (config.multiRegion !== undefined) { this._multiRegion.internalValue = config.multiRegion; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.sharingEnabled !== undefined) { this._sharingEnabled = config.sharingEnabled; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -241,6 +268,22 @@ export class CcPolicy extends cdktn.TerraformResource {
         return this.getStringAttribute('policy_arn');
     }
 
+    // sharing_enabled - computed: true, optional: true, required: false
+    private _sharingEnabled?: boolean | cdktn.IResolvable; 
+    public get sharingEnabled() {
+        return this.getBooleanAttribute('sharing_enabled');
+    }
+    public set sharingEnabled(value: boolean | cdktn.IResolvable) {
+        this._sharingEnabled = value;
+    }
+    public resetSharingEnabled() {
+        this._sharingEnabled = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get sharingEnabledInput() {
+        return this._sharingEnabled;
+    }
+
     // tags - computed: true, optional: true, required: false
     private _tags = new CcPolicy.TagPropertyList(this, "tags", false);
     public get tags() {
@@ -275,6 +318,7 @@ export class CcPolicy extends cdktn.TerraformResource {
             multi_az: ccPolicyMultiAzTargetsPropertyToTerraform(this._multiAz.internalValue),
             multi_region: ccPolicyMultiRegionTargetsPropertyToTerraform(this._multiRegion.internalValue),
             name: cdktn.stringToTerraform(this._name),
+            sharing_enabled: cdktn.booleanToTerraform(this._sharingEnabled),
             tags: cdktn.listMapper(ccPolicyTagPropertyToTerraform, false)(this._tags.internalValue),
         };
     }
@@ -322,6 +366,12 @@ export class CcPolicy extends cdktn.TerraformResource {
                 isBlock: false,
                 type: "simple",
                 storageClassType: "string",
+            },
+            sharing_enabled: {
+                value: cdktn.booleanToHclTerraform(this._sharingEnabled),
+                isBlock: false,
+                type: "simple",
+                storageClassType: "boolean",
             },
             tags: {
                 value: cdktn.listMapperHcl(ccPolicyTagPropertyToHclTerraform, false)(this._tags.internalValue),
@@ -526,7 +576,7 @@ export interface AvailabilitySloProperty {
     /**
     * Availability target percentage.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/resiliencehubv2_policy#target CcPolicy#target}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/resiliencehubv2_policy#target CcPolicy#target}
     */
     readonly target?: number;
 }
@@ -592,7 +642,7 @@ export interface DataRecoveryTargetsProperty {
     /**
     * Time between backups in minutes.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/resiliencehubv2_policy#time_between_backups_in_minutes CcPolicy#time_between_backups_in_minutes}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/resiliencehubv2_policy#time_between_backups_in_minutes CcPolicy#time_between_backups_in_minutes}
     */
     readonly timeBetweenBackupsInMinutes?: number;
 }
@@ -658,19 +708,19 @@ export interface MultiAzTargetsProperty {
     /**
     * Multi-AZ disaster recovery approach.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/resiliencehubv2_policy#disaster_recovery_approach CcPolicy#disaster_recovery_approach}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/resiliencehubv2_policy#disaster_recovery_approach CcPolicy#disaster_recovery_approach}
     */
     readonly disasterRecoveryApproach?: string;
     /**
     * Recovery Point Objective in minutes.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/resiliencehubv2_policy#rpo_in_minutes CcPolicy#rpo_in_minutes}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/resiliencehubv2_policy#rpo_in_minutes CcPolicy#rpo_in_minutes}
     */
     readonly rpoInMinutes?: number;
     /**
     * Recovery Time Objective in minutes.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/resiliencehubv2_policy#rto_in_minutes CcPolicy#rto_in_minutes}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/resiliencehubv2_policy#rto_in_minutes CcPolicy#rto_in_minutes}
     */
     readonly rtoInMinutes?: number;
 }
@@ -780,19 +830,19 @@ export interface MultiRegionTargetsProperty {
     /**
     * Multi-Region disaster recovery approach.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/resiliencehubv2_policy#disaster_recovery_approach CcPolicy#disaster_recovery_approach}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/resiliencehubv2_policy#disaster_recovery_approach CcPolicy#disaster_recovery_approach}
     */
     readonly disasterRecoveryApproach?: string;
     /**
     * Recovery Point Objective in minutes.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/resiliencehubv2_policy#rpo_in_minutes CcPolicy#rpo_in_minutes}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/resiliencehubv2_policy#rpo_in_minutes CcPolicy#rpo_in_minutes}
     */
     readonly rpoInMinutes?: number;
     /**
     * Recovery Time Objective in minutes.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/resiliencehubv2_policy#rto_in_minutes CcPolicy#rto_in_minutes}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/resiliencehubv2_policy#rto_in_minutes CcPolicy#rto_in_minutes}
     */
     readonly rtoInMinutes?: number;
 }
@@ -902,13 +952,13 @@ export interface TagProperty {
     /**
     * The tag key.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/resiliencehubv2_policy#key CcPolicy#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/resiliencehubv2_policy#key CcPolicy#key}
     */
     readonly key?: string;
     /**
     * The tag value.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/resiliencehubv2_policy#value CcPolicy#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/resiliencehubv2_policy#value CcPolicy#value}
     */
     readonly value?: string;
 }

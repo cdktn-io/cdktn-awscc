@@ -1,0 +1,31 @@
+{
+  "awsccProviderVersion": "1.111.0",
+  "formatVersion": 1,
+  "module": "aws-apigateway",
+  "overrides": {},
+  "resources": {
+    "AWS::ApiGateway::Resource": {
+      "attributes": {
+        "ResourceId": "resource_id"
+      },
+      "binding": "aws_apigateway.CcResource",
+      "className": "CcResource",
+      "coercions": [],
+      "module": "aws-apigateway",
+      "properties": {
+        "ParentId": "parent_id",
+        "PathPart": "path_part",
+        "RestApiId": "rest_api_id"
+      },
+      "ref": {
+        "attributes": [
+          "resource_id"
+        ],
+        "composite": false,
+        "source": "cfnRefIdentifier",
+        "status": "resolved"
+      },
+      "tfType": "awscc_apigateway_resource"
+    }
+  }
+}

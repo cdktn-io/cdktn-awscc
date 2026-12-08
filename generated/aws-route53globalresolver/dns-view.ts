@@ -1,47 +1,48 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/route53globalresolver_dns_view
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/route53globalresolver_dns_view
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcDnsViewProps extends cdktn.TerraformMetaArguments {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/route53globalresolver_dns_view#client_token CcDnsView#client_token}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/route53globalresolver_dns_view#client_token CcDnsView#client_token}
     */
     readonly clientToken?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/route53globalresolver_dns_view#description CcDnsView#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/route53globalresolver_dns_view#description CcDnsView#description}
     */
     readonly description?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/route53globalresolver_dns_view#dnssec_validation CcDnsView#dnssec_validation}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/route53globalresolver_dns_view#dnssec_validation CcDnsView#dnssec_validation}
     */
     readonly dnssecValidation?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/route53globalresolver_dns_view#edns_client_subnet CcDnsView#edns_client_subnet}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/route53globalresolver_dns_view#edns_client_subnet CcDnsView#edns_client_subnet}
     */
     readonly ednsClientSubnet?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/route53globalresolver_dns_view#firewall_rules_fail_open CcDnsView#firewall_rules_fail_open}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/route53globalresolver_dns_view#firewall_rules_fail_open CcDnsView#firewall_rules_fail_open}
     */
     readonly firewallRulesFailOpen?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/route53globalresolver_dns_view#global_resolver_id CcDnsView#global_resolver_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/route53globalresolver_dns_view#global_resolver_id CcDnsView#global_resolver_id}
     */
     readonly globalResolverId: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/route53globalresolver_dns_view#name CcDnsView#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/route53globalresolver_dns_view#name CcDnsView#name}
     */
     readonly name: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/route53globalresolver_dns_view#tags CcDnsView#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/route53globalresolver_dns_view#tags CcDnsView#tags}
     */
     readonly tags?: CcDnsView.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/route53globalresolver_dns_view awscc_route53globalresolver_dns_view}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/route53globalresolver_dns_view awscc_route53globalresolver_dns_view}
 */
 export class CcDnsView extends cdktn.TerraformResource {
 
@@ -57,19 +58,27 @@ export class CcDnsView extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcDnsView resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcDnsView to import
-    * @param importFromId The id of the existing CcDnsView that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/route53globalresolver_dns_view#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcDnsView that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/route53globalresolver_dns_view#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcDnsView to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_route53globalresolver_dns_view", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Route53GlobalResolver::DnsView",l:[
+        {ClientToken:1,Description:1,DnssecValidation:1,EdnsClientSubnet:1,FirewallRulesFailOpen:1,GlobalResolverId:1,Name:1,Tags:"[@1]"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcDnsView { return cfnRuntime.fromCfn(CcDnsView, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/route53globalresolver_dns_view awscc_route53globalresolver_dns_view} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/route53globalresolver_dns_view awscc_route53globalresolver_dns_view} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -80,7 +89,7 @@ export class CcDnsView extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_route53globalresolver_dns_view',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -90,15 +99,23 @@ export class CcDnsView extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._clientToken = config.clientToken;
-        this._description = config.description;
-        this._dnssecValidation = config.dnssecValidation;
-        this._ednsClientSubnet = config.ednsClientSubnet;
-        this._firewallRulesFailOpen = config.firewallRulesFailOpen;
-        this._globalResolverId = config.globalResolverId;
-        this._name = config.name;
-        this._tags.internalValue = config.tags;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcDnsViewProps) {
+        if (config.clientToken !== undefined) { this._clientToken = config.clientToken; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.dnssecValidation !== undefined) { this._dnssecValidation = config.dnssecValidation; }
+        if (config.ednsClientSubnet !== undefined) { this._ednsClientSubnet = config.ednsClientSubnet; }
+        if (config.firewallRulesFailOpen !== undefined) { this._firewallRulesFailOpen = config.firewallRulesFailOpen; }
+        if (config.globalResolverId !== undefined) { this._globalResolverId = config.globalResolverId; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -370,11 +387,11 @@ export function ccDnsViewTagPropertyToHclTerraform(struct?: CcDnsView.TagPropert
 export namespace CcDnsView {
 export interface TagProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/route53globalresolver_dns_view#key CcDnsView#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/route53globalresolver_dns_view#key CcDnsView#key}
     */
     readonly key?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/route53globalresolver_dns_view#value CcDnsView#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/route53globalresolver_dns_view#value CcDnsView#value}
     */
     readonly value?: string;
 }

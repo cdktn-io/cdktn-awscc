@@ -1,41 +1,42 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/rtbfabric_requester_gateway
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/rtbfabric_requester_gateway
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcRequesterGatewayProps extends cdktn.TerraformMetaArguments {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/rtbfabric_requester_gateway#description CcRequesterGateway#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/rtbfabric_requester_gateway#description CcRequesterGateway#description}
     */
     readonly description?: string;
     /**
     * The ID of one or more security groups in order to create a requester gateway.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/rtbfabric_requester_gateway#security_group_ids CcRequesterGateway#security_group_ids}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/rtbfabric_requester_gateway#security_group_ids CcRequesterGateway#security_group_ids}
     */
     readonly securityGroupIds: string[];
     /**
     * The ID of one or more subnets in order to create a requester gateway.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/rtbfabric_requester_gateway#subnet_ids CcRequesterGateway#subnet_ids}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/rtbfabric_requester_gateway#subnet_ids CcRequesterGateway#subnet_ids}
     */
     readonly subnetIds: string[];
     /**
     * Tags to assign to the Requester Gateway.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/rtbfabric_requester_gateway#tags CcRequesterGateway#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/rtbfabric_requester_gateway#tags CcRequesterGateway#tags}
     */
     readonly tags?: CcRequesterGateway.TagProperty[] | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/rtbfabric_requester_gateway#vpc_id CcRequesterGateway#vpc_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/rtbfabric_requester_gateway#vpc_id CcRequesterGateway#vpc_id}
     */
     readonly vpcId: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/rtbfabric_requester_gateway awscc_rtbfabric_requester_gateway}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/rtbfabric_requester_gateway awscc_rtbfabric_requester_gateway}
 */
 export class CcRequesterGateway extends cdktn.TerraformResource {
 
@@ -51,19 +52,27 @@ export class CcRequesterGateway extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcRequesterGateway resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcRequesterGateway to import
-    * @param importFromId The id of the existing CcRequesterGateway that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/rtbfabric_requester_gateway#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcRequesterGateway that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/rtbfabric_requester_gateway#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcRequesterGateway to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_rtbfabric_requester_gateway", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::RTBFabric::RequesterGateway",l:[
+        {Description:1,SecurityGroupIds:"(s)",SubnetIds:"(s)",Tags:"(@1)",VpcId:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcRequesterGateway { return cfnRuntime.fromCfn(CcRequesterGateway, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/rtbfabric_requester_gateway awscc_rtbfabric_requester_gateway} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/rtbfabric_requester_gateway awscc_rtbfabric_requester_gateway} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -74,7 +83,7 @@ export class CcRequesterGateway extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_rtbfabric_requester_gateway',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -84,12 +93,20 @@ export class CcRequesterGateway extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._description = config.description;
-        this._securityGroupIds = config.securityGroupIds;
-        this._subnetIds = config.subnetIds;
-        this._tags.internalValue = config.tags;
-        this._vpcId = config.vpcId;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcRequesterGatewayProps) {
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.securityGroupIds !== undefined) { this._securityGroupIds = config.securityGroupIds; }
+        if (config.subnetIds !== undefined) { this._subnetIds = config.subnetIds; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.vpcId !== undefined) { this._vpcId = config.vpcId; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -306,13 +323,13 @@ export interface TagProperty {
     /**
     * The key name of the tag. You can specify a value that is 1 to 128 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -. 
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/rtbfabric_requester_gateway#key CcRequesterGateway#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/rtbfabric_requester_gateway#key CcRequesterGateway#key}
     */
     readonly key?: string;
     /**
     * The value for the tag. You can specify a value that is 0 to 256 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -. 
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/rtbfabric_requester_gateway#value CcRequesterGateway#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/rtbfabric_requester_gateway#value CcRequesterGateway#value}
     */
     readonly value?: string;
 }

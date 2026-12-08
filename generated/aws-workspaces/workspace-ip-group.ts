@@ -1,39 +1,40 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/workspaces_workspace_ip_group
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/workspaces_workspace_ip_group
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcWorkspaceIpGroupProps extends cdktn.TerraformMetaArguments {
     /**
     * The description of the group.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/workspaces_workspace_ip_group#group_desc CcWorkspaceIpGroup#group_desc}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/workspaces_workspace_ip_group#group_desc CcWorkspaceIpGroup#group_desc}
     */
     readonly groupDesc?: string;
     /**
     * The name of the group.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/workspaces_workspace_ip_group#group_name CcWorkspaceIpGroup#group_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/workspaces_workspace_ip_group#group_name CcWorkspaceIpGroup#group_name}
     */
     readonly groupName: string;
     /**
     * The tags for the IP access control group.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/workspaces_workspace_ip_group#tags CcWorkspaceIpGroup#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/workspaces_workspace_ip_group#tags CcWorkspaceIpGroup#tags}
     */
     readonly tags?: CcWorkspaceIpGroup.TagProperty[] | cdktn.IResolvable;
     /**
     * The rules for the IP access control group.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/workspaces_workspace_ip_group#user_rules CcWorkspaceIpGroup#user_rules}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/workspaces_workspace_ip_group#user_rules CcWorkspaceIpGroup#user_rules}
     */
     readonly userRules?: CcWorkspaceIpGroup.IpRuleItemProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/workspaces_workspace_ip_group awscc_workspaces_workspace_ip_group}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/workspaces_workspace_ip_group awscc_workspaces_workspace_ip_group}
 */
 export class CcWorkspaceIpGroup extends cdktn.TerraformResource {
 
@@ -49,19 +50,28 @@ export class CcWorkspaceIpGroup extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcWorkspaceIpGroup resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcWorkspaceIpGroup to import
-    * @param importFromId The id of the existing CcWorkspaceIpGroup that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/workspaces_workspace_ip_group#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcWorkspaceIpGroup that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/workspaces_workspace_ip_group#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcWorkspaceIpGroup to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_workspaces_workspace_ip_group", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::WorkSpaces::WorkspaceIpGroup",l:[
+        {GroupDesc:1,GroupName:1,Tags:"[@1]",UserRules:"[@2]"},
+        {Key:1,Value:1},
+        {IpRule:1,RuleDesc:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcWorkspaceIpGroup { return cfnRuntime.fromCfn(CcWorkspaceIpGroup, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/workspaces_workspace_ip_group awscc_workspaces_workspace_ip_group} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/workspaces_workspace_ip_group awscc_workspaces_workspace_ip_group} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -72,7 +82,7 @@ export class CcWorkspaceIpGroup extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_workspaces_workspace_ip_group',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -82,11 +92,19 @@ export class CcWorkspaceIpGroup extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._groupDesc = config.groupDesc;
-        this._groupName = config.groupName;
-        this._tags.internalValue = config.tags;
-        this._userRules.internalValue = config.userRules;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcWorkspaceIpGroupProps) {
+        if (config.groupDesc !== undefined) { this._groupDesc = config.groupDesc; }
+        if (config.groupName !== undefined) { this._groupName = config.groupName; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.userRules !== undefined) { this._userRules.internalValue = config.userRules; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -293,13 +311,13 @@ export interface TagProperty {
     /**
     * The key of the tag.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/workspaces_workspace_ip_group#key CcWorkspaceIpGroup#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/workspaces_workspace_ip_group#key CcWorkspaceIpGroup#key}
     */
     readonly key?: string;
     /**
     * The value of the tag.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/workspaces_workspace_ip_group#value CcWorkspaceIpGroup#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/workspaces_workspace_ip_group#value CcWorkspaceIpGroup#value}
     */
     readonly value?: string;
 }
@@ -409,13 +427,13 @@ export interface IpRuleItemProperty {
     /**
     * The IP address range, in CIDR notation.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/workspaces_workspace_ip_group#ip_rule CcWorkspaceIpGroup#ip_rule}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/workspaces_workspace_ip_group#ip_rule CcWorkspaceIpGroup#ip_rule}
     */
     readonly ipRule?: string;
     /**
     * The description of the rule.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/workspaces_workspace_ip_group#rule_desc CcWorkspaceIpGroup#rule_desc}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/workspaces_workspace_ip_group#rule_desc CcWorkspaceIpGroup#rule_desc}
     */
     readonly ruleDesc?: string;
 }

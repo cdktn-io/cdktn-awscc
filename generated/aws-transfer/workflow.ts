@@ -1,39 +1,46 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/transfer_workflow
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transfer_workflow
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcWorkflowProps extends cdktn.TerraformMetaArguments {
     /**
     * A textual description for the workflow.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/transfer_workflow#description CcWorkflow#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transfer_workflow#description CcWorkflow#description}
     */
     readonly description?: string;
     /**
     * Specifies the steps (actions) to take if any errors are encountered during execution of the workflow.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/transfer_workflow#on_exception_steps CcWorkflow#on_exception_steps}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transfer_workflow#on_exception_steps CcWorkflow#on_exception_steps}
     */
     readonly onExceptionSteps?: CcWorkflow.WorkflowStepProperty[] | cdktn.IResolvable;
     /**
     * Specifies the details for the steps that are in the specified workflow.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/transfer_workflow#steps CcWorkflow#steps}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transfer_workflow#steps CcWorkflow#steps}
     */
     readonly steps: CcWorkflow.StepsProperty[] | cdktn.IResolvable;
     /**
+    * Specifies the log destinations for the workflow.
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transfer_workflow#structured_log_destinations CcWorkflow#structured_log_destinations}
+    */
+    readonly structuredLogDestinations?: string[];
+    /**
     * Key-value pairs that can be used to group and search for workflows. Tags are metadata attached to workflows for any purpose.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/transfer_workflow#tags CcWorkflow#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transfer_workflow#tags CcWorkflow#tags}
     */
     readonly tags?: CcWorkflow.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/transfer_workflow awscc_transfer_workflow}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transfer_workflow awscc_transfer_workflow}
 */
 export class CcWorkflow extends cdktn.TerraformResource {
 
@@ -49,19 +56,37 @@ export class CcWorkflow extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcWorkflow resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcWorkflow to import
-    * @param importFromId The id of the existing CcWorkflow that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/transfer_workflow#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcWorkflow that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transfer_workflow#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcWorkflow to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_transfer_workflow", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Transfer::Workflow",l:[
+        {Description:1,OnExceptionSteps:"[@1]",Steps:"[@1]",Tags:"(@11)"},
+        {CopyStepDetails:"@2",CustomStepDetails:"@5",DecryptStepDetails:"@6",DeleteStepDetails:"@9",TagStepDetails:"@10",Type:1},
+        {DestinationFileLocation:"@3",Name:1,OverwriteExisting:1,SourceFileLocation:1},
+        {S3FileLocation:"@4"},
+        {Bucket:1,Key:1},
+        {Name:1,SourceFileLocation:1,Target:1,TimeoutSeconds:"n"},
+        {DestinationFileLocation:"@7",Name:1,OverwriteExisting:1,SourceFileLocation:1,Type:1},
+        {EfsFileLocation:"@8",S3FileLocation:"@4"},
+        {FileSystemId:1,Path:1},
+        {Name:1,SourceFileLocation:1},
+        {Name:1,SourceFileLocation:1,Tags:"(@11)"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcWorkflow { return cfnRuntime.fromCfn(CcWorkflow, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/transfer_workflow awscc_transfer_workflow} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transfer_workflow awscc_transfer_workflow} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -72,7 +97,7 @@ export class CcWorkflow extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_transfer_workflow',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -82,11 +107,20 @@ export class CcWorkflow extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._description = config.description;
-        this._onExceptionSteps.internalValue = config.onExceptionSteps;
-        this._steps.internalValue = config.steps;
-        this._tags.internalValue = config.tags;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcWorkflowProps) {
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.onExceptionSteps !== undefined) { this._onExceptionSteps.internalValue = config.onExceptionSteps; }
+        if (config.steps !== undefined) { this._steps.internalValue = config.steps; }
+        if (config.structuredLogDestinations !== undefined) { this._structuredLogDestinations = config.structuredLogDestinations; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -147,6 +181,22 @@ export class CcWorkflow extends cdktn.TerraformResource {
         return this._steps.internalValue;
     }
 
+    // structured_log_destinations - computed: true, optional: true, required: false
+    private _structuredLogDestinations?: string[]; 
+    public get structuredLogDestinations() {
+        return this.getListAttribute('structured_log_destinations');
+    }
+    public set structuredLogDestinations(value: string[]) {
+        this._structuredLogDestinations = value;
+    }
+    public resetStructuredLogDestinations() {
+        this._structuredLogDestinations = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get structuredLogDestinationsInput() {
+        return this._structuredLogDestinations;
+    }
+
     // tags - computed: true, optional: true, required: false
     private _tags = new CcWorkflow.TagPropertyList(this, "tags", true);
     public get tags() {
@@ -177,6 +227,7 @@ export class CcWorkflow extends cdktn.TerraformResource {
             description: cdktn.stringToTerraform(this._description),
             on_exception_steps: cdktn.listMapper(ccWorkflowWorkflowStepPropertyToTerraform, false)(this._onExceptionSteps.internalValue),
             steps: cdktn.listMapper(ccWorkflowStepsPropertyToTerraform, false)(this._steps.internalValue),
+            structured_log_destinations: cdktn.listMapper(cdktn.stringToTerraform, false)(this._structuredLogDestinations),
             tags: cdktn.listMapper(ccWorkflowTagPropertyToTerraform, false)(this._tags.internalValue),
         };
     }
@@ -200,6 +251,12 @@ export class CcWorkflow extends cdktn.TerraformResource {
                 isBlock: true,
                 type: "list",
                 storageClassType: "CcWorkflow.StepsPropertyList",
+            },
+            structured_log_destinations: {
+                value: cdktn.listMapperHcl(cdktn.stringToHclTerraform, false)(this._structuredLogDestinations),
+                isBlock: false,
+                type: "list",
+                storageClassType: "stringList",
             },
             tags: {
                 value: cdktn.listMapperHcl(ccWorkflowTagPropertyToHclTerraform, false)(this._tags.internalValue),
@@ -1298,13 +1355,13 @@ export interface S3InputFileLocationProperty {
     /**
     * Specifies the S3 bucket that contains the file.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/transfer_workflow#bucket CcWorkflow#bucket}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transfer_workflow#bucket CcWorkflow#bucket}
     */
     readonly bucket?: string;
     /**
     * The name assigned to the file when it was created in S3. You use the object key to retrieve the object.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/transfer_workflow#key CcWorkflow#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transfer_workflow#key CcWorkflow#key}
     */
     readonly key?: string;
 }
@@ -1392,7 +1449,7 @@ export interface S3FileLocationProperty {
     /**
     * Specifies the details for a S3 file.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/transfer_workflow#s3_file_location CcWorkflow#s3_file_location}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transfer_workflow#s3_file_location CcWorkflow#s3_file_location}
     */
     readonly s3FileLocation?: S3InputFileLocationProperty;
 }
@@ -1458,25 +1515,25 @@ export interface CopyStepDetailsProperty {
     /**
     * Specifies the location for the file being copied. Only applicable for the Copy type of workflow steps.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/transfer_workflow#destination_file_location CcWorkflow#destination_file_location}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transfer_workflow#destination_file_location CcWorkflow#destination_file_location}
     */
     readonly destinationFileLocation?: S3FileLocationProperty;
     /**
     * The name of the step, used as an identifier.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/transfer_workflow#name CcWorkflow#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transfer_workflow#name CcWorkflow#name}
     */
     readonly name?: string;
     /**
     * A flag that indicates whether or not to overwrite an existing file of the same name. The default is FALSE.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/transfer_workflow#overwrite_existing CcWorkflow#overwrite_existing}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transfer_workflow#overwrite_existing CcWorkflow#overwrite_existing}
     */
     readonly overwriteExisting?: string;
     /**
     * Specifies which file to use as input to the workflow step.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/transfer_workflow#source_file_location CcWorkflow#source_file_location}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transfer_workflow#source_file_location CcWorkflow#source_file_location}
     */
     readonly sourceFileLocation?: string;
 }
@@ -1608,25 +1665,25 @@ export interface CustomStepDetailsProperty {
     /**
     * The name of the step, used as an identifier.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/transfer_workflow#name CcWorkflow#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transfer_workflow#name CcWorkflow#name}
     */
     readonly name?: string;
     /**
     * Specifies which file to use as input to the workflow step.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/transfer_workflow#source_file_location CcWorkflow#source_file_location}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transfer_workflow#source_file_location CcWorkflow#source_file_location}
     */
     readonly sourceFileLocation?: string;
     /**
     * The ARN for the lambda function that is being called.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/transfer_workflow#target CcWorkflow#target}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transfer_workflow#target CcWorkflow#target}
     */
     readonly target?: string;
     /**
     * Timeout, in seconds, for the step.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/transfer_workflow#timeout_seconds CcWorkflow#timeout_seconds}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transfer_workflow#timeout_seconds CcWorkflow#timeout_seconds}
     */
     readonly timeoutSeconds?: number;
 }
@@ -1758,13 +1815,13 @@ export interface EfsInputFileLocationProperty {
     /**
     * Specifies the EFS filesystem that contains the file.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/transfer_workflow#file_system_id CcWorkflow#file_system_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transfer_workflow#file_system_id CcWorkflow#file_system_id}
     */
     readonly fileSystemId?: string;
     /**
     * The name assigned to the file when it was created in EFS. You use the object path to retrieve the object.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/transfer_workflow#path CcWorkflow#path}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transfer_workflow#path CcWorkflow#path}
     */
     readonly path?: string;
 }
@@ -1852,13 +1909,13 @@ export interface OnExceptionStepsDecryptStepDetailsDestinationFileLocationS3File
     /**
     * Specifies the S3 bucket that contains the file.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/transfer_workflow#bucket CcWorkflow#bucket}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transfer_workflow#bucket CcWorkflow#bucket}
     */
     readonly bucket?: string;
     /**
     * The name assigned to the file when it was created in S3. You use the object key to retrieve the object.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/transfer_workflow#key CcWorkflow#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transfer_workflow#key CcWorkflow#key}
     */
     readonly key?: string;
 }
@@ -1946,13 +2003,13 @@ export interface InputFileLocationProperty {
     /**
     * Specifies the details for an EFS file.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/transfer_workflow#efs_file_location CcWorkflow#efs_file_location}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transfer_workflow#efs_file_location CcWorkflow#efs_file_location}
     */
     readonly efsFileLocation?: EfsInputFileLocationProperty;
     /**
     * Specifies the details for a S3 file.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/transfer_workflow#s3_file_location CcWorkflow#s3_file_location}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transfer_workflow#s3_file_location CcWorkflow#s3_file_location}
     */
     readonly s3FileLocation?: OnExceptionStepsDecryptStepDetailsDestinationFileLocationS3FileLocationProperty;
 }
@@ -2040,31 +2097,31 @@ export interface DecryptStepDetailsProperty {
     /**
     * Specifies the location for the file being decrypted. Only applicable for the Decrypt type of workflow steps.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/transfer_workflow#destination_file_location CcWorkflow#destination_file_location}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transfer_workflow#destination_file_location CcWorkflow#destination_file_location}
     */
     readonly destinationFileLocation?: InputFileLocationProperty;
     /**
     * The name of the step, used as an identifier.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/transfer_workflow#name CcWorkflow#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transfer_workflow#name CcWorkflow#name}
     */
     readonly name?: string;
     /**
     * A flag that indicates whether or not to overwrite an existing file of the same name. The default is FALSE.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/transfer_workflow#overwrite_existing CcWorkflow#overwrite_existing}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transfer_workflow#overwrite_existing CcWorkflow#overwrite_existing}
     */
     readonly overwriteExisting?: string;
     /**
     * Specifies which file to use as input to the workflow step.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/transfer_workflow#source_file_location CcWorkflow#source_file_location}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transfer_workflow#source_file_location CcWorkflow#source_file_location}
     */
     readonly sourceFileLocation?: string;
     /**
     * Specifies which encryption method to use.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/transfer_workflow#type CcWorkflow#type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transfer_workflow#type CcWorkflow#type}
     */
     readonly type?: string;
 }
@@ -2218,13 +2275,13 @@ export interface DeleteStepDetailsProperty {
     /**
     * The name of the step, used as an identifier.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/transfer_workflow#name CcWorkflow#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transfer_workflow#name CcWorkflow#name}
     */
     readonly name?: string;
     /**
     * Specifies which file to use as input to the workflow step.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/transfer_workflow#source_file_location CcWorkflow#source_file_location}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transfer_workflow#source_file_location CcWorkflow#source_file_location}
     */
     readonly sourceFileLocation?: string;
 }
@@ -2312,13 +2369,13 @@ export interface S3TagProperty {
     /**
     * The name assigned to the tag that you create.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/transfer_workflow#key CcWorkflow#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transfer_workflow#key CcWorkflow#key}
     */
     readonly key?: string;
     /**
     * The value that corresponds to the key.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/transfer_workflow#value CcWorkflow#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transfer_workflow#value CcWorkflow#value}
     */
     readonly value?: string;
 }
@@ -2428,19 +2485,19 @@ export interface TagStepDetailsProperty {
     /**
     * The name of the step, used as an identifier.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/transfer_workflow#name CcWorkflow#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transfer_workflow#name CcWorkflow#name}
     */
     readonly name?: string;
     /**
     * Specifies which file to use as input to the workflow step.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/transfer_workflow#source_file_location CcWorkflow#source_file_location}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transfer_workflow#source_file_location CcWorkflow#source_file_location}
     */
     readonly sourceFileLocation?: string;
     /**
     * Array that contains from 1 to 10 key/value pairs.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/transfer_workflow#tags CcWorkflow#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transfer_workflow#tags CcWorkflow#tags}
     */
     readonly tags?: S3TagProperty[] | cdktn.IResolvable;
 }
@@ -2550,35 +2607,35 @@ export interface WorkflowStepProperty {
     /**
     * Details for a step that performs a file copy.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/transfer_workflow#copy_step_details CcWorkflow#copy_step_details}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transfer_workflow#copy_step_details CcWorkflow#copy_step_details}
     */
     readonly copyStepDetails?: CopyStepDetailsProperty;
     /**
     * Details for a step that invokes a lambda function.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/transfer_workflow#custom_step_details CcWorkflow#custom_step_details}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transfer_workflow#custom_step_details CcWorkflow#custom_step_details}
     */
     readonly customStepDetails?: CustomStepDetailsProperty;
     /**
     * Details for a step that performs a file decryption.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/transfer_workflow#decrypt_step_details CcWorkflow#decrypt_step_details}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transfer_workflow#decrypt_step_details CcWorkflow#decrypt_step_details}
     */
     readonly decryptStepDetails?: DecryptStepDetailsProperty;
     /**
     * Details for a step that deletes the file.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/transfer_workflow#delete_step_details CcWorkflow#delete_step_details}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transfer_workflow#delete_step_details CcWorkflow#delete_step_details}
     */
     readonly deleteStepDetails?: DeleteStepDetailsProperty;
     /**
     * Details for a step that creates one or more tags.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/transfer_workflow#tag_step_details CcWorkflow#tag_step_details}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transfer_workflow#tag_step_details CcWorkflow#tag_step_details}
     */
     readonly tagStepDetails?: TagStepDetailsProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/transfer_workflow#type CcWorkflow#type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transfer_workflow#type CcWorkflow#type}
     */
     readonly type?: string;
 }
@@ -2776,13 +2833,13 @@ export interface StepsCopyStepDetailsDestinationFileLocationS3FileLocationProper
     /**
     * Specifies the S3 bucket that contains the file.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/transfer_workflow#bucket CcWorkflow#bucket}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transfer_workflow#bucket CcWorkflow#bucket}
     */
     readonly bucket?: string;
     /**
     * The name assigned to the file when it was created in S3. You use the object key to retrieve the object.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/transfer_workflow#key CcWorkflow#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transfer_workflow#key CcWorkflow#key}
     */
     readonly key?: string;
 }
@@ -2870,7 +2927,7 @@ export interface StepsCopyStepDetailsDestinationFileLocationProperty {
     /**
     * Specifies the details for a S3 file.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/transfer_workflow#s3_file_location CcWorkflow#s3_file_location}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transfer_workflow#s3_file_location CcWorkflow#s3_file_location}
     */
     readonly s3FileLocation?: StepsCopyStepDetailsDestinationFileLocationS3FileLocationProperty;
 }
@@ -2936,25 +2993,25 @@ export interface StepsCopyStepDetailsProperty {
     /**
     * Specifies the location for the file being copied. Only applicable for the Copy type of workflow steps.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/transfer_workflow#destination_file_location CcWorkflow#destination_file_location}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transfer_workflow#destination_file_location CcWorkflow#destination_file_location}
     */
     readonly destinationFileLocation?: StepsCopyStepDetailsDestinationFileLocationProperty;
     /**
     * The name of the step, used as an identifier.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/transfer_workflow#name CcWorkflow#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transfer_workflow#name CcWorkflow#name}
     */
     readonly name?: string;
     /**
     * A flag that indicates whether or not to overwrite an existing file of the same name. The default is FALSE.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/transfer_workflow#overwrite_existing CcWorkflow#overwrite_existing}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transfer_workflow#overwrite_existing CcWorkflow#overwrite_existing}
     */
     readonly overwriteExisting?: string;
     /**
     * Specifies which file to use as input to the workflow step.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/transfer_workflow#source_file_location CcWorkflow#source_file_location}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transfer_workflow#source_file_location CcWorkflow#source_file_location}
     */
     readonly sourceFileLocation?: string;
 }
@@ -3086,25 +3143,25 @@ export interface StepsCustomStepDetailsProperty {
     /**
     * The name of the step, used as an identifier.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/transfer_workflow#name CcWorkflow#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transfer_workflow#name CcWorkflow#name}
     */
     readonly name?: string;
     /**
     * Specifies which file to use as input to the workflow step.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/transfer_workflow#source_file_location CcWorkflow#source_file_location}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transfer_workflow#source_file_location CcWorkflow#source_file_location}
     */
     readonly sourceFileLocation?: string;
     /**
     * The ARN for the lambda function that is being called.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/transfer_workflow#target CcWorkflow#target}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transfer_workflow#target CcWorkflow#target}
     */
     readonly target?: string;
     /**
     * Timeout, in seconds, for the step.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/transfer_workflow#timeout_seconds CcWorkflow#timeout_seconds}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transfer_workflow#timeout_seconds CcWorkflow#timeout_seconds}
     */
     readonly timeoutSeconds?: number;
 }
@@ -3236,13 +3293,13 @@ export interface EfsFileLocationProperty {
     /**
     * Specifies the EFS filesystem that contains the file.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/transfer_workflow#file_system_id CcWorkflow#file_system_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transfer_workflow#file_system_id CcWorkflow#file_system_id}
     */
     readonly fileSystemId?: string;
     /**
     * The name assigned to the file when it was created in EFS. You use the object path to retrieve the object.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/transfer_workflow#path CcWorkflow#path}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transfer_workflow#path CcWorkflow#path}
     */
     readonly path?: string;
 }
@@ -3330,13 +3387,13 @@ export interface StepsDecryptStepDetailsDestinationFileLocationS3FileLocationPro
     /**
     * Specifies the S3 bucket that contains the file.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/transfer_workflow#bucket CcWorkflow#bucket}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transfer_workflow#bucket CcWorkflow#bucket}
     */
     readonly bucket?: string;
     /**
     * The name assigned to the file when it was created in S3. You use the object key to retrieve the object.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/transfer_workflow#key CcWorkflow#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transfer_workflow#key CcWorkflow#key}
     */
     readonly key?: string;
 }
@@ -3424,13 +3481,13 @@ export interface StepsDecryptStepDetailsDestinationFileLocationProperty {
     /**
     * Specifies the details for an EFS file.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/transfer_workflow#efs_file_location CcWorkflow#efs_file_location}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transfer_workflow#efs_file_location CcWorkflow#efs_file_location}
     */
     readonly efsFileLocation?: EfsFileLocationProperty;
     /**
     * Specifies the details for a S3 file.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/transfer_workflow#s3_file_location CcWorkflow#s3_file_location}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transfer_workflow#s3_file_location CcWorkflow#s3_file_location}
     */
     readonly s3FileLocation?: StepsDecryptStepDetailsDestinationFileLocationS3FileLocationProperty;
 }
@@ -3518,31 +3575,31 @@ export interface StepsDecryptStepDetailsProperty {
     /**
     * Specifies the location for the file being decrypted. Only applicable for the Decrypt type of workflow steps.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/transfer_workflow#destination_file_location CcWorkflow#destination_file_location}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transfer_workflow#destination_file_location CcWorkflow#destination_file_location}
     */
     readonly destinationFileLocation?: StepsDecryptStepDetailsDestinationFileLocationProperty;
     /**
     * The name of the step, used as an identifier.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/transfer_workflow#name CcWorkflow#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transfer_workflow#name CcWorkflow#name}
     */
     readonly name?: string;
     /**
     * A flag that indicates whether or not to overwrite an existing file of the same name. The default is FALSE.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/transfer_workflow#overwrite_existing CcWorkflow#overwrite_existing}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transfer_workflow#overwrite_existing CcWorkflow#overwrite_existing}
     */
     readonly overwriteExisting?: string;
     /**
     * Specifies which file to use as input to the workflow step.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/transfer_workflow#source_file_location CcWorkflow#source_file_location}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transfer_workflow#source_file_location CcWorkflow#source_file_location}
     */
     readonly sourceFileLocation?: string;
     /**
     * Specifies which encryption method to use.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/transfer_workflow#type CcWorkflow#type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transfer_workflow#type CcWorkflow#type}
     */
     readonly type?: string;
 }
@@ -3696,13 +3753,13 @@ export interface StepsDeleteStepDetailsProperty {
     /**
     * The name of the step, used as an identifier.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/transfer_workflow#name CcWorkflow#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transfer_workflow#name CcWorkflow#name}
     */
     readonly name?: string;
     /**
     * Specifies which file to use as input to the workflow step.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/transfer_workflow#source_file_location CcWorkflow#source_file_location}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transfer_workflow#source_file_location CcWorkflow#source_file_location}
     */
     readonly sourceFileLocation?: string;
 }
@@ -3790,13 +3847,13 @@ export interface TagsProperty {
     /**
     * The name assigned to the tag that you create.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/transfer_workflow#key CcWorkflow#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transfer_workflow#key CcWorkflow#key}
     */
     readonly key?: string;
     /**
     * The value that corresponds to the key.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/transfer_workflow#value CcWorkflow#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transfer_workflow#value CcWorkflow#value}
     */
     readonly value?: string;
 }
@@ -3906,19 +3963,19 @@ export interface StepsTagStepDetailsProperty {
     /**
     * The name of the step, used as an identifier.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/transfer_workflow#name CcWorkflow#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transfer_workflow#name CcWorkflow#name}
     */
     readonly name?: string;
     /**
     * Specifies which file to use as input to the workflow step.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/transfer_workflow#source_file_location CcWorkflow#source_file_location}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transfer_workflow#source_file_location CcWorkflow#source_file_location}
     */
     readonly sourceFileLocation?: string;
     /**
     * Array that contains from 1 to 10 key/value pairs.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/transfer_workflow#tags CcWorkflow#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transfer_workflow#tags CcWorkflow#tags}
     */
     readonly tags?: TagsProperty[] | cdktn.IResolvable;
 }
@@ -4028,35 +4085,35 @@ export interface StepsProperty {
     /**
     * Details for a step that performs a file copy.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/transfer_workflow#copy_step_details CcWorkflow#copy_step_details}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transfer_workflow#copy_step_details CcWorkflow#copy_step_details}
     */
     readonly copyStepDetails?: StepsCopyStepDetailsProperty;
     /**
     * Details for a step that invokes a lambda function.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/transfer_workflow#custom_step_details CcWorkflow#custom_step_details}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transfer_workflow#custom_step_details CcWorkflow#custom_step_details}
     */
     readonly customStepDetails?: StepsCustomStepDetailsProperty;
     /**
     * Details for a step that performs a file decryption.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/transfer_workflow#decrypt_step_details CcWorkflow#decrypt_step_details}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transfer_workflow#decrypt_step_details CcWorkflow#decrypt_step_details}
     */
     readonly decryptStepDetails?: StepsDecryptStepDetailsProperty;
     /**
     * Details for a step that deletes the file.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/transfer_workflow#delete_step_details CcWorkflow#delete_step_details}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transfer_workflow#delete_step_details CcWorkflow#delete_step_details}
     */
     readonly deleteStepDetails?: StepsDeleteStepDetailsProperty;
     /**
     * Details for a step that creates one or more tags.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/transfer_workflow#tag_step_details CcWorkflow#tag_step_details}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transfer_workflow#tag_step_details CcWorkflow#tag_step_details}
     */
     readonly tagStepDetails?: StepsTagStepDetailsProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/transfer_workflow#type CcWorkflow#type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transfer_workflow#type CcWorkflow#type}
     */
     readonly type?: string;
 }
@@ -4254,13 +4311,13 @@ export interface TagProperty {
     /**
     * The name assigned to the tag that you create.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/transfer_workflow#key CcWorkflow#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transfer_workflow#key CcWorkflow#key}
     */
     readonly key?: string;
     /**
     * Contains one or more values that you assigned to the key name you create.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/transfer_workflow#value CcWorkflow#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transfer_workflow#value CcWorkflow#value}
     */
     readonly value?: string;
 }

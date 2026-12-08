@@ -1,47 +1,52 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_payment_manager
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_payment_manager
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcPaymentManagerProps extends cdktn.TerraformMetaArguments {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_payment_manager#authorizer_configuration CcPaymentManager#authorizer_configuration}
+    * The authorizer configuration for the payment manager
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_payment_manager#authorizer_configuration CcPaymentManager#authorizer_configuration}
     */
     readonly authorizerConfiguration?: CcPaymentManager.AuthorizerConfigurationProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_payment_manager#authorizer_type CcPaymentManager#authorizer_type}
+    * The type of authorizer for the payment manager
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_payment_manager#authorizer_type CcPaymentManager#authorizer_type}
     */
     readonly authorizerType: string;
     /**
     * A description of the payment manager
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_payment_manager#description CcPaymentManager#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_payment_manager#description CcPaymentManager#description}
     */
     readonly description?: string;
     /**
     * The name of the payment manager
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_payment_manager#name CcPaymentManager#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_payment_manager#name CcPaymentManager#name}
     */
     readonly name: string;
     /**
     * The ARN of the IAM role for the payment manager
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_payment_manager#role_arn CcPaymentManager#role_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_payment_manager#role_arn CcPaymentManager#role_arn}
     */
     readonly roleArn: string;
     /**
-    * Tags to assign to the payment manager
+    * An array of key-value pairs to apply to this resource.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_payment_manager#tags CcPaymentManager#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_payment_manager#tags CcPaymentManager#tags}
     */
     readonly tags?: CcPaymentManager.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_payment_manager awscc_bedrockagentcore_payment_manager}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_payment_manager awscc_bedrockagentcore_payment_manager}
 */
 export class CcPaymentManager extends cdktn.TerraformResource {
 
@@ -57,19 +62,32 @@ export class CcPaymentManager extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcPaymentManager resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcPaymentManager to import
-    * @param importFromId The id of the existing CcPaymentManager that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_payment_manager#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcPaymentManager that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_payment_manager#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcPaymentManager to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_bedrockagentcore_payment_manager", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::BedrockAgentCore::PaymentManager",l:[
+        {AuthorizerConfiguration:"@1",AuthorizerType:1,Description:1,Name:1,RoleArn:1,Tags:"(@6)"},
+        {CustomJWTAuthorizer:"@2"},
+        {AllowedAudience:"[s]",AllowedClients:"[s]",AllowedScopes:"[s]",CustomClaims:"[@3]",DiscoveryUrl:1},
+        {AuthorizingClaimMatchValue:"@4",InboundTokenClaimName:1,InboundTokenClaimValueType:1},
+        {ClaimMatchOperator:1,ClaimMatchValue:"@5"},
+        {MatchValueString:1,MatchValueStringList:"[s]"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcPaymentManager { return cfnRuntime.fromCfn(CcPaymentManager, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_payment_manager awscc_bedrockagentcore_payment_manager} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_payment_manager awscc_bedrockagentcore_payment_manager} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -80,7 +98,7 @@ export class CcPaymentManager extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_bedrockagentcore_payment_manager',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -90,13 +108,21 @@ export class CcPaymentManager extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._authorizerConfiguration.internalValue = config.authorizerConfiguration;
-        this._authorizerType = config.authorizerType;
-        this._description = config.description;
-        this._name = config.name;
-        this._roleArn = config.roleArn;
-        this._tags.internalValue = config.tags;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcPaymentManagerProps) {
+        if (config.authorizerConfiguration !== undefined) { this._authorizerConfiguration.internalValue = config.authorizerConfiguration; }
+        if (config.authorizerType !== undefined) { this._authorizerType = config.authorizerType; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.roleArn !== undefined) { this._roleArn = config.roleArn; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -204,7 +230,7 @@ export class CcPaymentManager extends cdktn.TerraformResource {
     }
 
     // tags - computed: true, optional: true, required: false
-    private _tags = new CcPaymentManager.TagPropertyList(this, "tags", false);
+    private _tags = new CcPaymentManager.TagPropertyList(this, "tags", true);
     public get tags() {
         return this._tags;
     }
@@ -275,7 +301,7 @@ export class CcPaymentManager extends cdktn.TerraformResource {
             tags: {
                 value: cdktn.listMapperHcl(ccPaymentManagerTagPropertyToHclTerraform, false)(this._tags.internalValue),
                 isBlock: true,
-                type: "list",
+                type: "set",
                 storageClassType: "CcPaymentManager.TagPropertyList",
             },
         };
@@ -552,11 +578,11 @@ export function ccPaymentManagerWorkloadIdentityDetailsPropertyToHclTerraform(st
 export namespace CcPaymentManager {
 export interface ClaimMatchValueTypeProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_payment_manager#match_value_string CcPaymentManager#match_value_string}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_payment_manager#match_value_string CcPaymentManager#match_value_string}
     */
     readonly matchValueString?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_payment_manager#match_value_string_list CcPaymentManager#match_value_string_list}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_payment_manager#match_value_string_list CcPaymentManager#match_value_string_list}
     */
     readonly matchValueStringList?: string[];
 }
@@ -642,11 +668,11 @@ export class ClaimMatchValueTypePropertyOutputReference extends cdktn.ComplexObj
 }
 export interface AuthorizingClaimMatchValueTypeProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_payment_manager#claim_match_operator CcPaymentManager#claim_match_operator}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_payment_manager#claim_match_operator CcPaymentManager#claim_match_operator}
     */
     readonly claimMatchOperator?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_payment_manager#claim_match_value CcPaymentManager#claim_match_value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_payment_manager#claim_match_value CcPaymentManager#claim_match_value}
     */
     readonly claimMatchValue?: ClaimMatchValueTypeProperty;
 }
@@ -732,15 +758,15 @@ export class AuthorizingClaimMatchValueTypePropertyOutputReference extends cdktn
 }
 export interface CustomClaimValidationTypeProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_payment_manager#authorizing_claim_match_value CcPaymentManager#authorizing_claim_match_value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_payment_manager#authorizing_claim_match_value CcPaymentManager#authorizing_claim_match_value}
     */
     readonly authorizingClaimMatchValue?: AuthorizingClaimMatchValueTypeProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_payment_manager#inbound_token_claim_name CcPaymentManager#inbound_token_claim_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_payment_manager#inbound_token_claim_name CcPaymentManager#inbound_token_claim_name}
     */
     readonly inboundTokenClaimName?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_payment_manager#inbound_token_claim_value_type CcPaymentManager#inbound_token_claim_value_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_payment_manager#inbound_token_claim_value_type CcPaymentManager#inbound_token_claim_value_type}
     */
     readonly inboundTokenClaimValueType?: string;
 }
@@ -870,23 +896,23 @@ export class CustomClaimValidationTypePropertyList extends cdktn.ComplexList {
 }
 export interface CustomJWTAuthorizerConfigurationProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_payment_manager#allowed_audience CcPaymentManager#allowed_audience}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_payment_manager#allowed_audience CcPaymentManager#allowed_audience}
     */
     readonly allowedAudience?: string[];
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_payment_manager#allowed_clients CcPaymentManager#allowed_clients}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_payment_manager#allowed_clients CcPaymentManager#allowed_clients}
     */
     readonly allowedClients?: string[];
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_payment_manager#allowed_scopes CcPaymentManager#allowed_scopes}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_payment_manager#allowed_scopes CcPaymentManager#allowed_scopes}
     */
     readonly allowedScopes?: string[];
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_payment_manager#custom_claims CcPaymentManager#custom_claims}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_payment_manager#custom_claims CcPaymentManager#custom_claims}
     */
     readonly customClaims?: CustomClaimValidationTypeProperty[] | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_payment_manager#discovery_url CcPaymentManager#discovery_url}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_payment_manager#discovery_url CcPaymentManager#discovery_url}
     */
     readonly discoveryUrl?: string;
 }
@@ -1038,7 +1064,7 @@ export class CustomJWTAuthorizerConfigurationPropertyOutputReference extends cdk
 }
 export interface AuthorizerConfigurationProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_payment_manager#custom_jwt_authorizer CcPaymentManager#custom_jwt_authorizer}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_payment_manager#custom_jwt_authorizer CcPaymentManager#custom_jwt_authorizer}
     */
     readonly customJwtAuthorizer?: CustomJWTAuthorizerConfigurationProperty;
 }
@@ -1102,11 +1128,15 @@ export class AuthorizerConfigurationPropertyOutputReference extends cdktn.Comple
 }
 export interface TagProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_payment_manager#key CcPaymentManager#key}
+    * The key name of the tag.
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_payment_manager#key CcPaymentManager#key}
     */
     readonly key?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_payment_manager#value CcPaymentManager#value}
+    * The value for the tag.
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_payment_manager#value CcPaymentManager#value}
     */
     readonly value?: string;
 }

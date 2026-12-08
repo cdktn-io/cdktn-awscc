@@ -1,39 +1,40 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/observabilityadmin_s3_table_integration
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/observabilityadmin_s3_table_integration
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcS3TableIntegrationProps extends cdktn.TerraformMetaArguments {
     /**
     * Encryption configuration for the S3 Table Integration
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/observabilityadmin_s3_table_integration#encryption CcS3TableIntegration#encryption}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/observabilityadmin_s3_table_integration#encryption CcS3TableIntegration#encryption}
     */
     readonly encryption: CcS3TableIntegration.EncryptionConfigProperty;
     /**
     * The CloudWatch Logs data sources to associate with the S3 Table Integration
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/observabilityadmin_s3_table_integration#log_sources CcS3TableIntegration#log_sources}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/observabilityadmin_s3_table_integration#log_sources CcS3TableIntegration#log_sources}
     */
     readonly logSources?: CcS3TableIntegration.LogSourceProperty[] | cdktn.IResolvable;
     /**
     * The ARN of the role used to access the S3 Table Integration
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/observabilityadmin_s3_table_integration#role_arn CcS3TableIntegration#role_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/observabilityadmin_s3_table_integration#role_arn CcS3TableIntegration#role_arn}
     */
     readonly roleArn: string;
     /**
     * An array of key-value pairs to apply to this resource
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/observabilityadmin_s3_table_integration#tags CcS3TableIntegration#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/observabilityadmin_s3_table_integration#tags CcS3TableIntegration#tags}
     */
     readonly tags?: CcS3TableIntegration.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/observabilityadmin_s3_table_integration awscc_observabilityadmin_s3_table_integration}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/observabilityadmin_s3_table_integration awscc_observabilityadmin_s3_table_integration}
 */
 export class CcS3TableIntegration extends cdktn.TerraformResource {
 
@@ -49,19 +50,29 @@ export class CcS3TableIntegration extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcS3TableIntegration resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcS3TableIntegration to import
-    * @param importFromId The id of the existing CcS3TableIntegration that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/observabilityadmin_s3_table_integration#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcS3TableIntegration that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/observabilityadmin_s3_table_integration#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcS3TableIntegration to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_observabilityadmin_s3_table_integration", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::ObservabilityAdmin::S3TableIntegration",l:[
+        {Encryption:"@1",LogSources:"(@2)",RoleArn:1,Tags:"(@3)"},
+        {KmsKeyArn:1,SseAlgorithm:1},
+        {Identifier:1,Name:1,Type:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcS3TableIntegration { return cfnRuntime.fromCfn(CcS3TableIntegration, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/observabilityadmin_s3_table_integration awscc_observabilityadmin_s3_table_integration} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/observabilityadmin_s3_table_integration awscc_observabilityadmin_s3_table_integration} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -72,7 +83,7 @@ export class CcS3TableIntegration extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_observabilityadmin_s3_table_integration',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -82,11 +93,19 @@ export class CcS3TableIntegration extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._encryption.internalValue = config.encryption;
-        this._logSources.internalValue = config.logSources;
-        this._roleArn = config.roleArn;
-        this._tags.internalValue = config.tags;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcS3TableIntegrationProps) {
+        if (config.encryption !== undefined) { this._encryption.internalValue = config.encryption; }
+        if (config.logSources !== undefined) { this._logSources.internalValue = config.logSources; }
+        if (config.roleArn !== undefined) { this._roleArn = config.roleArn; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -329,13 +348,13 @@ export interface EncryptionConfigProperty {
     /**
     * The ARN of the KMS key used to encrypt the S3 Table Integration
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/observabilityadmin_s3_table_integration#kms_key_arn CcS3TableIntegration#kms_key_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/observabilityadmin_s3_table_integration#kms_key_arn CcS3TableIntegration#kms_key_arn}
     */
     readonly kmsKeyArn?: string;
     /**
     * The server-side encryption algorithm used to encrypt the S3 Table(s) data
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/observabilityadmin_s3_table_integration#sse_algorithm CcS3TableIntegration#sse_algorithm}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/observabilityadmin_s3_table_integration#sse_algorithm CcS3TableIntegration#sse_algorithm}
     */
     readonly sseAlgorithm: string;
 }
@@ -420,19 +439,19 @@ export interface LogSourceProperty {
     /**
     * The ID of the CloudWatch Logs data source association
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/observabilityadmin_s3_table_integration#identifier CcS3TableIntegration#identifier}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/observabilityadmin_s3_table_integration#identifier CcS3TableIntegration#identifier}
     */
     readonly identifier?: string;
     /**
     * The name of the CloudWatch Logs data source
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/observabilityadmin_s3_table_integration#name CcS3TableIntegration#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/observabilityadmin_s3_table_integration#name CcS3TableIntegration#name}
     */
     readonly name?: string;
     /**
     * The type of the CloudWatch Logs data source
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/observabilityadmin_s3_table_integration#type CcS3TableIntegration#type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/observabilityadmin_s3_table_integration#type CcS3TableIntegration#type}
     */
     readonly type?: string;
 }
@@ -564,13 +583,13 @@ export interface TagProperty {
     /**
     * The key name of the tag. You can specify a value that is 1 to 128 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/observabilityadmin_s3_table_integration#key CcS3TableIntegration#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/observabilityadmin_s3_table_integration#key CcS3TableIntegration#key}
     */
     readonly key?: string;
     /**
     * The value for the tag. You can specify a value that is 0 to 256 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/observabilityadmin_s3_table_integration#value CcS3TableIntegration#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/observabilityadmin_s3_table_integration#value CcS3TableIntegration#value}
     */
     readonly value?: string;
 }

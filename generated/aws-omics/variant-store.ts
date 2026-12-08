@@ -1,35 +1,36 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/omics_variant_store
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/omics_variant_store
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcVariantStoreProps extends cdktn.TerraformMetaArguments {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/omics_variant_store#description CcVariantStore#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/omics_variant_store#description CcVariantStore#description}
     */
     readonly description?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/omics_variant_store#name CcVariantStore#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/omics_variant_store#name CcVariantStore#name}
     */
     readonly name: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/omics_variant_store#reference CcVariantStore#reference}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/omics_variant_store#reference CcVariantStore#reference}
     */
     readonly reference: CcVariantStore.ReferenceItemProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/omics_variant_store#sse_config CcVariantStore#sse_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/omics_variant_store#sse_config CcVariantStore#sse_config}
     */
     readonly sseConfig?: CcVariantStore.SseConfigProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/omics_variant_store#tags CcVariantStore#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/omics_variant_store#tags CcVariantStore#tags}
     */
     readonly tags?: { [key: string]: string };
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/omics_variant_store awscc_omics_variant_store}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/omics_variant_store awscc_omics_variant_store}
 */
 export class CcVariantStore extends cdktn.TerraformResource {
 
@@ -45,19 +46,28 @@ export class CcVariantStore extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcVariantStore resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcVariantStore to import
-    * @param importFromId The id of the existing CcVariantStore that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/omics_variant_store#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcVariantStore that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/omics_variant_store#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcVariantStore to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_omics_variant_store", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Omics::VariantStore",l:[
+        {Description:1,Name:1,Reference:"@1",SseConfig:"@2",Tags:"<s>"},
+        {ReferenceArn:1},
+        {KeyArn:1,Type:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcVariantStore { return cfnRuntime.fromCfn(CcVariantStore, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/omics_variant_store awscc_omics_variant_store} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/omics_variant_store awscc_omics_variant_store} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -68,7 +78,7 @@ export class CcVariantStore extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_omics_variant_store',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -78,12 +88,20 @@ export class CcVariantStore extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._description = config.description;
-        this._name = config.name;
-        this._reference.internalValue = config.reference;
-        this._sseConfig.internalValue = config.sseConfig;
-        this._tags = config.tags;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcVariantStoreProps) {
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.reference !== undefined) { this._reference.internalValue = config.reference; }
+        if (config.sseConfig !== undefined) { this._sseConfig.internalValue = config.sseConfig; }
+        if (config.tags !== undefined) { this._tags = config.tags; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -326,7 +344,7 @@ export function ccVariantStoreSseConfigPropertyToHclTerraform(struct?: CcVariant
 export namespace CcVariantStore {
 export interface ReferenceItemProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/omics_variant_store#reference_arn CcVariantStore#reference_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/omics_variant_store#reference_arn CcVariantStore#reference_arn}
     */
     readonly referenceArn: string;
 }
@@ -387,11 +405,11 @@ export class ReferenceItemPropertyOutputReference extends cdktn.ComplexObject {
 }
 export interface SseConfigProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/omics_variant_store#key_arn CcVariantStore#key_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/omics_variant_store#key_arn CcVariantStore#key_arn}
     */
     readonly keyArn?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/omics_variant_store#type CcVariantStore#type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/omics_variant_store#type CcVariantStore#type}
     */
     readonly type?: string;
 }

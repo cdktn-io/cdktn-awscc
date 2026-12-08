@@ -1,69 +1,70 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/imagebuilder_workflow
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/imagebuilder_workflow
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcWorkflowProps extends cdktn.TerraformMetaArguments {
     /**
     * The change description of the workflow.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/imagebuilder_workflow#change_description CcWorkflow#change_description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/imagebuilder_workflow#change_description CcWorkflow#change_description}
     */
     readonly changeDescription?: string;
     /**
     * The data of the workflow.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/imagebuilder_workflow#data CcWorkflow#data}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/imagebuilder_workflow#data CcWorkflow#data}
     */
     readonly data?: string;
     /**
     * The description of the workflow.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/imagebuilder_workflow#description CcWorkflow#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/imagebuilder_workflow#description CcWorkflow#description}
     */
     readonly description?: string;
     /**
     * The KMS key identifier used to encrypt the workflow.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/imagebuilder_workflow#kms_key_id CcWorkflow#kms_key_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/imagebuilder_workflow#kms_key_id CcWorkflow#kms_key_id}
     */
     readonly kmsKeyId?: string;
     /**
     * The name of the workflow.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/imagebuilder_workflow#name CcWorkflow#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/imagebuilder_workflow#name CcWorkflow#name}
     */
     readonly name: string;
     /**
     * The tags associated with the workflow.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/imagebuilder_workflow#tags CcWorkflow#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/imagebuilder_workflow#tags CcWorkflow#tags}
     */
     readonly tags?: { [key: string]: string };
     /**
     * The type of the workflow denotes whether the workflow is used to build, test, or distribute.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/imagebuilder_workflow#type CcWorkflow#type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/imagebuilder_workflow#type CcWorkflow#type}
     */
     readonly type: string;
     /**
     * The uri of the workflow.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/imagebuilder_workflow#uri CcWorkflow#uri}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/imagebuilder_workflow#uri CcWorkflow#uri}
     */
     readonly uri?: string;
     /**
     * The version of the workflow.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/imagebuilder_workflow#version CcWorkflow#version}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/imagebuilder_workflow#version CcWorkflow#version}
     */
     readonly version: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/imagebuilder_workflow awscc_imagebuilder_workflow}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/imagebuilder_workflow awscc_imagebuilder_workflow}
 */
 export class CcWorkflow extends cdktn.TerraformResource {
 
@@ -79,19 +80,26 @@ export class CcWorkflow extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcWorkflow resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcWorkflow to import
-    * @param importFromId The id of the existing CcWorkflow that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/imagebuilder_workflow#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcWorkflow that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/imagebuilder_workflow#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcWorkflow to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_imagebuilder_workflow", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::ImageBuilder::Workflow",l:[
+        {ChangeDescription:1,Data:1,Description:1,KmsKeyId:1,Name:1,Tags:"<s>",Type:1,Uri:1,Version:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcWorkflow { return cfnRuntime.fromCfn(CcWorkflow, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/imagebuilder_workflow awscc_imagebuilder_workflow} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/imagebuilder_workflow awscc_imagebuilder_workflow} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -102,7 +110,7 @@ export class CcWorkflow extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_imagebuilder_workflow',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -112,16 +120,24 @@ export class CcWorkflow extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._changeDescription = config.changeDescription;
-        this._data = config.data;
-        this._description = config.description;
-        this._kmsKeyId = config.kmsKeyId;
-        this._name = config.name;
-        this._tags = config.tags;
-        this._type = config.type;
-        this._uri = config.uri;
-        this._version = config.version;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcWorkflowProps) {
+        if (config.changeDescription !== undefined) { this._changeDescription = config.changeDescription; }
+        if (config.data !== undefined) { this._data = config.data; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.kmsKeyId !== undefined) { this._kmsKeyId = config.kmsKeyId; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.tags !== undefined) { this._tags = config.tags; }
+        if (config.type !== undefined) { this._type = config.type; }
+        if (config.uri !== undefined) { this._uri = config.uri; }
+        if (config.version !== undefined) { this._version = config.version; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

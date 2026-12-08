@@ -1,39 +1,40 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_subnet_cidr_block
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_subnet_cidr_block
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcSubnetCidrBlockProps extends cdktn.TerraformMetaArguments {
     /**
     * The IPv6 network range for the subnet, in CIDR notation. The subnet size must use a /64 prefix length
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_subnet_cidr_block#ipv_6_cidr_block CcSubnetCidrBlock#ipv_6_cidr_block}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_subnet_cidr_block#ipv_6_cidr_block CcSubnetCidrBlock#ipv_6_cidr_block}
     */
     readonly ipv6CidrBlock?: string;
     /**
     * The ID of an IPv6 Amazon VPC IP Address Manager (IPAM) pool from which to allocate, to get the subnet's CIDR
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_subnet_cidr_block#ipv_6_ipam_pool_id CcSubnetCidrBlock#ipv_6_ipam_pool_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_subnet_cidr_block#ipv_6_ipam_pool_id CcSubnetCidrBlock#ipv_6_ipam_pool_id}
     */
     readonly ipv6IpamPoolId?: string;
     /**
     * The netmask length of the IPv6 CIDR to allocate to the subnet from an IPAM pool
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_subnet_cidr_block#ipv_6_netmask_length CcSubnetCidrBlock#ipv_6_netmask_length}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_subnet_cidr_block#ipv_6_netmask_length CcSubnetCidrBlock#ipv_6_netmask_length}
     */
     readonly ipv6NetmaskLength?: number;
     /**
     * The ID of the subnet
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_subnet_cidr_block#subnet_id CcSubnetCidrBlock#subnet_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_subnet_cidr_block#subnet_id CcSubnetCidrBlock#subnet_id}
     */
     readonly subnetId: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_subnet_cidr_block awscc_ec2_subnet_cidr_block}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_subnet_cidr_block awscc_ec2_subnet_cidr_block}
 */
 export class CcSubnetCidrBlock extends cdktn.TerraformResource {
 
@@ -49,19 +50,26 @@ export class CcSubnetCidrBlock extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcSubnetCidrBlock resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcSubnetCidrBlock to import
-    * @param importFromId The id of the existing CcSubnetCidrBlock that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_subnet_cidr_block#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcSubnetCidrBlock that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_subnet_cidr_block#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcSubnetCidrBlock to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_ec2_subnet_cidr_block", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::EC2::SubnetCidrBlock",l:[
+        {Ipv6CidrBlock:["s","ipv_6_cidr_block"],Ipv6IpamPoolId:["s","ipv_6_ipam_pool_id"],Ipv6NetmaskLength:["n","ipv_6_netmask_length"],SubnetId:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcSubnetCidrBlock { return cfnRuntime.fromCfn(CcSubnetCidrBlock, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_subnet_cidr_block awscc_ec2_subnet_cidr_block} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_subnet_cidr_block awscc_ec2_subnet_cidr_block} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -72,7 +80,7 @@ export class CcSubnetCidrBlock extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_ec2_subnet_cidr_block',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -82,11 +90,19 @@ export class CcSubnetCidrBlock extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._ipv6CidrBlock = config.ipv6CidrBlock;
-        this._ipv6IpamPoolId = config.ipv6IpamPoolId;
-        this._ipv6NetmaskLength = config.ipv6NetmaskLength;
-        this._subnetId = config.subnetId;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcSubnetCidrBlockProps) {
+        if (config.ipv6CidrBlock !== undefined) { this._ipv6CidrBlock = config.ipv6CidrBlock; }
+        if (config.ipv6IpamPoolId !== undefined) { this._ipv6IpamPoolId = config.ipv6IpamPoolId; }
+        if (config.ipv6NetmaskLength !== undefined) { this._ipv6NetmaskLength = config.ipv6NetmaskLength; }
+        if (config.subnetId !== undefined) { this._subnetId = config.subnetId; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

@@ -1,85 +1,92 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/resiliencehubv2_service
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/resiliencehubv2_service
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcServiceProps extends cdktn.TerraformMetaArguments {
     /**
     * Assertions associated with this service.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/resiliencehubv2_service#assertions CcService#assertions}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/resiliencehubv2_service#assertions CcService#assertions}
     */
     readonly assertions?: CcService.AssertionDefinitionProperty[] | cdktn.IResolvable;
     /**
     * Systems associated with this service.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/resiliencehubv2_service#associated_systems CcService#associated_systems}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/resiliencehubv2_service#associated_systems CcService#associated_systems}
     */
     readonly associatedSystems?: CcService.AssociatedSystemProperty[] | cdktn.IResolvable;
     /**
     * Dependency discovery state.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/resiliencehubv2_service#dependency_discovery CcService#dependency_discovery}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/resiliencehubv2_service#dependency_discovery CcService#dependency_discovery}
     */
     readonly dependencyDiscovery?: string;
     /**
     * The description of the service.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/resiliencehubv2_service#description CcService#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/resiliencehubv2_service#description CcService#description}
     */
     readonly description?: string;
     /**
+    * Links the service to an AWS DevOps Agent Agent Space. Provide AgentSpaceArn to connect the service; omit this property to leave an existing link unchanged. The DevOps Agent integration is governed by the service's resilience policy and operates in analysis-only mode.
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/resiliencehubv2_service#dev_ops_agent_configuration CcService#dev_ops_agent_configuration}
+    */
+    readonly devOpsAgentConfiguration?: CcService.DevOpsAgentConfigurationProperty;
+    /**
     * Input sources for this service.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/resiliencehubv2_service#input_sources CcService#input_sources}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/resiliencehubv2_service#input_sources CcService#input_sources}
     */
     readonly inputSources?: CcService.InputSourceDefinitionProperty[] | cdktn.IResolvable;
     /**
     * The KMS key ID for encrypting service data.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/resiliencehubv2_service#kms_key_id CcService#kms_key_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/resiliencehubv2_service#kms_key_id CcService#kms_key_id}
     */
     readonly kmsKeyId?: string;
     /**
     * The name of the service.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/resiliencehubv2_service#name CcService#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/resiliencehubv2_service#name CcService#name}
     */
     readonly name: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/resiliencehubv2_service#permission_model CcService#permission_model}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/resiliencehubv2_service#permission_model CcService#permission_model}
     */
     readonly permissionModel?: CcService.PermissionModelProperty;
     /**
     * The ARN of the resilience policy to associate.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/resiliencehubv2_service#policy_arn CcService#policy_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/resiliencehubv2_service#policy_arn CcService#policy_arn}
     */
     readonly policyArn?: string;
     /**
     * AWS regions for the service.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/resiliencehubv2_service#regions CcService#regions}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/resiliencehubv2_service#regions CcService#regions}
     */
     readonly regions: string[];
     /**
     * Configuration for automatic report generation on a Service.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/resiliencehubv2_service#report_configuration CcService#report_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/resiliencehubv2_service#report_configuration CcService#report_configuration}
     */
     readonly reportConfiguration?: CcService.ServiceReportConfigurationProperty;
     /**
     * Tags assigned to the service.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/resiliencehubv2_service#tags CcService#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/resiliencehubv2_service#tags CcService#tags}
     */
     readonly tags?: CcService.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/resiliencehubv2_service awscc_resiliencehubv2_service}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/resiliencehubv2_service awscc_resiliencehubv2_service}
 */
 export class CcService extends cdktn.TerraformResource {
 
@@ -95,19 +102,41 @@ export class CcService extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcService resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcService to import
-    * @param importFromId The id of the existing CcService that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/resiliencehubv2_service#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcService that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/resiliencehubv2_service#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcService to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_resiliencehubv2_service", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::ResilienceHubV2::Service",l:[
+        {Assertions:"[@1]",AssociatedSystems:"[@2]",DependencyDiscovery:1,Description:1,DevOpsAgentConfiguration:"@3",InputSources:"[@4]",KmsKeyId:1,Name:1,PermissionModel:"@10",PolicyArn:1,Regions:"[s]",ReportConfiguration:"@12",Tags:"(@15)"},
+        {Text:1},
+        {SystemArn:1,UserJourneyIds:"[s]"},
+        {AgentSpaceArn:1},
+        {ResourceConfiguration:"@5"},
+        {CfnStackArn:1,DesignFileS3Url:1,Eks:"@6",ResourceTags:"[@9]",TfStateFileUrl:1},
+        {ClusterArn:1,LabelSelector:"@7",Namespaces:"[s]"},
+        {MatchExpressions:"[@8]",MatchLabels:"<s>"},
+        {Key:1,Operator:1,Values:"[s]"},
+        {Key:1,Values:"[s]"},
+        {CrossAccountRoleArns:"[@11]",InvokerRoleName:1},
+        {CrossAccountRoleArn:1,ExternalId:1},
+        {ReportOutput:"[@13]"},
+        {S3:"@14"},
+        {BucketOwner:1,BucketPath:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcService { return cfnRuntime.fromCfn(CcService, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/resiliencehubv2_service awscc_resiliencehubv2_service} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/resiliencehubv2_service awscc_resiliencehubv2_service} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -118,7 +147,7 @@ export class CcService extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_resiliencehubv2_service',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -128,19 +157,28 @@ export class CcService extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._assertions.internalValue = config.assertions;
-        this._associatedSystems.internalValue = config.associatedSystems;
-        this._dependencyDiscovery = config.dependencyDiscovery;
-        this._description = config.description;
-        this._inputSources.internalValue = config.inputSources;
-        this._kmsKeyId = config.kmsKeyId;
-        this._name = config.name;
-        this._permissionModel.internalValue = config.permissionModel;
-        this._policyArn = config.policyArn;
-        this._regions = config.regions;
-        this._reportConfiguration.internalValue = config.reportConfiguration;
-        this._tags.internalValue = config.tags;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcServiceProps) {
+        if (config.assertions !== undefined) { this._assertions.internalValue = config.assertions; }
+        if (config.associatedSystems !== undefined) { this._associatedSystems.internalValue = config.associatedSystems; }
+        if (config.dependencyDiscovery !== undefined) { this._dependencyDiscovery = config.dependencyDiscovery; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.devOpsAgentConfiguration !== undefined) { this._devOpsAgentConfiguration.internalValue = config.devOpsAgentConfiguration; }
+        if (config.inputSources !== undefined) { this._inputSources.internalValue = config.inputSources; }
+        if (config.kmsKeyId !== undefined) { this._kmsKeyId = config.kmsKeyId; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.permissionModel !== undefined) { this._permissionModel.internalValue = config.permissionModel; }
+        if (config.policyArn !== undefined) { this._policyArn = config.policyArn; }
+        if (config.regions !== undefined) { this._regions = config.regions; }
+        if (config.reportConfiguration !== undefined) { this._reportConfiguration.internalValue = config.reportConfiguration; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -213,6 +251,22 @@ export class CcService extends cdktn.TerraformResource {
     // Temporarily expose input value. Use with caution.
     public get descriptionInput() {
         return this._description;
+    }
+
+    // dev_ops_agent_configuration - computed: true, optional: true, required: false
+    private _devOpsAgentConfiguration = new CcService.DevOpsAgentConfigurationPropertyOutputReference(this, "dev_ops_agent_configuration");
+    public get devOpsAgentConfiguration() {
+        return this._devOpsAgentConfiguration;
+    }
+    public putDevOpsAgentConfiguration(value: CcService.DevOpsAgentConfigurationProperty) {
+        this._devOpsAgentConfiguration.internalValue = value;
+    }
+    public resetDevOpsAgentConfiguration() {
+        this._devOpsAgentConfiguration.internalValue = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get devOpsAgentConfigurationInput() {
+        return this._devOpsAgentConfiguration.internalValue;
     }
 
     // effective_policy_values - computed: true, optional: false, required: false
@@ -368,6 +422,7 @@ export class CcService extends cdktn.TerraformResource {
             associated_systems: cdktn.listMapper(ccServiceAssociatedSystemPropertyToTerraform, false)(this._associatedSystems.internalValue),
             dependency_discovery: cdktn.stringToTerraform(this._dependencyDiscovery),
             description: cdktn.stringToTerraform(this._description),
+            dev_ops_agent_configuration: ccServiceDevOpsAgentConfigurationPropertyToTerraform(this._devOpsAgentConfiguration.internalValue),
             input_sources: cdktn.listMapper(ccServiceInputSourceDefinitionPropertyToTerraform, false)(this._inputSources.internalValue),
             kms_key_id: cdktn.stringToTerraform(this._kmsKeyId),
             name: cdktn.stringToTerraform(this._name),
@@ -404,6 +459,12 @@ export class CcService extends cdktn.TerraformResource {
                 isBlock: false,
                 type: "simple",
                 storageClassType: "string",
+            },
+            dev_ops_agent_configuration: {
+                value: ccServiceDevOpsAgentConfigurationPropertyToHclTerraform(this._devOpsAgentConfiguration.internalValue),
+                isBlock: true,
+                type: "struct",
+                storageClassType: "CcService.DevOpsAgentConfigurationProperty",
             },
             input_sources: {
                 value: cdktn.listMapperHcl(ccServiceInputSourceDefinitionPropertyToHclTerraform, false)(this._inputSources.internalValue),
@@ -519,6 +580,36 @@ export function ccServiceAssociatedSystemPropertyToHclTerraform(struct?: CcServi
             isBlock: false,
             type: "list",
             storageClassType: "stringList",
+        },
+    };
+
+    // remove undefined attributes
+    return Object.fromEntries(Object.entries(attrs).filter(([_, value]) => value !== undefined && value.value !== undefined));
+}
+
+
+export function ccServiceDevOpsAgentConfigurationPropertyToTerraform(struct?: CcService.DevOpsAgentConfigurationProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    return {
+        agent_space_arn: cdktn.stringToTerraform(struct!.agentSpaceArn),
+    }
+}
+
+
+export function ccServiceDevOpsAgentConfigurationPropertyToHclTerraform(struct?: CcService.DevOpsAgentConfigurationProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    const attrs = {
+        agent_space_arn: {
+            value: cdktn.stringToHclTerraform(struct!.agentSpaceArn),
+            isBlock: false,
+            type: "simple",
+            storageClassType: "string",
         },
     };
 
@@ -695,6 +786,87 @@ export function ccServiceEffectivePolicyValuesPropertyToHclTerraform(struct?: Cc
 }
 
 
+export function ccServiceEksLabelSelectorRequirementPropertyToTerraform(struct?: CcService.EksLabelSelectorRequirementProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    return {
+        key: cdktn.stringToTerraform(struct!.key),
+        operator: cdktn.stringToTerraform(struct!.operator),
+        values: cdktn.listMapper(cdktn.stringToTerraform, false)(struct!.values),
+    }
+}
+
+
+export function ccServiceEksLabelSelectorRequirementPropertyToHclTerraform(struct?: CcService.EksLabelSelectorRequirementProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    const attrs = {
+        key: {
+            value: cdktn.stringToHclTerraform(struct!.key),
+            isBlock: false,
+            type: "simple",
+            storageClassType: "string",
+        },
+        operator: {
+            value: cdktn.stringToHclTerraform(struct!.operator),
+            isBlock: false,
+            type: "simple",
+            storageClassType: "string",
+        },
+        values: {
+            value: cdktn.listMapperHcl(cdktn.stringToHclTerraform, false)(struct!.values),
+            isBlock: false,
+            type: "list",
+            storageClassType: "stringList",
+        },
+    };
+
+    // remove undefined attributes
+    return Object.fromEntries(Object.entries(attrs).filter(([_, value]) => value !== undefined && value.value !== undefined));
+}
+
+
+export function ccServiceEksLabelSelectorPropertyToTerraform(struct?: CcService.EksLabelSelectorProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    return {
+        match_expressions: cdktn.listMapper(ccServiceEksLabelSelectorRequirementPropertyToTerraform, false)(struct!.matchExpressions),
+        match_labels: cdktn.hashMapper(cdktn.stringToTerraform)(struct!.matchLabels),
+    }
+}
+
+
+export function ccServiceEksLabelSelectorPropertyToHclTerraform(struct?: CcService.EksLabelSelectorProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    const attrs = {
+        match_expressions: {
+            value: cdktn.listMapperHcl(ccServiceEksLabelSelectorRequirementPropertyToHclTerraform, false)(struct!.matchExpressions),
+            isBlock: true,
+            type: "list",
+            storageClassType: "EksLabelSelectorRequirementPropertyList",
+        },
+        match_labels: {
+            value: cdktn.hashMapperHcl(cdktn.stringToHclTerraform)(struct!.matchLabels),
+            isBlock: false,
+            type: "map",
+            storageClassType: "stringMap",
+        },
+    };
+
+    // remove undefined attributes
+    return Object.fromEntries(Object.entries(attrs).filter(([_, value]) => value !== undefined && value.value !== undefined));
+}
+
+
 export function ccServiceEksSourcePropertyToTerraform(struct?: CcService.EksSourceProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
@@ -702,6 +874,7 @@ export function ccServiceEksSourcePropertyToTerraform(struct?: CcService.EksSour
     }
     return {
         cluster_arn: cdktn.stringToTerraform(struct!.clusterArn),
+        label_selector: ccServiceEksLabelSelectorPropertyToTerraform(struct!.labelSelector),
         namespaces: cdktn.listMapper(cdktn.stringToTerraform, false)(struct!.namespaces),
     }
 }
@@ -718,6 +891,12 @@ export function ccServiceEksSourcePropertyToHclTerraform(struct?: CcService.EksS
             isBlock: false,
             type: "simple",
             storageClassType: "string",
+        },
+        label_selector: {
+            value: ccServiceEksLabelSelectorPropertyToHclTerraform(struct!.labelSelector),
+            isBlock: true,
+            type: "struct",
+            storageClassType: "EksLabelSelectorProperty",
         },
         namespaces: {
             value: cdktn.listMapperHcl(cdktn.stringToHclTerraform, false)(struct!.namespaces),
@@ -1070,7 +1249,7 @@ export interface AssertionDefinitionProperty {
     /**
     * The text of the assertion.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/resiliencehubv2_service#text CcService#text}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/resiliencehubv2_service#text CcService#text}
     */
     readonly text?: string;
 }
@@ -1158,13 +1337,13 @@ export interface AssociatedSystemProperty {
     /**
     * The system ARN.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/resiliencehubv2_service#system_arn CcService#system_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/resiliencehubv2_service#system_arn CcService#system_arn}
     */
     readonly systemArn?: string;
     /**
     * User journey IDs associated with this system.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/resiliencehubv2_service#user_journey_ids CcService#user_journey_ids}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/resiliencehubv2_service#user_journey_ids CcService#user_journey_ids}
     */
     readonly userJourneyIds?: string[];
 }
@@ -1268,6 +1447,72 @@ export class AssociatedSystemPropertyList extends cdktn.ComplexList {
     */
     public get(index: number): AssociatedSystemPropertyOutputReference {
         return new AssociatedSystemPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    }
+}
+export interface DevOpsAgentConfigurationProperty {
+    /**
+    * The ARN of the DevOps Agent Agent Space to link to this service.
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/resiliencehubv2_service#agent_space_arn CcService#agent_space_arn}
+    */
+    readonly agentSpaceArn?: string;
+}
+export class DevOpsAgentConfigurationPropertyOutputReference extends cdktn.ComplexObject {
+    private isEmptyObject = false;
+    private resolvableValue?: cdktn.IResolvable;
+
+    /**
+    * @param terraformResource The parent resource
+    * @param terraformAttribute The attribute on the parent resource this class is referencing
+    */
+    public constructor(terraformResource: cdktn.IInterpolatingParent, terraformAttribute: string) {
+        super(terraformResource, terraformAttribute, false);
+    }
+
+    public get internalValue(): DevOpsAgentConfigurationProperty | cdktn.IResolvable | undefined {
+        if (this.resolvableValue) {
+            return this.resolvableValue;
+        }
+        let hasAnyValues = this.isEmptyObject;
+        const internalValueResult: any = {};
+        if (this._agentSpaceArn !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.agentSpaceArn = this._agentSpaceArn;
+        }
+        return hasAnyValues ? internalValueResult : undefined;
+    }
+
+    public set internalValue(value: DevOpsAgentConfigurationProperty | cdktn.IResolvable | undefined) {
+        if (value === undefined) {
+            this.isEmptyObject = false;
+            this.resolvableValue = undefined;
+            this._agentSpaceArn = undefined;
+        }
+        else if (cdktn.Tokenization.isResolvable(value)) {
+            this.isEmptyObject = false;
+            this.resolvableValue = value;
+        }
+        else {
+            this.isEmptyObject = Object.keys(value).length === 0;
+            this.resolvableValue = undefined;
+            this._agentSpaceArn = value.agentSpaceArn;
+        }
+    }
+
+    // agent_space_arn - computed: true, optional: true, required: false
+    private _agentSpaceArn?: string; 
+    public get agentSpaceArn() {
+        return this.getStringAttribute('agent_space_arn');
+    }
+    public set agentSpaceArn(value: string) {
+        this._agentSpaceArn = value;
+    }
+    public resetAgentSpaceArn() {
+        this._agentSpaceArn = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get agentSpaceArnInput() {
+        return this._agentSpaceArn;
     }
 }
 export interface AvailabilitySloProperty {
@@ -1606,17 +1851,261 @@ export class EffectivePolicyValuesPropertyOutputReference extends cdktn.ComplexO
         return this._multiRegionRto;
     }
 }
+export interface EksLabelSelectorRequirementProperty {
+    /**
+    * Label key the requirement applies to.
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/resiliencehubv2_service#key CcService#key}
+    */
+    readonly key?: string;
+    /**
+    * Operator applied to the label key.
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/resiliencehubv2_service#operator CcService#operator}
+    */
+    readonly operator?: string;
+    /**
+    * Label values the requirement compares against. Up to 20 values. Required for IN and NOT_IN; omit for EXISTS and DOES_NOT_EXIST.
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/resiliencehubv2_service#values CcService#values}
+    */
+    readonly values?: string[];
+}
+export class EksLabelSelectorRequirementPropertyOutputReference extends cdktn.ComplexObject {
+    private isEmptyObject = false;
+    private resolvableValue?: cdktn.IResolvable;
+
+    /**
+    * @param terraformResource The parent resource
+    * @param terraformAttribute The attribute on the parent resource this class is referencing
+    * @param complexObjectIndex the index of this item in the list
+    * @param complexObjectIsFromSet whether the list is wrapping a set (will add tolist() to be able to access an item via an index)
+    */
+    public constructor(terraformResource: cdktn.IInterpolatingParent, terraformAttribute: string, complexObjectIndex: number, complexObjectIsFromSet: boolean) {
+        super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
+    }
+
+    public get internalValue(): EksLabelSelectorRequirementProperty | cdktn.IResolvable | undefined {
+        if (this.resolvableValue) {
+            return this.resolvableValue;
+        }
+        let hasAnyValues = this.isEmptyObject;
+        const internalValueResult: any = {};
+        if (this._key !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.key = this._key;
+        }
+        if (this._operator !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.operator = this._operator;
+        }
+        if (this._values !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.values = this._values;
+        }
+        return hasAnyValues ? internalValueResult : undefined;
+    }
+
+    public set internalValue(value: EksLabelSelectorRequirementProperty | cdktn.IResolvable | undefined) {
+        if (value === undefined) {
+            this.isEmptyObject = false;
+            this.resolvableValue = undefined;
+            this._key = undefined;
+            this._operator = undefined;
+            this._values = undefined;
+        }
+        else if (cdktn.Tokenization.isResolvable(value)) {
+            this.isEmptyObject = false;
+            this.resolvableValue = value;
+        }
+        else {
+            this.isEmptyObject = Object.keys(value).length === 0;
+            this.resolvableValue = undefined;
+            this._key = value.key;
+            this._operator = value.operator;
+            this._values = value.values;
+        }
+    }
+
+    // key - computed: true, optional: true, required: false
+    private _key?: string; 
+    public get key() {
+        return this.getStringAttribute('key');
+    }
+    public set key(value: string) {
+        this._key = value;
+    }
+    public resetKey() {
+        this._key = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get keyInput() {
+        return this._key;
+    }
+
+    // operator - computed: true, optional: true, required: false
+    private _operator?: string; 
+    public get operator() {
+        return this.getStringAttribute('operator');
+    }
+    public set operator(value: string) {
+        this._operator = value;
+    }
+    public resetOperator() {
+        this._operator = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get operatorInput() {
+        return this._operator;
+    }
+
+    // values - computed: true, optional: true, required: false
+    private _values?: string[]; 
+    public get values() {
+        return this.getListAttribute('values');
+    }
+    public set values(value: string[]) {
+        this._values = value;
+    }
+    public resetValues() {
+        this._values = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get valuesInput() {
+        return this._values;
+    }
+}
+
+export class EksLabelSelectorRequirementPropertyList extends cdktn.ComplexList {
+    public internalValue? : EksLabelSelectorRequirementProperty[] | cdktn.IResolvable
+
+    /**
+    * @param terraformResource The parent resource
+    * @param terraformAttribute The attribute on the parent resource this class is referencing
+    * @param wrapsSet whether the list is wrapping a set (will add tolist() to be able to access an item via an index)
+    */
+    constructor(terraformResource: cdktn.IInterpolatingParent, terraformAttribute: string, wrapsSet: boolean) {
+        super(terraformResource, terraformAttribute, wrapsSet);
+    }
+
+    /**
+    * @param index the index of the item to return
+    */
+    public get(index: number): EksLabelSelectorRequirementPropertyOutputReference {
+        return new EksLabelSelectorRequirementPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    }
+}
+export interface EksLabelSelectorProperty {
+    /**
+    * Label selector requirements an object must satisfy to be discovered. Up to 20 requirements, all of which must match.
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/resiliencehubv2_service#match_expressions CcService#match_expressions}
+    */
+    readonly matchExpressions?: EksLabelSelectorRequirementProperty[] | cdktn.IResolvable;
+    /**
+    * Label key/value pairs an object must carry to be discovered. Up to 20 pairs.
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/resiliencehubv2_service#match_labels CcService#match_labels}
+    */
+    readonly matchLabels?: { [key: string]: string };
+}
+export class EksLabelSelectorPropertyOutputReference extends cdktn.ComplexObject {
+    private isEmptyObject = false;
+    private resolvableValue?: cdktn.IResolvable;
+
+    /**
+    * @param terraformResource The parent resource
+    * @param terraformAttribute The attribute on the parent resource this class is referencing
+    */
+    public constructor(terraformResource: cdktn.IInterpolatingParent, terraformAttribute: string) {
+        super(terraformResource, terraformAttribute, false);
+    }
+
+    public get internalValue(): EksLabelSelectorProperty | cdktn.IResolvable | undefined {
+        if (this.resolvableValue) {
+            return this.resolvableValue;
+        }
+        let hasAnyValues = this.isEmptyObject;
+        const internalValueResult: any = {};
+        if (this._matchExpressions?.internalValue !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.matchExpressions = this._matchExpressions?.internalValue;
+        }
+        if (this._matchLabels !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.matchLabels = this._matchLabels;
+        }
+        return hasAnyValues ? internalValueResult : undefined;
+    }
+
+    public set internalValue(value: EksLabelSelectorProperty | cdktn.IResolvable | undefined) {
+        if (value === undefined) {
+            this.isEmptyObject = false;
+            this.resolvableValue = undefined;
+            this._matchExpressions.internalValue = undefined;
+            this._matchLabels = undefined;
+        }
+        else if (cdktn.Tokenization.isResolvable(value)) {
+            this.isEmptyObject = false;
+            this.resolvableValue = value;
+        }
+        else {
+            this.isEmptyObject = Object.keys(value).length === 0;
+            this.resolvableValue = undefined;
+            this._matchExpressions.internalValue = value.matchExpressions;
+            this._matchLabels = value.matchLabels;
+        }
+    }
+
+    // match_expressions - computed: true, optional: true, required: false
+    private _matchExpressions = new EksLabelSelectorRequirementPropertyList(this, "match_expressions", false);
+    public get matchExpressions() {
+        return this._matchExpressions;
+    }
+    public putMatchExpressions(value: EksLabelSelectorRequirementProperty[] | cdktn.IResolvable) {
+        this._matchExpressions.internalValue = value;
+    }
+    public resetMatchExpressions() {
+        this._matchExpressions.internalValue = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get matchExpressionsInput() {
+        return this._matchExpressions.internalValue;
+    }
+
+    // match_labels - computed: true, optional: true, required: false
+    private _matchLabels?: { [key: string]: string }; 
+    public get matchLabels() {
+        return this.getStringMapAttribute('match_labels');
+    }
+    public set matchLabels(value: { [key: string]: string }) {
+        this._matchLabels = value;
+    }
+    public resetMatchLabels() {
+        this._matchLabels = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get matchLabelsInput() {
+        return this._matchLabels;
+    }
+}
 export interface EksSourceProperty {
     /**
     * ARN of the EKS cluster.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/resiliencehubv2_service#cluster_arn CcService#cluster_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/resiliencehubv2_service#cluster_arn CcService#cluster_arn}
     */
     readonly clusterArn?: string;
     /**
+    * Kubernetes label selector that scopes discovery to matching objects in the specified namespaces. An object must satisfy both MatchLabels and MatchExpressions. Specify at least one of them; a selector carrying neither is treated as though no selector were supplied, and all supported objects in the specified namespaces are discovered.
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/resiliencehubv2_service#label_selector CcService#label_selector}
+    */
+    readonly labelSelector?: EksLabelSelectorProperty;
+    /**
     * EKS namespaces.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/resiliencehubv2_service#namespaces CcService#namespaces}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/resiliencehubv2_service#namespaces CcService#namespaces}
     */
     readonly namespaces?: string[];
 }
@@ -1642,6 +2131,10 @@ export class EksSourcePropertyOutputReference extends cdktn.ComplexObject {
             hasAnyValues = true;
             internalValueResult.clusterArn = this._clusterArn;
         }
+        if (this._labelSelector?.internalValue !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.labelSelector = this._labelSelector?.internalValue;
+        }
         if (this._namespaces !== undefined) {
             hasAnyValues = true;
             internalValueResult.namespaces = this._namespaces;
@@ -1654,6 +2147,7 @@ export class EksSourcePropertyOutputReference extends cdktn.ComplexObject {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
             this._clusterArn = undefined;
+            this._labelSelector.internalValue = undefined;
             this._namespaces = undefined;
         }
         else if (cdktn.Tokenization.isResolvable(value)) {
@@ -1664,6 +2158,7 @@ export class EksSourcePropertyOutputReference extends cdktn.ComplexObject {
             this.isEmptyObject = Object.keys(value).length === 0;
             this.resolvableValue = undefined;
             this._clusterArn = value.clusterArn;
+            this._labelSelector.internalValue = value.labelSelector;
             this._namespaces = value.namespaces;
         }
     }
@@ -1682,6 +2177,22 @@ export class EksSourcePropertyOutputReference extends cdktn.ComplexObject {
     // Temporarily expose input value. Use with caution.
     public get clusterArnInput() {
         return this._clusterArn;
+    }
+
+    // label_selector - computed: true, optional: true, required: false
+    private _labelSelector = new EksLabelSelectorPropertyOutputReference(this, "label_selector");
+    public get labelSelector() {
+        return this._labelSelector;
+    }
+    public putLabelSelector(value: EksLabelSelectorProperty) {
+        this._labelSelector.internalValue = value;
+    }
+    public resetLabelSelector() {
+        this._labelSelector.internalValue = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get labelSelectorInput() {
+        return this._labelSelector.internalValue;
     }
 
     // namespaces - computed: true, optional: true, required: false
@@ -1704,13 +2215,13 @@ export interface ResourceTagProperty {
     /**
     * Tag key.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/resiliencehubv2_service#key CcService#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/resiliencehubv2_service#key CcService#key}
     */
     readonly key?: string;
     /**
     * Tag values.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/resiliencehubv2_service#values CcService#values}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/resiliencehubv2_service#values CcService#values}
     */
     readonly values?: string[];
 }
@@ -1820,29 +2331,29 @@ export interface ResourceConfigurationProperty {
     /**
     * ARN of a CloudFormation stack.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/resiliencehubv2_service#cfn_stack_arn CcService#cfn_stack_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/resiliencehubv2_service#cfn_stack_arn CcService#cfn_stack_arn}
     */
     readonly cfnStackArn?: string;
     /**
     * S3 URL of a design file.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/resiliencehubv2_service#design_file_s3_url CcService#design_file_s3_url}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/resiliencehubv2_service#design_file_s3_url CcService#design_file_s3_url}
     */
     readonly designFileS3Url?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/resiliencehubv2_service#eks CcService#eks}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/resiliencehubv2_service#eks CcService#eks}
     */
     readonly eks?: EksSourceProperty;
     /**
     * Resource tags to discover resources.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/resiliencehubv2_service#resource_tags CcService#resource_tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/resiliencehubv2_service#resource_tags CcService#resource_tags}
     */
     readonly resourceTags?: ResourceTagProperty[] | cdktn.IResolvable;
     /**
     * URL of a Terraform state file.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/resiliencehubv2_service#tf_state_file_url CcService#tf_state_file_url}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/resiliencehubv2_service#tf_state_file_url CcService#tf_state_file_url}
     */
     readonly tfStateFileUrl?: string;
 }
@@ -1996,7 +2507,7 @@ export interface InputSourceDefinitionProperty {
     /**
     * Resource configuration for an input source. Provide exactly one field.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/resiliencehubv2_service#resource_configuration CcService#resource_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/resiliencehubv2_service#resource_configuration CcService#resource_configuration}
     */
     readonly resourceConfiguration?: ResourceConfigurationProperty;
 }
@@ -2084,13 +2595,13 @@ export interface CrossAccountRoleConfigurationProperty {
     /**
     * ARN of the cross-account IAM role.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/resiliencehubv2_service#cross_account_role_arn CcService#cross_account_role_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/resiliencehubv2_service#cross_account_role_arn CcService#cross_account_role_arn}
     */
     readonly crossAccountRoleArn?: string;
     /**
     * External ID for cross-account access.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/resiliencehubv2_service#external_id CcService#external_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/resiliencehubv2_service#external_id CcService#external_id}
     */
     readonly externalId?: string;
 }
@@ -2200,13 +2711,13 @@ export interface PermissionModelProperty {
     /**
     * Cross-account role ARNs.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/resiliencehubv2_service#cross_account_role_arns CcService#cross_account_role_arns}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/resiliencehubv2_service#cross_account_role_arns CcService#cross_account_role_arns}
     */
     readonly crossAccountRoleArns?: CrossAccountRoleConfigurationProperty[] | cdktn.IResolvable;
     /**
     * Name of the invoker IAM role.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/resiliencehubv2_service#invoker_role_name CcService#invoker_role_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/resiliencehubv2_service#invoker_role_name CcService#invoker_role_name}
     */
     readonly invokerRoleName?: string;
 }
@@ -2294,13 +2805,13 @@ export interface S3ReportOutputConfigurationProperty {
     /**
     * Account ID of the bucket owner.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/resiliencehubv2_service#bucket_owner CcService#bucket_owner}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/resiliencehubv2_service#bucket_owner CcService#bucket_owner}
     */
     readonly bucketOwner?: string;
     /**
     * S3 bucket path where reports will be written.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/resiliencehubv2_service#bucket_path CcService#bucket_path}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/resiliencehubv2_service#bucket_path CcService#bucket_path}
     */
     readonly bucketPath?: string;
 }
@@ -2388,7 +2899,7 @@ export interface ReportOutputConfigurationProperty {
     /**
     * S3 configuration for report output.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/resiliencehubv2_service#s3 CcService#s3}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/resiliencehubv2_service#s3 CcService#s3}
     */
     readonly s3?: S3ReportOutputConfigurationProperty;
 }
@@ -2476,7 +2987,7 @@ export interface ServiceReportConfigurationProperty {
     /**
     * Output destinations for generated reports.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/resiliencehubv2_service#report_output CcService#report_output}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/resiliencehubv2_service#report_output CcService#report_output}
     */
     readonly reportOutput?: ReportOutputConfigurationProperty[] | cdktn.IResolvable;
 }
@@ -2542,13 +3053,13 @@ export interface TagProperty {
     /**
     * The tag key.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/resiliencehubv2_service#key CcService#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/resiliencehubv2_service#key CcService#key}
     */
     readonly key?: string;
     /**
     * The tag value.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/resiliencehubv2_service#value CcService#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/resiliencehubv2_service#value CcService#value}
     */
     readonly value?: string;
 }

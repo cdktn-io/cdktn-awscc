@@ -1,6 +1,6 @@
 /**
  * Iteration 4, plan §5 step 7 / plan §1 "lazy loading" — run the vendored `lazify` over the
- * jsii-compiled package and prove (a) the barrel no longer eagerly `require()`s its 276 submodules,
+ * jsii-compiled package and prove (a) the barrel no longer eagerly `require()`s its submodules,
  * (b) both entrypoints still work, (c) cold-start `require()` got cheaper.
  * CONTRACT.md, "Iteration 4 — lazify".
  *
@@ -28,7 +28,8 @@ import {
   repoRoot,
 } from "./helpers/paths";
 
-const MODULE_DIRS = 276;
+/** same count as step6.full-emit.test.ts: cdktn-io/awscc 1.111.0 over the effective scope map */
+const MODULE_DIRS = 300;
 const jsiiRun = process.env.RUN_FULL_JSII === "1" ? describe : describe.skip;
 
 /**
@@ -239,7 +240,7 @@ describe("test/out/js-bench.json", () => {
 
   (gated ? it : it.skip)("loads dramatically fewer modules after lazify (the hard gate)", () => {
     // This is the noise-free evidence that the transform did what it claims: `require('@cdktn/awscc')`
-    // must stop pulling all 276 submodule barrels and 1,494 resource files into `require.cache`.
+    // must stop pulling every submodule barrel and resource file into `require.cache`.
     // Half is a deliberately loose ratchet — the floor is the peer/kernel chain (cdktn, constructs),
     // which lazify cannot remove.
     const ms: Measurement[] = read().measurements;

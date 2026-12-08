@@ -1,69 +1,70 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/servicediscovery_service
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/servicediscovery_service
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcServiceProps extends cdktn.TerraformMetaArguments {
     /**
     * A description for the service.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/servicediscovery_service#description CcService#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/servicediscovery_service#description CcService#description}
     */
     readonly description?: string;
     /**
     * DNS-related configurations for the service.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/servicediscovery_service#dns_config CcService#dns_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/servicediscovery_service#dns_config CcService#dns_config}
     */
     readonly dnsConfig?: CcService.DnsConfigProperty;
     /**
     * Settings for health checks. Used when routing is DNS-based.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/servicediscovery_service#health_check_config CcService#health_check_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/servicediscovery_service#health_check_config CcService#health_check_config}
     */
     readonly healthCheckConfig?: CcService.HealthCheckConfigProperty;
     /**
     * Settings for custom health checks.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/servicediscovery_service#health_check_custom_config CcService#health_check_custom_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/servicediscovery_service#health_check_custom_config CcService#health_check_custom_config}
     */
     readonly healthCheckCustomConfig?: CcService.HealthCheckCustomConfigProperty;
     /**
     * The name of the service.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/servicediscovery_service#name CcService#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/servicediscovery_service#name CcService#name}
     */
     readonly name?: string;
     /**
     * The ID of the namespace in which the service is created.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/servicediscovery_service#namespace_id CcService#namespace_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/servicediscovery_service#namespace_id CcService#namespace_id}
     */
     readonly namespaceId?: string;
     /**
     * A string map that contains attributes and values for the service. You can specify a maximum of 30 key-value pairs.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/servicediscovery_service#service_attributes CcService#service_attributes}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/servicediscovery_service#service_attributes CcService#service_attributes}
     */
     readonly serviceAttributes?: { [key: string]: string };
     /**
     * An array of key-value pairs to associate with the service.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/servicediscovery_service#tags CcService#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/servicediscovery_service#tags CcService#tags}
     */
     readonly tags?: CcService.TagProperty[] | cdktn.IResolvable;
     /**
     * The type of service. Supported values are HTTP or DNS.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/servicediscovery_service#type CcService#type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/servicediscovery_service#type CcService#type}
     */
     readonly type?: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/servicediscovery_service awscc_servicediscovery_service}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/servicediscovery_service awscc_servicediscovery_service}
 */
 export class CcService extends cdktn.TerraformResource {
 
@@ -79,19 +80,31 @@ export class CcService extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcService resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcService to import
-    * @param importFromId The id of the existing CcService that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/servicediscovery_service#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcService that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/servicediscovery_service#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcService to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_servicediscovery_service", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::ServiceDiscovery::Service",l:[
+        {Description:1,DnsConfig:"@1",HealthCheckConfig:"@3",HealthCheckCustomConfig:"@4",Name:1,NamespaceId:1,ServiceAttributes:"<s>",Tags:"[@5]",Type:1},
+        {DnsRecords:"[@2]",NamespaceId:1,RoutingPolicy:1},
+        {TTL:"n",Type:1},
+        {FailureThreshold:"n",ResourcePath:1,Type:1},
+        {FailureThreshold:"n"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcService { return cfnRuntime.fromCfn(CcService, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/servicediscovery_service awscc_servicediscovery_service} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/servicediscovery_service awscc_servicediscovery_service} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -102,7 +115,7 @@ export class CcService extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_servicediscovery_service',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -112,16 +125,24 @@ export class CcService extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._description = config.description;
-        this._dnsConfig.internalValue = config.dnsConfig;
-        this._healthCheckConfig.internalValue = config.healthCheckConfig;
-        this._healthCheckCustomConfig.internalValue = config.healthCheckCustomConfig;
-        this._name = config.name;
-        this._namespaceId = config.namespaceId;
-        this._serviceAttributes = config.serviceAttributes;
-        this._tags.internalValue = config.tags;
-        this._type = config.type;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcServiceProps = {}) {
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.dnsConfig !== undefined) { this._dnsConfig.internalValue = config.dnsConfig; }
+        if (config.healthCheckConfig !== undefined) { this._healthCheckConfig.internalValue = config.healthCheckConfig; }
+        if (config.healthCheckCustomConfig !== undefined) { this._healthCheckCustomConfig.internalValue = config.healthCheckCustomConfig; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.namespaceId !== undefined) { this._namespaceId = config.namespaceId; }
+        if (config.serviceAttributes !== undefined) { this._serviceAttributes = config.serviceAttributes; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.type !== undefined) { this._type = config.type; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -564,13 +585,13 @@ export interface DnsRecordProperty {
     /**
     * The time-to-live (TTL) for the DNS record.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/servicediscovery_service#ttl CcService#ttl}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/servicediscovery_service#ttl CcService#ttl}
     */
     readonly ttl?: number;
     /**
     * The DNS record type (e.g., A, AAAA, SRV).
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/servicediscovery_service#type CcService#type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/servicediscovery_service#type CcService#type}
     */
     readonly type?: string;
 }
@@ -680,19 +701,19 @@ export interface DnsConfigProperty {
     /**
     * A list of DNS records associated with the service.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/servicediscovery_service#dns_records CcService#dns_records}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/servicediscovery_service#dns_records CcService#dns_records}
     */
     readonly dnsRecords?: DnsRecordProperty[] | cdktn.IResolvable;
     /**
     * The ID of the namespace for the DNS configuration.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/servicediscovery_service#namespace_id CcService#namespace_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/servicediscovery_service#namespace_id CcService#namespace_id}
     */
     readonly namespaceId?: string;
     /**
     * The routing policy to use for DNS queries.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/servicediscovery_service#routing_policy CcService#routing_policy}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/servicediscovery_service#routing_policy CcService#routing_policy}
     */
     readonly routingPolicy?: string;
 }
@@ -802,19 +823,19 @@ export interface HealthCheckConfigProperty {
     /**
     * The number of consecutive health check failures that must occur before declaring the service unhealthy.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/servicediscovery_service#failure_threshold CcService#failure_threshold}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/servicediscovery_service#failure_threshold CcService#failure_threshold}
     */
     readonly failureThreshold?: number;
     /**
     * The path to ping on the service for health checks.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/servicediscovery_service#resource_path CcService#resource_path}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/servicediscovery_service#resource_path CcService#resource_path}
     */
     readonly resourcePath?: string;
     /**
     * The type of health check (e.g., HTTP, HTTPS, TCP).
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/servicediscovery_service#type CcService#type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/servicediscovery_service#type CcService#type}
     */
     readonly type?: string;
 }
@@ -924,7 +945,7 @@ export interface HealthCheckCustomConfigProperty {
     /**
     * The number of consecutive health check failures required before the service is considered unhealthy.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/servicediscovery_service#failure_threshold CcService#failure_threshold}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/servicediscovery_service#failure_threshold CcService#failure_threshold}
     */
     readonly failureThreshold?: number;
 }
@@ -990,13 +1011,13 @@ export interface TagProperty {
     /**
     * The key name of the tag.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/servicediscovery_service#key CcService#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/servicediscovery_service#key CcService#key}
     */
     readonly key?: string;
     /**
     * The value of the tag.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/servicediscovery_service#value CcService#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/servicediscovery_service#value CcService#value}
     */
     readonly value?: string;
 }

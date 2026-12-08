@@ -1,43 +1,44 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cloudtrail_dashboard
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudtrail_dashboard
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcDashboardProps extends cdktn.TerraformMetaArguments {
     /**
     * The name of the dashboard.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cloudtrail_dashboard#name CcDashboard#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudtrail_dashboard#name CcDashboard#name}
     */
     readonly name?: string;
     /**
     * Configures the automatic refresh schedule for the dashboard. Includes the frequency unit (DAYS or HOURS) and value, as well as the status (ENABLED or DISABLED) of the refresh schedule.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cloudtrail_dashboard#refresh_schedule CcDashboard#refresh_schedule}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudtrail_dashboard#refresh_schedule CcDashboard#refresh_schedule}
     */
     readonly refreshSchedule?: CcDashboard.RefreshScheduleProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cloudtrail_dashboard#tags CcDashboard#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudtrail_dashboard#tags CcDashboard#tags}
     */
     readonly tags?: CcDashboard.TagProperty[] | cdktn.IResolvable;
     /**
     * Indicates whether the dashboard is protected from termination.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cloudtrail_dashboard#termination_protection_enabled CcDashboard#termination_protection_enabled}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudtrail_dashboard#termination_protection_enabled CcDashboard#termination_protection_enabled}
     */
     readonly terminationProtectionEnabled?: boolean | cdktn.IResolvable;
     /**
     * List of widgets on the dashboard
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cloudtrail_dashboard#widgets CcDashboard#widgets}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudtrail_dashboard#widgets CcDashboard#widgets}
     */
     readonly widgets?: CcDashboard.WidgetProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cloudtrail_dashboard awscc_cloudtrail_dashboard}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudtrail_dashboard awscc_cloudtrail_dashboard}
 */
 export class CcDashboard extends cdktn.TerraformResource {
 
@@ -53,19 +54,30 @@ export class CcDashboard extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcDashboard resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcDashboard to import
-    * @param importFromId The id of the existing CcDashboard that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cloudtrail_dashboard#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcDashboard that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudtrail_dashboard#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcDashboard to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_cloudtrail_dashboard", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::CloudTrail::Dashboard",l:[
+        {Name:1,RefreshSchedule:"@1",Tags:"[@3]",TerminationProtectionEnabled:"b",Widgets:"[@4]"},
+        {Frequency:"@2",Status:1,TimeOfDay:1},
+        {Unit:1,Value:"n"},
+        {Key:1,Value:1},
+        {QueryParameters:"[s]",QueryStatement:1,ViewProperties:"<s>"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcDashboard { return cfnRuntime.fromCfn(CcDashboard, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cloudtrail_dashboard awscc_cloudtrail_dashboard} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudtrail_dashboard awscc_cloudtrail_dashboard} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -76,7 +88,7 @@ export class CcDashboard extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_cloudtrail_dashboard',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -86,12 +98,20 @@ export class CcDashboard extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._name = config.name;
-        this._refreshSchedule.internalValue = config.refreshSchedule;
-        this._tags.internalValue = config.tags;
-        this._terminationProtectionEnabled = config.terminationProtectionEnabled;
-        this._widgets.internalValue = config.widgets;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcDashboardProps = {}) {
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.refreshSchedule !== undefined) { this._refreshSchedule.internalValue = config.refreshSchedule; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.terminationProtectionEnabled !== undefined) { this._terminationProtectionEnabled = config.terminationProtectionEnabled; }
+        if (config.widgets !== undefined) { this._widgets.internalValue = config.widgets; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -427,13 +447,13 @@ export interface FrequencyProperty {
     /**
     * The frequency unit. Supported values are HOURS and DAYS.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cloudtrail_dashboard#unit CcDashboard#unit}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudtrail_dashboard#unit CcDashboard#unit}
     */
     readonly unit?: string;
     /**
     * The frequency value.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cloudtrail_dashboard#value CcDashboard#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudtrail_dashboard#value CcDashboard#value}
     */
     readonly value?: number;
 }
@@ -519,19 +539,19 @@ export class FrequencyPropertyOutputReference extends cdktn.ComplexObject {
 }
 export interface RefreshScheduleProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cloudtrail_dashboard#frequency CcDashboard#frequency}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudtrail_dashboard#frequency CcDashboard#frequency}
     */
     readonly frequency?: FrequencyProperty;
     /**
     * The status of the schedule. Supported values are ENABLED and DISABLED.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cloudtrail_dashboard#status CcDashboard#status}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudtrail_dashboard#status CcDashboard#status}
     */
     readonly status?: string;
     /**
     * StartTime of the automatic schedule refresh.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cloudtrail_dashboard#time_of_day CcDashboard#time_of_day}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudtrail_dashboard#time_of_day CcDashboard#time_of_day}
     */
     readonly timeOfDay?: string;
 }
@@ -641,13 +661,13 @@ export interface TagProperty {
     /**
     * The key name of the tag. You can specify a value that is 1 to 127 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cloudtrail_dashboard#key CcDashboard#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudtrail_dashboard#key CcDashboard#key}
     */
     readonly key?: string;
     /**
     * The value for the tag. You can specify a value that is 1 to 255 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cloudtrail_dashboard#value CcDashboard#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudtrail_dashboard#value CcDashboard#value}
     */
     readonly value?: string;
 }
@@ -757,19 +777,19 @@ export interface WidgetProperty {
     /**
     * The placeholder keys in the QueryStatement. For example: $StartTime$, $EndTime$, $Period$.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cloudtrail_dashboard#query_parameters CcDashboard#query_parameters}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudtrail_dashboard#query_parameters CcDashboard#query_parameters}
     */
     readonly queryParameters?: string[];
     /**
     * The SQL query statement on one or more event data stores.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cloudtrail_dashboard#query_statement CcDashboard#query_statement}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudtrail_dashboard#query_statement CcDashboard#query_statement}
     */
     readonly queryStatement?: string;
     /**
     * The view properties of the widget.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cloudtrail_dashboard#view_properties CcDashboard#view_properties}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudtrail_dashboard#view_properties CcDashboard#view_properties}
     */
     readonly viewProperties?: { [key: string]: string };
 }

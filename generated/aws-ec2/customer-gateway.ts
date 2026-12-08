@@ -1,60 +1,61 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_customer_gateway
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_customer_gateway
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcCustomerGatewayProps extends cdktn.TerraformMetaArguments {
     /**
     * For customer gateway devices that support BGP, specify the device's ASN. You must specify either ``BgpAsn`` or ``BgpAsnExtended`` when creating the customer gateway. If the ASN is larger than ``2,147,483,647``, you must use ``BgpAsnExtended``.
     *  Default: 65000
     *  Valid values: ``1`` to ``2,147,483,647``
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_customer_gateway#bgp_asn CcCustomerGateway#bgp_asn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_customer_gateway#bgp_asn CcCustomerGateway#bgp_asn}
     */
     readonly bgpAsn?: number;
     /**
     * For customer gateway devices that support BGP, specify the device's ASN. You must specify either ``BgpAsn`` or ``BgpAsnExtended`` when creating the customer gateway. If the ASN is larger than ``2,147,483,647``, you must use ``BgpAsnExtended``.
     *  Valid values: ``2,147,483,648`` to ``4,294,967,295``
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_customer_gateway#bgp_asn_extended CcCustomerGateway#bgp_asn_extended}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_customer_gateway#bgp_asn_extended CcCustomerGateway#bgp_asn_extended}
     */
     readonly bgpAsnExtended?: number;
     /**
     * The Amazon Resource Name (ARN) for the customer gateway certificate.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_customer_gateway#certificate_arn CcCustomerGateway#certificate_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_customer_gateway#certificate_arn CcCustomerGateway#certificate_arn}
     */
     readonly certificateArn?: string;
     /**
     * The name of customer gateway device.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_customer_gateway#device_name CcCustomerGateway#device_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_customer_gateway#device_name CcCustomerGateway#device_name}
     */
     readonly deviceName?: string;
     /**
     * The IP address for the customer gateway device's outside interface. The address must be static. If ``OutsideIpAddressType`` in your VPN connection options is set to ``PrivateIpv4``, you can use an RFC6598 or RFC1918 private IPv4 address. If ``OutsideIpAddressType`` is set to ``Ipv6``, you can use an IPv6 address.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_customer_gateway#ip_address CcCustomerGateway#ip_address}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_customer_gateway#ip_address CcCustomerGateway#ip_address}
     */
     readonly ipAddress: string;
     /**
     * One or more tags for the customer gateway.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_customer_gateway#tags CcCustomerGateway#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_customer_gateway#tags CcCustomerGateway#tags}
     */
     readonly tags?: CcCustomerGateway.TagProperty[] | cdktn.IResolvable;
     /**
     * The type of VPN connection that this customer gateway supports (``ipsec.1``).
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_customer_gateway#type CcCustomerGateway#type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_customer_gateway#type CcCustomerGateway#type}
     */
     readonly type: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_customer_gateway awscc_ec2_customer_gateway}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_customer_gateway awscc_ec2_customer_gateway}
 */
 export class CcCustomerGateway extends cdktn.TerraformResource {
 
@@ -70,19 +71,27 @@ export class CcCustomerGateway extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcCustomerGateway resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcCustomerGateway to import
-    * @param importFromId The id of the existing CcCustomerGateway that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_customer_gateway#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcCustomerGateway that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_customer_gateway#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcCustomerGateway to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_ec2_customer_gateway", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::EC2::CustomerGateway",l:[
+        {BgpAsn:"n",BgpAsnExtended:"n",CertificateArn:1,DeviceName:1,IpAddress:1,Tags:"[@1]",Type:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcCustomerGateway { return cfnRuntime.fromCfn(CcCustomerGateway, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_customer_gateway awscc_ec2_customer_gateway} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_customer_gateway awscc_ec2_customer_gateway} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -93,7 +102,7 @@ export class CcCustomerGateway extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_ec2_customer_gateway',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -103,14 +112,22 @@ export class CcCustomerGateway extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._bgpAsn = config.bgpAsn;
-        this._bgpAsnExtended = config.bgpAsnExtended;
-        this._certificateArn = config.certificateArn;
-        this._deviceName = config.deviceName;
-        this._ipAddress = config.ipAddress;
-        this._tags.internalValue = config.tags;
-        this._type = config.type;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcCustomerGatewayProps) {
+        if (config.bgpAsn !== undefined) { this._bgpAsn = config.bgpAsn; }
+        if (config.bgpAsnExtended !== undefined) { this._bgpAsnExtended = config.bgpAsnExtended; }
+        if (config.certificateArn !== undefined) { this._certificateArn = config.certificateArn; }
+        if (config.deviceName !== undefined) { this._deviceName = config.deviceName; }
+        if (config.ipAddress !== undefined) { this._ipAddress = config.ipAddress; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.type !== undefined) { this._type = config.type; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -341,13 +358,13 @@ export interface TagProperty {
     /**
     * The tag key.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_customer_gateway#key CcCustomerGateway#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_customer_gateway#key CcCustomerGateway#key}
     */
     readonly key?: string;
     /**
     * The tag value.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_customer_gateway#value CcCustomerGateway#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_customer_gateway#value CcCustomerGateway#value}
     */
     readonly value?: string;
 }

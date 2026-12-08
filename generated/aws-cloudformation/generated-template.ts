@@ -1,27 +1,34 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cloudformation_generated_template
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudformation_generated_template
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcGeneratedTemplateProps extends cdktn.TerraformMetaArguments {
     /**
     * The name assigned to the generated template.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cloudformation_generated_template#generated_template_name CcGeneratedTemplate#generated_template_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudformation_generated_template#generated_template_name CcGeneratedTemplate#generated_template_name}
     */
     readonly generatedTemplateName: string;
     /**
+    * The Amazon Resource Name (ARN) of the stack to use as the base stack for the generated template.
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudformation_generated_template#stack_id CcGeneratedTemplate#stack_id}
+    */
+    readonly stackId?: string;
+    /**
     * The configuration details of the generated template.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cloudformation_generated_template#template_configuration CcGeneratedTemplate#template_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudformation_generated_template#template_configuration CcGeneratedTemplate#template_configuration}
     */
     readonly templateConfiguration?: CcGeneratedTemplate.TemplateConfigurationProperty;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cloudformation_generated_template awscc_cloudformation_generated_template}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudformation_generated_template awscc_cloudformation_generated_template}
 */
 export class CcGeneratedTemplate extends cdktn.TerraformResource {
 
@@ -37,19 +44,27 @@ export class CcGeneratedTemplate extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcGeneratedTemplate resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcGeneratedTemplate to import
-    * @param importFromId The id of the existing CcGeneratedTemplate that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cloudformation_generated_template#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcGeneratedTemplate that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudformation_generated_template#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcGeneratedTemplate to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_cloudformation_generated_template", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::CloudFormation::GeneratedTemplate",l:[
+        {GeneratedTemplateName:1,TemplateConfiguration:"@1"},
+        {DeletionPolicy:1,UpdateReplacePolicy:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcGeneratedTemplate { return cfnRuntime.fromCfn(CcGeneratedTemplate, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cloudformation_generated_template awscc_cloudformation_generated_template} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudformation_generated_template awscc_cloudformation_generated_template} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -60,7 +75,7 @@ export class CcGeneratedTemplate extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_cloudformation_generated_template',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -70,9 +85,18 @@ export class CcGeneratedTemplate extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._generatedTemplateName = config.generatedTemplateName;
-        this._templateConfiguration.internalValue = config.templateConfiguration;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcGeneratedTemplateProps) {
+        if (config.generatedTemplateName !== undefined) { this._generatedTemplateName = config.generatedTemplateName; }
+        if (config.stackId !== undefined) { this._stackId = config.stackId; }
+        if (config.templateConfiguration !== undefined) { this._templateConfiguration.internalValue = config.templateConfiguration; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -117,6 +141,22 @@ export class CcGeneratedTemplate extends cdktn.TerraformResource {
         return this._progress;
     }
 
+    // stack_id - computed: true, optional: true, required: false
+    private _stackId?: string; 
+    public get stackId() {
+        return this.getStringAttribute('stack_id');
+    }
+    public set stackId(value: string) {
+        this._stackId = value;
+    }
+    public resetStackId() {
+        this._stackId = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get stackIdInput() {
+        return this._stackId;
+    }
+
     // status - computed: true, optional: false, required: false
     public get status() {
         return this.getStringAttribute('status');
@@ -150,6 +190,7 @@ export class CcGeneratedTemplate extends cdktn.TerraformResource {
     protected synthesizeAttributes(): { [name: string]: any } {
         return {
             generated_template_name: cdktn.stringToTerraform(this._generatedTemplateName),
+            stack_id: cdktn.stringToTerraform(this._stackId),
             template_configuration: ccGeneratedTemplateTemplateConfigurationPropertyToTerraform(this._templateConfiguration.internalValue),
         };
     }
@@ -158,6 +199,12 @@ export class CcGeneratedTemplate extends cdktn.TerraformResource {
         const attrs = {
             generated_template_name: {
                 value: cdktn.stringToHclTerraform(this._generatedTemplateName),
+                isBlock: false,
+                type: "simple",
+                storageClassType: "string",
+            },
+            stack_id: {
+                value: cdktn.stringToHclTerraform(this._stackId),
                 isBlock: false,
                 type: "simple",
                 storageClassType: "string",
@@ -286,13 +333,13 @@ export interface TemplateConfigurationProperty {
     /**
     * The DeletionPolicy assigned to resources in the generated template.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cloudformation_generated_template#deletion_policy CcGeneratedTemplate#deletion_policy}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudformation_generated_template#deletion_policy CcGeneratedTemplate#deletion_policy}
     */
     readonly deletionPolicy?: string;
     /**
     * The UpdateReplacePolicy assigned to resources in the generated template.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cloudformation_generated_template#update_replace_policy CcGeneratedTemplate#update_replace_policy}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudformation_generated_template#update_replace_policy CcGeneratedTemplate#update_replace_policy}
     */
     readonly updateReplacePolicy?: string;
 }

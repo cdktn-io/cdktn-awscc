@@ -1,31 +1,32 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/wisdom_assistant_association
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/wisdom_assistant_association
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcAssistantAssociationProps extends cdktn.TerraformMetaArguments {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/wisdom_assistant_association#assistant_id CcAssistantAssociation#assistant_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/wisdom_assistant_association#assistant_id CcAssistantAssociation#assistant_id}
     */
     readonly assistantId: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/wisdom_assistant_association#association CcAssistantAssociation#association}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/wisdom_assistant_association#association CcAssistantAssociation#association}
     */
     readonly association: CcAssistantAssociation.AssociationDataProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/wisdom_assistant_association#association_type CcAssistantAssociation#association_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/wisdom_assistant_association#association_type CcAssistantAssociation#association_type}
     */
     readonly associationType: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/wisdom_assistant_association#tags CcAssistantAssociation#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/wisdom_assistant_association#tags CcAssistantAssociation#tags}
     */
     readonly tags?: CcAssistantAssociation.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/wisdom_assistant_association awscc_wisdom_assistant_association}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/wisdom_assistant_association awscc_wisdom_assistant_association}
 */
 export class CcAssistantAssociation extends cdktn.TerraformResource {
 
@@ -41,19 +42,29 @@ export class CcAssistantAssociation extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcAssistantAssociation resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcAssistantAssociation to import
-    * @param importFromId The id of the existing CcAssistantAssociation that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/wisdom_assistant_association#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcAssistantAssociation that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/wisdom_assistant_association#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcAssistantAssociation to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_wisdom_assistant_association", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Wisdom::AssistantAssociation",l:[
+        {AssistantId:1,Association:"@1",AssociationType:1,Tags:"(@3)"},
+        {ExternalBedrockKnowledgeBaseConfig:"@2",KnowledgeBaseId:1},
+        {AccessRoleArn:1,BedrockKnowledgeBaseArn:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcAssistantAssociation { return cfnRuntime.fromCfn(CcAssistantAssociation, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/wisdom_assistant_association awscc_wisdom_assistant_association} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/wisdom_assistant_association awscc_wisdom_assistant_association} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -64,7 +75,7 @@ export class CcAssistantAssociation extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_wisdom_assistant_association',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -74,11 +85,19 @@ export class CcAssistantAssociation extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._assistantId = config.assistantId;
-        this._association.internalValue = config.association;
-        this._associationType = config.associationType;
-        this._tags.internalValue = config.tags;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcAssistantAssociationProps) {
+        if (config.assistantId !== undefined) { this._assistantId = config.assistantId; }
+        if (config.association !== undefined) { this._association.internalValue = config.association; }
+        if (config.associationType !== undefined) { this._associationType = config.associationType; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -319,11 +338,11 @@ export function ccAssistantAssociationTagPropertyToHclTerraform(struct?: CcAssis
 export namespace CcAssistantAssociation {
 export interface ExternalBedrockKnowledgeBaseConfigProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/wisdom_assistant_association#access_role_arn CcAssistantAssociation#access_role_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/wisdom_assistant_association#access_role_arn CcAssistantAssociation#access_role_arn}
     */
     readonly accessRoleArn?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/wisdom_assistant_association#bedrock_knowledge_base_arn CcAssistantAssociation#bedrock_knowledge_base_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/wisdom_assistant_association#bedrock_knowledge_base_arn CcAssistantAssociation#bedrock_knowledge_base_arn}
     */
     readonly bedrockKnowledgeBaseArn?: string;
 }
@@ -409,11 +428,11 @@ export class ExternalBedrockKnowledgeBaseConfigPropertyOutputReference extends c
 }
 export interface AssociationDataProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/wisdom_assistant_association#external_bedrock_knowledge_base_config CcAssistantAssociation#external_bedrock_knowledge_base_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/wisdom_assistant_association#external_bedrock_knowledge_base_config CcAssistantAssociation#external_bedrock_knowledge_base_config}
     */
     readonly externalBedrockKnowledgeBaseConfig?: ExternalBedrockKnowledgeBaseConfigProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/wisdom_assistant_association#knowledge_base_id CcAssistantAssociation#knowledge_base_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/wisdom_assistant_association#knowledge_base_id CcAssistantAssociation#knowledge_base_id}
     */
     readonly knowledgeBaseId?: string;
 }
@@ -499,11 +518,11 @@ export class AssociationDataPropertyOutputReference extends cdktn.ComplexObject 
 }
 export interface TagProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/wisdom_assistant_association#key CcAssistantAssociation#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/wisdom_assistant_association#key CcAssistantAssociation#key}
     */
     readonly key?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/wisdom_assistant_association#value CcAssistantAssociation#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/wisdom_assistant_association#value CcAssistantAssociation#value}
     */
     readonly value?: string;
 }

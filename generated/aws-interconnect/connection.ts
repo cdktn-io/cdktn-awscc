@@ -1,63 +1,64 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/interconnect_connection
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/interconnect_connection
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcConnectionProps extends cdktn.TerraformMetaArguments {
     /**
     * The activation key for accepting a connection proposal from a partner CSP. Mutually exclusive with EnvironmentId.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/interconnect_connection#activation_key CcConnection#activation_key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/interconnect_connection#activation_key CcConnection#activation_key}
     */
     readonly activationKey?: string;
     /**
     * The logical attachment point in your AWS network where the managed connection will be connected.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/interconnect_connection#attach_point CcConnection#attach_point}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/interconnect_connection#attach_point CcConnection#attach_point}
     */
     readonly attachPoint: CcConnection.AttachPointProperty;
     /**
     * The bandwidth of the connection (e.g., 50Mbps, 1Gbps). Required when creating a connection through AWS.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/interconnect_connection#bandwidth CcConnection#bandwidth}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/interconnect_connection#bandwidth CcConnection#bandwidth}
     */
     readonly bandwidth?: string;
     /**
     * A description of the connection.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/interconnect_connection#description CcConnection#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/interconnect_connection#description CcConnection#description}
     */
     readonly description?: string;
     /**
     * The ID of the environment for the connection. Required when creating a connection through AWS. Mutually exclusive with ActivationKey.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/interconnect_connection#environment_id CcConnection#environment_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/interconnect_connection#environment_id CcConnection#environment_id}
     */
     readonly environmentId?: string;
     /**
     * The remote account identifier for the connection. Required when creating a connection through AWS. Replaces RemoteOwnerAccount.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/interconnect_connection#remote_account CcConnection#remote_account}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/interconnect_connection#remote_account CcConnection#remote_account}
     */
     readonly remoteAccount?: CcConnection.RemoteAccountProperty;
     /**
     * Deprecated. Use RemoteAccount instead. The account ID of the remote owner. Required when creating a connection through AWS.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/interconnect_connection#remote_owner_account CcConnection#remote_owner_account}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/interconnect_connection#remote_owner_account CcConnection#remote_owner_account}
     */
     readonly remoteOwnerAccount?: string;
     /**
     * An array of key-value pairs to apply to this resource.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/interconnect_connection#tags CcConnection#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/interconnect_connection#tags CcConnection#tags}
     */
     readonly tags?: CcConnection.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/interconnect_connection awscc_interconnect_connection}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/interconnect_connection awscc_interconnect_connection}
 */
 export class CcConnection extends cdktn.TerraformResource {
 
@@ -73,19 +74,29 @@ export class CcConnection extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcConnection resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcConnection to import
-    * @param importFromId The id of the existing CcConnection that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/interconnect_connection#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcConnection that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/interconnect_connection#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcConnection to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_interconnect_connection", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Interconnect::Connection",l:[
+        {ActivationKey:1,AttachPoint:"@1",Bandwidth:1,Description:1,EnvironmentId:1,RemoteAccount:"@2",RemoteOwnerAccount:1,Tags:"(@3)"},
+        {Arn:1,DirectConnectGateway:1},
+        {Identifier:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcConnection { return cfnRuntime.fromCfn(CcConnection, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/interconnect_connection awscc_interconnect_connection} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/interconnect_connection awscc_interconnect_connection} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -96,7 +107,7 @@ export class CcConnection extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_interconnect_connection',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -106,15 +117,23 @@ export class CcConnection extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._activationKey = config.activationKey;
-        this._attachPoint.internalValue = config.attachPoint;
-        this._bandwidth = config.bandwidth;
-        this._description = config.description;
-        this._environmentId = config.environmentId;
-        this._remoteAccount.internalValue = config.remoteAccount;
-        this._remoteOwnerAccount = config.remoteOwnerAccount;
-        this._tags.internalValue = config.tags;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcConnectionProps) {
+        if (config.activationKey !== undefined) { this._activationKey = config.activationKey; }
+        if (config.attachPoint !== undefined) { this._attachPoint.internalValue = config.attachPoint; }
+        if (config.bandwidth !== undefined) { this._bandwidth = config.bandwidth; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.environmentId !== undefined) { this._environmentId = config.environmentId; }
+        if (config.remoteAccount !== undefined) { this._remoteAccount.internalValue = config.remoteAccount; }
+        if (config.remoteOwnerAccount !== undefined) { this._remoteOwnerAccount = config.remoteOwnerAccount; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -495,13 +514,13 @@ export interface AttachPointProperty {
     /**
     * The ARN of the resource to attach to.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/interconnect_connection#arn CcConnection#arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/interconnect_connection#arn CcConnection#arn}
     */
     readonly arn?: string;
     /**
     * The ID of the Direct Connect Gateway to attach to.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/interconnect_connection#direct_connect_gateway CcConnection#direct_connect_gateway}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/interconnect_connection#direct_connect_gateway CcConnection#direct_connect_gateway}
     */
     readonly directConnectGateway?: string;
 }
@@ -627,7 +646,7 @@ export interface RemoteAccountProperty {
     /**
     * The identifier of the remote account.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/interconnect_connection#identifier CcConnection#identifier}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/interconnect_connection#identifier CcConnection#identifier}
     */
     readonly identifier?: string;
 }
@@ -693,13 +712,13 @@ export interface TagProperty {
     /**
     * The key name of the tag. You can specify a value that is 1 to 128 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/interconnect_connection#key CcConnection#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/interconnect_connection#key CcConnection#key}
     */
     readonly key?: string;
     /**
     * The value for the tag. You can specify a value that is 0 to 256 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/interconnect_connection#value CcConnection#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/interconnect_connection#value CcConnection#value}
     */
     readonly value?: string;
 }

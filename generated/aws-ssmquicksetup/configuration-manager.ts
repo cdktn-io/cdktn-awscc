@@ -1,31 +1,32 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ssmquicksetup_configuration_manager
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ssmquicksetup_configuration_manager
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcConfigurationManagerProps extends cdktn.TerraformMetaArguments {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ssmquicksetup_configuration_manager#configuration_definitions CcConfigurationManager#configuration_definitions}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ssmquicksetup_configuration_manager#configuration_definitions CcConfigurationManager#configuration_definitions}
     */
     readonly configurationDefinitions: CcConfigurationManager.ConfigurationDefinitionProperty[] | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ssmquicksetup_configuration_manager#description CcConfigurationManager#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ssmquicksetup_configuration_manager#description CcConfigurationManager#description}
     */
     readonly description?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ssmquicksetup_configuration_manager#name CcConfigurationManager#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ssmquicksetup_configuration_manager#name CcConfigurationManager#name}
     */
     readonly name?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ssmquicksetup_configuration_manager#tags CcConfigurationManager#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ssmquicksetup_configuration_manager#tags CcConfigurationManager#tags}
     */
     readonly tags?: { [key: string]: string };
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ssmquicksetup_configuration_manager awscc_ssmquicksetup_configuration_manager}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ssmquicksetup_configuration_manager awscc_ssmquicksetup_configuration_manager}
 */
 export class CcConfigurationManager extends cdktn.TerraformResource {
 
@@ -41,19 +42,27 @@ export class CcConfigurationManager extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcConfigurationManager resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcConfigurationManager to import
-    * @param importFromId The id of the existing CcConfigurationManager that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ssmquicksetup_configuration_manager#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcConfigurationManager that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ssmquicksetup_configuration_manager#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcConfigurationManager to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_ssmquicksetup_configuration_manager", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::SSMQuickSetup::ConfigurationManager",l:[
+        {ConfigurationDefinitions:"[@1]",Description:1,Name:1,Tags:"<s>"},
+        {LocalDeploymentAdministrationRoleArn:1,LocalDeploymentExecutionRoleName:1,Parameters:"<s>",Type:1,TypeVersion:1,id:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcConfigurationManager { return cfnRuntime.fromCfn(CcConfigurationManager, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ssmquicksetup_configuration_manager awscc_ssmquicksetup_configuration_manager} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ssmquicksetup_configuration_manager awscc_ssmquicksetup_configuration_manager} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -64,7 +73,7 @@ export class CcConfigurationManager extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_ssmquicksetup_configuration_manager',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -74,11 +83,19 @@ export class CcConfigurationManager extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._configurationDefinitions.internalValue = config.configurationDefinitions;
-        this._description = config.description;
-        this._name = config.name;
-        this._tags = config.tags;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcConfigurationManagerProps) {
+        if (config.configurationDefinitions !== undefined) { this._configurationDefinitions.internalValue = config.configurationDefinitions; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.tags !== undefined) { this._tags = config.tags; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -306,30 +323,30 @@ export function ccConfigurationManagerStatusSummariesPropertyToHclTerraform(stru
 export namespace CcConfigurationManager {
 export interface ConfigurationDefinitionProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ssmquicksetup_configuration_manager#id CcConfigurationManager#id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ssmquicksetup_configuration_manager#id CcConfigurationManager#id}
     *
     * Please be aware that the id field is automatically added to all resources in Terraform providers using a Terraform provider SDK version below 2.
     * If you experience problems setting this value it might not be settable. Please take a look at the provider documentation to ensure it should be settable.
     */
     readonly id?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ssmquicksetup_configuration_manager#local_deployment_administration_role_arn CcConfigurationManager#local_deployment_administration_role_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ssmquicksetup_configuration_manager#local_deployment_administration_role_arn CcConfigurationManager#local_deployment_administration_role_arn}
     */
     readonly localDeploymentAdministrationRoleArn?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ssmquicksetup_configuration_manager#local_deployment_execution_role_name CcConfigurationManager#local_deployment_execution_role_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ssmquicksetup_configuration_manager#local_deployment_execution_role_name CcConfigurationManager#local_deployment_execution_role_name}
     */
     readonly localDeploymentExecutionRoleName?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ssmquicksetup_configuration_manager#parameters CcConfigurationManager#parameters}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ssmquicksetup_configuration_manager#parameters CcConfigurationManager#parameters}
     */
     readonly parameters: { [key: string]: string };
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ssmquicksetup_configuration_manager#type CcConfigurationManager#type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ssmquicksetup_configuration_manager#type CcConfigurationManager#type}
     */
     readonly type: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ssmquicksetup_configuration_manager#type_version CcConfigurationManager#type_version}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ssmquicksetup_configuration_manager#type_version CcConfigurationManager#type_version}
     */
     readonly typeVersion?: string;
 }

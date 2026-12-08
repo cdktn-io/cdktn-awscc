@@ -1,35 +1,36 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ses_mail_manager_traffic_policy
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ses_mail_manager_traffic_policy
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcMailManagerTrafficPolicyProps extends cdktn.TerraformMetaArguments {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ses_mail_manager_traffic_policy#default_action CcMailManagerTrafficPolicy#default_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ses_mail_manager_traffic_policy#default_action CcMailManagerTrafficPolicy#default_action}
     */
     readonly defaultAction: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ses_mail_manager_traffic_policy#max_message_size_bytes CcMailManagerTrafficPolicy#max_message_size_bytes}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ses_mail_manager_traffic_policy#max_message_size_bytes CcMailManagerTrafficPolicy#max_message_size_bytes}
     */
     readonly maxMessageSizeBytes?: number;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ses_mail_manager_traffic_policy#policy_statements CcMailManagerTrafficPolicy#policy_statements}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ses_mail_manager_traffic_policy#policy_statements CcMailManagerTrafficPolicy#policy_statements}
     */
     readonly policyStatements: CcMailManagerTrafficPolicy.PolicyStatementProperty[] | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ses_mail_manager_traffic_policy#tags CcMailManagerTrafficPolicy#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ses_mail_manager_traffic_policy#tags CcMailManagerTrafficPolicy#tags}
     */
     readonly tags?: CcMailManagerTrafficPolicy.TagProperty[] | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ses_mail_manager_traffic_policy#traffic_policy_name CcMailManagerTrafficPolicy#traffic_policy_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ses_mail_manager_traffic_policy#traffic_policy_name CcMailManagerTrafficPolicy#traffic_policy_name}
     */
     readonly trafficPolicyName?: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ses_mail_manager_traffic_policy awscc_ses_mail_manager_traffic_policy}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ses_mail_manager_traffic_policy awscc_ses_mail_manager_traffic_policy}
 */
 export class CcMailManagerTrafficPolicy extends cdktn.TerraformResource {
 
@@ -45,19 +46,38 @@ export class CcMailManagerTrafficPolicy extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcMailManagerTrafficPolicy resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcMailManagerTrafficPolicy to import
-    * @param importFromId The id of the existing CcMailManagerTrafficPolicy that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ses_mail_manager_traffic_policy#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcMailManagerTrafficPolicy that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ses_mail_manager_traffic_policy#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcMailManagerTrafficPolicy to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_ses_mail_manager_traffic_policy", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::SES::MailManagerTrafficPolicy",l:[
+        {DefaultAction:1,MaxMessageSizeBytes:"n",PolicyStatements:"[@1]",Tags:"[@12]",TrafficPolicyName:1},
+        {Action:1,Conditions:"[@2]"},
+        {BooleanExpression:"@3",IpExpression:"@7",Ipv6Expression:["@7","ipv_6_expression"],StringExpression:"@9",TlsExpression:"@11"},
+        {Evaluate:"@4",Operator:1},
+        {Analysis:"@5",IsInAddressList:"@6"},
+        {Analyzer:1,ResultField:1},
+        {AddressLists:"[s]",Attribute:1},
+        {Evaluate:"@8",Operator:1,Values:"[s]"},
+        {Attribute:1},
+        {Evaluate:"@10",Operator:1,Values:"[s]"},
+        {Analysis:"@5",Attribute:1},
+        {Evaluate:"@8",Operator:1,Value:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcMailManagerTrafficPolicy { return cfnRuntime.fromCfn(CcMailManagerTrafficPolicy, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ses_mail_manager_traffic_policy awscc_ses_mail_manager_traffic_policy} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ses_mail_manager_traffic_policy awscc_ses_mail_manager_traffic_policy} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -68,7 +88,7 @@ export class CcMailManagerTrafficPolicy extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_ses_mail_manager_traffic_policy',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -78,12 +98,20 @@ export class CcMailManagerTrafficPolicy extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._defaultAction = config.defaultAction;
-        this._maxMessageSizeBytes = config.maxMessageSizeBytes;
-        this._policyStatements.internalValue = config.policyStatements;
-        this._tags.internalValue = config.tags;
-        this._trafficPolicyName = config.trafficPolicyName;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcMailManagerTrafficPolicyProps) {
+        if (config.defaultAction !== undefined) { this._defaultAction = config.defaultAction; }
+        if (config.maxMessageSizeBytes !== undefined) { this._maxMessageSizeBytes = config.maxMessageSizeBytes; }
+        if (config.policyStatements !== undefined) { this._policyStatements.internalValue = config.policyStatements; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.trafficPolicyName !== undefined) { this._trafficPolicyName = config.trafficPolicyName; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -854,11 +882,11 @@ export function ccMailManagerTrafficPolicyTagPropertyToHclTerraform(struct?: CcM
 export namespace CcMailManagerTrafficPolicy {
 export interface IngressAnalysisProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ses_mail_manager_traffic_policy#analyzer CcMailManagerTrafficPolicy#analyzer}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ses_mail_manager_traffic_policy#analyzer CcMailManagerTrafficPolicy#analyzer}
     */
     readonly analyzer?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ses_mail_manager_traffic_policy#result_field CcMailManagerTrafficPolicy#result_field}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ses_mail_manager_traffic_policy#result_field CcMailManagerTrafficPolicy#result_field}
     */
     readonly resultField?: string;
 }
@@ -944,11 +972,11 @@ export class IngressAnalysisPropertyOutputReference extends cdktn.ComplexObject 
 }
 export interface IngressIsInAddressListProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ses_mail_manager_traffic_policy#address_lists CcMailManagerTrafficPolicy#address_lists}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ses_mail_manager_traffic_policy#address_lists CcMailManagerTrafficPolicy#address_lists}
     */
     readonly addressLists?: string[];
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ses_mail_manager_traffic_policy#attribute CcMailManagerTrafficPolicy#attribute}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ses_mail_manager_traffic_policy#attribute CcMailManagerTrafficPolicy#attribute}
     */
     readonly attribute?: string;
 }
@@ -1034,11 +1062,11 @@ export class IngressIsInAddressListPropertyOutputReference extends cdktn.Complex
 }
 export interface IngressBooleanToEvaluateProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ses_mail_manager_traffic_policy#analysis CcMailManagerTrafficPolicy#analysis}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ses_mail_manager_traffic_policy#analysis CcMailManagerTrafficPolicy#analysis}
     */
     readonly analysis?: IngressAnalysisProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ses_mail_manager_traffic_policy#is_in_address_list CcMailManagerTrafficPolicy#is_in_address_list}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ses_mail_manager_traffic_policy#is_in_address_list CcMailManagerTrafficPolicy#is_in_address_list}
     */
     readonly isInAddressList?: IngressIsInAddressListProperty;
 }
@@ -1124,11 +1152,11 @@ export class IngressBooleanToEvaluatePropertyOutputReference extends cdktn.Compl
 }
 export interface IngressBooleanExpressionProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ses_mail_manager_traffic_policy#evaluate CcMailManagerTrafficPolicy#evaluate}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ses_mail_manager_traffic_policy#evaluate CcMailManagerTrafficPolicy#evaluate}
     */
     readonly evaluate?: IngressBooleanToEvaluateProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ses_mail_manager_traffic_policy#operator CcMailManagerTrafficPolicy#operator}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ses_mail_manager_traffic_policy#operator CcMailManagerTrafficPolicy#operator}
     */
     readonly operator?: string;
 }
@@ -1214,7 +1242,7 @@ export class IngressBooleanExpressionPropertyOutputReference extends cdktn.Compl
 }
 export interface IngressIpToEvaluateProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ses_mail_manager_traffic_policy#attribute CcMailManagerTrafficPolicy#attribute}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ses_mail_manager_traffic_policy#attribute CcMailManagerTrafficPolicy#attribute}
     */
     readonly attribute?: string;
 }
@@ -1278,15 +1306,15 @@ export class IngressIpToEvaluatePropertyOutputReference extends cdktn.ComplexObj
 }
 export interface IngressIpv4ExpressionProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ses_mail_manager_traffic_policy#evaluate CcMailManagerTrafficPolicy#evaluate}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ses_mail_manager_traffic_policy#evaluate CcMailManagerTrafficPolicy#evaluate}
     */
     readonly evaluate?: IngressIpToEvaluateProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ses_mail_manager_traffic_policy#operator CcMailManagerTrafficPolicy#operator}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ses_mail_manager_traffic_policy#operator CcMailManagerTrafficPolicy#operator}
     */
     readonly operator?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ses_mail_manager_traffic_policy#values CcMailManagerTrafficPolicy#values}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ses_mail_manager_traffic_policy#values CcMailManagerTrafficPolicy#values}
     */
     readonly values?: string[];
 }
@@ -1394,7 +1422,7 @@ export class IngressIpv4ExpressionPropertyOutputReference extends cdktn.ComplexO
 }
 export interface IngressIpv6ToEvaluateProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ses_mail_manager_traffic_policy#attribute CcMailManagerTrafficPolicy#attribute}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ses_mail_manager_traffic_policy#attribute CcMailManagerTrafficPolicy#attribute}
     */
     readonly attribute?: string;
 }
@@ -1458,15 +1486,15 @@ export class IngressIpv6ToEvaluatePropertyOutputReference extends cdktn.ComplexO
 }
 export interface IngressIpv6ExpressionProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ses_mail_manager_traffic_policy#evaluate CcMailManagerTrafficPolicy#evaluate}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ses_mail_manager_traffic_policy#evaluate CcMailManagerTrafficPolicy#evaluate}
     */
     readonly evaluate?: IngressIpv6ToEvaluateProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ses_mail_manager_traffic_policy#operator CcMailManagerTrafficPolicy#operator}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ses_mail_manager_traffic_policy#operator CcMailManagerTrafficPolicy#operator}
     */
     readonly operator?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ses_mail_manager_traffic_policy#values CcMailManagerTrafficPolicy#values}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ses_mail_manager_traffic_policy#values CcMailManagerTrafficPolicy#values}
     */
     readonly values?: string[];
 }
@@ -1574,11 +1602,11 @@ export class IngressIpv6ExpressionPropertyOutputReference extends cdktn.ComplexO
 }
 export interface AnalysisProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ses_mail_manager_traffic_policy#analyzer CcMailManagerTrafficPolicy#analyzer}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ses_mail_manager_traffic_policy#analyzer CcMailManagerTrafficPolicy#analyzer}
     */
     readonly analyzer?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ses_mail_manager_traffic_policy#result_field CcMailManagerTrafficPolicy#result_field}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ses_mail_manager_traffic_policy#result_field CcMailManagerTrafficPolicy#result_field}
     */
     readonly resultField?: string;
 }
@@ -1664,11 +1692,11 @@ export class AnalysisPropertyOutputReference extends cdktn.ComplexObject {
 }
 export interface IngressStringToEvaluateProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ses_mail_manager_traffic_policy#analysis CcMailManagerTrafficPolicy#analysis}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ses_mail_manager_traffic_policy#analysis CcMailManagerTrafficPolicy#analysis}
     */
     readonly analysis?: AnalysisProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ses_mail_manager_traffic_policy#attribute CcMailManagerTrafficPolicy#attribute}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ses_mail_manager_traffic_policy#attribute CcMailManagerTrafficPolicy#attribute}
     */
     readonly attribute?: string;
 }
@@ -1754,15 +1782,15 @@ export class IngressStringToEvaluatePropertyOutputReference extends cdktn.Comple
 }
 export interface IngressStringExpressionProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ses_mail_manager_traffic_policy#evaluate CcMailManagerTrafficPolicy#evaluate}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ses_mail_manager_traffic_policy#evaluate CcMailManagerTrafficPolicy#evaluate}
     */
     readonly evaluate?: IngressStringToEvaluateProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ses_mail_manager_traffic_policy#operator CcMailManagerTrafficPolicy#operator}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ses_mail_manager_traffic_policy#operator CcMailManagerTrafficPolicy#operator}
     */
     readonly operator?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ses_mail_manager_traffic_policy#values CcMailManagerTrafficPolicy#values}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ses_mail_manager_traffic_policy#values CcMailManagerTrafficPolicy#values}
     */
     readonly values?: string[];
 }
@@ -1870,7 +1898,7 @@ export class IngressStringExpressionPropertyOutputReference extends cdktn.Comple
 }
 export interface IngressTlsProtocolToEvaluateProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ses_mail_manager_traffic_policy#attribute CcMailManagerTrafficPolicy#attribute}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ses_mail_manager_traffic_policy#attribute CcMailManagerTrafficPolicy#attribute}
     */
     readonly attribute?: string;
 }
@@ -1934,15 +1962,15 @@ export class IngressTlsProtocolToEvaluatePropertyOutputReference extends cdktn.C
 }
 export interface IngressTlsProtocolExpressionProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ses_mail_manager_traffic_policy#evaluate CcMailManagerTrafficPolicy#evaluate}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ses_mail_manager_traffic_policy#evaluate CcMailManagerTrafficPolicy#evaluate}
     */
     readonly evaluate?: IngressTlsProtocolToEvaluateProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ses_mail_manager_traffic_policy#operator CcMailManagerTrafficPolicy#operator}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ses_mail_manager_traffic_policy#operator CcMailManagerTrafficPolicy#operator}
     */
     readonly operator?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ses_mail_manager_traffic_policy#value CcMailManagerTrafficPolicy#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ses_mail_manager_traffic_policy#value CcMailManagerTrafficPolicy#value}
     */
     readonly value?: string;
 }
@@ -2050,23 +2078,23 @@ export class IngressTlsProtocolExpressionPropertyOutputReference extends cdktn.C
 }
 export interface PolicyConditionProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ses_mail_manager_traffic_policy#boolean_expression CcMailManagerTrafficPolicy#boolean_expression}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ses_mail_manager_traffic_policy#boolean_expression CcMailManagerTrafficPolicy#boolean_expression}
     */
     readonly booleanExpression?: IngressBooleanExpressionProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ses_mail_manager_traffic_policy#ip_expression CcMailManagerTrafficPolicy#ip_expression}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ses_mail_manager_traffic_policy#ip_expression CcMailManagerTrafficPolicy#ip_expression}
     */
     readonly ipExpression?: IngressIpv4ExpressionProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ses_mail_manager_traffic_policy#ipv_6_expression CcMailManagerTrafficPolicy#ipv_6_expression}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ses_mail_manager_traffic_policy#ipv_6_expression CcMailManagerTrafficPolicy#ipv_6_expression}
     */
     readonly ipv6Expression?: IngressIpv6ExpressionProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ses_mail_manager_traffic_policy#string_expression CcMailManagerTrafficPolicy#string_expression}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ses_mail_manager_traffic_policy#string_expression CcMailManagerTrafficPolicy#string_expression}
     */
     readonly stringExpression?: IngressStringExpressionProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ses_mail_manager_traffic_policy#tls_expression CcMailManagerTrafficPolicy#tls_expression}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ses_mail_manager_traffic_policy#tls_expression CcMailManagerTrafficPolicy#tls_expression}
     */
     readonly tlsExpression?: IngressTlsProtocolExpressionProperty;
 }
@@ -2240,11 +2268,11 @@ export class PolicyConditionPropertyList extends cdktn.ComplexList {
 }
 export interface PolicyStatementProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ses_mail_manager_traffic_policy#action CcMailManagerTrafficPolicy#action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ses_mail_manager_traffic_policy#action CcMailManagerTrafficPolicy#action}
     */
     readonly action: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ses_mail_manager_traffic_policy#conditions CcMailManagerTrafficPolicy#conditions}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ses_mail_manager_traffic_policy#conditions CcMailManagerTrafficPolicy#conditions}
     */
     readonly conditions: PolicyConditionProperty[] | cdktn.IResolvable;
 }
@@ -2346,11 +2374,11 @@ export class PolicyStatementPropertyList extends cdktn.ComplexList {
 }
 export interface TagProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ses_mail_manager_traffic_policy#key CcMailManagerTrafficPolicy#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ses_mail_manager_traffic_policy#key CcMailManagerTrafficPolicy#key}
     */
     readonly key?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ses_mail_manager_traffic_policy#value CcMailManagerTrafficPolicy#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ses_mail_manager_traffic_policy#value CcMailManagerTrafficPolicy#value}
     */
     readonly value?: string;
 }

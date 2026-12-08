@@ -1,79 +1,80 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/workspacesweb_portal
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/workspacesweb_portal
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcPortalProps extends cdktn.TerraformMetaArguments {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/workspacesweb_portal#additional_encryption_context CcPortal#additional_encryption_context}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/workspacesweb_portal#additional_encryption_context CcPortal#additional_encryption_context}
     */
     readonly additionalEncryptionContext?: { [key: string]: string };
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/workspacesweb_portal#authentication_type CcPortal#authentication_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/workspacesweb_portal#authentication_type CcPortal#authentication_type}
     */
     readonly authenticationType?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/workspacesweb_portal#browser_settings_arn CcPortal#browser_settings_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/workspacesweb_portal#browser_settings_arn CcPortal#browser_settings_arn}
     */
     readonly browserSettingsArn?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/workspacesweb_portal#customer_managed_key CcPortal#customer_managed_key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/workspacesweb_portal#customer_managed_key CcPortal#customer_managed_key}
     */
     readonly customerManagedKey?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/workspacesweb_portal#data_protection_settings_arn CcPortal#data_protection_settings_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/workspacesweb_portal#data_protection_settings_arn CcPortal#data_protection_settings_arn}
     */
     readonly dataProtectionSettingsArn?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/workspacesweb_portal#display_name CcPortal#display_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/workspacesweb_portal#display_name CcPortal#display_name}
     */
     readonly displayName?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/workspacesweb_portal#instance_type CcPortal#instance_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/workspacesweb_portal#instance_type CcPortal#instance_type}
     */
     readonly instanceType?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/workspacesweb_portal#ip_access_settings_arn CcPortal#ip_access_settings_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/workspacesweb_portal#ip_access_settings_arn CcPortal#ip_access_settings_arn}
     */
     readonly ipAccessSettingsArn?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/workspacesweb_portal#max_concurrent_sessions CcPortal#max_concurrent_sessions}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/workspacesweb_portal#max_concurrent_sessions CcPortal#max_concurrent_sessions}
     */
     readonly maxConcurrentSessions?: number;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/workspacesweb_portal#network_settings_arn CcPortal#network_settings_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/workspacesweb_portal#network_settings_arn CcPortal#network_settings_arn}
     */
     readonly networkSettingsArn?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/workspacesweb_portal#portal_custom_domain CcPortal#portal_custom_domain}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/workspacesweb_portal#portal_custom_domain CcPortal#portal_custom_domain}
     */
     readonly portalCustomDomain?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/workspacesweb_portal#session_logger_arn CcPortal#session_logger_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/workspacesweb_portal#session_logger_arn CcPortal#session_logger_arn}
     */
     readonly sessionLoggerArn?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/workspacesweb_portal#tags CcPortal#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/workspacesweb_portal#tags CcPortal#tags}
     */
     readonly tags?: CcPortal.TagProperty[] | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/workspacesweb_portal#trust_store_arn CcPortal#trust_store_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/workspacesweb_portal#trust_store_arn CcPortal#trust_store_arn}
     */
     readonly trustStoreArn?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/workspacesweb_portal#user_access_logging_settings_arn CcPortal#user_access_logging_settings_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/workspacesweb_portal#user_access_logging_settings_arn CcPortal#user_access_logging_settings_arn}
     */
     readonly userAccessLoggingSettingsArn?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/workspacesweb_portal#user_settings_arn CcPortal#user_settings_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/workspacesweb_portal#user_settings_arn CcPortal#user_settings_arn}
     */
     readonly userSettingsArn?: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/workspacesweb_portal awscc_workspacesweb_portal}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/workspacesweb_portal awscc_workspacesweb_portal}
 */
 export class CcPortal extends cdktn.TerraformResource {
 
@@ -89,19 +90,27 @@ export class CcPortal extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcPortal resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcPortal to import
-    * @param importFromId The id of the existing CcPortal that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/workspacesweb_portal#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcPortal that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/workspacesweb_portal#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcPortal to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_workspacesweb_portal", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::WorkSpacesWeb::Portal",l:[
+        {AdditionalEncryptionContext:"<s>",AuthenticationType:1,BrowserSettingsArn:1,CustomerManagedKey:1,DataProtectionSettingsArn:1,DisplayName:1,InstanceType:1,IpAccessSettingsArn:1,MaxConcurrentSessions:"n",NetworkSettingsArn:1,PortalCustomDomain:1,SessionLoggerArn:1,Tags:"[@1]",TrustStoreArn:1,UserAccessLoggingSettingsArn:1,UserSettingsArn:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcPortal { return cfnRuntime.fromCfn(CcPortal, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/workspacesweb_portal awscc_workspacesweb_portal} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/workspacesweb_portal awscc_workspacesweb_portal} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -112,7 +121,7 @@ export class CcPortal extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_workspacesweb_portal',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -122,23 +131,31 @@ export class CcPortal extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._additionalEncryptionContext = config.additionalEncryptionContext;
-        this._authenticationType = config.authenticationType;
-        this._browserSettingsArn = config.browserSettingsArn;
-        this._customerManagedKey = config.customerManagedKey;
-        this._dataProtectionSettingsArn = config.dataProtectionSettingsArn;
-        this._displayName = config.displayName;
-        this._instanceType = config.instanceType;
-        this._ipAccessSettingsArn = config.ipAccessSettingsArn;
-        this._maxConcurrentSessions = config.maxConcurrentSessions;
-        this._networkSettingsArn = config.networkSettingsArn;
-        this._portalCustomDomain = config.portalCustomDomain;
-        this._sessionLoggerArn = config.sessionLoggerArn;
-        this._tags.internalValue = config.tags;
-        this._trustStoreArn = config.trustStoreArn;
-        this._userAccessLoggingSettingsArn = config.userAccessLoggingSettingsArn;
-        this._userSettingsArn = config.userSettingsArn;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcPortalProps = {}) {
+        if (config.additionalEncryptionContext !== undefined) { this._additionalEncryptionContext = config.additionalEncryptionContext; }
+        if (config.authenticationType !== undefined) { this._authenticationType = config.authenticationType; }
+        if (config.browserSettingsArn !== undefined) { this._browserSettingsArn = config.browserSettingsArn; }
+        if (config.customerManagedKey !== undefined) { this._customerManagedKey = config.customerManagedKey; }
+        if (config.dataProtectionSettingsArn !== undefined) { this._dataProtectionSettingsArn = config.dataProtectionSettingsArn; }
+        if (config.displayName !== undefined) { this._displayName = config.displayName; }
+        if (config.instanceType !== undefined) { this._instanceType = config.instanceType; }
+        if (config.ipAccessSettingsArn !== undefined) { this._ipAccessSettingsArn = config.ipAccessSettingsArn; }
+        if (config.maxConcurrentSessions !== undefined) { this._maxConcurrentSessions = config.maxConcurrentSessions; }
+        if (config.networkSettingsArn !== undefined) { this._networkSettingsArn = config.networkSettingsArn; }
+        if (config.portalCustomDomain !== undefined) { this._portalCustomDomain = config.portalCustomDomain; }
+        if (config.sessionLoggerArn !== undefined) { this._sessionLoggerArn = config.sessionLoggerArn; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.trustStoreArn !== undefined) { this._trustStoreArn = config.trustStoreArn; }
+        if (config.userAccessLoggingSettingsArn !== undefined) { this._userAccessLoggingSettingsArn = config.userAccessLoggingSettingsArn; }
+        if (config.userSettingsArn !== undefined) { this._userSettingsArn = config.userSettingsArn; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -615,11 +632,11 @@ export function ccPortalTagPropertyToHclTerraform(struct?: CcPortal.TagProperty 
 export namespace CcPortal {
 export interface TagProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/workspacesweb_portal#key CcPortal#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/workspacesweb_portal#key CcPortal#key}
     */
     readonly key?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/workspacesweb_portal#value CcPortal#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/workspacesweb_portal#value CcPortal#value}
     */
     readonly value?: string;
 }

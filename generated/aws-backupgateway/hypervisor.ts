@@ -1,43 +1,44 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/backupgateway_hypervisor
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/backupgateway_hypervisor
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcHypervisorProps extends cdktn.TerraformMetaArguments {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/backupgateway_hypervisor#host CcHypervisor#host}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/backupgateway_hypervisor#host CcHypervisor#host}
     */
     readonly host?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/backupgateway_hypervisor#kms_key_arn CcHypervisor#kms_key_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/backupgateway_hypervisor#kms_key_arn CcHypervisor#kms_key_arn}
     */
     readonly kmsKeyArn?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/backupgateway_hypervisor#log_group_arn CcHypervisor#log_group_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/backupgateway_hypervisor#log_group_arn CcHypervisor#log_group_arn}
     */
     readonly logGroupArn?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/backupgateway_hypervisor#name CcHypervisor#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/backupgateway_hypervisor#name CcHypervisor#name}
     */
     readonly name?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/backupgateway_hypervisor#password CcHypervisor#password}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/backupgateway_hypervisor#password CcHypervisor#password}
     */
     readonly password?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/backupgateway_hypervisor#tags CcHypervisor#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/backupgateway_hypervisor#tags CcHypervisor#tags}
     */
     readonly tags?: CcHypervisor.TagProperty[] | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/backupgateway_hypervisor#username CcHypervisor#username}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/backupgateway_hypervisor#username CcHypervisor#username}
     */
     readonly username?: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/backupgateway_hypervisor awscc_backupgateway_hypervisor}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/backupgateway_hypervisor awscc_backupgateway_hypervisor}
 */
 export class CcHypervisor extends cdktn.TerraformResource {
 
@@ -53,19 +54,27 @@ export class CcHypervisor extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcHypervisor resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcHypervisor to import
-    * @param importFromId The id of the existing CcHypervisor that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/backupgateway_hypervisor#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcHypervisor that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/backupgateway_hypervisor#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcHypervisor to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_backupgateway_hypervisor", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::BackupGateway::Hypervisor",l:[
+        {Host:1,KmsKeyArn:1,LogGroupArn:1,Name:1,Password:1,Tags:"[@1]",Username:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcHypervisor { return cfnRuntime.fromCfn(CcHypervisor, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/backupgateway_hypervisor awscc_backupgateway_hypervisor} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/backupgateway_hypervisor awscc_backupgateway_hypervisor} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -76,7 +85,7 @@ export class CcHypervisor extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_backupgateway_hypervisor',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -86,14 +95,22 @@ export class CcHypervisor extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._host = config.host;
-        this._kmsKeyArn = config.kmsKeyArn;
-        this._logGroupArn = config.logGroupArn;
-        this._name = config.name;
-        this._password = config.password;
-        this._tags.internalValue = config.tags;
-        this._username = config.username;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcHypervisorProps = {}) {
+        if (config.host !== undefined) { this._host = config.host; }
+        if (config.kmsKeyArn !== undefined) { this._kmsKeyArn = config.kmsKeyArn; }
+        if (config.logGroupArn !== undefined) { this._logGroupArn = config.logGroupArn; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.password !== undefined) { this._password = config.password; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.username !== undefined) { this._username = config.username; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -328,11 +345,11 @@ export function ccHypervisorTagPropertyToHclTerraform(struct?: CcHypervisor.TagP
 export namespace CcHypervisor {
 export interface TagProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/backupgateway_hypervisor#key CcHypervisor#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/backupgateway_hypervisor#key CcHypervisor#key}
     */
     readonly key?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/backupgateway_hypervisor#value CcHypervisor#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/backupgateway_hypervisor#value CcHypervisor#value}
     */
     readonly value?: string;
 }

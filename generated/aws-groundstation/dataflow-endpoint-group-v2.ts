@@ -1,35 +1,36 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/groundstation_dataflow_endpoint_group_v2
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/groundstation_dataflow_endpoint_group_v2
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcDataflowEndpointGroupV2Props extends cdktn.TerraformMetaArguments {
     /**
     * Amount of time, in seconds, after a contact ends that the Ground Station Dataflow Endpoint Group will be in a POSTPASS state. A Ground Station Dataflow Endpoint Group State Change event will be emitted when the Dataflow Endpoint Group enters and exits the POSTPASS state.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/groundstation_dataflow_endpoint_group_v2#contact_post_pass_duration_seconds CcDataflowEndpointGroupV2#contact_post_pass_duration_seconds}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/groundstation_dataflow_endpoint_group_v2#contact_post_pass_duration_seconds CcDataflowEndpointGroupV2#contact_post_pass_duration_seconds}
     */
     readonly contactPostPassDurationSeconds?: number;
     /**
     * Amount of time, in seconds, before a contact starts that the Ground Station Dataflow Endpoint Group will be in a PREPASS state. A Ground Station Dataflow Endpoint Group State Change event will be emitted when the Dataflow Endpoint Group enters and exits the PREPASS state.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/groundstation_dataflow_endpoint_group_v2#contact_pre_pass_duration_seconds CcDataflowEndpointGroupV2#contact_pre_pass_duration_seconds}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/groundstation_dataflow_endpoint_group_v2#contact_pre_pass_duration_seconds CcDataflowEndpointGroupV2#contact_pre_pass_duration_seconds}
     */
     readonly contactPrePassDurationSeconds?: number;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/groundstation_dataflow_endpoint_group_v2#endpoints CcDataflowEndpointGroupV2#endpoints}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/groundstation_dataflow_endpoint_group_v2#endpoints CcDataflowEndpointGroupV2#endpoints}
     */
     readonly endpoints?: CcDataflowEndpointGroupV2.CreateEndpointDetailsProperty[] | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/groundstation_dataflow_endpoint_group_v2#tags CcDataflowEndpointGroupV2#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/groundstation_dataflow_endpoint_group_v2#tags CcDataflowEndpointGroupV2#tags}
     */
     readonly tags?: CcDataflowEndpointGroupV2.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/groundstation_dataflow_endpoint_group_v2 awscc_groundstation_dataflow_endpoint_group_v2}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/groundstation_dataflow_endpoint_group_v2 awscc_groundstation_dataflow_endpoint_group_v2}
 */
 export class CcDataflowEndpointGroupV2 extends cdktn.TerraformResource {
 
@@ -45,19 +46,39 @@ export class CcDataflowEndpointGroupV2 extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcDataflowEndpointGroupV2 resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcDataflowEndpointGroupV2 to import
-    * @param importFromId The id of the existing CcDataflowEndpointGroupV2 that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/groundstation_dataflow_endpoint_group_v2#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcDataflowEndpointGroupV2 that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/groundstation_dataflow_endpoint_group_v2#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcDataflowEndpointGroupV2 to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_groundstation_dataflow_endpoint_group_v2", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::GroundStation::DataflowEndpointGroupV2",l:[
+        {ContactPostPassDurationSeconds:"n",ContactPrePassDurationSeconds:"n",Endpoints:"[@1]",Tags:"[@13]"},
+        {DownlinkAwsGroundStationAgentEndpoint:"@2",UplinkAwsGroundStationAgentEndpoint:"@10"},
+        {DataflowDetails:"@3",Name:1},
+        {AgentConnectionDetails:"@4"},
+        {AgentIpAndPortAddress:"@5",EgressAddressAndPort:"@8"},
+        {Mtu:"n",SocketAddress:"@6"},
+        {Name:1,PortRange:"@7"},
+        {Maximum:"n",Minimum:"n"},
+        {Mtu:"n",SocketAddress:"@9"},
+        {Name:1,Port:"n"},
+        {DataflowDetails:"@11",Name:1},
+        {AgentConnectionDetails:"@12"},
+        {AgentIpAndPortAddress:"@5",IngressAddressAndPort:"@8"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcDataflowEndpointGroupV2 { return cfnRuntime.fromCfn(CcDataflowEndpointGroupV2, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/groundstation_dataflow_endpoint_group_v2 awscc_groundstation_dataflow_endpoint_group_v2} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/groundstation_dataflow_endpoint_group_v2 awscc_groundstation_dataflow_endpoint_group_v2} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -68,7 +89,7 @@ export class CcDataflowEndpointGroupV2 extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_groundstation_dataflow_endpoint_group_v2',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -78,11 +99,19 @@ export class CcDataflowEndpointGroupV2 extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._contactPostPassDurationSeconds = config.contactPostPassDurationSeconds;
-        this._contactPrePassDurationSeconds = config.contactPrePassDurationSeconds;
-        this._endpoints.internalValue = config.endpoints;
-        this._tags.internalValue = config.tags;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcDataflowEndpointGroupV2Props = {}) {
+        if (config.contactPostPassDurationSeconds !== undefined) { this._contactPostPassDurationSeconds = config.contactPostPassDurationSeconds; }
+        if (config.contactPrePassDurationSeconds !== undefined) { this._contactPrePassDurationSeconds = config.contactPrePassDurationSeconds; }
+        if (config.endpoints !== undefined) { this._endpoints.internalValue = config.endpoints; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -1926,13 +1955,13 @@ export interface IntegerRangeProperty {
     /**
     * A maximum value.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/groundstation_dataflow_endpoint_group_v2#maximum CcDataflowEndpointGroupV2#maximum}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/groundstation_dataflow_endpoint_group_v2#maximum CcDataflowEndpointGroupV2#maximum}
     */
     readonly maximum?: number;
     /**
     * A minimum value.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/groundstation_dataflow_endpoint_group_v2#minimum CcDataflowEndpointGroupV2#minimum}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/groundstation_dataflow_endpoint_group_v2#minimum CcDataflowEndpointGroupV2#minimum}
     */
     readonly minimum?: number;
 }
@@ -2020,13 +2049,13 @@ export interface RangedSocketAddressProperty {
     /**
     * IPv4 socket address.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/groundstation_dataflow_endpoint_group_v2#name CcDataflowEndpointGroupV2#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/groundstation_dataflow_endpoint_group_v2#name CcDataflowEndpointGroupV2#name}
     */
     readonly name?: string;
     /**
     * Port range of a socket address.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/groundstation_dataflow_endpoint_group_v2#port_range CcDataflowEndpointGroupV2#port_range}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/groundstation_dataflow_endpoint_group_v2#port_range CcDataflowEndpointGroupV2#port_range}
     */
     readonly portRange?: IntegerRangeProperty;
 }
@@ -2114,13 +2143,13 @@ export interface RangedConnectionDetailsProperty {
     /**
     * Maximum transmission unit (MTU) size in bytes of a dataflow endpoint.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/groundstation_dataflow_endpoint_group_v2#mtu CcDataflowEndpointGroupV2#mtu}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/groundstation_dataflow_endpoint_group_v2#mtu CcDataflowEndpointGroupV2#mtu}
     */
     readonly mtu?: number;
     /**
     * A socket address with a port range.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/groundstation_dataflow_endpoint_group_v2#socket_address CcDataflowEndpointGroupV2#socket_address}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/groundstation_dataflow_endpoint_group_v2#socket_address CcDataflowEndpointGroupV2#socket_address}
     */
     readonly socketAddress?: RangedSocketAddressProperty;
 }
@@ -2208,13 +2237,13 @@ export interface SocketAddressProperty {
     /**
     * IPv4 socket address.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/groundstation_dataflow_endpoint_group_v2#name CcDataflowEndpointGroupV2#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/groundstation_dataflow_endpoint_group_v2#name CcDataflowEndpointGroupV2#name}
     */
     readonly name?: string;
     /**
     * Port of a socket address.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/groundstation_dataflow_endpoint_group_v2#port CcDataflowEndpointGroupV2#port}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/groundstation_dataflow_endpoint_group_v2#port CcDataflowEndpointGroupV2#port}
     */
     readonly port?: number;
 }
@@ -2302,11 +2331,11 @@ export interface ConnectionDetailsProperty {
     /**
     * Maximum transmission unit (MTU) size in bytes of a dataflow endpoint.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/groundstation_dataflow_endpoint_group_v2#mtu CcDataflowEndpointGroupV2#mtu}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/groundstation_dataflow_endpoint_group_v2#mtu CcDataflowEndpointGroupV2#mtu}
     */
     readonly mtu?: number;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/groundstation_dataflow_endpoint_group_v2#socket_address CcDataflowEndpointGroupV2#socket_address}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/groundstation_dataflow_endpoint_group_v2#socket_address CcDataflowEndpointGroupV2#socket_address}
     */
     readonly socketAddress?: SocketAddressProperty;
 }
@@ -2394,13 +2423,13 @@ export interface DownlinkConnectionDetailsProperty {
     /**
     * Socket address of an uplink or downlink agent endpoint with a port range and an optional mtu.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/groundstation_dataflow_endpoint_group_v2#agent_ip_and_port_address CcDataflowEndpointGroupV2#agent_ip_and_port_address}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/groundstation_dataflow_endpoint_group_v2#agent_ip_and_port_address CcDataflowEndpointGroupV2#agent_ip_and_port_address}
     */
     readonly agentIpAndPortAddress?: RangedConnectionDetailsProperty;
     /**
     * Socket address of an uplink or downlink agent endpoint with an optional mtu.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/groundstation_dataflow_endpoint_group_v2#egress_address_and_port CcDataflowEndpointGroupV2#egress_address_and_port}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/groundstation_dataflow_endpoint_group_v2#egress_address_and_port CcDataflowEndpointGroupV2#egress_address_and_port}
     */
     readonly egressAddressAndPort?: ConnectionDetailsProperty;
 }
@@ -2488,7 +2517,7 @@ export interface DownlinkDataflowDetailsProperty {
     /**
     * Connection details for downlink, from ground station to agent, and customer to agent
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/groundstation_dataflow_endpoint_group_v2#agent_connection_details CcDataflowEndpointGroupV2#agent_connection_details}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/groundstation_dataflow_endpoint_group_v2#agent_connection_details CcDataflowEndpointGroupV2#agent_connection_details}
     */
     readonly agentConnectionDetails?: DownlinkConnectionDetailsProperty;
 }
@@ -2554,11 +2583,11 @@ export interface DownlinkAwsGroundStationAgentEndpointProperty {
     /**
     * Dataflow details for downlink
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/groundstation_dataflow_endpoint_group_v2#dataflow_details CcDataflowEndpointGroupV2#dataflow_details}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/groundstation_dataflow_endpoint_group_v2#dataflow_details CcDataflowEndpointGroupV2#dataflow_details}
     */
     readonly dataflowDetails?: DownlinkDataflowDetailsProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/groundstation_dataflow_endpoint_group_v2#name CcDataflowEndpointGroupV2#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/groundstation_dataflow_endpoint_group_v2#name CcDataflowEndpointGroupV2#name}
     */
     readonly name?: string;
 }
@@ -2646,13 +2675,13 @@ export interface EndpointsUplinkAwsGroundStationAgentEndpointDataflowDetailsAgen
     /**
     * A maximum value.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/groundstation_dataflow_endpoint_group_v2#maximum CcDataflowEndpointGroupV2#maximum}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/groundstation_dataflow_endpoint_group_v2#maximum CcDataflowEndpointGroupV2#maximum}
     */
     readonly maximum?: number;
     /**
     * A minimum value.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/groundstation_dataflow_endpoint_group_v2#minimum CcDataflowEndpointGroupV2#minimum}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/groundstation_dataflow_endpoint_group_v2#minimum CcDataflowEndpointGroupV2#minimum}
     */
     readonly minimum?: number;
 }
@@ -2740,13 +2769,13 @@ export interface EndpointsUplinkAwsGroundStationAgentEndpointDataflowDetailsAgen
     /**
     * IPv4 socket address.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/groundstation_dataflow_endpoint_group_v2#name CcDataflowEndpointGroupV2#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/groundstation_dataflow_endpoint_group_v2#name CcDataflowEndpointGroupV2#name}
     */
     readonly name?: string;
     /**
     * Port range of a socket address.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/groundstation_dataflow_endpoint_group_v2#port_range CcDataflowEndpointGroupV2#port_range}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/groundstation_dataflow_endpoint_group_v2#port_range CcDataflowEndpointGroupV2#port_range}
     */
     readonly portRange?: EndpointsUplinkAwsGroundStationAgentEndpointDataflowDetailsAgentConnectionDetailsAgentIpAndPortAddressSocketAddressPortRangeProperty;
 }
@@ -2834,13 +2863,13 @@ export interface EndpointsUplinkAwsGroundStationAgentEndpointDataflowDetailsAgen
     /**
     * Maximum transmission unit (MTU) size in bytes of a dataflow endpoint.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/groundstation_dataflow_endpoint_group_v2#mtu CcDataflowEndpointGroupV2#mtu}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/groundstation_dataflow_endpoint_group_v2#mtu CcDataflowEndpointGroupV2#mtu}
     */
     readonly mtu?: number;
     /**
     * A socket address with a port range.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/groundstation_dataflow_endpoint_group_v2#socket_address CcDataflowEndpointGroupV2#socket_address}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/groundstation_dataflow_endpoint_group_v2#socket_address CcDataflowEndpointGroupV2#socket_address}
     */
     readonly socketAddress?: EndpointsUplinkAwsGroundStationAgentEndpointDataflowDetailsAgentConnectionDetailsAgentIpAndPortAddressSocketAddressProperty;
 }
@@ -2928,13 +2957,13 @@ export interface EndpointsUplinkAwsGroundStationAgentEndpointDataflowDetailsAgen
     /**
     * IPv4 socket address.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/groundstation_dataflow_endpoint_group_v2#name CcDataflowEndpointGroupV2#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/groundstation_dataflow_endpoint_group_v2#name CcDataflowEndpointGroupV2#name}
     */
     readonly name?: string;
     /**
     * Port of a socket address.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/groundstation_dataflow_endpoint_group_v2#port CcDataflowEndpointGroupV2#port}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/groundstation_dataflow_endpoint_group_v2#port CcDataflowEndpointGroupV2#port}
     */
     readonly port?: number;
 }
@@ -3022,11 +3051,11 @@ export interface EndpointsUplinkAwsGroundStationAgentEndpointDataflowDetailsAgen
     /**
     * Maximum transmission unit (MTU) size in bytes of a dataflow endpoint.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/groundstation_dataflow_endpoint_group_v2#mtu CcDataflowEndpointGroupV2#mtu}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/groundstation_dataflow_endpoint_group_v2#mtu CcDataflowEndpointGroupV2#mtu}
     */
     readonly mtu?: number;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/groundstation_dataflow_endpoint_group_v2#socket_address CcDataflowEndpointGroupV2#socket_address}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/groundstation_dataflow_endpoint_group_v2#socket_address CcDataflowEndpointGroupV2#socket_address}
     */
     readonly socketAddress?: EndpointsUplinkAwsGroundStationAgentEndpointDataflowDetailsAgentConnectionDetailsIngressAddressAndPortSocketAddressProperty;
 }
@@ -3114,13 +3143,13 @@ export interface UplinkConnectionDetailsProperty {
     /**
     * Socket address of an uplink or downlink agent endpoint with a port range and an optional mtu.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/groundstation_dataflow_endpoint_group_v2#agent_ip_and_port_address CcDataflowEndpointGroupV2#agent_ip_and_port_address}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/groundstation_dataflow_endpoint_group_v2#agent_ip_and_port_address CcDataflowEndpointGroupV2#agent_ip_and_port_address}
     */
     readonly agentIpAndPortAddress?: EndpointsUplinkAwsGroundStationAgentEndpointDataflowDetailsAgentConnectionDetailsAgentIpAndPortAddressProperty;
     /**
     * Socket address of an uplink or downlink agent endpoint with an optional mtu.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/groundstation_dataflow_endpoint_group_v2#ingress_address_and_port CcDataflowEndpointGroupV2#ingress_address_and_port}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/groundstation_dataflow_endpoint_group_v2#ingress_address_and_port CcDataflowEndpointGroupV2#ingress_address_and_port}
     */
     readonly ingressAddressAndPort?: EndpointsUplinkAwsGroundStationAgentEndpointDataflowDetailsAgentConnectionDetailsIngressAddressAndPortProperty;
 }
@@ -3208,7 +3237,7 @@ export interface UplinkDataflowDetailsProperty {
     /**
     * Connection details for uplink, from ground station to agent, and customer to agent
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/groundstation_dataflow_endpoint_group_v2#agent_connection_details CcDataflowEndpointGroupV2#agent_connection_details}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/groundstation_dataflow_endpoint_group_v2#agent_connection_details CcDataflowEndpointGroupV2#agent_connection_details}
     */
     readonly agentConnectionDetails?: UplinkConnectionDetailsProperty;
 }
@@ -3274,11 +3303,11 @@ export interface UplinkAwsGroundStationAgentEndpointProperty {
     /**
     * Dataflow details for uplink
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/groundstation_dataflow_endpoint_group_v2#dataflow_details CcDataflowEndpointGroupV2#dataflow_details}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/groundstation_dataflow_endpoint_group_v2#dataflow_details CcDataflowEndpointGroupV2#dataflow_details}
     */
     readonly dataflowDetails?: UplinkDataflowDetailsProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/groundstation_dataflow_endpoint_group_v2#name CcDataflowEndpointGroupV2#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/groundstation_dataflow_endpoint_group_v2#name CcDataflowEndpointGroupV2#name}
     */
     readonly name?: string;
 }
@@ -3366,13 +3395,13 @@ export interface CreateEndpointDetailsProperty {
     /**
     * Information about DownlinkAwsGroundStationAgentEndpoint used for create
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/groundstation_dataflow_endpoint_group_v2#downlink_aws_ground_station_agent_endpoint CcDataflowEndpointGroupV2#downlink_aws_ground_station_agent_endpoint}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/groundstation_dataflow_endpoint_group_v2#downlink_aws_ground_station_agent_endpoint CcDataflowEndpointGroupV2#downlink_aws_ground_station_agent_endpoint}
     */
     readonly downlinkAwsGroundStationAgentEndpoint?: DownlinkAwsGroundStationAgentEndpointProperty;
     /**
     * Information about UplinkAwsGroundStationAgentEndpoint used for create
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/groundstation_dataflow_endpoint_group_v2#uplink_aws_ground_station_agent_endpoint CcDataflowEndpointGroupV2#uplink_aws_ground_station_agent_endpoint}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/groundstation_dataflow_endpoint_group_v2#uplink_aws_ground_station_agent_endpoint CcDataflowEndpointGroupV2#uplink_aws_ground_station_agent_endpoint}
     */
     readonly uplinkAwsGroundStationAgentEndpoint?: UplinkAwsGroundStationAgentEndpointProperty;
 }
@@ -3480,11 +3509,11 @@ export class CreateEndpointDetailsPropertyList extends cdktn.ComplexList {
 }
 export interface TagProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/groundstation_dataflow_endpoint_group_v2#key CcDataflowEndpointGroupV2#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/groundstation_dataflow_endpoint_group_v2#key CcDataflowEndpointGroupV2#key}
     */
     readonly key?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/groundstation_dataflow_endpoint_group_v2#value CcDataflowEndpointGroupV2#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/groundstation_dataflow_endpoint_group_v2#value CcDataflowEndpointGroupV2#value}
     */
     readonly value?: string;
 }

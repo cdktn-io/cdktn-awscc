@@ -1,33 +1,34 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cloudformation_public_type_version
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudformation_public_type_version
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcPublicTypeVersionProps extends cdktn.TerraformMetaArguments {
     /**
     * The Amazon Resource Number (ARN) of the extension.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cloudformation_public_type_version#arn CcPublicTypeVersion#arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudformation_public_type_version#arn CcPublicTypeVersion#arn}
     */
     readonly arn?: string;
     /**
     * A url to the S3 bucket where logs for the testType run will be available
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cloudformation_public_type_version#log_delivery_bucket CcPublicTypeVersion#log_delivery_bucket}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudformation_public_type_version#log_delivery_bucket CcPublicTypeVersion#log_delivery_bucket}
     */
     readonly logDeliveryBucket?: string;
     /**
     * The version number of a public third-party extension
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cloudformation_public_type_version#public_version_number CcPublicTypeVersion#public_version_number}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudformation_public_type_version#public_version_number CcPublicTypeVersion#public_version_number}
     */
     readonly publicVersionNumber?: string;
     /**
     * The kind of extension
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cloudformation_public_type_version#type CcPublicTypeVersion#type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudformation_public_type_version#type CcPublicTypeVersion#type}
     */
     readonly type?: string;
     /**
@@ -35,13 +36,13 @@ export interface CcPublicTypeVersionProps extends cdktn.TerraformMetaArguments {
     * 
     * We recommend that type names adhere to the following pattern: company_or_organization::service::type.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cloudformation_public_type_version#type_name CcPublicTypeVersion#type_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudformation_public_type_version#type_name CcPublicTypeVersion#type_name}
     */
     readonly typeName?: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cloudformation_public_type_version awscc_cloudformation_public_type_version}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudformation_public_type_version awscc_cloudformation_public_type_version}
 */
 export class CcPublicTypeVersion extends cdktn.TerraformResource {
 
@@ -57,19 +58,26 @@ export class CcPublicTypeVersion extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcPublicTypeVersion resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcPublicTypeVersion to import
-    * @param importFromId The id of the existing CcPublicTypeVersion that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cloudformation_public_type_version#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcPublicTypeVersion that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudformation_public_type_version#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcPublicTypeVersion to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_cloudformation_public_type_version", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::CloudFormation::PublicTypeVersion",l:[
+        {Arn:1,LogDeliveryBucket:1,PublicVersionNumber:1,Type:1,TypeName:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcPublicTypeVersion { return cfnRuntime.fromCfn(CcPublicTypeVersion, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cloudformation_public_type_version awscc_cloudformation_public_type_version} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudformation_public_type_version awscc_cloudformation_public_type_version} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -80,7 +88,7 @@ export class CcPublicTypeVersion extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_cloudformation_public_type_version',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -90,12 +98,20 @@ export class CcPublicTypeVersion extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._arn = config.arn;
-        this._logDeliveryBucket = config.logDeliveryBucket;
-        this._publicVersionNumber = config.publicVersionNumber;
-        this._type = config.type;
-        this._typeName = config.typeName;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcPublicTypeVersionProps = {}) {
+        if (config.arn !== undefined) { this._arn = config.arn; }
+        if (config.logDeliveryBucket !== undefined) { this._logDeliveryBucket = config.logDeliveryBucket; }
+        if (config.publicVersionNumber !== undefined) { this._publicVersionNumber = config.publicVersionNumber; }
+        if (config.type !== undefined) { this._type = config.type; }
+        if (config.typeName !== undefined) { this._typeName = config.typeName; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

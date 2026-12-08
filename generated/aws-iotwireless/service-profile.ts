@@ -1,33 +1,34 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/iotwireless_service_profile
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/iotwireless_service_profile
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcServiceProfileProps extends cdktn.TerraformMetaArguments {
     /**
     * LoRaWAN supports all LoRa specific attributes for service profile for CreateServiceProfile operation
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/iotwireless_service_profile#lo_ra_wan CcServiceProfile#lo_ra_wan}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/iotwireless_service_profile#lo_ra_wan CcServiceProfile#lo_ra_wan}
     */
     readonly loRaWan?: CcServiceProfile.LoRaWANServiceProfileProperty;
     /**
     * Name of service profile
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/iotwireless_service_profile#name CcServiceProfile#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/iotwireless_service_profile#name CcServiceProfile#name}
     */
     readonly name?: string;
     /**
     * A list of key-value pairs that contain metadata for the service profile.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/iotwireless_service_profile#tags CcServiceProfile#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/iotwireless_service_profile#tags CcServiceProfile#tags}
     */
     readonly tags?: CcServiceProfile.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/iotwireless_service_profile awscc_iotwireless_service_profile}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/iotwireless_service_profile awscc_iotwireless_service_profile}
 */
 export class CcServiceProfile extends cdktn.TerraformResource {
 
@@ -43,19 +44,28 @@ export class CcServiceProfile extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcServiceProfile resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcServiceProfile to import
-    * @param importFromId The id of the existing CcServiceProfile that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/iotwireless_service_profile#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcServiceProfile that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/iotwireless_service_profile#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcServiceProfile to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_iotwireless_service_profile", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::IoTWireless::ServiceProfile",l:[
+        {LoRaWAN:"@1",Name:1,Tags:"(@2)"},
+        {AddGwMetadata:"b",ChannelMask:0,DevStatusReqFreq:0,DlBucketSize:0,DlRate:0,DlRatePolicy:0,DrMax:0,DrMin:0,HrAllowed:0,MinGwDiversity:0,NwkGeoLoc:0,PrAllowed:"b",RaAllowed:"b",ReportDevStatusBattery:0,ReportDevStatusMargin:0,TargetPer:0,UlBucketSize:0,UlRate:0,UlRatePolicy:0},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcServiceProfile { return cfnRuntime.fromCfn(CcServiceProfile, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/iotwireless_service_profile awscc_iotwireless_service_profile} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/iotwireless_service_profile awscc_iotwireless_service_profile} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -66,7 +76,7 @@ export class CcServiceProfile extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_iotwireless_service_profile',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -76,10 +86,18 @@ export class CcServiceProfile extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._loRaWan.internalValue = config.loRaWan;
-        this._name = config.name;
-        this._tags.internalValue = config.tags;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcServiceProfileProps = {}) {
+        if (config.loRaWan !== undefined) { this._loRaWan.internalValue = config.loRaWan; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -271,15 +289,15 @@ export function ccServiceProfileTagPropertyToHclTerraform(struct?: CcServiceProf
 export namespace CcServiceProfile {
 export interface LoRaWANServiceProfileProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/iotwireless_service_profile#add_gw_metadata CcServiceProfile#add_gw_metadata}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/iotwireless_service_profile#add_gw_metadata CcServiceProfile#add_gw_metadata}
     */
     readonly addGwMetadata?: boolean | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/iotwireless_service_profile#pr_allowed CcServiceProfile#pr_allowed}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/iotwireless_service_profile#pr_allowed CcServiceProfile#pr_allowed}
     */
     readonly prAllowed?: boolean | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/iotwireless_service_profile#ra_allowed CcServiceProfile#ra_allowed}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/iotwireless_service_profile#ra_allowed CcServiceProfile#ra_allowed}
     */
     readonly raAllowed?: boolean | cdktn.IResolvable;
 }
@@ -467,11 +485,11 @@ export class LoRaWANServiceProfilePropertyOutputReference extends cdktn.ComplexO
 }
 export interface TagProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/iotwireless_service_profile#key CcServiceProfile#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/iotwireless_service_profile#key CcServiceProfile#key}
     */
     readonly key?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/iotwireless_service_profile#value CcServiceProfile#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/iotwireless_service_profile#value CcServiceProfile#value}
     */
     readonly value?: string;
 }

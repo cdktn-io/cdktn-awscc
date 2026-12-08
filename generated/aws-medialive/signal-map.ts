@@ -1,53 +1,54 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/medialive_signal_map
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/medialive_signal_map
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcSignalMapProps extends cdktn.TerraformMetaArguments {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/medialive_signal_map#cloudwatch_alarm_template_group_identifiers CcSignalMap#cloudwatch_alarm_template_group_identifiers}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/medialive_signal_map#cloudwatch_alarm_template_group_identifiers CcSignalMap#cloudwatch_alarm_template_group_identifiers}
     */
     readonly cloudwatchAlarmTemplateGroupIdentifiers?: string[];
     /**
     * A resource's optional description.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/medialive_signal_map#description CcSignalMap#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/medialive_signal_map#description CcSignalMap#description}
     */
     readonly description?: string;
     /**
     * A top-level supported AWS resource ARN to discovery a signal map from.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/medialive_signal_map#discovery_entry_point_arn CcSignalMap#discovery_entry_point_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/medialive_signal_map#discovery_entry_point_arn CcSignalMap#discovery_entry_point_arn}
     */
     readonly discoveryEntryPointArn: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/medialive_signal_map#event_bridge_rule_template_group_identifiers CcSignalMap#event_bridge_rule_template_group_identifiers}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/medialive_signal_map#event_bridge_rule_template_group_identifiers CcSignalMap#event_bridge_rule_template_group_identifiers}
     */
     readonly eventBridgeRuleTemplateGroupIdentifiers?: string[];
     /**
     * If true, will force a rediscovery of a signal map if an unchanged discoveryEntryPointArn is provided.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/medialive_signal_map#force_rediscovery CcSignalMap#force_rediscovery}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/medialive_signal_map#force_rediscovery CcSignalMap#force_rediscovery}
     */
     readonly forceRediscovery?: boolean | cdktn.IResolvable;
     /**
     * A resource's name. Names must be unique within the scope of a resource type in a specific region.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/medialive_signal_map#name CcSignalMap#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/medialive_signal_map#name CcSignalMap#name}
     */
     readonly name: string;
     /**
     * Represents the tags associated with a resource.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/medialive_signal_map#tags CcSignalMap#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/medialive_signal_map#tags CcSignalMap#tags}
     */
     readonly tags?: { [key: string]: string };
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/medialive_signal_map awscc_medialive_signal_map}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/medialive_signal_map awscc_medialive_signal_map}
 */
 export class CcSignalMap extends cdktn.TerraformResource {
 
@@ -63,19 +64,26 @@ export class CcSignalMap extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcSignalMap resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcSignalMap to import
-    * @param importFromId The id of the existing CcSignalMap that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/medialive_signal_map#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcSignalMap that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/medialive_signal_map#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcSignalMap to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_medialive_signal_map", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::MediaLive::SignalMap",l:[
+        {CloudWatchAlarmTemplateGroupIdentifiers:["[s]","cloudwatch_alarm_template_group_identifiers"],Description:1,DiscoveryEntryPointArn:1,EventBridgeRuleTemplateGroupIdentifiers:"[s]",ForceRediscovery:"b",Name:1,Tags:"<s>"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcSignalMap { return cfnRuntime.fromCfn(CcSignalMap, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/medialive_signal_map awscc_medialive_signal_map} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/medialive_signal_map awscc_medialive_signal_map} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -86,7 +94,7 @@ export class CcSignalMap extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_medialive_signal_map',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -96,14 +104,22 @@ export class CcSignalMap extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._cloudwatchAlarmTemplateGroupIdentifiers = config.cloudwatchAlarmTemplateGroupIdentifiers;
-        this._description = config.description;
-        this._discoveryEntryPointArn = config.discoveryEntryPointArn;
-        this._eventBridgeRuleTemplateGroupIdentifiers = config.eventBridgeRuleTemplateGroupIdentifiers;
-        this._forceRediscovery = config.forceRediscovery;
-        this._name = config.name;
-        this._tags = config.tags;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcSignalMapProps) {
+        if (config.cloudwatchAlarmTemplateGroupIdentifiers !== undefined) { this._cloudwatchAlarmTemplateGroupIdentifiers = config.cloudwatchAlarmTemplateGroupIdentifiers; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.discoveryEntryPointArn !== undefined) { this._discoveryEntryPointArn = config.discoveryEntryPointArn; }
+        if (config.eventBridgeRuleTemplateGroupIdentifiers !== undefined) { this._eventBridgeRuleTemplateGroupIdentifiers = config.eventBridgeRuleTemplateGroupIdentifiers; }
+        if (config.forceRediscovery !== undefined) { this._forceRediscovery = config.forceRediscovery; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.tags !== undefined) { this._tags = config.tags; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

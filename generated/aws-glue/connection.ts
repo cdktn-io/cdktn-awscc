@@ -1,33 +1,34 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/glue_connection
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcConnectionProps extends cdktn.TerraformMetaArguments {
     /**
     * The ID of the data catalog to create the catalog object in. Currently, this should be the AWS account ID.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/glue_connection#catalog_id CcConnection#catalog_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection#catalog_id CcConnection#catalog_id}
     */
     readonly catalogId: string;
     /**
     * The connection properties used for this connection.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/glue_connection#connection_input CcConnection#connection_input}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection#connection_input CcConnection#connection_input}
     */
     readonly connectionInput: CcConnection.ConnectionInputProperty;
     /**
     * The collection of tags. Each tag element is associated with a given resource.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/glue_connection#tags CcConnection#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection#tags CcConnection#tags}
     */
     readonly tags?: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/glue_connection awscc_glue_connection}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection awscc_glue_connection}
 */
 export class CcConnection extends cdktn.TerraformResource {
 
@@ -43,19 +44,34 @@ export class CcConnection extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcConnection resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcConnection to import
-    * @param importFromId The id of the existing CcConnection that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/glue_connection#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcConnection that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcConnection to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_glue_connection", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Glue::Connection",l:[
+        {CatalogId:1,ConnectionInput:"@1",Tags:"j"},
+        {AthenaProperties:"j",AuthenticationConfiguration:"@2",ConnectionProperties:"j",ConnectionType:1,Description:1,MatchCriteria:"[s]",Name:1,PhysicalConnectionRequirements:"@8",PythonProperties:"j",SparkProperties:"j",ValidateCredentials:"b",ValidateForComputeEnvironments:"[s]"},
+        {AuthenticationType:1,BasicAuthenticationCredentials:"@3",CustomAuthenticationCredentials:"j",KmsKeyArn:1,OAuth2Properties:["@4","o_auth_2_properties"],SecretArn:1},
+        {Password:1,Username:1},
+        {AuthorizationCodeProperties:"@5",OAuth2ClientApplication:["@6","o_auth_2_client_application"],OAuth2Credentials:["@7","o_auth_2_credentials"],OAuth2GrantType:["s","o_auth_2_grant_type"],TokenUrl:1,TokenUrlParametersMap:"j"},
+        {AuthorizationCode:1,RedirectUri:1},
+        {AWSManagedClientApplicationReference:1,UserManagedClientApplicationClientId:1},
+        {AccessToken:1,JwtToken:1,RefreshToken:1,UserManagedClientApplicationClientSecret:1},
+        {AvailabilityZone:1,SecurityGroupIdList:"[s]",SubnetId:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcConnection { return cfnRuntime.fromCfn(CcConnection, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/glue_connection awscc_glue_connection} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection awscc_glue_connection} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -66,7 +82,7 @@ export class CcConnection extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_glue_connection',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -76,10 +92,18 @@ export class CcConnection extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._catalogId = config.catalogId;
-        this._connectionInput.internalValue = config.connectionInput;
-        this._tags = config.tags;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcConnectionProps) {
+        if (config.catalogId !== undefined) { this._catalogId = config.catalogId; }
+        if (config.connectionInput !== undefined) { this._connectionInput.internalValue = config.connectionInput; }
+        if (config.tags !== undefined) { this._tags = config.tags; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -338,7 +362,7 @@ export function ccConnectionOAuth2CredentialsPropertyToHclTerraform(struct?: CcC
 }
 
 
-export function ccConnectionOAuth2PropertiesInputPropertyToTerraform(struct?: CcConnection.OAuth2PropertiesInputProperty | cdktn.IResolvable): any {
+export function ccConnectionOAuth2PropertiesPropertyToTerraform(struct?: CcConnection.OAuth2PropertiesProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -354,7 +378,7 @@ export function ccConnectionOAuth2PropertiesInputPropertyToTerraform(struct?: Cc
 }
 
 
-export function ccConnectionOAuth2PropertiesInputPropertyToHclTerraform(struct?: CcConnection.OAuth2PropertiesInputProperty | cdktn.IResolvable): any {
+export function ccConnectionOAuth2PropertiesPropertyToHclTerraform(struct?: CcConnection.OAuth2PropertiesProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -403,7 +427,7 @@ export function ccConnectionOAuth2PropertiesInputPropertyToHclTerraform(struct?:
 }
 
 
-export function ccConnectionAuthenticationConfigurationInputPropertyToTerraform(struct?: CcConnection.AuthenticationConfigurationInputProperty | cdktn.IResolvable): any {
+export function ccConnectionAuthenticationConfigurationPropertyToTerraform(struct?: CcConnection.AuthenticationConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -413,13 +437,13 @@ export function ccConnectionAuthenticationConfigurationInputPropertyToTerraform(
         basic_authentication_credentials: ccConnectionBasicAuthenticationCredentialsPropertyToTerraform(struct!.basicAuthenticationCredentials),
         custom_authentication_credentials: cdktn.stringToTerraform(struct!.customAuthenticationCredentials),
         kms_key_arn: cdktn.stringToTerraform(struct!.kmsKeyArn),
-        o_auth_2_properties: ccConnectionOAuth2PropertiesInputPropertyToTerraform(struct!.oAuth2Properties),
+        o_auth_2_properties: ccConnectionOAuth2PropertiesPropertyToTerraform(struct!.oAuth2Properties),
         secret_arn: cdktn.stringToTerraform(struct!.secretArn),
     }
 }
 
 
-export function ccConnectionAuthenticationConfigurationInputPropertyToHclTerraform(struct?: CcConnection.AuthenticationConfigurationInputProperty | cdktn.IResolvable): any {
+export function ccConnectionAuthenticationConfigurationPropertyToHclTerraform(struct?: CcConnection.AuthenticationConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -450,10 +474,10 @@ export function ccConnectionAuthenticationConfigurationInputPropertyToHclTerrafo
             storageClassType: "string",
         },
         o_auth_2_properties: {
-            value: ccConnectionOAuth2PropertiesInputPropertyToHclTerraform(struct!.oAuth2Properties),
+            value: ccConnectionOAuth2PropertiesPropertyToHclTerraform(struct!.oAuth2Properties),
             isBlock: true,
             type: "struct",
-            storageClassType: "OAuth2PropertiesInputProperty",
+            storageClassType: "OAuth2PropertiesProperty",
         },
         secret_arn: {
             value: cdktn.stringToHclTerraform(struct!.secretArn),
@@ -519,7 +543,7 @@ export function ccConnectionConnectionInputPropertyToTerraform(struct?: CcConnec
     }
     return {
         athena_properties: cdktn.stringToTerraform(struct!.athenaProperties),
-        authentication_configuration: ccConnectionAuthenticationConfigurationInputPropertyToTerraform(struct!.authenticationConfiguration),
+        authentication_configuration: ccConnectionAuthenticationConfigurationPropertyToTerraform(struct!.authenticationConfiguration),
         connection_properties: cdktn.stringToTerraform(struct!.connectionProperties),
         connection_type: cdktn.stringToTerraform(struct!.connectionType),
         description: cdktn.stringToTerraform(struct!.description),
@@ -547,10 +571,10 @@ export function ccConnectionConnectionInputPropertyToHclTerraform(struct?: CcCon
             storageClassType: "string",
         },
         authentication_configuration: {
-            value: ccConnectionAuthenticationConfigurationInputPropertyToHclTerraform(struct!.authenticationConfiguration),
+            value: ccConnectionAuthenticationConfigurationPropertyToHclTerraform(struct!.authenticationConfiguration),
             isBlock: true,
             type: "struct",
-            storageClassType: "AuthenticationConfigurationInputProperty",
+            storageClassType: "AuthenticationConfigurationProperty",
         },
         connection_properties: {
             value: cdktn.stringToHclTerraform(struct!.connectionProperties),
@@ -624,13 +648,13 @@ export interface BasicAuthenticationCredentialsProperty {
     /**
     * The password used in the authentication configuration.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/glue_connection#password CcConnection#password}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection#password CcConnection#password}
     */
     readonly password?: string;
     /**
     * The username used in the authentication configuration.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/glue_connection#username CcConnection#username}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection#username CcConnection#username}
     */
     readonly username?: string;
 }
@@ -718,13 +742,13 @@ export interface AuthorizationCodePropertiesProperty {
     /**
     * The authorization code used in the authentication configuration.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/glue_connection#authorization_code CcConnection#authorization_code}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection#authorization_code CcConnection#authorization_code}
     */
     readonly authorizationCode?: string;
     /**
     * The redirect URI where the user gets redirected to by authorization server when issuing an authorization code.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/glue_connection#redirect_uri CcConnection#redirect_uri}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection#redirect_uri CcConnection#redirect_uri}
     */
     readonly redirectUri?: string;
 }
@@ -812,13 +836,13 @@ export interface OAuth2ClientApplicationProperty {
     /**
     * The reference to the SaaS-side client app that is AWS managed.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/glue_connection#aws_managed_client_application_reference CcConnection#aws_managed_client_application_reference}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection#aws_managed_client_application_reference CcConnection#aws_managed_client_application_reference}
     */
     readonly awsManagedClientApplicationReference?: string;
     /**
     * The client application clientID if the ClientAppType is USER_MANAGED.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/glue_connection#user_managed_client_application_client_id CcConnection#user_managed_client_application_client_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection#user_managed_client_application_client_id CcConnection#user_managed_client_application_client_id}
     */
     readonly userManagedClientApplicationClientId?: string;
 }
@@ -906,25 +930,25 @@ export interface OAuth2CredentialsProperty {
     /**
     * The access token used in the authentication configuration.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/glue_connection#access_token CcConnection#access_token}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection#access_token CcConnection#access_token}
     */
     readonly accessToken?: string;
     /**
     * The JSON Web Token (JWT) used when the authentication type is OAuth2.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/glue_connection#jwt_token CcConnection#jwt_token}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection#jwt_token CcConnection#jwt_token}
     */
     readonly jwtToken?: string;
     /**
     * The refresh token used when the authentication type is OAuth2.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/glue_connection#refresh_token CcConnection#refresh_token}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection#refresh_token CcConnection#refresh_token}
     */
     readonly refreshToken?: string;
     /**
     * The client application client secret if the client application is user managed.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/glue_connection#user_managed_client_application_client_secret CcConnection#user_managed_client_application_client_secret}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection#user_managed_client_application_client_secret CcConnection#user_managed_client_application_client_secret}
     */
     readonly userManagedClientApplicationClientSecret?: string;
 }
@@ -1052,45 +1076,45 @@ export class OAuth2CredentialsPropertyOutputReference extends cdktn.ComplexObjec
         return this._userManagedClientApplicationClientSecret;
     }
 }
-export interface OAuth2PropertiesInputProperty {
+export interface OAuth2PropertiesProperty {
     /**
     * The set of properties required for the the OAuth2 AUTHORIZATION_CODE grant type workflow.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/glue_connection#authorization_code_properties CcConnection#authorization_code_properties}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection#authorization_code_properties CcConnection#authorization_code_properties}
     */
     readonly authorizationCodeProperties?: AuthorizationCodePropertiesProperty;
     /**
     * The OAuth2 client app used for the connection.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/glue_connection#o_auth_2_client_application CcConnection#o_auth_2_client_application}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection#o_auth_2_client_application CcConnection#o_auth_2_client_application}
     */
     readonly oAuth2ClientApplication?: OAuth2ClientApplicationProperty;
     /**
     * A structure containing the OAuth2 credentials used in the authentication configuration.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/glue_connection#o_auth_2_credentials CcConnection#o_auth_2_credentials}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection#o_auth_2_credentials CcConnection#o_auth_2_credentials}
     */
     readonly oAuth2Credentials?: OAuth2CredentialsProperty;
     /**
     * The grant type used in the authentication configuration.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/glue_connection#o_auth_2_grant_type CcConnection#o_auth_2_grant_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection#o_auth_2_grant_type CcConnection#o_auth_2_grant_type}
     */
     readonly oAuth2GrantType?: string;
     /**
     * The URL used in the authentication configuration.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/glue_connection#token_url CcConnection#token_url}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection#token_url CcConnection#token_url}
     */
     readonly tokenUrl?: string;
     /**
     * A map of key-value pairs used in the authentication configuration.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/glue_connection#token_url_parameters_map CcConnection#token_url_parameters_map}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection#token_url_parameters_map CcConnection#token_url_parameters_map}
     */
     readonly tokenUrlParametersMap?: string;
 }
-export class OAuth2PropertiesInputPropertyOutputReference extends cdktn.ComplexObject {
+export class OAuth2PropertiesPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -1102,7 +1126,7 @@ export class OAuth2PropertiesInputPropertyOutputReference extends cdktn.ComplexO
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): OAuth2PropertiesInputProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): OAuth2PropertiesProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -1135,7 +1159,7 @@ export class OAuth2PropertiesInputPropertyOutputReference extends cdktn.ComplexO
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: OAuth2PropertiesInputProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: OAuth2PropertiesProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -1258,45 +1282,45 @@ export class OAuth2PropertiesInputPropertyOutputReference extends cdktn.ComplexO
         return this._tokenUrlParametersMap;
     }
 }
-export interface AuthenticationConfigurationInputProperty {
+export interface AuthenticationConfigurationProperty {
     /**
     * A structure containing the authentication configuration in the CreateConnection request.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/glue_connection#authentication_type CcConnection#authentication_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection#authentication_type CcConnection#authentication_type}
     */
     readonly authenticationType?: string;
     /**
     * For supplying basic auth credentials when not providing a SecretArn value
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/glue_connection#basic_authentication_credentials CcConnection#basic_authentication_credentials}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection#basic_authentication_credentials CcConnection#basic_authentication_credentials}
     */
     readonly basicAuthenticationCredentials?: BasicAuthenticationCredentialsProperty;
     /**
     * A structure containing the authentication credentials in the CreateConnection request.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/glue_connection#custom_authentication_credentials CcConnection#custom_authentication_credentials}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection#custom_authentication_credentials CcConnection#custom_authentication_credentials}
     */
     readonly customAuthenticationCredentials?: string;
     /**
     * The Amazon Resource Name (ARN) of the KMS key used in the authentication configuration.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/glue_connection#kms_key_arn CcConnection#kms_key_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection#kms_key_arn CcConnection#kms_key_arn}
     */
     readonly kmsKeyArn?: string;
     /**
     * A structure containing properties for OAuth2 in the CreateConnection request.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/glue_connection#o_auth_2_properties CcConnection#o_auth_2_properties}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection#o_auth_2_properties CcConnection#o_auth_2_properties}
     */
-    readonly oAuth2Properties?: OAuth2PropertiesInputProperty;
+    readonly oAuth2Properties?: OAuth2PropertiesProperty;
     /**
     * The secret manager ARN to store credentials in the CreateConnection request.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/glue_connection#secret_arn CcConnection#secret_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection#secret_arn CcConnection#secret_arn}
     */
     readonly secretArn?: string;
 }
-export class AuthenticationConfigurationInputPropertyOutputReference extends cdktn.ComplexObject {
+export class AuthenticationConfigurationPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -1308,7 +1332,7 @@ export class AuthenticationConfigurationInputPropertyOutputReference extends cdk
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): AuthenticationConfigurationInputProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): AuthenticationConfigurationProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -1341,7 +1365,7 @@ export class AuthenticationConfigurationInputPropertyOutputReference extends cdk
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: AuthenticationConfigurationInputProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: AuthenticationConfigurationProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -1433,11 +1457,11 @@ export class AuthenticationConfigurationInputPropertyOutputReference extends cdk
     }
 
     // o_auth_2_properties - computed: true, optional: true, required: false
-    private _oAuth2Properties = new OAuth2PropertiesInputPropertyOutputReference(this, "o_auth_2_properties");
+    private _oAuth2Properties = new OAuth2PropertiesPropertyOutputReference(this, "o_auth_2_properties");
     public get oAuth2Properties() {
         return this._oAuth2Properties;
     }
-    public putOAuth2Properties(value: OAuth2PropertiesInputProperty) {
+    public putOAuth2Properties(value: OAuth2PropertiesProperty) {
         this._oAuth2Properties.internalValue = value;
     }
     public resetOAuth2Properties() {
@@ -1468,19 +1492,19 @@ export interface PhysicalConnectionRequirementsProperty {
     /**
     * The availability zone where the connection is located.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/glue_connection#availability_zone CcConnection#availability_zone}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection#availability_zone CcConnection#availability_zone}
     */
     readonly availabilityZone?: string;
     /**
     * The security group ID list used by the connection.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/glue_connection#security_group_id_list CcConnection#security_group_id_list}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection#security_group_id_list CcConnection#security_group_id_list}
     */
     readonly securityGroupIdList?: string[];
     /**
     * The subnet ID used by the connection.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/glue_connection#subnet_id CcConnection#subnet_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection#subnet_id CcConnection#subnet_id}
     */
     readonly subnetId?: string;
 }
@@ -1590,71 +1614,71 @@ export interface ConnectionInputProperty {
     /**
     * Connection properties specific to the Athena compute environment.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/glue_connection#athena_properties CcConnection#athena_properties}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection#athena_properties CcConnection#athena_properties}
     */
     readonly athenaProperties?: string;
     /**
     * The authentication configuration used to connect to the connection.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/glue_connection#authentication_configuration CcConnection#authentication_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection#authentication_configuration CcConnection#authentication_configuration}
     */
-    readonly authenticationConfiguration?: AuthenticationConfigurationInputProperty;
+    readonly authenticationConfiguration?: AuthenticationConfigurationProperty;
     /**
     * A map of key-value pairs used as parameters for this connection.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/glue_connection#connection_properties CcConnection#connection_properties}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection#connection_properties CcConnection#connection_properties}
     */
     readonly connectionProperties?: string;
     /**
     * The type of the connection that needs to be created.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/glue_connection#connection_type CcConnection#connection_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection#connection_type CcConnection#connection_type}
     */
     readonly connectionType: string;
     /**
     * A description of the connection.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/glue_connection#description CcConnection#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection#description CcConnection#description}
     */
     readonly description?: string;
     /**
     * A list of criteria that can be used in selecting this connection.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/glue_connection#match_criteria CcConnection#match_criteria}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection#match_criteria CcConnection#match_criteria}
     */
     readonly matchCriteria?: string[];
     /**
     * The name of the connection.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/glue_connection#name CcConnection#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection#name CcConnection#name}
     */
     readonly name?: string;
     /**
     * The physical connection requirements.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/glue_connection#physical_connection_requirements CcConnection#physical_connection_requirements}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection#physical_connection_requirements CcConnection#physical_connection_requirements}
     */
     readonly physicalConnectionRequirements?: PhysicalConnectionRequirementsProperty;
     /**
     * Connection properties specific to the Python compute environment.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/glue_connection#python_properties CcConnection#python_properties}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection#python_properties CcConnection#python_properties}
     */
     readonly pythonProperties?: string;
     /**
     * Connection properties specific to the Spark compute environment.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/glue_connection#spark_properties CcConnection#spark_properties}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection#spark_properties CcConnection#spark_properties}
     */
     readonly sparkProperties?: string;
     /**
     * A flag to validate the credentials during create connection. Default is true.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/glue_connection#validate_credentials CcConnection#validate_credentials}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection#validate_credentials CcConnection#validate_credentials}
     */
     readonly validateCredentials?: boolean | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/glue_connection#validate_for_compute_environments CcConnection#validate_for_compute_environments}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection#validate_for_compute_environments CcConnection#validate_for_compute_environments}
     */
     readonly validateForComputeEnvironments?: string[];
 }
@@ -1783,11 +1807,11 @@ export class ConnectionInputPropertyOutputReference extends cdktn.ComplexObject 
     }
 
     // authentication_configuration - computed: true, optional: true, required: false
-    private _authenticationConfiguration = new AuthenticationConfigurationInputPropertyOutputReference(this, "authentication_configuration");
+    private _authenticationConfiguration = new AuthenticationConfigurationPropertyOutputReference(this, "authentication_configuration");
     public get authenticationConfiguration() {
         return this._authenticationConfiguration;
     }
-    public putAuthenticationConfiguration(value: AuthenticationConfigurationInputProperty) {
+    public putAuthenticationConfiguration(value: AuthenticationConfigurationProperty) {
         this._authenticationConfiguration.internalValue = value;
     }
     public resetAuthenticationConfiguration() {

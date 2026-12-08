@@ -1,39 +1,40 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/codebuild_source_credential
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/codebuild_source_credential
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcSourceCredentialProps extends cdktn.TerraformMetaArguments {
     /**
     * The type of authentication used by the credentials. Valid options are OAUTH, BASIC_AUTH, PERSONAL_ACCESS_TOKEN, CODECONNECTIONS, or SECRETS_MANAGER. 
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/codebuild_source_credential#auth_type CcSourceCredential#auth_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/codebuild_source_credential#auth_type CcSourceCredential#auth_type}
     */
     readonly authType: string;
     /**
     * The type of source provider. The valid options are GITHUB, GITHUB_ENTERPRISE, GITLAB, GITLAB_SELF_MANAGED, or BITBUCKET.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/codebuild_source_credential#server_type CcSourceCredential#server_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/codebuild_source_credential#server_type CcSourceCredential#server_type}
     */
     readonly serverType: string;
     /**
     * For GitHub or GitHub Enterprise, this is the personal access token. For Bitbucket, this is either the access token or the app password. For the authType CODECONNECTIONS, this is the connectionArn. For the authType SECRETS_MANAGER, this is the secretArn.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/codebuild_source_credential#token CcSourceCredential#token}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/codebuild_source_credential#token CcSourceCredential#token}
     */
     readonly token: string;
     /**
     *  The Bitbucket username when the authType is BASIC_AUTH. This parameter is not valid for other types of source providers or connections.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/codebuild_source_credential#username CcSourceCredential#username}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/codebuild_source_credential#username CcSourceCredential#username}
     */
     readonly username?: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/codebuild_source_credential awscc_codebuild_source_credential}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/codebuild_source_credential awscc_codebuild_source_credential}
 */
 export class CcSourceCredential extends cdktn.TerraformResource {
 
@@ -49,19 +50,26 @@ export class CcSourceCredential extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcSourceCredential resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcSourceCredential to import
-    * @param importFromId The id of the existing CcSourceCredential that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/codebuild_source_credential#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcSourceCredential that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/codebuild_source_credential#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcSourceCredential to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_codebuild_source_credential", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::CodeBuild::SourceCredential",l:[
+        {AuthType:1,ServerType:1,Token:1,Username:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcSourceCredential { return cfnRuntime.fromCfn(CcSourceCredential, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/codebuild_source_credential awscc_codebuild_source_credential} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/codebuild_source_credential awscc_codebuild_source_credential} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -72,7 +80,7 @@ export class CcSourceCredential extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_codebuild_source_credential',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -82,11 +90,19 @@ export class CcSourceCredential extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._authType = config.authType;
-        this._serverType = config.serverType;
-        this._token = config.token;
-        this._username = config.username;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcSourceCredentialProps) {
+        if (config.authType !== undefined) { this._authType = config.authType; }
+        if (config.serverType !== undefined) { this._serverType = config.serverType; }
+        if (config.token !== undefined) { this._token = config.token; }
+        if (config.username !== undefined) { this._username = config.username; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

@@ -1,57 +1,58 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/mediapackage_asset
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/mediapackage_asset
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcAssetProps extends cdktn.TerraformMetaArguments {
     /**
     * The unique identifier for the Asset.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/mediapackage_asset#asset_id CcAsset#asset_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/mediapackage_asset#asset_id CcAsset#asset_id}
     */
     readonly assetId: string;
     /**
     * The list of egress endpoints available for the Asset.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/mediapackage_asset#egress_endpoints CcAsset#egress_endpoints}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/mediapackage_asset#egress_endpoints CcAsset#egress_endpoints}
     */
     readonly egressEndpoints?: CcAsset.EgressEndpointProperty[] | cdktn.IResolvable;
     /**
     * The ID of the PackagingGroup for the Asset.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/mediapackage_asset#packaging_group_id CcAsset#packaging_group_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/mediapackage_asset#packaging_group_id CcAsset#packaging_group_id}
     */
     readonly packagingGroupId: string;
     /**
     * The resource ID to include in SPEKE key requests.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/mediapackage_asset#resource_id CcAsset#resource_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/mediapackage_asset#resource_id CcAsset#resource_id}
     */
     readonly resourceId?: string;
     /**
     * ARN of the source object in S3.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/mediapackage_asset#source_arn CcAsset#source_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/mediapackage_asset#source_arn CcAsset#source_arn}
     */
     readonly sourceArn: string;
     /**
     * The IAM role_arn used to access the source S3 bucket.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/mediapackage_asset#source_role_arn CcAsset#source_role_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/mediapackage_asset#source_role_arn CcAsset#source_role_arn}
     */
     readonly sourceRoleArn: string;
     /**
     * A collection of tags associated with a resource
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/mediapackage_asset#tags CcAsset#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/mediapackage_asset#tags CcAsset#tags}
     */
     readonly tags?: CcAsset.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/mediapackage_asset awscc_mediapackage_asset}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/mediapackage_asset awscc_mediapackage_asset}
 */
 export class CcAsset extends cdktn.TerraformResource {
 
@@ -67,19 +68,28 @@ export class CcAsset extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcAsset resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcAsset to import
-    * @param importFromId The id of the existing CcAsset that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/mediapackage_asset#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcAsset that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/mediapackage_asset#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcAsset to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_mediapackage_asset", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::MediaPackage::Asset",l:[
+        {EgressEndpoints:"[@1]",Id:["s","asset_id"],PackagingGroupId:1,ResourceId:1,SourceArn:1,SourceRoleArn:1,Tags:"[@2]"},
+        {PackagingConfigurationId:1,Url:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcAsset { return cfnRuntime.fromCfn(CcAsset, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/mediapackage_asset awscc_mediapackage_asset} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/mediapackage_asset awscc_mediapackage_asset} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -90,7 +100,7 @@ export class CcAsset extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_mediapackage_asset',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -100,14 +110,22 @@ export class CcAsset extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._assetId = config.assetId;
-        this._egressEndpoints.internalValue = config.egressEndpoints;
-        this._packagingGroupId = config.packagingGroupId;
-        this._resourceId = config.resourceId;
-        this._sourceArn = config.sourceArn;
-        this._sourceRoleArn = config.sourceRoleArn;
-        this._tags.internalValue = config.tags;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcAssetProps) {
+        if (config.assetId !== undefined) { this._assetId = config.assetId; }
+        if (config.egressEndpoints !== undefined) { this._egressEndpoints.internalValue = config.egressEndpoints; }
+        if (config.packagingGroupId !== undefined) { this._packagingGroupId = config.packagingGroupId; }
+        if (config.resourceId !== undefined) { this._resourceId = config.resourceId; }
+        if (config.sourceArn !== undefined) { this._sourceArn = config.sourceArn; }
+        if (config.sourceRoleArn !== undefined) { this._sourceRoleArn = config.sourceRoleArn; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -374,13 +392,13 @@ export interface EgressEndpointProperty {
     /**
     * The ID of the PackagingConfiguration being applied to the Asset.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/mediapackage_asset#packaging_configuration_id CcAsset#packaging_configuration_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/mediapackage_asset#packaging_configuration_id CcAsset#packaging_configuration_id}
     */
     readonly packagingConfigurationId?: string;
     /**
     * The URL of the parent manifest for the repackaged Asset.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/mediapackage_asset#url CcAsset#url}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/mediapackage_asset#url CcAsset#url}
     */
     readonly url?: string;
 }
@@ -488,11 +506,11 @@ export class EgressEndpointPropertyList extends cdktn.ComplexList {
 }
 export interface TagProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/mediapackage_asset#key CcAsset#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/mediapackage_asset#key CcAsset#key}
     */
     readonly key?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/mediapackage_asset#value CcAsset#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/mediapackage_asset#value CcAsset#value}
     */
     readonly value?: string;
 }

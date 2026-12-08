@@ -1,57 +1,58 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/quicksight_space
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_space
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcSpaceProps extends cdktn.TerraformMetaArguments {
     /**
     * The ID of the Amazon Web Services account where the space is being created.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/quicksight_space#aws_account_id CcSpace#aws_account_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_space#aws_account_id CcSpace#aws_account_id}
     */
     readonly awsAccountId: string;
     /**
     * A description of the space.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/quicksight_space#description CcSpace#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_space#description CcSpace#description}
     */
     readonly description?: string;
     /**
     * The display name of the space.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/quicksight_space#name CcSpace#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_space#name CcSpace#name}
     */
     readonly name: string;
     /**
     * A list of permissions granted on the space.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/quicksight_space#permissions CcSpace#permissions}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_space#permissions CcSpace#permissions}
     */
     readonly permissions?: CcSpace.ResourcePermissionProperty[] | cdktn.IResolvable;
     /**
     * A list of QuickSight resources attached to the space.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/quicksight_space#resources CcSpace#resources}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_space#resources CcSpace#resources}
     */
     readonly resources?: CcSpace.SpaceResourceProperty[] | cdktn.IResolvable;
     /**
     * The unique identifier for the space.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/quicksight_space#space_id CcSpace#space_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_space#space_id CcSpace#space_id}
     */
     readonly spaceId: string;
     /**
     * A list of key-value pairs to associate with the space resource.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/quicksight_space#tags CcSpace#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_space#tags CcSpace#tags}
     */
     readonly tags?: CcSpace.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/quicksight_space awscc_quicksight_space}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_space awscc_quicksight_space}
 */
 export class CcSpace extends cdktn.TerraformResource {
 
@@ -67,19 +68,29 @@ export class CcSpace extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcSpace resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcSpace to import
-    * @param importFromId The id of the existing CcSpace that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/quicksight_space#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcSpace that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_space#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcSpace to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_quicksight_space", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::QuickSight::Space",l:[
+        {AwsAccountId:1,Description:1,Name:1,Permissions:"[@1]",Resources:"[@2]",SpaceId:1,Tags:"[@3]"},
+        {Actions:"[s]",Principal:1},
+        {ResourceArn:1,ResourceType:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcSpace { return cfnRuntime.fromCfn(CcSpace, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/quicksight_space awscc_quicksight_space} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_space awscc_quicksight_space} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -90,7 +101,7 @@ export class CcSpace extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_quicksight_space',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -100,14 +111,22 @@ export class CcSpace extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._awsAccountId = config.awsAccountId;
-        this._description = config.description;
-        this._name = config.name;
-        this._permissions.internalValue = config.permissions;
-        this._resources.internalValue = config.resources;
-        this._spaceId = config.spaceId;
-        this._tags.internalValue = config.tags;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcSpaceProps) {
+        if (config.awsAccountId !== undefined) { this._awsAccountId = config.awsAccountId; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.permissions !== undefined) { this._permissions.internalValue = config.permissions; }
+        if (config.resources !== undefined) { this._resources.internalValue = config.resources; }
+        if (config.spaceId !== undefined) { this._spaceId = config.spaceId; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -424,13 +443,13 @@ export interface ResourcePermissionProperty {
     /**
     * The list of actions granted to the principal.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/quicksight_space#actions CcSpace#actions}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_space#actions CcSpace#actions}
     */
     readonly actions?: string[];
     /**
     * The ARN of the principal (user or group) receiving the permission.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/quicksight_space#principal CcSpace#principal}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_space#principal CcSpace#principal}
     */
     readonly principal?: string;
 }
@@ -540,13 +559,13 @@ export interface SpaceResourceProperty {
     /**
     * The ARN of the QuickSight resource.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/quicksight_space#resource_arn CcSpace#resource_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_space#resource_arn CcSpace#resource_arn}
     */
     readonly resourceArn?: string;
     /**
     * The type of QuickSight resource.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/quicksight_space#resource_type CcSpace#resource_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_space#resource_type CcSpace#resource_type}
     */
     readonly resourceType?: string;
 }
@@ -656,13 +675,13 @@ export interface TagProperty {
     /**
     * The key name of the tag.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/quicksight_space#key CcSpace#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_space#key CcSpace#key}
     */
     readonly key?: string;
     /**
     * The value for the tag.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/quicksight_space#value CcSpace#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_space#value CcSpace#value}
     */
     readonly value?: string;
 }

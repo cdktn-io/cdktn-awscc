@@ -1,39 +1,40 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/resiliencehubv2_user_journey
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/resiliencehubv2_user_journey
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcUserJourneyProps extends cdktn.TerraformMetaArguments {
     /**
     * The description of the user journey.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/resiliencehubv2_user_journey#description CcUserJourney#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/resiliencehubv2_user_journey#description CcUserJourney#description}
     */
     readonly description?: string;
     /**
     * The name of the user journey.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/resiliencehubv2_user_journey#name CcUserJourney#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/resiliencehubv2_user_journey#name CcUserJourney#name}
     */
     readonly name: string;
     /**
     * The ARN of the resilience policy to associate with this user journey.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/resiliencehubv2_user_journey#policy_arn CcUserJourney#policy_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/resiliencehubv2_user_journey#policy_arn CcUserJourney#policy_arn}
     */
     readonly policyArn?: string;
     /**
     * The system ARN or system ID that owns this user journey.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/resiliencehubv2_user_journey#system_identifier CcUserJourney#system_identifier}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/resiliencehubv2_user_journey#system_identifier CcUserJourney#system_identifier}
     */
     readonly systemIdentifier: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/resiliencehubv2_user_journey awscc_resiliencehubv2_user_journey}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/resiliencehubv2_user_journey awscc_resiliencehubv2_user_journey}
 */
 export class CcUserJourney extends cdktn.TerraformResource {
 
@@ -49,19 +50,26 @@ export class CcUserJourney extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcUserJourney resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcUserJourney to import
-    * @param importFromId The id of the existing CcUserJourney that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/resiliencehubv2_user_journey#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcUserJourney that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/resiliencehubv2_user_journey#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcUserJourney to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_resiliencehubv2_user_journey", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::ResilienceHubV2::UserJourney",l:[
+        {Description:1,Name:1,PolicyArn:1,SystemIdentifier:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcUserJourney { return cfnRuntime.fromCfn(CcUserJourney, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/resiliencehubv2_user_journey awscc_resiliencehubv2_user_journey} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/resiliencehubv2_user_journey awscc_resiliencehubv2_user_journey} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -72,7 +80,7 @@ export class CcUserJourney extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_resiliencehubv2_user_journey',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -82,11 +90,19 @@ export class CcUserJourney extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._description = config.description;
-        this._name = config.name;
-        this._policyArn = config.policyArn;
-        this._systemIdentifier = config.systemIdentifier;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcUserJourneyProps) {
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.policyArn !== undefined) { this._policyArn = config.policyArn; }
+        if (config.systemIdentifier !== undefined) { this._systemIdentifier = config.systemIdentifier; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

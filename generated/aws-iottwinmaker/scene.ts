@@ -1,57 +1,58 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/iottwinmaker_scene
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/iottwinmaker_scene
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcSceneProps extends cdktn.TerraformMetaArguments {
     /**
     * A list of capabilities that the scene uses to render.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/iottwinmaker_scene#capabilities CcScene#capabilities}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/iottwinmaker_scene#capabilities CcScene#capabilities}
     */
     readonly capabilities?: string[];
     /**
     * The relative path that specifies the location of the content definition file.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/iottwinmaker_scene#content_location CcScene#content_location}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/iottwinmaker_scene#content_location CcScene#content_location}
     */
     readonly contentLocation: string;
     /**
     * The description of the scene.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/iottwinmaker_scene#description CcScene#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/iottwinmaker_scene#description CcScene#description}
     */
     readonly description?: string;
     /**
     * The ID of the scene.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/iottwinmaker_scene#scene_id CcScene#scene_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/iottwinmaker_scene#scene_id CcScene#scene_id}
     */
     readonly sceneId: string;
     /**
     * A key-value pair of scene metadata for the scene.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/iottwinmaker_scene#scene_metadata CcScene#scene_metadata}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/iottwinmaker_scene#scene_metadata CcScene#scene_metadata}
     */
     readonly sceneMetadata?: { [key: string]: string };
     /**
     * A key-value pair to associate with a resource.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/iottwinmaker_scene#tags CcScene#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/iottwinmaker_scene#tags CcScene#tags}
     */
     readonly tags?: { [key: string]: string };
     /**
     * The ID of the scene.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/iottwinmaker_scene#workspace_id CcScene#workspace_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/iottwinmaker_scene#workspace_id CcScene#workspace_id}
     */
     readonly workspaceId: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/iottwinmaker_scene awscc_iottwinmaker_scene}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/iottwinmaker_scene awscc_iottwinmaker_scene}
 */
 export class CcScene extends cdktn.TerraformResource {
 
@@ -67,19 +68,26 @@ export class CcScene extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcScene resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcScene to import
-    * @param importFromId The id of the existing CcScene that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/iottwinmaker_scene#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcScene that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/iottwinmaker_scene#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcScene to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_iottwinmaker_scene", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::IoTTwinMaker::Scene",l:[
+        {Capabilities:"(s)",ContentLocation:1,Description:1,SceneId:1,SceneMetadata:"<s>",Tags:"<s>",WorkspaceId:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcScene { return cfnRuntime.fromCfn(CcScene, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/iottwinmaker_scene awscc_iottwinmaker_scene} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/iottwinmaker_scene awscc_iottwinmaker_scene} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -90,7 +98,7 @@ export class CcScene extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_iottwinmaker_scene',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -100,14 +108,22 @@ export class CcScene extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._capabilities = config.capabilities;
-        this._contentLocation = config.contentLocation;
-        this._description = config.description;
-        this._sceneId = config.sceneId;
-        this._sceneMetadata = config.sceneMetadata;
-        this._tags = config.tags;
-        this._workspaceId = config.workspaceId;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcSceneProps) {
+        if (config.capabilities !== undefined) { this._capabilities = config.capabilities; }
+        if (config.contentLocation !== undefined) { this._contentLocation = config.contentLocation; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.sceneId !== undefined) { this._sceneId = config.sceneId; }
+        if (config.sceneMetadata !== undefined) { this._sceneMetadata = config.sceneMetadata; }
+        if (config.tags !== undefined) { this._tags = config.tags; }
+        if (config.workspaceId !== undefined) { this._workspaceId = config.workspaceId; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

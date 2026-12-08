@@ -210,6 +210,16 @@ export class StructAttributeTypeModel implements AttributeTypeModel {
   }
 }
 
+/** A list/set of a list/set of structs takes plain `Struct[][]` input, the type its `...ListList`
+ * stored class holds; the stored class name (`StructList[]`) is not an input type. */
+function nestedStructListInput(elementType: AttributeTypeModel): string | undefined {
+  const inner = (elementType as Partial<CollectionAttributeTypeModel>).elementType;
+  if ((elementType.typeModelType === "list" || elementType.typeModelType === "set") && inner?.typeModelType === "struct") {
+    return `${inner.inputTypeDefinition}[][] | cdktn.IResolvable`;
+  }
+  return undefined;
+}
+
 export interface CollectionAttributeTypeModel extends AttributeTypeModel {
   elementType: AttributeTypeModel;
   // Resolves the "cdktn.<name>" stored class to instantiate for this (non-complex)
@@ -273,7 +283,7 @@ export class ListAttributeTypeModel implements CollectionAttributeTypeModel {
     } else if (this.elementType.storedClassType === "boolean") {
       return "Array<boolean | cdktn.IResolvable> | cdktn.IResolvable";
     } else if (this.isComplex) {
-      return `${this.elementType.storedClassType}[] | cdktn.IResolvable`;
+      return nestedStructListInput(this.elementType) ?? `${this.elementType.storedClassType}[] | cdktn.IResolvable`;
     } else if (this.elementType.typeModelType !== "simple") {
       return `${this.elementType.inputTypeDefinition}[] | cdktn.IResolvable`;
     } else {
@@ -403,7 +413,7 @@ export class SetAttributeTypeModel implements CollectionAttributeTypeModel {
     } else if (this.elementType.storedClassType === "boolean") {
       return "Array<boolean | cdktn.IResolvable> | cdktn.IResolvable";
     } else if (this.isComplex) {
-      return `${this.elementType.storedClassType}[] | cdktn.IResolvable`;
+      return nestedStructListInput(this.elementType) ?? `${this.elementType.storedClassType}[] | cdktn.IResolvable`;
     } else if (this.elementType.typeModelType !== "simple") {
       return `${this.elementType.inputTypeDefinition}[] | cdktn.IResolvable`;
     } else {

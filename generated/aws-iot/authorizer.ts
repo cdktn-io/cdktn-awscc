@@ -1,47 +1,48 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/iot_authorizer
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/iot_authorizer
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcAuthorizerProps extends cdktn.TerraformMetaArguments {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/iot_authorizer#authorizer_function_arn CcAuthorizer#authorizer_function_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/iot_authorizer#authorizer_function_arn CcAuthorizer#authorizer_function_arn}
     */
     readonly authorizerFunctionArn: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/iot_authorizer#authorizer_name CcAuthorizer#authorizer_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/iot_authorizer#authorizer_name CcAuthorizer#authorizer_name}
     */
     readonly authorizerName?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/iot_authorizer#enable_caching_for_http CcAuthorizer#enable_caching_for_http}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/iot_authorizer#enable_caching_for_http CcAuthorizer#enable_caching_for_http}
     */
     readonly enableCachingForHttp?: boolean | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/iot_authorizer#signing_disabled CcAuthorizer#signing_disabled}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/iot_authorizer#signing_disabled CcAuthorizer#signing_disabled}
     */
     readonly signingDisabled?: boolean | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/iot_authorizer#status CcAuthorizer#status}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/iot_authorizer#status CcAuthorizer#status}
     */
     readonly status?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/iot_authorizer#tags CcAuthorizer#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/iot_authorizer#tags CcAuthorizer#tags}
     */
     readonly tags?: CcAuthorizer.TagProperty[] | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/iot_authorizer#token_key_name CcAuthorizer#token_key_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/iot_authorizer#token_key_name CcAuthorizer#token_key_name}
     */
     readonly tokenKeyName?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/iot_authorizer#token_signing_public_keys CcAuthorizer#token_signing_public_keys}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/iot_authorizer#token_signing_public_keys CcAuthorizer#token_signing_public_keys}
     */
     readonly tokenSigningPublicKeys?: { [key: string]: string };
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/iot_authorizer awscc_iot_authorizer}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/iot_authorizer awscc_iot_authorizer}
 */
 export class CcAuthorizer extends cdktn.TerraformResource {
 
@@ -57,19 +58,27 @@ export class CcAuthorizer extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcAuthorizer resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcAuthorizer to import
-    * @param importFromId The id of the existing CcAuthorizer that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/iot_authorizer#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcAuthorizer that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/iot_authorizer#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcAuthorizer to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_iot_authorizer", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::IoT::Authorizer",l:[
+        {AuthorizerFunctionArn:1,AuthorizerName:1,EnableCachingForHttp:"b",SigningDisabled:"b",Status:1,Tags:"(@1)",TokenKeyName:1,TokenSigningPublicKeys:"<s>"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcAuthorizer { return cfnRuntime.fromCfn(CcAuthorizer, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/iot_authorizer awscc_iot_authorizer} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/iot_authorizer awscc_iot_authorizer} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -80,7 +89,7 @@ export class CcAuthorizer extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_iot_authorizer',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -90,15 +99,23 @@ export class CcAuthorizer extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._authorizerFunctionArn = config.authorizerFunctionArn;
-        this._authorizerName = config.authorizerName;
-        this._enableCachingForHttp = config.enableCachingForHttp;
-        this._signingDisabled = config.signingDisabled;
-        this._status = config.status;
-        this._tags.internalValue = config.tags;
-        this._tokenKeyName = config.tokenKeyName;
-        this._tokenSigningPublicKeys = config.tokenSigningPublicKeys;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcAuthorizerProps) {
+        if (config.authorizerFunctionArn !== undefined) { this._authorizerFunctionArn = config.authorizerFunctionArn; }
+        if (config.authorizerName !== undefined) { this._authorizerName = config.authorizerName; }
+        if (config.enableCachingForHttp !== undefined) { this._enableCachingForHttp = config.enableCachingForHttp; }
+        if (config.signingDisabled !== undefined) { this._signingDisabled = config.signingDisabled; }
+        if (config.status !== undefined) { this._status = config.status; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.tokenKeyName !== undefined) { this._tokenKeyName = config.tokenKeyName; }
+        if (config.tokenSigningPublicKeys !== undefined) { this._tokenSigningPublicKeys = config.tokenSigningPublicKeys; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -353,11 +370,11 @@ export function ccAuthorizerTagPropertyToHclTerraform(struct?: CcAuthorizer.TagP
 export namespace CcAuthorizer {
 export interface TagProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/iot_authorizer#key CcAuthorizer#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/iot_authorizer#key CcAuthorizer#key}
     */
     readonly key?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/iot_authorizer#value CcAuthorizer#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/iot_authorizer#value CcAuthorizer#value}
     */
     readonly value?: string;
 }

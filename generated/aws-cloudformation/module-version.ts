@@ -1,29 +1,30 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cloudformation_module_version
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudformation_module_version
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcModuleVersionProps extends cdktn.TerraformMetaArguments {
     /**
     * The name of the module being registered.
     * 
     * Recommended module naming pattern: company_or_organization::service::type::MODULE.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cloudformation_module_version#module_name CcModuleVersion#module_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudformation_module_version#module_name CcModuleVersion#module_name}
     */
     readonly moduleName: string;
     /**
     * The url to the S3 bucket containing the schema and template fragment for the module you want to register.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cloudformation_module_version#module_package CcModuleVersion#module_package}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudformation_module_version#module_package CcModuleVersion#module_package}
     */
     readonly modulePackage: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cloudformation_module_version awscc_cloudformation_module_version}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudformation_module_version awscc_cloudformation_module_version}
 */
 export class CcModuleVersion extends cdktn.TerraformResource {
 
@@ -39,19 +40,26 @@ export class CcModuleVersion extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcModuleVersion resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcModuleVersion to import
-    * @param importFromId The id of the existing CcModuleVersion that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cloudformation_module_version#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcModuleVersion that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudformation_module_version#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcModuleVersion to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_cloudformation_module_version", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::CloudFormation::ModuleVersion",l:[
+        {ModuleName:1,ModulePackage:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcModuleVersion { return cfnRuntime.fromCfn(CcModuleVersion, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cloudformation_module_version awscc_cloudformation_module_version} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudformation_module_version awscc_cloudformation_module_version} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -62,7 +70,7 @@ export class CcModuleVersion extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_cloudformation_module_version',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -72,9 +80,17 @@ export class CcModuleVersion extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._moduleName = config.moduleName;
-        this._modulePackage = config.modulePackage;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcModuleVersionProps) {
+        if (config.moduleName !== undefined) { this._moduleName = config.moduleName; }
+        if (config.modulePackage !== undefined) { this._modulePackage = config.modulePackage; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

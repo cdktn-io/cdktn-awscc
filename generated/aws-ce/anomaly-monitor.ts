@@ -1,41 +1,42 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ce_anomaly_monitor
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ce_anomaly_monitor
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcAnomalyMonitorProps extends cdktn.TerraformMetaArguments {
     /**
     * The dimensions to evaluate
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ce_anomaly_monitor#monitor_dimension CcAnomalyMonitor#monitor_dimension}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ce_anomaly_monitor#monitor_dimension CcAnomalyMonitor#monitor_dimension}
     */
     readonly monitorDimension?: string;
     /**
     * The name of the monitor.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ce_anomaly_monitor#monitor_name CcAnomalyMonitor#monitor_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ce_anomaly_monitor#monitor_name CcAnomalyMonitor#monitor_name}
     */
     readonly monitorName: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ce_anomaly_monitor#monitor_specification CcAnomalyMonitor#monitor_specification}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ce_anomaly_monitor#monitor_specification CcAnomalyMonitor#monitor_specification}
     */
     readonly monitorSpecification?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ce_anomaly_monitor#monitor_type CcAnomalyMonitor#monitor_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ce_anomaly_monitor#monitor_type CcAnomalyMonitor#monitor_type}
     */
     readonly monitorType: string;
     /**
     * Tags to assign to monitor.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ce_anomaly_monitor#resource_tags CcAnomalyMonitor#resource_tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ce_anomaly_monitor#resource_tags CcAnomalyMonitor#resource_tags}
     */
     readonly resourceTags?: CcAnomalyMonitor.ResourceTagProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ce_anomaly_monitor awscc_ce_anomaly_monitor}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ce_anomaly_monitor awscc_ce_anomaly_monitor}
 */
 export class CcAnomalyMonitor extends cdktn.TerraformResource {
 
@@ -51,19 +52,27 @@ export class CcAnomalyMonitor extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcAnomalyMonitor resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcAnomalyMonitor to import
-    * @param importFromId The id of the existing CcAnomalyMonitor that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ce_anomaly_monitor#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcAnomalyMonitor that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ce_anomaly_monitor#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcAnomalyMonitor to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_ce_anomaly_monitor", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::CE::AnomalyMonitor",l:[
+        {MonitorDimension:1,MonitorName:1,MonitorSpecification:1,MonitorType:1,ResourceTags:"[@1]"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcAnomalyMonitor { return cfnRuntime.fromCfn(CcAnomalyMonitor, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ce_anomaly_monitor awscc_ce_anomaly_monitor} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ce_anomaly_monitor awscc_ce_anomaly_monitor} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -74,7 +83,7 @@ export class CcAnomalyMonitor extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_ce_anomaly_monitor',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -84,12 +93,20 @@ export class CcAnomalyMonitor extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._monitorDimension = config.monitorDimension;
-        this._monitorName = config.monitorName;
-        this._monitorSpecification = config.monitorSpecification;
-        this._monitorType = config.monitorType;
-        this._resourceTags.internalValue = config.resourceTags;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcAnomalyMonitorProps) {
+        if (config.monitorDimension !== undefined) { this._monitorDimension = config.monitorDimension; }
+        if (config.monitorName !== undefined) { this._monitorName = config.monitorName; }
+        if (config.monitorSpecification !== undefined) { this._monitorSpecification = config.monitorSpecification; }
+        if (config.monitorType !== undefined) { this._monitorType = config.monitorType; }
+        if (config.resourceTags !== undefined) { this._resourceTags.internalValue = config.resourceTags; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -294,13 +311,13 @@ export interface ResourceTagProperty {
     /**
     * The key name for the tag.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ce_anomaly_monitor#key CcAnomalyMonitor#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ce_anomaly_monitor#key CcAnomalyMonitor#key}
     */
     readonly key?: string;
     /**
     * The value for the tag.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ce_anomaly_monitor#value CcAnomalyMonitor#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ce_anomaly_monitor#value CcAnomalyMonitor#value}
     */
     readonly value?: string;
 }

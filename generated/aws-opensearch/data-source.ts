@@ -1,39 +1,40 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/opensearch_data_source
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/opensearch_data_source
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcDataSourceProps extends cdktn.TerraformMetaArguments {
     /**
     * The type of data source.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/opensearch_data_source#data_source_type CcDataSource#data_source_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/opensearch_data_source#data_source_type CcDataSource#data_source_type}
     */
     readonly dataSourceType: CcDataSource.DataSourceTypeProperty;
     /**
     * A description of the data source.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/opensearch_data_source#description CcDataSource#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/opensearch_data_source#description CcDataSource#description}
     */
     readonly description?: string;
     /**
     * The name of the OpenSearch Service domain.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/opensearch_data_source#domain_name CcDataSource#domain_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/opensearch_data_source#domain_name CcDataSource#domain_name}
     */
     readonly domainName: string;
     /**
     * The name of the data source.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/opensearch_data_source#name CcDataSource#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/opensearch_data_source#name CcDataSource#name}
     */
     readonly name: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/opensearch_data_source awscc_opensearch_data_source}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/opensearch_data_source awscc_opensearch_data_source}
 */
 export class CcDataSource extends cdktn.TerraformResource {
 
@@ -49,19 +50,28 @@ export class CcDataSource extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcDataSource resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcDataSource to import
-    * @param importFromId The id of the existing CcDataSource that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/opensearch_data_source#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcDataSource that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/opensearch_data_source#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcDataSource to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_opensearch_data_source", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::OpenSearch::DataSource",l:[
+        {DataSourceType:"@1",Description:1,DomainName:1,Name:1},
+        {S3GlueDataCatalog:"@2"},
+        {RoleArn:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcDataSource { return cfnRuntime.fromCfn(CcDataSource, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/opensearch_data_source awscc_opensearch_data_source} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/opensearch_data_source awscc_opensearch_data_source} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -72,7 +82,7 @@ export class CcDataSource extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_opensearch_data_source',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -82,11 +92,19 @@ export class CcDataSource extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._dataSourceType.internalValue = config.dataSourceType;
-        this._description = config.description;
-        this._domainName = config.domainName;
-        this._name = config.name;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcDataSourceProps) {
+        if (config.dataSourceType !== undefined) { this._dataSourceType.internalValue = config.dataSourceType; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.domainName !== undefined) { this._domainName = config.domainName; }
+        if (config.name !== undefined) { this._name = config.name; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -273,7 +291,7 @@ export interface S3GlueDataCatalogProperty {
     /**
     * The ARN of the IAM role that grants OpenSearch Service permission to access the Glue Data Catalog.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/opensearch_data_source#role_arn CcDataSource#role_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/opensearch_data_source#role_arn CcDataSource#role_arn}
     */
     readonly roleArn?: string;
 }
@@ -339,7 +357,7 @@ export interface DataSourceTypeProperty {
     /**
     * Configuration for an S3 Glue Data Catalog data source.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/opensearch_data_source#s3_glue_data_catalog CcDataSource#s3_glue_data_catalog}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/opensearch_data_source#s3_glue_data_catalog CcDataSource#s3_glue_data_catalog}
     */
     readonly s3GlueDataCatalog?: S3GlueDataCatalogProperty;
 }

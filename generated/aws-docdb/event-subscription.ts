@@ -1,51 +1,52 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/docdb_event_subscription
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/docdb_event_subscription
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcEventSubscriptionProps extends cdktn.TerraformMetaArguments {
     /**
     * A Boolean value; set to true to activate the subscription, set to false to create the subscription but not active it.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/docdb_event_subscription#enabled CcEventSubscription#enabled}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/docdb_event_subscription#enabled CcEventSubscription#enabled}
     */
     readonly enabled?: boolean | cdktn.IResolvable;
     /**
     * A list of event categories for a SourceType that you want to subscribe to.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/docdb_event_subscription#event_categories CcEventSubscription#event_categories}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/docdb_event_subscription#event_categories CcEventSubscription#event_categories}
     */
     readonly eventCategories?: string[];
     /**
     * The Amazon Resource Name (ARN) of the SNS topic created for event notification. Amazon SNS creates the ARN when you create a topic and subscribe to it.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/docdb_event_subscription#sns_topic_arn CcEventSubscription#sns_topic_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/docdb_event_subscription#sns_topic_arn CcEventSubscription#sns_topic_arn}
     */
     readonly snsTopicArn: string;
     /**
     * The list of identifiers of the event sources for which events are returned
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/docdb_event_subscription#source_ids CcEventSubscription#source_ids}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/docdb_event_subscription#source_ids CcEventSubscription#source_ids}
     */
     readonly sourceIds?: string[];
     /**
     * The type of source that is generating the events.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/docdb_event_subscription#source_type CcEventSubscription#source_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/docdb_event_subscription#source_type CcEventSubscription#source_type}
     */
     readonly sourceType?: string;
     /**
     * The name of the subscription.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/docdb_event_subscription#subscription_name CcEventSubscription#subscription_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/docdb_event_subscription#subscription_name CcEventSubscription#subscription_name}
     */
     readonly subscriptionName?: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/docdb_event_subscription awscc_docdb_event_subscription}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/docdb_event_subscription awscc_docdb_event_subscription}
 */
 export class CcEventSubscription extends cdktn.TerraformResource {
 
@@ -61,19 +62,26 @@ export class CcEventSubscription extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcEventSubscription resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcEventSubscription to import
-    * @param importFromId The id of the existing CcEventSubscription that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/docdb_event_subscription#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcEventSubscription that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/docdb_event_subscription#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcEventSubscription to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_docdb_event_subscription", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::DocDB::EventSubscription",l:[
+        {Enabled:"b",EventCategories:"[s]",SnsTopicArn:1,SourceIds:"[s]",SourceType:1,SubscriptionName:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcEventSubscription { return cfnRuntime.fromCfn(CcEventSubscription, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/docdb_event_subscription awscc_docdb_event_subscription} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/docdb_event_subscription awscc_docdb_event_subscription} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -84,7 +92,7 @@ export class CcEventSubscription extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_docdb_event_subscription',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -94,13 +102,21 @@ export class CcEventSubscription extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._enabled = config.enabled;
-        this._eventCategories = config.eventCategories;
-        this._snsTopicArn = config.snsTopicArn;
-        this._sourceIds = config.sourceIds;
-        this._sourceType = config.sourceType;
-        this._subscriptionName = config.subscriptionName;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcEventSubscriptionProps) {
+        if (config.enabled !== undefined) { this._enabled = config.enabled; }
+        if (config.eventCategories !== undefined) { this._eventCategories = config.eventCategories; }
+        if (config.snsTopicArn !== undefined) { this._snsTopicArn = config.snsTopicArn; }
+        if (config.sourceIds !== undefined) { this._sourceIds = config.sourceIds; }
+        if (config.sourceType !== undefined) { this._sourceType = config.sourceType; }
+        if (config.subscriptionName !== undefined) { this._subscriptionName = config.subscriptionName; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

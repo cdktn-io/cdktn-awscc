@@ -1,39 +1,40 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/iot_custom_metric
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/iot_custom_metric
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcCustomMetricProps extends cdktn.TerraformMetaArguments {
     /**
     * Field represents a friendly name in the console for the custom metric; it doesn't have to be unique. Don't use this name as the metric identifier in the device metric report. Can be updated once defined.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/iot_custom_metric#display_name CcCustomMetric#display_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/iot_custom_metric#display_name CcCustomMetric#display_name}
     */
     readonly displayName?: string;
     /**
     * The name of the custom metric. This will be used in the metric report submitted from the device/thing. Shouldn't begin with aws: . Cannot be updated once defined.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/iot_custom_metric#metric_name CcCustomMetric#metric_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/iot_custom_metric#metric_name CcCustomMetric#metric_name}
     */
     readonly metricName?: string;
     /**
     * The type of the custom metric. Types include string-list, ip-address-list, number-list, and number.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/iot_custom_metric#metric_type CcCustomMetric#metric_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/iot_custom_metric#metric_type CcCustomMetric#metric_type}
     */
     readonly metricType: string;
     /**
     * An array of key-value pairs to apply to this resource.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/iot_custom_metric#tags CcCustomMetric#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/iot_custom_metric#tags CcCustomMetric#tags}
     */
     readonly tags?: CcCustomMetric.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/iot_custom_metric awscc_iot_custom_metric}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/iot_custom_metric awscc_iot_custom_metric}
 */
 export class CcCustomMetric extends cdktn.TerraformResource {
 
@@ -49,19 +50,27 @@ export class CcCustomMetric extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcCustomMetric resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcCustomMetric to import
-    * @param importFromId The id of the existing CcCustomMetric that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/iot_custom_metric#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcCustomMetric that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/iot_custom_metric#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcCustomMetric to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_iot_custom_metric", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::IoT::CustomMetric",l:[
+        {DisplayName:1,MetricName:1,MetricType:1,Tags:"(@1)"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcCustomMetric { return cfnRuntime.fromCfn(CcCustomMetric, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/iot_custom_metric awscc_iot_custom_metric} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/iot_custom_metric awscc_iot_custom_metric} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -72,7 +81,7 @@ export class CcCustomMetric extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_iot_custom_metric',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -82,11 +91,19 @@ export class CcCustomMetric extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._displayName = config.displayName;
-        this._metricName = config.metricName;
-        this._metricType = config.metricType;
-        this._tags.internalValue = config.tags;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcCustomMetricProps) {
+        if (config.displayName !== undefined) { this._displayName = config.displayName; }
+        if (config.metricName !== undefined) { this._metricName = config.metricName; }
+        if (config.metricType !== undefined) { this._metricType = config.metricType; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -251,13 +268,13 @@ export interface TagProperty {
     /**
     * The tag's key.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/iot_custom_metric#key CcCustomMetric#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/iot_custom_metric#key CcCustomMetric#key}
     */
     readonly key?: string;
     /**
     * The tag's value.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/iot_custom_metric#value CcCustomMetric#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/iot_custom_metric#value CcCustomMetric#value}
     */
     readonly value?: string;
 }

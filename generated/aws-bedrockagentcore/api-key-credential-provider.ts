@@ -1,45 +1,46 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_api_key_credential_provider
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_api_key_credential_provider
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcApiKeyCredentialProviderProps extends cdktn.TerraformMetaArguments {
     /**
     * The API key to use for authentication
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_api_key_credential_provider#api_key CcApiKeyCredentialProvider#api_key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_api_key_credential_provider#api_key CcApiKeyCredentialProvider#api_key}
     */
     readonly apiKey?: string;
     /**
     * Configuration for a customer-provided secret containing the API key
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_api_key_credential_provider#api_key_secret_config CcApiKeyCredentialProvider#api_key_secret_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_api_key_credential_provider#api_key_secret_config CcApiKeyCredentialProvider#api_key_secret_config}
     */
     readonly apiKeySecretConfig?: CcApiKeyCredentialProvider.SecretReferenceProperty;
     /**
     * The source of the API key secret. Use MANAGED for service-managed secrets or EXTERNAL for customer-provided secrets.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_api_key_credential_provider#api_key_secret_source CcApiKeyCredentialProvider#api_key_secret_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_api_key_credential_provider#api_key_secret_source CcApiKeyCredentialProvider#api_key_secret_source}
     */
     readonly apiKeySecretSource?: string;
     /**
     * The name of the API key credential provider
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_api_key_credential_provider#name CcApiKeyCredentialProvider#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_api_key_credential_provider#name CcApiKeyCredentialProvider#name}
     */
     readonly name: string;
     /**
     * Tags to assign to the API key credential provider
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_api_key_credential_provider#tags CcApiKeyCredentialProvider#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_api_key_credential_provider#tags CcApiKeyCredentialProvider#tags}
     */
     readonly tags?: CcApiKeyCredentialProvider.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_api_key_credential_provider awscc_bedrockagentcore_api_key_credential_provider}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_api_key_credential_provider awscc_bedrockagentcore_api_key_credential_provider}
 */
 export class CcApiKeyCredentialProvider extends cdktn.TerraformResource {
 
@@ -55,19 +56,28 @@ export class CcApiKeyCredentialProvider extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcApiKeyCredentialProvider resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcApiKeyCredentialProvider to import
-    * @param importFromId The id of the existing CcApiKeyCredentialProvider that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_api_key_credential_provider#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcApiKeyCredentialProvider that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_api_key_credential_provider#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcApiKeyCredentialProvider to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_bedrockagentcore_api_key_credential_provider", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::BedrockAgentCore::ApiKeyCredentialProvider",l:[
+        {ApiKey:1,ApiKeySecretConfig:"@1",ApiKeySecretSource:1,Name:1,Tags:"[@2]"},
+        {JsonKey:1,SecretId:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcApiKeyCredentialProvider { return cfnRuntime.fromCfn(CcApiKeyCredentialProvider, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_api_key_credential_provider awscc_bedrockagentcore_api_key_credential_provider} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_api_key_credential_provider awscc_bedrockagentcore_api_key_credential_provider} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -78,7 +88,7 @@ export class CcApiKeyCredentialProvider extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_bedrockagentcore_api_key_credential_provider',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -88,12 +98,20 @@ export class CcApiKeyCredentialProvider extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._apiKey = config.apiKey;
-        this._apiKeySecretConfig.internalValue = config.apiKeySecretConfig;
-        this._apiKeySecretSource = config.apiKeySecretSource;
-        this._name = config.name;
-        this._tags.internalValue = config.tags;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcApiKeyCredentialProviderProps) {
+        if (config.apiKey !== undefined) { this._apiKey = config.apiKey; }
+        if (config.apiKeySecretConfig !== undefined) { this._apiKeySecretConfig.internalValue = config.apiKeySecretConfig; }
+        if (config.apiKeySecretSource !== undefined) { this._apiKeySecretSource = config.apiKeySecretSource; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -393,13 +411,13 @@ export interface SecretReferenceProperty {
     /**
     * The JSON key within the secret that contains the credential value
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_api_key_credential_provider#json_key CcApiKeyCredentialProvider#json_key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_api_key_credential_provider#json_key CcApiKeyCredentialProvider#json_key}
     */
     readonly jsonKey?: string;
     /**
     * The ID or ARN of the secret in AWS Secrets Manager
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_api_key_credential_provider#secret_id CcApiKeyCredentialProvider#secret_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_api_key_credential_provider#secret_id CcApiKeyCredentialProvider#secret_id}
     */
     readonly secretId?: string;
 }
@@ -485,11 +503,11 @@ export class SecretReferencePropertyOutputReference extends cdktn.ComplexObject 
 }
 export interface TagProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_api_key_credential_provider#key CcApiKeyCredentialProvider#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_api_key_credential_provider#key CcApiKeyCredentialProvider#key}
     */
     readonly key?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_api_key_credential_provider#value CcApiKeyCredentialProvider#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_api_key_credential_provider#value CcApiKeyCredentialProvider#value}
     */
     readonly value?: string;
 }

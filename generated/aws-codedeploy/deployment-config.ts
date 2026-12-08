@@ -1,45 +1,46 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/codedeploy_deployment_config
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/codedeploy_deployment_config
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcDeploymentConfigProps extends cdktn.TerraformMetaArguments {
     /**
     * The destination platform type for the deployment (Lambda, Server, or ECS).
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/codedeploy_deployment_config#compute_platform CcDeploymentConfig#compute_platform}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/codedeploy_deployment_config#compute_platform CcDeploymentConfig#compute_platform}
     */
     readonly computePlatform?: string;
     /**
     * A name for the deployment configuration. If you don't specify a name, AWS CloudFormation generates a unique physical ID and uses that ID for the deployment configuration name. For more information, see Name Type.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/codedeploy_deployment_config#deployment_config_name CcDeploymentConfig#deployment_config_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/codedeploy_deployment_config#deployment_config_name CcDeploymentConfig#deployment_config_name}
     */
     readonly deploymentConfigName?: string;
     /**
     * The minimum number of healthy instances that should be available at any time during the deployment. There are two parameters expected in the input: type and value.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/codedeploy_deployment_config#minimum_healthy_hosts CcDeploymentConfig#minimum_healthy_hosts}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/codedeploy_deployment_config#minimum_healthy_hosts CcDeploymentConfig#minimum_healthy_hosts}
     */
     readonly minimumHealthyHosts?: CcDeploymentConfig.MinimumHealthyHostsProperty;
     /**
     * The configuration that specifies how the deployment traffic is routed.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/codedeploy_deployment_config#traffic_routing_config CcDeploymentConfig#traffic_routing_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/codedeploy_deployment_config#traffic_routing_config CcDeploymentConfig#traffic_routing_config}
     */
     readonly trafficRoutingConfig?: CcDeploymentConfig.TrafficRoutingConfigProperty;
     /**
     * The zonal deployment config that specifies how the zonal deployment behaves
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/codedeploy_deployment_config#zonal_config CcDeploymentConfig#zonal_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/codedeploy_deployment_config#zonal_config CcDeploymentConfig#zonal_config}
     */
     readonly zonalConfig?: CcDeploymentConfig.ZonalConfigProperty;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/codedeploy_deployment_config awscc_codedeploy_deployment_config}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/codedeploy_deployment_config awscc_codedeploy_deployment_config}
 */
 export class CcDeploymentConfig extends cdktn.TerraformResource {
 
@@ -55,19 +56,31 @@ export class CcDeploymentConfig extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcDeploymentConfig resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcDeploymentConfig to import
-    * @param importFromId The id of the existing CcDeploymentConfig that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/codedeploy_deployment_config#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcDeploymentConfig that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/codedeploy_deployment_config#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcDeploymentConfig to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_codedeploy_deployment_config", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::CodeDeploy::DeploymentConfig",l:[
+        {ComputePlatform:1,DeploymentConfigName:1,MinimumHealthyHosts:"@1",TrafficRoutingConfig:"@2",ZonalConfig:"@5"},
+        {Type:1,Value:"n"},
+        {TimeBasedCanary:"@3",TimeBasedLinear:"@4",Type:1},
+        {CanaryInterval:"n",CanaryPercentage:"n"},
+        {LinearInterval:"n",LinearPercentage:"n"},
+        {FirstZoneMonitorDurationInSeconds:"n",MinimumHealthyHostsPerZone:"@1",MonitorDurationInSeconds:"n"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcDeploymentConfig { return cfnRuntime.fromCfn(CcDeploymentConfig, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/codedeploy_deployment_config awscc_codedeploy_deployment_config} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/codedeploy_deployment_config awscc_codedeploy_deployment_config} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -78,7 +91,7 @@ export class CcDeploymentConfig extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_codedeploy_deployment_config',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -88,12 +101,20 @@ export class CcDeploymentConfig extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._computePlatform = config.computePlatform;
-        this._deploymentConfigName = config.deploymentConfigName;
-        this._minimumHealthyHosts.internalValue = config.minimumHealthyHosts;
-        this._trafficRoutingConfig.internalValue = config.trafficRoutingConfig;
-        this._zonalConfig.internalValue = config.zonalConfig;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcDeploymentConfigProps = {}) {
+        if (config.computePlatform !== undefined) { this._computePlatform = config.computePlatform; }
+        if (config.deploymentConfigName !== undefined) { this._deploymentConfigName = config.deploymentConfigName; }
+        if (config.minimumHealthyHosts !== undefined) { this._minimumHealthyHosts.internalValue = config.minimumHealthyHosts; }
+        if (config.trafficRoutingConfig !== undefined) { this._trafficRoutingConfig.internalValue = config.trafficRoutingConfig; }
+        if (config.zonalConfig !== undefined) { this._zonalConfig.internalValue = config.zonalConfig; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -476,11 +497,11 @@ export function ccDeploymentConfigZonalConfigPropertyToHclTerraform(struct?: CcD
 export namespace CcDeploymentConfig {
 export interface MinimumHealthyHostsProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/codedeploy_deployment_config#type CcDeploymentConfig#type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/codedeploy_deployment_config#type CcDeploymentConfig#type}
     */
     readonly type?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/codedeploy_deployment_config#value CcDeploymentConfig#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/codedeploy_deployment_config#value CcDeploymentConfig#value}
     */
     readonly value?: number;
 }
@@ -566,11 +587,11 @@ export class MinimumHealthyHostsPropertyOutputReference extends cdktn.ComplexObj
 }
 export interface TimeBasedCanaryProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/codedeploy_deployment_config#canary_interval CcDeploymentConfig#canary_interval}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/codedeploy_deployment_config#canary_interval CcDeploymentConfig#canary_interval}
     */
     readonly canaryInterval?: number;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/codedeploy_deployment_config#canary_percentage CcDeploymentConfig#canary_percentage}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/codedeploy_deployment_config#canary_percentage CcDeploymentConfig#canary_percentage}
     */
     readonly canaryPercentage?: number;
 }
@@ -656,11 +677,11 @@ export class TimeBasedCanaryPropertyOutputReference extends cdktn.ComplexObject 
 }
 export interface TimeBasedLinearProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/codedeploy_deployment_config#linear_interval CcDeploymentConfig#linear_interval}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/codedeploy_deployment_config#linear_interval CcDeploymentConfig#linear_interval}
     */
     readonly linearInterval?: number;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/codedeploy_deployment_config#linear_percentage CcDeploymentConfig#linear_percentage}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/codedeploy_deployment_config#linear_percentage CcDeploymentConfig#linear_percentage}
     */
     readonly linearPercentage?: number;
 }
@@ -746,15 +767,15 @@ export class TimeBasedLinearPropertyOutputReference extends cdktn.ComplexObject 
 }
 export interface TrafficRoutingConfigProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/codedeploy_deployment_config#time_based_canary CcDeploymentConfig#time_based_canary}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/codedeploy_deployment_config#time_based_canary CcDeploymentConfig#time_based_canary}
     */
     readonly timeBasedCanary?: TimeBasedCanaryProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/codedeploy_deployment_config#time_based_linear CcDeploymentConfig#time_based_linear}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/codedeploy_deployment_config#time_based_linear CcDeploymentConfig#time_based_linear}
     */
     readonly timeBasedLinear?: TimeBasedLinearProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/codedeploy_deployment_config#type CcDeploymentConfig#type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/codedeploy_deployment_config#type CcDeploymentConfig#type}
     */
     readonly type?: string;
 }
@@ -862,11 +883,11 @@ export class TrafficRoutingConfigPropertyOutputReference extends cdktn.ComplexOb
 }
 export interface MinimumHealthyHostsPerZoneProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/codedeploy_deployment_config#type CcDeploymentConfig#type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/codedeploy_deployment_config#type CcDeploymentConfig#type}
     */
     readonly type?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/codedeploy_deployment_config#value CcDeploymentConfig#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/codedeploy_deployment_config#value CcDeploymentConfig#value}
     */
     readonly value?: number;
 }
@@ -952,15 +973,15 @@ export class MinimumHealthyHostsPerZonePropertyOutputReference extends cdktn.Com
 }
 export interface ZonalConfigProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/codedeploy_deployment_config#first_zone_monitor_duration_in_seconds CcDeploymentConfig#first_zone_monitor_duration_in_seconds}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/codedeploy_deployment_config#first_zone_monitor_duration_in_seconds CcDeploymentConfig#first_zone_monitor_duration_in_seconds}
     */
     readonly firstZoneMonitorDurationInSeconds?: number;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/codedeploy_deployment_config#minimum_healthy_hosts_per_zone CcDeploymentConfig#minimum_healthy_hosts_per_zone}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/codedeploy_deployment_config#minimum_healthy_hosts_per_zone CcDeploymentConfig#minimum_healthy_hosts_per_zone}
     */
     readonly minimumHealthyHostsPerZone?: MinimumHealthyHostsPerZoneProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/codedeploy_deployment_config#monitor_duration_in_seconds CcDeploymentConfig#monitor_duration_in_seconds}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/codedeploy_deployment_config#monitor_duration_in_seconds CcDeploymentConfig#monitor_duration_in_seconds}
     */
     readonly monitorDurationInSeconds?: number;
 }

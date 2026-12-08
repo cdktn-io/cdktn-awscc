@@ -1,67 +1,68 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcEC2FleetProps extends cdktn.TerraformMetaArguments {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet#context CcEC2Fleet#context}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#context CcEC2Fleet#context}
     */
     readonly context?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet#excess_capacity_termination_policy CcEC2Fleet#excess_capacity_termination_policy}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#excess_capacity_termination_policy CcEC2Fleet#excess_capacity_termination_policy}
     */
     readonly excessCapacityTerminationPolicy?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet#launch_template_configs CcEC2Fleet#launch_template_configs}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#launch_template_configs CcEC2Fleet#launch_template_configs}
     */
     readonly launchTemplateConfigs: CcEC2Fleet.FleetLaunchTemplateConfigRequestProperty[] | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet#on_demand_options CcEC2Fleet#on_demand_options}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#on_demand_options CcEC2Fleet#on_demand_options}
     */
     readonly onDemandOptions?: CcEC2Fleet.OnDemandOptionsRequestProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet#replace_unhealthy_instances CcEC2Fleet#replace_unhealthy_instances}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#replace_unhealthy_instances CcEC2Fleet#replace_unhealthy_instances}
     */
     readonly replaceUnhealthyInstances?: boolean | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet#reserved_capacity_options CcEC2Fleet#reserved_capacity_options}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#reserved_capacity_options CcEC2Fleet#reserved_capacity_options}
     */
     readonly reservedCapacityOptions?: CcEC2Fleet.ReservedCapacityOptionsRequestProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet#spot_options CcEC2Fleet#spot_options}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#spot_options CcEC2Fleet#spot_options}
     */
     readonly spotOptions?: CcEC2Fleet.SpotOptionsRequestProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet#tag_specifications CcEC2Fleet#tag_specifications}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#tag_specifications CcEC2Fleet#tag_specifications}
     */
     readonly tagSpecifications?: CcEC2Fleet.TagSpecificationProperty[] | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet#target_capacity_specification CcEC2Fleet#target_capacity_specification}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#target_capacity_specification CcEC2Fleet#target_capacity_specification}
     */
     readonly targetCapacitySpecification: CcEC2Fleet.TargetCapacitySpecificationRequestProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet#terminate_instances_with_expiration CcEC2Fleet#terminate_instances_with_expiration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#terminate_instances_with_expiration CcEC2Fleet#terminate_instances_with_expiration}
     */
     readonly terminateInstancesWithExpiration?: boolean | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet#type CcEC2Fleet#type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#type CcEC2Fleet#type}
     */
     readonly type?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet#valid_from CcEC2Fleet#valid_from}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#valid_from CcEC2Fleet#valid_from}
     */
     readonly validFrom?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet#valid_until CcEC2Fleet#valid_until}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#valid_until CcEC2Fleet#valid_until}
     */
     readonly validUntil?: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet awscc_ec2_ec2_fleet}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet awscc_ec2_ec2_fleet}
 */
 export class CcEC2Fleet extends cdktn.TerraformResource {
 
@@ -77,19 +78,55 @@ export class CcEC2Fleet extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcEC2Fleet resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcEC2Fleet to import
-    * @param importFromId The id of the existing CcEC2Fleet that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcEC2Fleet that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcEC2Fleet to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_ec2_ec2_fleet", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::EC2::EC2Fleet",l:[
+        {Context:1,ExcessCapacityTerminationPolicy:1,LaunchTemplateConfigs:"[@1]",OnDemandOptions:"@19",ReplaceUnhealthyInstances:"b",ReservedCapacityOptions:"@21",SpotOptions:"@24",TagSpecifications:"[@27]",TargetCapacitySpecification:"@29",TerminateInstancesWithExpiration:"b",Type:1,ValidFrom:1,ValidUntil:1},
+        {LaunchTemplateSpecification:"@2",Overrides:"[@3]"},
+        {LaunchTemplateId:1,LaunchTemplateName:1,LaunchTemplateSpecificationUserData:1,Version:1},
+        {AvailabilityZone:1,AvailabilityZoneId:1,BlockDeviceMappings:"[@4]",IamInstanceProfile:"@8",InstanceRequirements:"@9",InstanceType:1,KeyName:1,MaxPrice:1,MetadataOptions:"@14",NetworkInterfaces:"[@15]",Placement:"@18",Priority:"n",SubnetId:1,WeightedCapacity:"n"},
+        {DeviceName:1,Ebs:"@5",NoDevice:1,VirtualName:1},
+        {DeleteOnTermination:"b",Encrypted:"b",Iops:"n",KmsKeyId:1,MultiAvailabilityZoneConfiguration:"@6",SnapshotId:1,VolumeSize:"n",VolumeType:1},
+        {ConfigurationType:1,StandbyAvailabilityZones:"[@7]"},
+        {AvailabilityZone:1,AvailabilityZoneId:1},
+        {Arn:1,Name:1},
+        {AcceleratorCount:"@10",AcceleratorManufacturers:"[s]",AcceleratorNames:"[s]",AcceleratorTotalMemoryMiB:"@10",AcceleratorTypes:"[s]",AllowedInstanceTypes:"[s]",BareMetal:1,BaselineEbsBandwidthMbps:"@10",BaselinePerformanceFactors:"@11",BurstablePerformance:1,CpuManufacturers:"[s]",ExcludedInstanceTypes:"[s]",InstanceGenerations:"[s]",LocalStorage:1,LocalStorageTypes:"[s]",MaxSpotPriceAsPercentageOfOptimalOnDemandPrice:"n",MemoryGiBPerVCpu:"@10",MemoryMiB:"@10",NetworkBandwidthGbps:"@10",NetworkInterfaceCount:"@10",OnDemandMaxPricePercentageOverLowestPrice:"n",RequireEncryptionInTransit:"b",RequireHibernateSupport:"b",SpotMaxPricePercentageOverLowestPrice:"n",TotalLocalStorageGB:"@10",VCpuCount:"@10"},
+        {Max:"n",Min:"n"},
+        {Cpu:"@12"},
+        {References:"[@13]"},
+        {InstanceFamily:1},
+        {HttpEndpoint:1,HttpPutResponseHopLimit:"n",HttpTokens:1},
+        {AssociatePublicIpAddress:"b",DeleteOnTermination:"b",Description:1,DeviceIndex:"n",Groups:"[s]",InterfaceType:1,Ipv6AddressCount:["n","ipv_6_address_count"],Ipv6Addresses:["[@16]","ipv_6_addresses"],NetworkCardIndex:"n",NetworkInterfaceId:1,PrivateIpAddress:1,PrivateIpAddresses:"[@17]",SecondaryPrivateIpAddressCount:"n",SubnetId:1},
+        {Ipv6Address:["s","ipv_6_address"]},
+        {Primary:"b",PrivateIpAddress:1},
+        {Affinity:1,AvailabilityZone:1,GroupName:1,HostId:1,HostResourceGroupArn:1,PartitionNumber:"n",SpreadDomain:1,Tenancy:1},
+        {AllocationStrategy:1,CapacityReservationOptions:"@20",MaxTotalPrice:1,MinTargetCapacity:"n",SingleAvailabilityZone:"b",SingleInstanceType:"b"},
+        {UsageStrategy:1},
+        {AllocationStrategy:1,CapacityReservationTarget:"@22",ReservationTypes:"[s]",ReservedCapacityFallbackOptions:"@23"},
+        {CapacityReservationIds:"[s]",CapacityReservationResourceGroupArns:"[s]"},
+        {MarketTypes:"[s]"},
+        {AllocationStrategy:1,InstanceInterruptionBehavior:1,InstancePoolsToUseCount:"n",MaintenanceStrategies:"@25",MaxTotalPrice:1,MinTargetCapacity:"n",SingleAvailabilityZone:"b",SingleInstanceType:"b"},
+        {CapacityRebalance:"@26"},
+        {ReplacementStrategy:1,TerminationDelay:"n"},
+        {ResourceType:1,Tags:"[@28]"},
+        {Key:1,Value:1},
+        {DefaultTargetCapacityType:1,OnDemandTargetCapacity:"n",SpotTargetCapacity:"n",TargetCapacityUnitType:1,TotalTargetCapacity:"n"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcEC2Fleet { return cfnRuntime.fromCfn(CcEC2Fleet, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet awscc_ec2_ec2_fleet} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet awscc_ec2_ec2_fleet} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -100,7 +137,7 @@ export class CcEC2Fleet extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_ec2_ec2_fleet',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -110,20 +147,28 @@ export class CcEC2Fleet extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._context = config.context;
-        this._excessCapacityTerminationPolicy = config.excessCapacityTerminationPolicy;
-        this._launchTemplateConfigs.internalValue = config.launchTemplateConfigs;
-        this._onDemandOptions.internalValue = config.onDemandOptions;
-        this._replaceUnhealthyInstances = config.replaceUnhealthyInstances;
-        this._reservedCapacityOptions.internalValue = config.reservedCapacityOptions;
-        this._spotOptions.internalValue = config.spotOptions;
-        this._tagSpecifications.internalValue = config.tagSpecifications;
-        this._targetCapacitySpecification.internalValue = config.targetCapacitySpecification;
-        this._terminateInstancesWithExpiration = config.terminateInstancesWithExpiration;
-        this._type = config.type;
-        this._validFrom = config.validFrom;
-        this._validUntil = config.validUntil;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcEC2FleetProps) {
+        if (config.context !== undefined) { this._context = config.context; }
+        if (config.excessCapacityTerminationPolicy !== undefined) { this._excessCapacityTerminationPolicy = config.excessCapacityTerminationPolicy; }
+        if (config.launchTemplateConfigs !== undefined) { this._launchTemplateConfigs.internalValue = config.launchTemplateConfigs; }
+        if (config.onDemandOptions !== undefined) { this._onDemandOptions.internalValue = config.onDemandOptions; }
+        if (config.replaceUnhealthyInstances !== undefined) { this._replaceUnhealthyInstances = config.replaceUnhealthyInstances; }
+        if (config.reservedCapacityOptions !== undefined) { this._reservedCapacityOptions.internalValue = config.reservedCapacityOptions; }
+        if (config.spotOptions !== undefined) { this._spotOptions.internalValue = config.spotOptions; }
+        if (config.tagSpecifications !== undefined) { this._tagSpecifications.internalValue = config.tagSpecifications; }
+        if (config.targetCapacitySpecification !== undefined) { this._targetCapacitySpecification.internalValue = config.targetCapacitySpecification; }
+        if (config.terminateInstancesWithExpiration !== undefined) { this._terminateInstancesWithExpiration = config.terminateInstancesWithExpiration; }
+        if (config.type !== undefined) { this._type = config.type; }
+        if (config.validFrom !== undefined) { this._validFrom = config.validFrom; }
+        if (config.validUntil !== undefined) { this._validUntil = config.validUntil; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -501,6 +546,80 @@ export function ccEC2FleetFleetLaunchTemplateSpecificationRequestPropertyToHclTe
 }
 
 
+export function ccEC2FleetStandbyAvailabilityZonePropertyToTerraform(struct?: CcEC2Fleet.StandbyAvailabilityZoneProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    return {
+        availability_zone: cdktn.stringToTerraform(struct!.availabilityZone),
+        availability_zone_id: cdktn.stringToTerraform(struct!.availabilityZoneId),
+    }
+}
+
+
+export function ccEC2FleetStandbyAvailabilityZonePropertyToHclTerraform(struct?: CcEC2Fleet.StandbyAvailabilityZoneProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    const attrs = {
+        availability_zone: {
+            value: cdktn.stringToHclTerraform(struct!.availabilityZone),
+            isBlock: false,
+            type: "simple",
+            storageClassType: "string",
+        },
+        availability_zone_id: {
+            value: cdktn.stringToHclTerraform(struct!.availabilityZoneId),
+            isBlock: false,
+            type: "simple",
+            storageClassType: "string",
+        },
+    };
+
+    // remove undefined attributes
+    return Object.fromEntries(Object.entries(attrs).filter(([_, value]) => value !== undefined && value.value !== undefined));
+}
+
+
+export function ccEC2FleetMultiAvailabilityZoneConfigurationPropertyToTerraform(struct?: CcEC2Fleet.MultiAvailabilityZoneConfigurationProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    return {
+        configuration_type: cdktn.stringToTerraform(struct!.configurationType),
+        standby_availability_zones: cdktn.listMapper(ccEC2FleetStandbyAvailabilityZonePropertyToTerraform, false)(struct!.standbyAvailabilityZones),
+    }
+}
+
+
+export function ccEC2FleetMultiAvailabilityZoneConfigurationPropertyToHclTerraform(struct?: CcEC2Fleet.MultiAvailabilityZoneConfigurationProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    const attrs = {
+        configuration_type: {
+            value: cdktn.stringToHclTerraform(struct!.configurationType),
+            isBlock: false,
+            type: "simple",
+            storageClassType: "string",
+        },
+        standby_availability_zones: {
+            value: cdktn.listMapperHcl(ccEC2FleetStandbyAvailabilityZonePropertyToHclTerraform, false)(struct!.standbyAvailabilityZones),
+            isBlock: true,
+            type: "list",
+            storageClassType: "StandbyAvailabilityZonePropertyList",
+        },
+    };
+
+    // remove undefined attributes
+    return Object.fromEntries(Object.entries(attrs).filter(([_, value]) => value !== undefined && value.value !== undefined));
+}
+
+
 export function ccEC2FleetEbsBlockDevicePropertyToTerraform(struct?: CcEC2Fleet.EbsBlockDeviceProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
@@ -511,6 +630,7 @@ export function ccEC2FleetEbsBlockDevicePropertyToTerraform(struct?: CcEC2Fleet.
         encrypted: cdktn.booleanToTerraform(struct!.encrypted),
         iops: cdktn.numberToTerraform(struct!.iops),
         kms_key_id: cdktn.stringToTerraform(struct!.kmsKeyId),
+        multi_availability_zone_configuration: ccEC2FleetMultiAvailabilityZoneConfigurationPropertyToTerraform(struct!.multiAvailabilityZoneConfiguration),
         snapshot_id: cdktn.stringToTerraform(struct!.snapshotId),
         volume_size: cdktn.numberToTerraform(struct!.volumeSize),
         volume_type: cdktn.stringToTerraform(struct!.volumeType),
@@ -547,6 +667,12 @@ export function ccEC2FleetEbsBlockDevicePropertyToHclTerraform(struct?: CcEC2Fle
             isBlock: false,
             type: "simple",
             storageClassType: "string",
+        },
+        multi_availability_zone_configuration: {
+            value: ccEC2FleetMultiAvailabilityZoneConfigurationPropertyToHclTerraform(struct!.multiAvailabilityZoneConfiguration),
+            isBlock: true,
+            type: "struct",
+            storageClassType: "MultiAvailabilityZoneConfigurationProperty",
         },
         snapshot_id: {
             value: cdktn.stringToHclTerraform(struct!.snapshotId),
@@ -1853,13 +1979,83 @@ export function ccEC2FleetOnDemandOptionsRequestPropertyToHclTerraform(struct?: 
 }
 
 
+export function ccEC2FleetCapacityReservationTargetRequestPropertyToTerraform(struct?: CcEC2Fleet.CapacityReservationTargetRequestProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    return {
+        capacity_reservation_ids: cdktn.listMapper(cdktn.stringToTerraform, false)(struct!.capacityReservationIds),
+        capacity_reservation_resource_group_arns: cdktn.listMapper(cdktn.stringToTerraform, false)(struct!.capacityReservationResourceGroupArns),
+    }
+}
+
+
+export function ccEC2FleetCapacityReservationTargetRequestPropertyToHclTerraform(struct?: CcEC2Fleet.CapacityReservationTargetRequestProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    const attrs = {
+        capacity_reservation_ids: {
+            value: cdktn.listMapperHcl(cdktn.stringToHclTerraform, false)(struct!.capacityReservationIds),
+            isBlock: false,
+            type: "list",
+            storageClassType: "stringList",
+        },
+        capacity_reservation_resource_group_arns: {
+            value: cdktn.listMapperHcl(cdktn.stringToHclTerraform, false)(struct!.capacityReservationResourceGroupArns),
+            isBlock: false,
+            type: "list",
+            storageClassType: "stringList",
+        },
+    };
+
+    // remove undefined attributes
+    return Object.fromEntries(Object.entries(attrs).filter(([_, value]) => value !== undefined && value.value !== undefined));
+}
+
+
+export function ccEC2FleetReservedCapacityFallbackOptionsRequestPropertyToTerraform(struct?: CcEC2Fleet.ReservedCapacityFallbackOptionsRequestProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    return {
+        market_types: cdktn.listMapper(cdktn.stringToTerraform, false)(struct!.marketTypes),
+    }
+}
+
+
+export function ccEC2FleetReservedCapacityFallbackOptionsRequestPropertyToHclTerraform(struct?: CcEC2Fleet.ReservedCapacityFallbackOptionsRequestProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    const attrs = {
+        market_types: {
+            value: cdktn.listMapperHcl(cdktn.stringToHclTerraform, false)(struct!.marketTypes),
+            isBlock: false,
+            type: "list",
+            storageClassType: "stringList",
+        },
+    };
+
+    // remove undefined attributes
+    return Object.fromEntries(Object.entries(attrs).filter(([_, value]) => value !== undefined && value.value !== undefined));
+}
+
+
 export function ccEC2FleetReservedCapacityOptionsRequestPropertyToTerraform(struct?: CcEC2Fleet.ReservedCapacityOptionsRequestProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
+        allocation_strategy: cdktn.stringToTerraform(struct!.allocationStrategy),
+        capacity_reservation_target: ccEC2FleetCapacityReservationTargetRequestPropertyToTerraform(struct!.capacityReservationTarget),
         reservation_types: cdktn.listMapper(cdktn.stringToTerraform, false)(struct!.reservationTypes),
+        reserved_capacity_fallback_options: ccEC2FleetReservedCapacityFallbackOptionsRequestPropertyToTerraform(struct!.reservedCapacityFallbackOptions),
     }
 }
 
@@ -1870,11 +2066,29 @@ export function ccEC2FleetReservedCapacityOptionsRequestPropertyToHclTerraform(s
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     const attrs = {
+        allocation_strategy: {
+            value: cdktn.stringToHclTerraform(struct!.allocationStrategy),
+            isBlock: false,
+            type: "simple",
+            storageClassType: "string",
+        },
+        capacity_reservation_target: {
+            value: ccEC2FleetCapacityReservationTargetRequestPropertyToHclTerraform(struct!.capacityReservationTarget),
+            isBlock: true,
+            type: "struct",
+            storageClassType: "CapacityReservationTargetRequestProperty",
+        },
         reservation_types: {
             value: cdktn.listMapperHcl(cdktn.stringToHclTerraform, false)(struct!.reservationTypes),
             isBlock: false,
             type: "list",
             storageClassType: "stringList",
+        },
+        reserved_capacity_fallback_options: {
+            value: ccEC2FleetReservedCapacityFallbackOptionsRequestPropertyToHclTerraform(struct!.reservedCapacityFallbackOptions),
+            isBlock: true,
+            type: "struct",
+            storageClassType: "ReservedCapacityFallbackOptionsRequestProperty",
         },
     };
 
@@ -2164,19 +2378,19 @@ export function ccEC2FleetTargetCapacitySpecificationRequestPropertyToHclTerrafo
 export namespace CcEC2Fleet {
 export interface FleetLaunchTemplateSpecificationRequestProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet#launch_template_id CcEC2Fleet#launch_template_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#launch_template_id CcEC2Fleet#launch_template_id}
     */
     readonly launchTemplateId?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet#launch_template_name CcEC2Fleet#launch_template_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#launch_template_name CcEC2Fleet#launch_template_name}
     */
     readonly launchTemplateName?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet#launch_template_specification_user_data CcEC2Fleet#launch_template_specification_user_data}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#launch_template_specification_user_data CcEC2Fleet#launch_template_specification_user_data}
     */
     readonly launchTemplateSpecificationUserData?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet#version CcEC2Fleet#version}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#version CcEC2Fleet#version}
     */
     readonly version?: string;
 }
@@ -2304,33 +2518,239 @@ export class FleetLaunchTemplateSpecificationRequestPropertyOutputReference exte
         return this._version;
     }
 }
+export interface StandbyAvailabilityZoneProperty {
+    /**
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#availability_zone CcEC2Fleet#availability_zone}
+    */
+    readonly availabilityZone?: string;
+    /**
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#availability_zone_id CcEC2Fleet#availability_zone_id}
+    */
+    readonly availabilityZoneId?: string;
+}
+export class StandbyAvailabilityZonePropertyOutputReference extends cdktn.ComplexObject {
+    private isEmptyObject = false;
+    private resolvableValue?: cdktn.IResolvable;
+
+    /**
+    * @param terraformResource The parent resource
+    * @param terraformAttribute The attribute on the parent resource this class is referencing
+    * @param complexObjectIndex the index of this item in the list
+    * @param complexObjectIsFromSet whether the list is wrapping a set (will add tolist() to be able to access an item via an index)
+    */
+    public constructor(terraformResource: cdktn.IInterpolatingParent, terraformAttribute: string, complexObjectIndex: number, complexObjectIsFromSet: boolean) {
+        super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
+    }
+
+    public get internalValue(): StandbyAvailabilityZoneProperty | cdktn.IResolvable | undefined {
+        if (this.resolvableValue) {
+            return this.resolvableValue;
+        }
+        let hasAnyValues = this.isEmptyObject;
+        const internalValueResult: any = {};
+        if (this._availabilityZone !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.availabilityZone = this._availabilityZone;
+        }
+        if (this._availabilityZoneId !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.availabilityZoneId = this._availabilityZoneId;
+        }
+        return hasAnyValues ? internalValueResult : undefined;
+    }
+
+    public set internalValue(value: StandbyAvailabilityZoneProperty | cdktn.IResolvable | undefined) {
+        if (value === undefined) {
+            this.isEmptyObject = false;
+            this.resolvableValue = undefined;
+            this._availabilityZone = undefined;
+            this._availabilityZoneId = undefined;
+        }
+        else if (cdktn.Tokenization.isResolvable(value)) {
+            this.isEmptyObject = false;
+            this.resolvableValue = value;
+        }
+        else {
+            this.isEmptyObject = Object.keys(value).length === 0;
+            this.resolvableValue = undefined;
+            this._availabilityZone = value.availabilityZone;
+            this._availabilityZoneId = value.availabilityZoneId;
+        }
+    }
+
+    // availability_zone - computed: true, optional: true, required: false
+    private _availabilityZone?: string; 
+    public get availabilityZone() {
+        return this.getStringAttribute('availability_zone');
+    }
+    public set availabilityZone(value: string) {
+        this._availabilityZone = value;
+    }
+    public resetAvailabilityZone() {
+        this._availabilityZone = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get availabilityZoneInput() {
+        return this._availabilityZone;
+    }
+
+    // availability_zone_id - computed: true, optional: true, required: false
+    private _availabilityZoneId?: string; 
+    public get availabilityZoneId() {
+        return this.getStringAttribute('availability_zone_id');
+    }
+    public set availabilityZoneId(value: string) {
+        this._availabilityZoneId = value;
+    }
+    public resetAvailabilityZoneId() {
+        this._availabilityZoneId = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get availabilityZoneIdInput() {
+        return this._availabilityZoneId;
+    }
+}
+
+export class StandbyAvailabilityZonePropertyList extends cdktn.ComplexList {
+    public internalValue? : StandbyAvailabilityZoneProperty[] | cdktn.IResolvable
+
+    /**
+    * @param terraformResource The parent resource
+    * @param terraformAttribute The attribute on the parent resource this class is referencing
+    * @param wrapsSet whether the list is wrapping a set (will add tolist() to be able to access an item via an index)
+    */
+    constructor(terraformResource: cdktn.IInterpolatingParent, terraformAttribute: string, wrapsSet: boolean) {
+        super(terraformResource, terraformAttribute, wrapsSet);
+    }
+
+    /**
+    * @param index the index of the item to return
+    */
+    public get(index: number): StandbyAvailabilityZonePropertyOutputReference {
+        return new StandbyAvailabilityZonePropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    }
+}
+export interface MultiAvailabilityZoneConfigurationProperty {
+    /**
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#configuration_type CcEC2Fleet#configuration_type}
+    */
+    readonly configurationType?: string;
+    /**
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#standby_availability_zones CcEC2Fleet#standby_availability_zones}
+    */
+    readonly standbyAvailabilityZones?: StandbyAvailabilityZoneProperty[] | cdktn.IResolvable;
+}
+export class MultiAvailabilityZoneConfigurationPropertyOutputReference extends cdktn.ComplexObject {
+    private isEmptyObject = false;
+    private resolvableValue?: cdktn.IResolvable;
+
+    /**
+    * @param terraformResource The parent resource
+    * @param terraformAttribute The attribute on the parent resource this class is referencing
+    */
+    public constructor(terraformResource: cdktn.IInterpolatingParent, terraformAttribute: string) {
+        super(terraformResource, terraformAttribute, false);
+    }
+
+    public get internalValue(): MultiAvailabilityZoneConfigurationProperty | cdktn.IResolvable | undefined {
+        if (this.resolvableValue) {
+            return this.resolvableValue;
+        }
+        let hasAnyValues = this.isEmptyObject;
+        const internalValueResult: any = {};
+        if (this._configurationType !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.configurationType = this._configurationType;
+        }
+        if (this._standbyAvailabilityZones?.internalValue !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.standbyAvailabilityZones = this._standbyAvailabilityZones?.internalValue;
+        }
+        return hasAnyValues ? internalValueResult : undefined;
+    }
+
+    public set internalValue(value: MultiAvailabilityZoneConfigurationProperty | cdktn.IResolvable | undefined) {
+        if (value === undefined) {
+            this.isEmptyObject = false;
+            this.resolvableValue = undefined;
+            this._configurationType = undefined;
+            this._standbyAvailabilityZones.internalValue = undefined;
+        }
+        else if (cdktn.Tokenization.isResolvable(value)) {
+            this.isEmptyObject = false;
+            this.resolvableValue = value;
+        }
+        else {
+            this.isEmptyObject = Object.keys(value).length === 0;
+            this.resolvableValue = undefined;
+            this._configurationType = value.configurationType;
+            this._standbyAvailabilityZones.internalValue = value.standbyAvailabilityZones;
+        }
+    }
+
+    // configuration_type - computed: true, optional: true, required: false
+    private _configurationType?: string; 
+    public get configurationType() {
+        return this.getStringAttribute('configuration_type');
+    }
+    public set configurationType(value: string) {
+        this._configurationType = value;
+    }
+    public resetConfigurationType() {
+        this._configurationType = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get configurationTypeInput() {
+        return this._configurationType;
+    }
+
+    // standby_availability_zones - computed: true, optional: true, required: false
+    private _standbyAvailabilityZones = new StandbyAvailabilityZonePropertyList(this, "standby_availability_zones", false);
+    public get standbyAvailabilityZones() {
+        return this._standbyAvailabilityZones;
+    }
+    public putStandbyAvailabilityZones(value: StandbyAvailabilityZoneProperty[] | cdktn.IResolvable) {
+        this._standbyAvailabilityZones.internalValue = value;
+    }
+    public resetStandbyAvailabilityZones() {
+        this._standbyAvailabilityZones.internalValue = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get standbyAvailabilityZonesInput() {
+        return this._standbyAvailabilityZones.internalValue;
+    }
+}
 export interface EbsBlockDeviceProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet#delete_on_termination CcEC2Fleet#delete_on_termination}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#delete_on_termination CcEC2Fleet#delete_on_termination}
     */
     readonly deleteOnTermination?: boolean | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet#encrypted CcEC2Fleet#encrypted}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#encrypted CcEC2Fleet#encrypted}
     */
     readonly encrypted?: boolean | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet#iops CcEC2Fleet#iops}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#iops CcEC2Fleet#iops}
     */
     readonly iops?: number;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet#kms_key_id CcEC2Fleet#kms_key_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#kms_key_id CcEC2Fleet#kms_key_id}
     */
     readonly kmsKeyId?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet#snapshot_id CcEC2Fleet#snapshot_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#multi_availability_zone_configuration CcEC2Fleet#multi_availability_zone_configuration}
+    */
+    readonly multiAvailabilityZoneConfiguration?: MultiAvailabilityZoneConfigurationProperty;
+    /**
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#snapshot_id CcEC2Fleet#snapshot_id}
     */
     readonly snapshotId?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet#volume_size CcEC2Fleet#volume_size}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#volume_size CcEC2Fleet#volume_size}
     */
     readonly volumeSize?: number;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet#volume_type CcEC2Fleet#volume_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#volume_type CcEC2Fleet#volume_type}
     */
     readonly volumeType?: string;
 }
@@ -2368,6 +2788,10 @@ export class EbsBlockDevicePropertyOutputReference extends cdktn.ComplexObject {
             hasAnyValues = true;
             internalValueResult.kmsKeyId = this._kmsKeyId;
         }
+        if (this._multiAvailabilityZoneConfiguration?.internalValue !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.multiAvailabilityZoneConfiguration = this._multiAvailabilityZoneConfiguration?.internalValue;
+        }
         if (this._snapshotId !== undefined) {
             hasAnyValues = true;
             internalValueResult.snapshotId = this._snapshotId;
@@ -2391,6 +2815,7 @@ export class EbsBlockDevicePropertyOutputReference extends cdktn.ComplexObject {
             this._encrypted = undefined;
             this._iops = undefined;
             this._kmsKeyId = undefined;
+            this._multiAvailabilityZoneConfiguration.internalValue = undefined;
             this._snapshotId = undefined;
             this._volumeSize = undefined;
             this._volumeType = undefined;
@@ -2406,6 +2831,7 @@ export class EbsBlockDevicePropertyOutputReference extends cdktn.ComplexObject {
             this._encrypted = value.encrypted;
             this._iops = value.iops;
             this._kmsKeyId = value.kmsKeyId;
+            this._multiAvailabilityZoneConfiguration.internalValue = value.multiAvailabilityZoneConfiguration;
             this._snapshotId = value.snapshotId;
             this._volumeSize = value.volumeSize;
             this._volumeType = value.volumeType;
@@ -2476,6 +2902,22 @@ export class EbsBlockDevicePropertyOutputReference extends cdktn.ComplexObject {
         return this._kmsKeyId;
     }
 
+    // multi_availability_zone_configuration - computed: true, optional: true, required: false
+    private _multiAvailabilityZoneConfiguration = new MultiAvailabilityZoneConfigurationPropertyOutputReference(this, "multi_availability_zone_configuration");
+    public get multiAvailabilityZoneConfiguration() {
+        return this._multiAvailabilityZoneConfiguration;
+    }
+    public putMultiAvailabilityZoneConfiguration(value: MultiAvailabilityZoneConfigurationProperty) {
+        this._multiAvailabilityZoneConfiguration.internalValue = value;
+    }
+    public resetMultiAvailabilityZoneConfiguration() {
+        this._multiAvailabilityZoneConfiguration.internalValue = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get multiAvailabilityZoneConfigurationInput() {
+        return this._multiAvailabilityZoneConfiguration.internalValue;
+    }
+
     // snapshot_id - computed: true, optional: true, required: false
     private _snapshotId?: string; 
     public get snapshotId() {
@@ -2526,19 +2968,19 @@ export class EbsBlockDevicePropertyOutputReference extends cdktn.ComplexObject {
 }
 export interface BlockDeviceMappingProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet#device_name CcEC2Fleet#device_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#device_name CcEC2Fleet#device_name}
     */
     readonly deviceName?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet#ebs CcEC2Fleet#ebs}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#ebs CcEC2Fleet#ebs}
     */
     readonly ebs?: EbsBlockDeviceProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet#no_device CcEC2Fleet#no_device}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#no_device CcEC2Fleet#no_device}
     */
     readonly noDevice?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet#virtual_name CcEC2Fleet#virtual_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#virtual_name CcEC2Fleet#virtual_name}
     */
     readonly virtualName?: string;
 }
@@ -2690,11 +3132,11 @@ export class BlockDeviceMappingPropertyList extends cdktn.ComplexList {
 }
 export interface IamInstanceProfileSpecificationProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet#arn CcEC2Fleet#arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#arn CcEC2Fleet#arn}
     */
     readonly arn?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet#name CcEC2Fleet#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#name CcEC2Fleet#name}
     */
     readonly name?: string;
 }
@@ -2780,11 +3222,11 @@ export class IamInstanceProfileSpecificationPropertyOutputReference extends cdkt
 }
 export interface AcceleratorCountRequestProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet#max CcEC2Fleet#max}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#max CcEC2Fleet#max}
     */
     readonly max?: number;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet#min CcEC2Fleet#min}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#min CcEC2Fleet#min}
     */
     readonly min?: number;
 }
@@ -2870,11 +3312,11 @@ export class AcceleratorCountRequestPropertyOutputReference extends cdktn.Comple
 }
 export interface AcceleratorTotalMemoryMiBRequestProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet#max CcEC2Fleet#max}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#max CcEC2Fleet#max}
     */
     readonly max?: number;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet#min CcEC2Fleet#min}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#min CcEC2Fleet#min}
     */
     readonly min?: number;
 }
@@ -2960,11 +3402,11 @@ export class AcceleratorTotalMemoryMiBRequestPropertyOutputReference extends cdk
 }
 export interface BaselineEbsBandwidthMbpsRequestProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet#max CcEC2Fleet#max}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#max CcEC2Fleet#max}
     */
     readonly max?: number;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet#min CcEC2Fleet#min}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#min CcEC2Fleet#min}
     */
     readonly min?: number;
 }
@@ -3050,7 +3492,7 @@ export class BaselineEbsBandwidthMbpsRequestPropertyOutputReference extends cdkt
 }
 export interface PerformanceFactorReferenceRequestProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet#instance_family CcEC2Fleet#instance_family}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#instance_family CcEC2Fleet#instance_family}
     */
     readonly instanceFamily?: string;
 }
@@ -3136,7 +3578,7 @@ export class PerformanceFactorReferenceRequestPropertyList extends cdktn.Complex
 }
 export interface CpuPerformanceFactorRequestProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet#references CcEC2Fleet#references}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#references CcEC2Fleet#references}
     */
     readonly references?: PerformanceFactorReferenceRequestProperty[] | cdktn.IResolvable;
 }
@@ -3200,7 +3642,7 @@ export class CpuPerformanceFactorRequestPropertyOutputReference extends cdktn.Co
 }
 export interface BaselinePerformanceFactorsRequestProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet#cpu CcEC2Fleet#cpu}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#cpu CcEC2Fleet#cpu}
     */
     readonly cpu?: CpuPerformanceFactorRequestProperty;
 }
@@ -3264,11 +3706,11 @@ export class BaselinePerformanceFactorsRequestPropertyOutputReference extends cd
 }
 export interface MemoryGiBPerVCpuRequestProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet#max CcEC2Fleet#max}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#max CcEC2Fleet#max}
     */
     readonly max?: number;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet#min CcEC2Fleet#min}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#min CcEC2Fleet#min}
     */
     readonly min?: number;
 }
@@ -3354,11 +3796,11 @@ export class MemoryGiBPerVCpuRequestPropertyOutputReference extends cdktn.Comple
 }
 export interface MemoryMiBRequestProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet#max CcEC2Fleet#max}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#max CcEC2Fleet#max}
     */
     readonly max?: number;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet#min CcEC2Fleet#min}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#min CcEC2Fleet#min}
     */
     readonly min?: number;
 }
@@ -3444,11 +3886,11 @@ export class MemoryMiBRequestPropertyOutputReference extends cdktn.ComplexObject
 }
 export interface NetworkBandwidthGbpsRequestProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet#max CcEC2Fleet#max}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#max CcEC2Fleet#max}
     */
     readonly max?: number;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet#min CcEC2Fleet#min}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#min CcEC2Fleet#min}
     */
     readonly min?: number;
 }
@@ -3534,11 +3976,11 @@ export class NetworkBandwidthGbpsRequestPropertyOutputReference extends cdktn.Co
 }
 export interface NetworkInterfaceCountRequestProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet#max CcEC2Fleet#max}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#max CcEC2Fleet#max}
     */
     readonly max?: number;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet#min CcEC2Fleet#min}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#min CcEC2Fleet#min}
     */
     readonly min?: number;
 }
@@ -3624,11 +4066,11 @@ export class NetworkInterfaceCountRequestPropertyOutputReference extends cdktn.C
 }
 export interface TotalLocalStorageGBRequestProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet#max CcEC2Fleet#max}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#max CcEC2Fleet#max}
     */
     readonly max?: number;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet#min CcEC2Fleet#min}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#min CcEC2Fleet#min}
     */
     readonly min?: number;
 }
@@ -3714,11 +4156,11 @@ export class TotalLocalStorageGBRequestPropertyOutputReference extends cdktn.Com
 }
 export interface VCpuCountRangeRequestProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet#max CcEC2Fleet#max}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#max CcEC2Fleet#max}
     */
     readonly max?: number;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet#min CcEC2Fleet#min}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#min CcEC2Fleet#min}
     */
     readonly min?: number;
 }
@@ -3804,107 +4246,107 @@ export class VCpuCountRangeRequestPropertyOutputReference extends cdktn.ComplexO
 }
 export interface InstanceRequirementsRequestProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet#accelerator_count CcEC2Fleet#accelerator_count}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#accelerator_count CcEC2Fleet#accelerator_count}
     */
     readonly acceleratorCount?: AcceleratorCountRequestProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet#accelerator_manufacturers CcEC2Fleet#accelerator_manufacturers}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#accelerator_manufacturers CcEC2Fleet#accelerator_manufacturers}
     */
     readonly acceleratorManufacturers?: string[];
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet#accelerator_names CcEC2Fleet#accelerator_names}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#accelerator_names CcEC2Fleet#accelerator_names}
     */
     readonly acceleratorNames?: string[];
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet#accelerator_total_memory_mi_b CcEC2Fleet#accelerator_total_memory_mi_b}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#accelerator_total_memory_mi_b CcEC2Fleet#accelerator_total_memory_mi_b}
     */
     readonly acceleratorTotalMemoryMiB?: AcceleratorTotalMemoryMiBRequestProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet#accelerator_types CcEC2Fleet#accelerator_types}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#accelerator_types CcEC2Fleet#accelerator_types}
     */
     readonly acceleratorTypes?: string[];
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet#allowed_instance_types CcEC2Fleet#allowed_instance_types}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#allowed_instance_types CcEC2Fleet#allowed_instance_types}
     */
     readonly allowedInstanceTypes?: string[];
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet#bare_metal CcEC2Fleet#bare_metal}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#bare_metal CcEC2Fleet#bare_metal}
     */
     readonly bareMetal?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet#baseline_ebs_bandwidth_mbps CcEC2Fleet#baseline_ebs_bandwidth_mbps}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#baseline_ebs_bandwidth_mbps CcEC2Fleet#baseline_ebs_bandwidth_mbps}
     */
     readonly baselineEbsBandwidthMbps?: BaselineEbsBandwidthMbpsRequestProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet#baseline_performance_factors CcEC2Fleet#baseline_performance_factors}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#baseline_performance_factors CcEC2Fleet#baseline_performance_factors}
     */
     readonly baselinePerformanceFactors?: BaselinePerformanceFactorsRequestProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet#burstable_performance CcEC2Fleet#burstable_performance}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#burstable_performance CcEC2Fleet#burstable_performance}
     */
     readonly burstablePerformance?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet#cpu_manufacturers CcEC2Fleet#cpu_manufacturers}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#cpu_manufacturers CcEC2Fleet#cpu_manufacturers}
     */
     readonly cpuManufacturers?: string[];
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet#excluded_instance_types CcEC2Fleet#excluded_instance_types}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#excluded_instance_types CcEC2Fleet#excluded_instance_types}
     */
     readonly excludedInstanceTypes?: string[];
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet#instance_generations CcEC2Fleet#instance_generations}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#instance_generations CcEC2Fleet#instance_generations}
     */
     readonly instanceGenerations?: string[];
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet#local_storage CcEC2Fleet#local_storage}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#local_storage CcEC2Fleet#local_storage}
     */
     readonly localStorage?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet#local_storage_types CcEC2Fleet#local_storage_types}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#local_storage_types CcEC2Fleet#local_storage_types}
     */
     readonly localStorageTypes?: string[];
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet#max_spot_price_as_percentage_of_optimal_on_demand_price CcEC2Fleet#max_spot_price_as_percentage_of_optimal_on_demand_price}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#max_spot_price_as_percentage_of_optimal_on_demand_price CcEC2Fleet#max_spot_price_as_percentage_of_optimal_on_demand_price}
     */
     readonly maxSpotPriceAsPercentageOfOptimalOnDemandPrice?: number;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet#memory_gi_b_per_v_cpu CcEC2Fleet#memory_gi_b_per_v_cpu}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#memory_gi_b_per_v_cpu CcEC2Fleet#memory_gi_b_per_v_cpu}
     */
     readonly memoryGiBPerVCpu?: MemoryGiBPerVCpuRequestProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet#memory_mi_b CcEC2Fleet#memory_mi_b}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#memory_mi_b CcEC2Fleet#memory_mi_b}
     */
     readonly memoryMiB?: MemoryMiBRequestProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet#network_bandwidth_gbps CcEC2Fleet#network_bandwidth_gbps}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#network_bandwidth_gbps CcEC2Fleet#network_bandwidth_gbps}
     */
     readonly networkBandwidthGbps?: NetworkBandwidthGbpsRequestProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet#network_interface_count CcEC2Fleet#network_interface_count}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#network_interface_count CcEC2Fleet#network_interface_count}
     */
     readonly networkInterfaceCount?: NetworkInterfaceCountRequestProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet#on_demand_max_price_percentage_over_lowest_price CcEC2Fleet#on_demand_max_price_percentage_over_lowest_price}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#on_demand_max_price_percentage_over_lowest_price CcEC2Fleet#on_demand_max_price_percentage_over_lowest_price}
     */
     readonly onDemandMaxPricePercentageOverLowestPrice?: number;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet#require_encryption_in_transit CcEC2Fleet#require_encryption_in_transit}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#require_encryption_in_transit CcEC2Fleet#require_encryption_in_transit}
     */
     readonly requireEncryptionInTransit?: boolean | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet#require_hibernate_support CcEC2Fleet#require_hibernate_support}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#require_hibernate_support CcEC2Fleet#require_hibernate_support}
     */
     readonly requireHibernateSupport?: boolean | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet#spot_max_price_percentage_over_lowest_price CcEC2Fleet#spot_max_price_percentage_over_lowest_price}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#spot_max_price_percentage_over_lowest_price CcEC2Fleet#spot_max_price_percentage_over_lowest_price}
     */
     readonly spotMaxPricePercentageOverLowestPrice?: number;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet#total_local_storage_gb CcEC2Fleet#total_local_storage_gb}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#total_local_storage_gb CcEC2Fleet#total_local_storage_gb}
     */
     readonly totalLocalStorageGb?: TotalLocalStorageGBRequestProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet#v_cpu_count CcEC2Fleet#v_cpu_count}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#v_cpu_count CcEC2Fleet#v_cpu_count}
     */
     readonly vCpuCount?: VCpuCountRangeRequestProperty;
 }
@@ -4518,15 +4960,15 @@ export class InstanceRequirementsRequestPropertyOutputReference extends cdktn.Co
 }
 export interface InstanceMetadataOptionsRequestProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet#http_endpoint CcEC2Fleet#http_endpoint}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#http_endpoint CcEC2Fleet#http_endpoint}
     */
     readonly httpEndpoint?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet#http_put_response_hop_limit CcEC2Fleet#http_put_response_hop_limit}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#http_put_response_hop_limit CcEC2Fleet#http_put_response_hop_limit}
     */
     readonly httpPutResponseHopLimit?: number;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet#http_tokens CcEC2Fleet#http_tokens}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#http_tokens CcEC2Fleet#http_tokens}
     */
     readonly httpTokens?: string;
 }
@@ -4634,7 +5076,7 @@ export class InstanceMetadataOptionsRequestPropertyOutputReference extends cdktn
 }
 export interface Ipv6AddressRequestProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet#ipv_6_address CcEC2Fleet#ipv_6_address}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#ipv_6_address CcEC2Fleet#ipv_6_address}
     */
     readonly ipv6Address?: string;
 }
@@ -4720,11 +5162,11 @@ export class Ipv6AddressRequestPropertyList extends cdktn.ComplexList {
 }
 export interface PrivateIpAddressSpecificationRequestProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet#primary CcEC2Fleet#primary}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#primary CcEC2Fleet#primary}
     */
     readonly primary?: boolean | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet#private_ip_address CcEC2Fleet#private_ip_address}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#private_ip_address CcEC2Fleet#private_ip_address}
     */
     readonly privateIpAddress?: string;
 }
@@ -4832,59 +5274,59 @@ export class PrivateIpAddressSpecificationRequestPropertyList extends cdktn.Comp
 }
 export interface NetworkInterfaceSpecificationRequestProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet#associate_public_ip_address CcEC2Fleet#associate_public_ip_address}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#associate_public_ip_address CcEC2Fleet#associate_public_ip_address}
     */
     readonly associatePublicIpAddress?: boolean | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet#delete_on_termination CcEC2Fleet#delete_on_termination}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#delete_on_termination CcEC2Fleet#delete_on_termination}
     */
     readonly deleteOnTermination?: boolean | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet#description CcEC2Fleet#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#description CcEC2Fleet#description}
     */
     readonly description?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet#device_index CcEC2Fleet#device_index}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#device_index CcEC2Fleet#device_index}
     */
     readonly deviceIndex?: number;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet#groups CcEC2Fleet#groups}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#groups CcEC2Fleet#groups}
     */
     readonly groups?: string[];
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet#interface_type CcEC2Fleet#interface_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#interface_type CcEC2Fleet#interface_type}
     */
     readonly interfaceType?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet#ipv_6_address_count CcEC2Fleet#ipv_6_address_count}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#ipv_6_address_count CcEC2Fleet#ipv_6_address_count}
     */
     readonly ipv6AddressCount?: number;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet#ipv_6_addresses CcEC2Fleet#ipv_6_addresses}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#ipv_6_addresses CcEC2Fleet#ipv_6_addresses}
     */
     readonly ipv6Addresses?: Ipv6AddressRequestProperty[] | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet#network_card_index CcEC2Fleet#network_card_index}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#network_card_index CcEC2Fleet#network_card_index}
     */
     readonly networkCardIndex?: number;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet#network_interface_id CcEC2Fleet#network_interface_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#network_interface_id CcEC2Fleet#network_interface_id}
     */
     readonly networkInterfaceId?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet#private_ip_address CcEC2Fleet#private_ip_address}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#private_ip_address CcEC2Fleet#private_ip_address}
     */
     readonly privateIpAddress?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet#private_ip_addresses CcEC2Fleet#private_ip_addresses}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#private_ip_addresses CcEC2Fleet#private_ip_addresses}
     */
     readonly privateIpAddresses?: PrivateIpAddressSpecificationRequestProperty[] | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet#secondary_private_ip_address_count CcEC2Fleet#secondary_private_ip_address_count}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#secondary_private_ip_address_count CcEC2Fleet#secondary_private_ip_address_count}
     */
     readonly secondaryPrivateIpAddressCount?: number;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet#subnet_id CcEC2Fleet#subnet_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#subnet_id CcEC2Fleet#subnet_id}
     */
     readonly subnetId?: string;
 }
@@ -5256,35 +5698,35 @@ export class NetworkInterfaceSpecificationRequestPropertyList extends cdktn.Comp
 }
 export interface PlacementProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet#affinity CcEC2Fleet#affinity}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#affinity CcEC2Fleet#affinity}
     */
     readonly affinity?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet#availability_zone CcEC2Fleet#availability_zone}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#availability_zone CcEC2Fleet#availability_zone}
     */
     readonly availabilityZone?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet#group_name CcEC2Fleet#group_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#group_name CcEC2Fleet#group_name}
     */
     readonly groupName?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet#host_id CcEC2Fleet#host_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#host_id CcEC2Fleet#host_id}
     */
     readonly hostId?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet#host_resource_group_arn CcEC2Fleet#host_resource_group_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#host_resource_group_arn CcEC2Fleet#host_resource_group_arn}
     */
     readonly hostResourceGroupArn?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet#partition_number CcEC2Fleet#partition_number}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#partition_number CcEC2Fleet#partition_number}
     */
     readonly partitionNumber?: number;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet#spread_domain CcEC2Fleet#spread_domain}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#spread_domain CcEC2Fleet#spread_domain}
     */
     readonly spreadDomain?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet#tenancy CcEC2Fleet#tenancy}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#tenancy CcEC2Fleet#tenancy}
     */
     readonly tenancy?: string;
 }
@@ -5502,59 +5944,59 @@ export class PlacementPropertyOutputReference extends cdktn.ComplexObject {
 }
 export interface FleetLaunchTemplateOverridesRequestProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet#availability_zone CcEC2Fleet#availability_zone}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#availability_zone CcEC2Fleet#availability_zone}
     */
     readonly availabilityZone?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet#availability_zone_id CcEC2Fleet#availability_zone_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#availability_zone_id CcEC2Fleet#availability_zone_id}
     */
     readonly availabilityZoneId?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet#block_device_mappings CcEC2Fleet#block_device_mappings}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#block_device_mappings CcEC2Fleet#block_device_mappings}
     */
     readonly blockDeviceMappings?: BlockDeviceMappingProperty[] | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet#iam_instance_profile CcEC2Fleet#iam_instance_profile}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#iam_instance_profile CcEC2Fleet#iam_instance_profile}
     */
     readonly iamInstanceProfile?: IamInstanceProfileSpecificationProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet#instance_requirements CcEC2Fleet#instance_requirements}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#instance_requirements CcEC2Fleet#instance_requirements}
     */
     readonly instanceRequirements?: InstanceRequirementsRequestProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet#instance_type CcEC2Fleet#instance_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#instance_type CcEC2Fleet#instance_type}
     */
     readonly instanceType?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet#key_name CcEC2Fleet#key_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#key_name CcEC2Fleet#key_name}
     */
     readonly keyName?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet#max_price CcEC2Fleet#max_price}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#max_price CcEC2Fleet#max_price}
     */
     readonly maxPrice?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet#metadata_options CcEC2Fleet#metadata_options}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#metadata_options CcEC2Fleet#metadata_options}
     */
     readonly metadataOptions?: InstanceMetadataOptionsRequestProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet#network_interfaces CcEC2Fleet#network_interfaces}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#network_interfaces CcEC2Fleet#network_interfaces}
     */
     readonly networkInterfaces?: NetworkInterfaceSpecificationRequestProperty[] | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet#placement CcEC2Fleet#placement}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#placement CcEC2Fleet#placement}
     */
     readonly placement?: PlacementProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet#priority CcEC2Fleet#priority}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#priority CcEC2Fleet#priority}
     */
     readonly priority?: number;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet#subnet_id CcEC2Fleet#subnet_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#subnet_id CcEC2Fleet#subnet_id}
     */
     readonly subnetId?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet#weighted_capacity CcEC2Fleet#weighted_capacity}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#weighted_capacity CcEC2Fleet#weighted_capacity}
     */
     readonly weightedCapacity?: number;
 }
@@ -5926,11 +6368,11 @@ export class FleetLaunchTemplateOverridesRequestPropertyList extends cdktn.Compl
 }
 export interface FleetLaunchTemplateConfigRequestProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet#launch_template_specification CcEC2Fleet#launch_template_specification}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#launch_template_specification CcEC2Fleet#launch_template_specification}
     */
     readonly launchTemplateSpecification?: FleetLaunchTemplateSpecificationRequestProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet#overrides CcEC2Fleet#overrides}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#overrides CcEC2Fleet#overrides}
     */
     readonly overrides?: FleetLaunchTemplateOverridesRequestProperty[] | cdktn.IResolvable;
 }
@@ -6038,7 +6480,7 @@ export class FleetLaunchTemplateConfigRequestPropertyList extends cdktn.ComplexL
 }
 export interface CapacityReservationOptionsRequestProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet#usage_strategy CcEC2Fleet#usage_strategy}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#usage_strategy CcEC2Fleet#usage_strategy}
     */
     readonly usageStrategy?: string;
 }
@@ -6102,27 +6544,27 @@ export class CapacityReservationOptionsRequestPropertyOutputReference extends cd
 }
 export interface OnDemandOptionsRequestProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet#allocation_strategy CcEC2Fleet#allocation_strategy}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#allocation_strategy CcEC2Fleet#allocation_strategy}
     */
     readonly allocationStrategy?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet#capacity_reservation_options CcEC2Fleet#capacity_reservation_options}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#capacity_reservation_options CcEC2Fleet#capacity_reservation_options}
     */
     readonly capacityReservationOptions?: CapacityReservationOptionsRequestProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet#max_total_price CcEC2Fleet#max_total_price}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#max_total_price CcEC2Fleet#max_total_price}
     */
     readonly maxTotalPrice?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet#min_target_capacity CcEC2Fleet#min_target_capacity}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#min_target_capacity CcEC2Fleet#min_target_capacity}
     */
     readonly minTargetCapacity?: number;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet#single_availability_zone CcEC2Fleet#single_availability_zone}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#single_availability_zone CcEC2Fleet#single_availability_zone}
     */
     readonly singleAvailabilityZone?: boolean | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet#single_instance_type CcEC2Fleet#single_instance_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#single_instance_type CcEC2Fleet#single_instance_type}
     */
     readonly singleInstanceType?: boolean | cdktn.IResolvable;
 }
@@ -6294,11 +6736,177 @@ export class OnDemandOptionsRequestPropertyOutputReference extends cdktn.Complex
         return this._singleInstanceType;
     }
 }
+export interface CapacityReservationTargetRequestProperty {
+    /**
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#capacity_reservation_ids CcEC2Fleet#capacity_reservation_ids}
+    */
+    readonly capacityReservationIds?: string[];
+    /**
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#capacity_reservation_resource_group_arns CcEC2Fleet#capacity_reservation_resource_group_arns}
+    */
+    readonly capacityReservationResourceGroupArns?: string[];
+}
+export class CapacityReservationTargetRequestPropertyOutputReference extends cdktn.ComplexObject {
+    private isEmptyObject = false;
+    private resolvableValue?: cdktn.IResolvable;
+
+    /**
+    * @param terraformResource The parent resource
+    * @param terraformAttribute The attribute on the parent resource this class is referencing
+    */
+    public constructor(terraformResource: cdktn.IInterpolatingParent, terraformAttribute: string) {
+        super(terraformResource, terraformAttribute, false);
+    }
+
+    public get internalValue(): CapacityReservationTargetRequestProperty | cdktn.IResolvable | undefined {
+        if (this.resolvableValue) {
+            return this.resolvableValue;
+        }
+        let hasAnyValues = this.isEmptyObject;
+        const internalValueResult: any = {};
+        if (this._capacityReservationIds !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.capacityReservationIds = this._capacityReservationIds;
+        }
+        if (this._capacityReservationResourceGroupArns !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.capacityReservationResourceGroupArns = this._capacityReservationResourceGroupArns;
+        }
+        return hasAnyValues ? internalValueResult : undefined;
+    }
+
+    public set internalValue(value: CapacityReservationTargetRequestProperty | cdktn.IResolvable | undefined) {
+        if (value === undefined) {
+            this.isEmptyObject = false;
+            this.resolvableValue = undefined;
+            this._capacityReservationIds = undefined;
+            this._capacityReservationResourceGroupArns = undefined;
+        }
+        else if (cdktn.Tokenization.isResolvable(value)) {
+            this.isEmptyObject = false;
+            this.resolvableValue = value;
+        }
+        else {
+            this.isEmptyObject = Object.keys(value).length === 0;
+            this.resolvableValue = undefined;
+            this._capacityReservationIds = value.capacityReservationIds;
+            this._capacityReservationResourceGroupArns = value.capacityReservationResourceGroupArns;
+        }
+    }
+
+    // capacity_reservation_ids - computed: true, optional: true, required: false
+    private _capacityReservationIds?: string[]; 
+    public get capacityReservationIds() {
+        return this.getListAttribute('capacity_reservation_ids');
+    }
+    public set capacityReservationIds(value: string[]) {
+        this._capacityReservationIds = value;
+    }
+    public resetCapacityReservationIds() {
+        this._capacityReservationIds = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get capacityReservationIdsInput() {
+        return this._capacityReservationIds;
+    }
+
+    // capacity_reservation_resource_group_arns - computed: true, optional: true, required: false
+    private _capacityReservationResourceGroupArns?: string[]; 
+    public get capacityReservationResourceGroupArns() {
+        return this.getListAttribute('capacity_reservation_resource_group_arns');
+    }
+    public set capacityReservationResourceGroupArns(value: string[]) {
+        this._capacityReservationResourceGroupArns = value;
+    }
+    public resetCapacityReservationResourceGroupArns() {
+        this._capacityReservationResourceGroupArns = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get capacityReservationResourceGroupArnsInput() {
+        return this._capacityReservationResourceGroupArns;
+    }
+}
+export interface ReservedCapacityFallbackOptionsRequestProperty {
+    /**
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#market_types CcEC2Fleet#market_types}
+    */
+    readonly marketTypes?: string[];
+}
+export class ReservedCapacityFallbackOptionsRequestPropertyOutputReference extends cdktn.ComplexObject {
+    private isEmptyObject = false;
+    private resolvableValue?: cdktn.IResolvable;
+
+    /**
+    * @param terraformResource The parent resource
+    * @param terraformAttribute The attribute on the parent resource this class is referencing
+    */
+    public constructor(terraformResource: cdktn.IInterpolatingParent, terraformAttribute: string) {
+        super(terraformResource, terraformAttribute, false);
+    }
+
+    public get internalValue(): ReservedCapacityFallbackOptionsRequestProperty | cdktn.IResolvable | undefined {
+        if (this.resolvableValue) {
+            return this.resolvableValue;
+        }
+        let hasAnyValues = this.isEmptyObject;
+        const internalValueResult: any = {};
+        if (this._marketTypes !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.marketTypes = this._marketTypes;
+        }
+        return hasAnyValues ? internalValueResult : undefined;
+    }
+
+    public set internalValue(value: ReservedCapacityFallbackOptionsRequestProperty | cdktn.IResolvable | undefined) {
+        if (value === undefined) {
+            this.isEmptyObject = false;
+            this.resolvableValue = undefined;
+            this._marketTypes = undefined;
+        }
+        else if (cdktn.Tokenization.isResolvable(value)) {
+            this.isEmptyObject = false;
+            this.resolvableValue = value;
+        }
+        else {
+            this.isEmptyObject = Object.keys(value).length === 0;
+            this.resolvableValue = undefined;
+            this._marketTypes = value.marketTypes;
+        }
+    }
+
+    // market_types - computed: true, optional: true, required: false
+    private _marketTypes?: string[]; 
+    public get marketTypes() {
+        return this.getListAttribute('market_types');
+    }
+    public set marketTypes(value: string[]) {
+        this._marketTypes = value;
+    }
+    public resetMarketTypes() {
+        this._marketTypes = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get marketTypesInput() {
+        return this._marketTypes;
+    }
+}
 export interface ReservedCapacityOptionsRequestProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet#reservation_types CcEC2Fleet#reservation_types}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#allocation_strategy CcEC2Fleet#allocation_strategy}
+    */
+    readonly allocationStrategy?: string;
+    /**
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#capacity_reservation_target CcEC2Fleet#capacity_reservation_target}
+    */
+    readonly capacityReservationTarget?: CapacityReservationTargetRequestProperty;
+    /**
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#reservation_types CcEC2Fleet#reservation_types}
     */
     readonly reservationTypes?: string[];
+    /**
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#reserved_capacity_fallback_options CcEC2Fleet#reserved_capacity_fallback_options}
+    */
+    readonly reservedCapacityFallbackOptions?: ReservedCapacityFallbackOptionsRequestProperty;
 }
 export class ReservedCapacityOptionsRequestPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
@@ -6318,9 +6926,21 @@ export class ReservedCapacityOptionsRequestPropertyOutputReference extends cdktn
         }
         let hasAnyValues = this.isEmptyObject;
         const internalValueResult: any = {};
+        if (this._allocationStrategy !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.allocationStrategy = this._allocationStrategy;
+        }
+        if (this._capacityReservationTarget?.internalValue !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.capacityReservationTarget = this._capacityReservationTarget?.internalValue;
+        }
         if (this._reservationTypes !== undefined) {
             hasAnyValues = true;
             internalValueResult.reservationTypes = this._reservationTypes;
+        }
+        if (this._reservedCapacityFallbackOptions?.internalValue !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.reservedCapacityFallbackOptions = this._reservedCapacityFallbackOptions?.internalValue;
         }
         return hasAnyValues ? internalValueResult : undefined;
     }
@@ -6329,7 +6949,10 @@ export class ReservedCapacityOptionsRequestPropertyOutputReference extends cdktn
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
+            this._allocationStrategy = undefined;
+            this._capacityReservationTarget.internalValue = undefined;
             this._reservationTypes = undefined;
+            this._reservedCapacityFallbackOptions.internalValue = undefined;
         }
         else if (cdktn.Tokenization.isResolvable(value)) {
             this.isEmptyObject = false;
@@ -6338,8 +6961,43 @@ export class ReservedCapacityOptionsRequestPropertyOutputReference extends cdktn
         else {
             this.isEmptyObject = Object.keys(value).length === 0;
             this.resolvableValue = undefined;
+            this._allocationStrategy = value.allocationStrategy;
+            this._capacityReservationTarget.internalValue = value.capacityReservationTarget;
             this._reservationTypes = value.reservationTypes;
+            this._reservedCapacityFallbackOptions.internalValue = value.reservedCapacityFallbackOptions;
         }
+    }
+
+    // allocation_strategy - computed: true, optional: true, required: false
+    private _allocationStrategy?: string; 
+    public get allocationStrategy() {
+        return this.getStringAttribute('allocation_strategy');
+    }
+    public set allocationStrategy(value: string) {
+        this._allocationStrategy = value;
+    }
+    public resetAllocationStrategy() {
+        this._allocationStrategy = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get allocationStrategyInput() {
+        return this._allocationStrategy;
+    }
+
+    // capacity_reservation_target - computed: true, optional: true, required: false
+    private _capacityReservationTarget = new CapacityReservationTargetRequestPropertyOutputReference(this, "capacity_reservation_target");
+    public get capacityReservationTarget() {
+        return this._capacityReservationTarget;
+    }
+    public putCapacityReservationTarget(value: CapacityReservationTargetRequestProperty) {
+        this._capacityReservationTarget.internalValue = value;
+    }
+    public resetCapacityReservationTarget() {
+        this._capacityReservationTarget.internalValue = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get capacityReservationTargetInput() {
+        return this._capacityReservationTarget.internalValue;
     }
 
     // reservation_types - computed: true, optional: true, required: false
@@ -6357,14 +7015,30 @@ export class ReservedCapacityOptionsRequestPropertyOutputReference extends cdktn
     public get reservationTypesInput() {
         return this._reservationTypes;
     }
+
+    // reserved_capacity_fallback_options - computed: true, optional: true, required: false
+    private _reservedCapacityFallbackOptions = new ReservedCapacityFallbackOptionsRequestPropertyOutputReference(this, "reserved_capacity_fallback_options");
+    public get reservedCapacityFallbackOptions() {
+        return this._reservedCapacityFallbackOptions;
+    }
+    public putReservedCapacityFallbackOptions(value: ReservedCapacityFallbackOptionsRequestProperty) {
+        this._reservedCapacityFallbackOptions.internalValue = value;
+    }
+    public resetReservedCapacityFallbackOptions() {
+        this._reservedCapacityFallbackOptions.internalValue = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get reservedCapacityFallbackOptionsInput() {
+        return this._reservedCapacityFallbackOptions.internalValue;
+    }
 }
 export interface CapacityRebalanceProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet#replacement_strategy CcEC2Fleet#replacement_strategy}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#replacement_strategy CcEC2Fleet#replacement_strategy}
     */
     readonly replacementStrategy?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet#termination_delay CcEC2Fleet#termination_delay}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#termination_delay CcEC2Fleet#termination_delay}
     */
     readonly terminationDelay?: number;
 }
@@ -6450,7 +7124,7 @@ export class CapacityRebalancePropertyOutputReference extends cdktn.ComplexObjec
 }
 export interface MaintenanceStrategiesProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet#capacity_rebalance CcEC2Fleet#capacity_rebalance}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#capacity_rebalance CcEC2Fleet#capacity_rebalance}
     */
     readonly capacityRebalance?: CapacityRebalanceProperty;
 }
@@ -6514,35 +7188,35 @@ export class MaintenanceStrategiesPropertyOutputReference extends cdktn.ComplexO
 }
 export interface SpotOptionsRequestProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet#allocation_strategy CcEC2Fleet#allocation_strategy}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#allocation_strategy CcEC2Fleet#allocation_strategy}
     */
     readonly allocationStrategy?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet#instance_interruption_behavior CcEC2Fleet#instance_interruption_behavior}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#instance_interruption_behavior CcEC2Fleet#instance_interruption_behavior}
     */
     readonly instanceInterruptionBehavior?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet#instance_pools_to_use_count CcEC2Fleet#instance_pools_to_use_count}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#instance_pools_to_use_count CcEC2Fleet#instance_pools_to_use_count}
     */
     readonly instancePoolsToUseCount?: number;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet#maintenance_strategies CcEC2Fleet#maintenance_strategies}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#maintenance_strategies CcEC2Fleet#maintenance_strategies}
     */
     readonly maintenanceStrategies?: MaintenanceStrategiesProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet#max_total_price CcEC2Fleet#max_total_price}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#max_total_price CcEC2Fleet#max_total_price}
     */
     readonly maxTotalPrice?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet#min_target_capacity CcEC2Fleet#min_target_capacity}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#min_target_capacity CcEC2Fleet#min_target_capacity}
     */
     readonly minTargetCapacity?: number;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet#single_availability_zone CcEC2Fleet#single_availability_zone}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#single_availability_zone CcEC2Fleet#single_availability_zone}
     */
     readonly singleAvailabilityZone?: boolean | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet#single_instance_type CcEC2Fleet#single_instance_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#single_instance_type CcEC2Fleet#single_instance_type}
     */
     readonly singleInstanceType?: boolean | cdktn.IResolvable;
 }
@@ -6760,11 +7434,11 @@ export class SpotOptionsRequestPropertyOutputReference extends cdktn.ComplexObje
 }
 export interface TagProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet#key CcEC2Fleet#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#key CcEC2Fleet#key}
     */
     readonly key?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet#value CcEC2Fleet#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#value CcEC2Fleet#value}
     */
     readonly value?: string;
 }
@@ -6872,11 +7546,11 @@ export class TagPropertyList extends cdktn.ComplexList {
 }
 export interface TagSpecificationProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet#resource_type CcEC2Fleet#resource_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#resource_type CcEC2Fleet#resource_type}
     */
     readonly resourceType?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet#tags CcEC2Fleet#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#tags CcEC2Fleet#tags}
     */
     readonly tags?: TagProperty[] | cdktn.IResolvable;
 }
@@ -6984,23 +7658,23 @@ export class TagSpecificationPropertyList extends cdktn.ComplexList {
 }
 export interface TargetCapacitySpecificationRequestProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet#default_target_capacity_type CcEC2Fleet#default_target_capacity_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#default_target_capacity_type CcEC2Fleet#default_target_capacity_type}
     */
     readonly defaultTargetCapacityType?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet#on_demand_target_capacity CcEC2Fleet#on_demand_target_capacity}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#on_demand_target_capacity CcEC2Fleet#on_demand_target_capacity}
     */
     readonly onDemandTargetCapacity?: number;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet#spot_target_capacity CcEC2Fleet#spot_target_capacity}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#spot_target_capacity CcEC2Fleet#spot_target_capacity}
     */
     readonly spotTargetCapacity?: number;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet#target_capacity_unit_type CcEC2Fleet#target_capacity_unit_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#target_capacity_unit_type CcEC2Fleet#target_capacity_unit_type}
     */
     readonly targetCapacityUnitType?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_ec2_fleet#total_target_capacity CcEC2Fleet#total_target_capacity}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ec2_fleet#total_target_capacity CcEC2Fleet#total_target_capacity}
     */
     readonly totalTargetCapacity: number;
 }

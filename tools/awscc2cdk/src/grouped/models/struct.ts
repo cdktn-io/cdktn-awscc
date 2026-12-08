@@ -20,6 +20,10 @@ export class Struct {
     public readonly path: readonly string[] = [],
   ) {}
 
+  /** True for the struct of a Terraform object *type* (`["object", {...}]`), not a nested_type:
+   * Terraform requires every field of an object type in config, so the mapper writes `null` for unset ones. */
+  public isObjectType = false;
+
   public get assignableAttributes(): AttributeModel[] {
     return this.attributes.filter((attribute) => attribute.isAssignable);
   }

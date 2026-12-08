@@ -1,99 +1,100 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/opsworkscm_server
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/opsworkscm_server
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcServerProps extends cdktn.TerraformMetaArguments {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/opsworkscm_server#associate_public_ip_address CcServer#associate_public_ip_address}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/opsworkscm_server#associate_public_ip_address CcServer#associate_public_ip_address}
     */
     readonly associatePublicIpAddress?: boolean | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/opsworkscm_server#backup_id CcServer#backup_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/opsworkscm_server#backup_id CcServer#backup_id}
     */
     readonly backupId?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/opsworkscm_server#backup_retention_count CcServer#backup_retention_count}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/opsworkscm_server#backup_retention_count CcServer#backup_retention_count}
     */
     readonly backupRetentionCount?: number;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/opsworkscm_server#custom_certificate CcServer#custom_certificate}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/opsworkscm_server#custom_certificate CcServer#custom_certificate}
     */
     readonly customCertificate?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/opsworkscm_server#custom_domain CcServer#custom_domain}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/opsworkscm_server#custom_domain CcServer#custom_domain}
     */
     readonly customDomain?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/opsworkscm_server#custom_private_key CcServer#custom_private_key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/opsworkscm_server#custom_private_key CcServer#custom_private_key}
     */
     readonly customPrivateKey?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/opsworkscm_server#disable_automated_backup CcServer#disable_automated_backup}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/opsworkscm_server#disable_automated_backup CcServer#disable_automated_backup}
     */
     readonly disableAutomatedBackup?: boolean | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/opsworkscm_server#engine CcServer#engine}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/opsworkscm_server#engine CcServer#engine}
     */
     readonly engine?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/opsworkscm_server#engine_attributes CcServer#engine_attributes}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/opsworkscm_server#engine_attributes CcServer#engine_attributes}
     */
     readonly engineAttributes?: CcServer.EngineAttributeProperty[] | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/opsworkscm_server#engine_model CcServer#engine_model}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/opsworkscm_server#engine_model CcServer#engine_model}
     */
     readonly engineModel?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/opsworkscm_server#engine_version CcServer#engine_version}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/opsworkscm_server#engine_version CcServer#engine_version}
     */
     readonly engineVersion?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/opsworkscm_server#instance_profile_arn CcServer#instance_profile_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/opsworkscm_server#instance_profile_arn CcServer#instance_profile_arn}
     */
     readonly instanceProfileArn: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/opsworkscm_server#instance_type CcServer#instance_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/opsworkscm_server#instance_type CcServer#instance_type}
     */
     readonly instanceType: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/opsworkscm_server#key_pair CcServer#key_pair}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/opsworkscm_server#key_pair CcServer#key_pair}
     */
     readonly keyPair?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/opsworkscm_server#preferred_backup_window CcServer#preferred_backup_window}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/opsworkscm_server#preferred_backup_window CcServer#preferred_backup_window}
     */
     readonly preferredBackupWindow?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/opsworkscm_server#preferred_maintenance_window CcServer#preferred_maintenance_window}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/opsworkscm_server#preferred_maintenance_window CcServer#preferred_maintenance_window}
     */
     readonly preferredMaintenanceWindow?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/opsworkscm_server#security_group_ids CcServer#security_group_ids}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/opsworkscm_server#security_group_ids CcServer#security_group_ids}
     */
     readonly securityGroupIds?: string[];
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/opsworkscm_server#server_name CcServer#server_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/opsworkscm_server#server_name CcServer#server_name}
     */
     readonly serverName?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/opsworkscm_server#service_role_arn CcServer#service_role_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/opsworkscm_server#service_role_arn CcServer#service_role_arn}
     */
     readonly serviceRoleArn: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/opsworkscm_server#subnet_ids CcServer#subnet_ids}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/opsworkscm_server#subnet_ids CcServer#subnet_ids}
     */
     readonly subnetIds?: string[];
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/opsworkscm_server#tags CcServer#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/opsworkscm_server#tags CcServer#tags}
     */
     readonly tags?: CcServer.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/opsworkscm_server awscc_opsworkscm_server}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/opsworkscm_server awscc_opsworkscm_server}
 */
 export class CcServer extends cdktn.TerraformResource {
 
@@ -109,19 +110,28 @@ export class CcServer extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcServer resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcServer to import
-    * @param importFromId The id of the existing CcServer that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/opsworkscm_server#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcServer that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/opsworkscm_server#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcServer to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_opsworkscm_server", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::OpsWorksCM::Server",l:[
+        {AssociatePublicIpAddress:"b",BackupId:1,BackupRetentionCount:"n",CustomCertificate:1,CustomDomain:1,CustomPrivateKey:1,DisableAutomatedBackup:"b",Engine:1,EngineAttributes:"[@1]",EngineModel:1,EngineVersion:1,InstanceProfileArn:1,InstanceType:1,KeyPair:1,PreferredBackupWindow:1,PreferredMaintenanceWindow:1,SecurityGroupIds:"[s]",ServiceRoleArn:1,SubnetIds:"[s]",Tags:"[@2]"},
+        {Name:1,Value:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcServer { return cfnRuntime.fromCfn(CcServer, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/opsworkscm_server awscc_opsworkscm_server} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/opsworkscm_server awscc_opsworkscm_server} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -132,7 +142,7 @@ export class CcServer extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_opsworkscm_server',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -142,28 +152,36 @@ export class CcServer extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._associatePublicIpAddress = config.associatePublicIpAddress;
-        this._backupId = config.backupId;
-        this._backupRetentionCount = config.backupRetentionCount;
-        this._customCertificate = config.customCertificate;
-        this._customDomain = config.customDomain;
-        this._customPrivateKey = config.customPrivateKey;
-        this._disableAutomatedBackup = config.disableAutomatedBackup;
-        this._engine = config.engine;
-        this._engineAttributes.internalValue = config.engineAttributes;
-        this._engineModel = config.engineModel;
-        this._engineVersion = config.engineVersion;
-        this._instanceProfileArn = config.instanceProfileArn;
-        this._instanceType = config.instanceType;
-        this._keyPair = config.keyPair;
-        this._preferredBackupWindow = config.preferredBackupWindow;
-        this._preferredMaintenanceWindow = config.preferredMaintenanceWindow;
-        this._securityGroupIds = config.securityGroupIds;
-        this._serverName = config.serverName;
-        this._serviceRoleArn = config.serviceRoleArn;
-        this._subnetIds = config.subnetIds;
-        this._tags.internalValue = config.tags;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcServerProps) {
+        if (config.associatePublicIpAddress !== undefined) { this._associatePublicIpAddress = config.associatePublicIpAddress; }
+        if (config.backupId !== undefined) { this._backupId = config.backupId; }
+        if (config.backupRetentionCount !== undefined) { this._backupRetentionCount = config.backupRetentionCount; }
+        if (config.customCertificate !== undefined) { this._customCertificate = config.customCertificate; }
+        if (config.customDomain !== undefined) { this._customDomain = config.customDomain; }
+        if (config.customPrivateKey !== undefined) { this._customPrivateKey = config.customPrivateKey; }
+        if (config.disableAutomatedBackup !== undefined) { this._disableAutomatedBackup = config.disableAutomatedBackup; }
+        if (config.engine !== undefined) { this._engine = config.engine; }
+        if (config.engineAttributes !== undefined) { this._engineAttributes.internalValue = config.engineAttributes; }
+        if (config.engineModel !== undefined) { this._engineModel = config.engineModel; }
+        if (config.engineVersion !== undefined) { this._engineVersion = config.engineVersion; }
+        if (config.instanceProfileArn !== undefined) { this._instanceProfileArn = config.instanceProfileArn; }
+        if (config.instanceType !== undefined) { this._instanceType = config.instanceType; }
+        if (config.keyPair !== undefined) { this._keyPair = config.keyPair; }
+        if (config.preferredBackupWindow !== undefined) { this._preferredBackupWindow = config.preferredBackupWindow; }
+        if (config.preferredMaintenanceWindow !== undefined) { this._preferredMaintenanceWindow = config.preferredMaintenanceWindow; }
+        if (config.securityGroupIds !== undefined) { this._securityGroupIds = config.securityGroupIds; }
+        if (config.serverName !== undefined) { this._serverName = config.serverName; }
+        if (config.serviceRoleArn !== undefined) { this._serviceRoleArn = config.serviceRoleArn; }
+        if (config.subnetIds !== undefined) { this._subnetIds = config.subnetIds; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -758,11 +776,11 @@ export function ccServerTagPropertyToHclTerraform(struct?: CcServer.TagProperty 
 export namespace CcServer {
 export interface EngineAttributeProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/opsworkscm_server#name CcServer#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/opsworkscm_server#name CcServer#name}
     */
     readonly name?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/opsworkscm_server#value CcServer#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/opsworkscm_server#value CcServer#value}
     */
     readonly value?: string;
 }
@@ -870,11 +888,11 @@ export class EngineAttributePropertyList extends cdktn.ComplexList {
 }
 export interface TagProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/opsworkscm_server#key CcServer#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/opsworkscm_server#key CcServer#key}
     */
     readonly key?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/opsworkscm_server#value CcServer#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/opsworkscm_server#value CcServer#value}
     */
     readonly value?: string;
 }

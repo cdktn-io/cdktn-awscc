@@ -1,33 +1,34 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/networkmanager_core_network_prefix_list_association
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkmanager_core_network_prefix_list_association
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcCoreNetworkPrefixListAssociationProps extends cdktn.TerraformMetaArguments {
     /**
     * The ID of the core network.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/networkmanager_core_network_prefix_list_association#core_network_id CcCoreNetworkPrefixListAssociation#core_network_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkmanager_core_network_prefix_list_association#core_network_id CcCoreNetworkPrefixListAssociation#core_network_id}
     */
     readonly coreNetworkId: string;
     /**
     * The alias of the prefix list
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/networkmanager_core_network_prefix_list_association#prefix_list_alias CcCoreNetworkPrefixListAssociation#prefix_list_alias}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkmanager_core_network_prefix_list_association#prefix_list_alias CcCoreNetworkPrefixListAssociation#prefix_list_alias}
     */
     readonly prefixListAlias: string;
     /**
     * The Amazon Resource Name (ARN) of the prefix list.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/networkmanager_core_network_prefix_list_association#prefix_list_arn CcCoreNetworkPrefixListAssociation#prefix_list_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkmanager_core_network_prefix_list_association#prefix_list_arn CcCoreNetworkPrefixListAssociation#prefix_list_arn}
     */
     readonly prefixListArn: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/networkmanager_core_network_prefix_list_association awscc_networkmanager_core_network_prefix_list_association}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkmanager_core_network_prefix_list_association awscc_networkmanager_core_network_prefix_list_association}
 */
 export class CcCoreNetworkPrefixListAssociation extends cdktn.TerraformResource {
 
@@ -43,19 +44,26 @@ export class CcCoreNetworkPrefixListAssociation extends cdktn.TerraformResource 
     * Generates CDKTN code for importing a CcCoreNetworkPrefixListAssociation resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcCoreNetworkPrefixListAssociation to import
-    * @param importFromId The id of the existing CcCoreNetworkPrefixListAssociation that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/networkmanager_core_network_prefix_list_association#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcCoreNetworkPrefixListAssociation that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkmanager_core_network_prefix_list_association#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcCoreNetworkPrefixListAssociation to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_networkmanager_core_network_prefix_list_association", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::NetworkManager::CoreNetworkPrefixListAssociation",l:[
+        {CoreNetworkId:1,PrefixListAlias:1,PrefixListArn:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcCoreNetworkPrefixListAssociation { return cfnRuntime.fromCfn(CcCoreNetworkPrefixListAssociation, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/networkmanager_core_network_prefix_list_association awscc_networkmanager_core_network_prefix_list_association} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkmanager_core_network_prefix_list_association awscc_networkmanager_core_network_prefix_list_association} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -66,7 +74,7 @@ export class CcCoreNetworkPrefixListAssociation extends cdktn.TerraformResource 
             terraformResourceType: 'awscc_networkmanager_core_network_prefix_list_association',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -76,10 +84,18 @@ export class CcCoreNetworkPrefixListAssociation extends cdktn.TerraformResource 
             connection: config.connection,
             forEach: config.forEach
         });
-        this._coreNetworkId = config.coreNetworkId;
-        this._prefixListAlias = config.prefixListAlias;
-        this._prefixListArn = config.prefixListArn;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcCoreNetworkPrefixListAssociationProps) {
+        if (config.coreNetworkId !== undefined) { this._coreNetworkId = config.coreNetworkId; }
+        if (config.prefixListAlias !== undefined) { this._prefixListAlias = config.prefixListAlias; }
+        if (config.prefixListArn !== undefined) { this._prefixListArn = config.prefixListArn; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

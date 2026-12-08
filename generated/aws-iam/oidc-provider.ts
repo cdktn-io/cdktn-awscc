@@ -1,31 +1,32 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/iam_oidc_provider
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/iam_oidc_provider
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcOIDCProviderProps extends cdktn.TerraformMetaArguments {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/iam_oidc_provider#client_id_list CcOIDCProvider#client_id_list}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/iam_oidc_provider#client_id_list CcOIDCProvider#client_id_list}
     */
     readonly clientIdList?: string[];
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/iam_oidc_provider#tags CcOIDCProvider#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/iam_oidc_provider#tags CcOIDCProvider#tags}
     */
     readonly tags?: CcOIDCProvider.TagProperty[] | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/iam_oidc_provider#thumbprint_list CcOIDCProvider#thumbprint_list}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/iam_oidc_provider#thumbprint_list CcOIDCProvider#thumbprint_list}
     */
     readonly thumbprintList?: string[];
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/iam_oidc_provider#url CcOIDCProvider#url}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/iam_oidc_provider#url CcOIDCProvider#url}
     */
     readonly url?: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/iam_oidc_provider awscc_iam_oidc_provider}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/iam_oidc_provider awscc_iam_oidc_provider}
 */
 export class CcOIDCProvider extends cdktn.TerraformResource {
 
@@ -41,19 +42,27 @@ export class CcOIDCProvider extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcOIDCProvider resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcOIDCProvider to import
-    * @param importFromId The id of the existing CcOIDCProvider that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/iam_oidc_provider#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcOIDCProvider that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/iam_oidc_provider#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcOIDCProvider to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_iam_oidc_provider", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::IAM::OIDCProvider",l:[
+        {ClientIdList:"[s]",Tags:"[@1]",ThumbprintList:"[s]",Url:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcOIDCProvider { return cfnRuntime.fromCfn(CcOIDCProvider, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/iam_oidc_provider awscc_iam_oidc_provider} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/iam_oidc_provider awscc_iam_oidc_provider} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -64,7 +73,7 @@ export class CcOIDCProvider extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_iam_oidc_provider',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -74,11 +83,19 @@ export class CcOIDCProvider extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._clientIdList = config.clientIdList;
-        this._tags.internalValue = config.tags;
-        this._thumbprintList = config.thumbprintList;
-        this._url = config.url;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcOIDCProviderProps = {}) {
+        if (config.clientIdList !== undefined) { this._clientIdList = config.clientIdList; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.thumbprintList !== undefined) { this._thumbprintList = config.thumbprintList; }
+        if (config.url !== undefined) { this._url = config.url; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -246,13 +263,13 @@ export interface TagProperty {
     /**
     * The key name of the tag. You can specify a value that is 1 to 128 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/iam_oidc_provider#key CcOIDCProvider#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/iam_oidc_provider#key CcOIDCProvider#key}
     */
     readonly key?: string;
     /**
     * The value for the tag. You can specify a value that is 0 to 256 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/iam_oidc_provider#value CcOIDCProvider#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/iam_oidc_provider#value CcOIDCProvider#value}
     */
     readonly value?: string;
 }

@@ -1,10 +1,11 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/rds_option_group
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/rds_option_group
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcOptionGroupProps extends cdktn.TerraformMetaArguments {
     /**
     * Specifies the name of the engine that this option group should be associated with.
@@ -21,25 +22,25 @@ export interface CcOptionGroupProps extends cdktn.TerraformMetaArguments {
     *   +   ``sqlserver-ex`` 
     *   +   ``sqlserver-web``
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/rds_option_group#engine_name CcOptionGroup#engine_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/rds_option_group#engine_name CcOptionGroup#engine_name}
     */
     readonly engineName: string;
     /**
     * Specifies the major version of the engine that this option group should be associated with.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/rds_option_group#major_engine_version CcOptionGroup#major_engine_version}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/rds_option_group#major_engine_version CcOptionGroup#major_engine_version}
     */
     readonly majorEngineVersion: string;
     /**
     * A list of all available options for an option group.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/rds_option_group#option_configurations CcOptionGroup#option_configurations}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/rds_option_group#option_configurations CcOptionGroup#option_configurations}
     */
     readonly optionConfigurations?: CcOptionGroup.OptionConfigurationProperty[] | cdktn.IResolvable;
     /**
     * The description of the option group.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/rds_option_group#option_group_description CcOptionGroup#option_group_description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/rds_option_group#option_group_description CcOptionGroup#option_group_description}
     */
     readonly optionGroupDescription: string;
     /**
@@ -53,19 +54,19 @@ export interface CcOptionGroupProps extends cdktn.TerraformMetaArguments {
     *  If you don't specify a value for ``OptionGroupName`` property, a name is automatically created for the option group.
     *   This value is stored as a lowercase string.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/rds_option_group#option_group_name CcOptionGroup#option_group_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/rds_option_group#option_group_name CcOptionGroup#option_group_name}
     */
     readonly optionGroupName?: string;
     /**
     * Tags to assign to the option group.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/rds_option_group#tags CcOptionGroup#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/rds_option_group#tags CcOptionGroup#tags}
     */
     readonly tags?: CcOptionGroup.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/rds_option_group awscc_rds_option_group}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/rds_option_group awscc_rds_option_group}
 */
 export class CcOptionGroup extends cdktn.TerraformResource {
 
@@ -81,19 +82,29 @@ export class CcOptionGroup extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcOptionGroup resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcOptionGroup to import
-    * @param importFromId The id of the existing CcOptionGroup that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/rds_option_group#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcOptionGroup that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/rds_option_group#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcOptionGroup to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_rds_option_group", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::RDS::OptionGroup",l:[
+        {EngineName:1,MajorEngineVersion:1,OptionConfigurations:"[@1]",OptionGroupDescription:1,OptionGroupName:1,Tags:"[@3]"},
+        {DBSecurityGroupMemberships:"(s)",OptionName:1,OptionSettings:"[@2]",OptionVersion:1,Port:"n",VpcSecurityGroupMemberships:"(s)"},
+        {Name:1,Value:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcOptionGroup { return cfnRuntime.fromCfn(CcOptionGroup, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/rds_option_group awscc_rds_option_group} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/rds_option_group awscc_rds_option_group} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -104,7 +115,7 @@ export class CcOptionGroup extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_rds_option_group',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -114,13 +125,21 @@ export class CcOptionGroup extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._engineName = config.engineName;
-        this._majorEngineVersion = config.majorEngineVersion;
-        this._optionConfigurations.internalValue = config.optionConfigurations;
-        this._optionGroupDescription = config.optionGroupDescription;
-        this._optionGroupName = config.optionGroupName;
-        this._tags.internalValue = config.tags;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcOptionGroupProps) {
+        if (config.engineName !== undefined) { this._engineName = config.engineName; }
+        if (config.majorEngineVersion !== undefined) { this._majorEngineVersion = config.majorEngineVersion; }
+        if (config.optionConfigurations !== undefined) { this._optionConfigurations.internalValue = config.optionConfigurations; }
+        if (config.optionGroupDescription !== undefined) { this._optionGroupDescription = config.optionGroupDescription; }
+        if (config.optionGroupName !== undefined) { this._optionGroupName = config.optionGroupName; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -422,13 +441,13 @@ export interface OptionSettingProperty {
     /**
     * The name of the option that has settings that you can set.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/rds_option_group#name CcOptionGroup#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/rds_option_group#name CcOptionGroup#name}
     */
     readonly name?: string;
     /**
     * The current value of the option setting.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/rds_option_group#value CcOptionGroup#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/rds_option_group#value CcOptionGroup#value}
     */
     readonly value?: string;
 }
@@ -538,37 +557,37 @@ export interface OptionConfigurationProperty {
     /**
     * A list of DB security groups used for this option.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/rds_option_group#db_security_group_memberships CcOptionGroup#db_security_group_memberships}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/rds_option_group#db_security_group_memberships CcOptionGroup#db_security_group_memberships}
     */
     readonly dbSecurityGroupMemberships?: string[];
     /**
     * The configuration of options to include in a group.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/rds_option_group#option_name CcOptionGroup#option_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/rds_option_group#option_name CcOptionGroup#option_name}
     */
     readonly optionName?: string;
     /**
     * The option settings to include in an option group.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/rds_option_group#option_settings CcOptionGroup#option_settings}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/rds_option_group#option_settings CcOptionGroup#option_settings}
     */
     readonly optionSettings?: OptionSettingProperty[] | cdktn.IResolvable;
     /**
     * The version for the option.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/rds_option_group#option_version CcOptionGroup#option_version}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/rds_option_group#option_version CcOptionGroup#option_version}
     */
     readonly optionVersion?: string;
     /**
     * The optional port for the option.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/rds_option_group#port CcOptionGroup#port}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/rds_option_group#port CcOptionGroup#port}
     */
     readonly port?: number;
     /**
     * A list of VPC security group names used for this option.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/rds_option_group#vpc_security_group_memberships CcOptionGroup#vpc_security_group_memberships}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/rds_option_group#vpc_security_group_memberships CcOptionGroup#vpc_security_group_memberships}
     */
     readonly vpcSecurityGroupMemberships?: string[];
 }
@@ -766,13 +785,13 @@ export interface TagProperty {
     /**
     * A key is the required name of the tag. The string value can be from 1 to 128 Unicode characters in length and can't be prefixed with ``aws:`` or ``rds:``. The string can only contain only the set of Unicode letters, digits, white-space, '_', '.', ':', '/', '=', '+', '-', '@' (Java regex: "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$").
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/rds_option_group#key CcOptionGroup#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/rds_option_group#key CcOptionGroup#key}
     */
     readonly key?: string;
     /**
     * A value is the optional value of the tag. The string value can be from 1 to 256 Unicode characters in length and can't be prefixed with ``aws:`` or ``rds:``. The string can only contain only the set of Unicode letters, digits, white-space, '_', '.', ':', '/', '=', '+', '-', '@' (Java regex: "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$").
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/rds_option_group#value CcOptionGroup#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/rds_option_group#value CcOptionGroup#value}
     */
     readonly value?: string;
 }

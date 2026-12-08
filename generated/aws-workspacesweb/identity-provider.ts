@@ -1,35 +1,36 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/workspacesweb_identity_provider
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/workspacesweb_identity_provider
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcIdentityProviderProps extends cdktn.TerraformMetaArguments {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/workspacesweb_identity_provider#identity_provider_details CcIdentityProvider#identity_provider_details}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/workspacesweb_identity_provider#identity_provider_details CcIdentityProvider#identity_provider_details}
     */
     readonly identityProviderDetails: { [key: string]: string };
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/workspacesweb_identity_provider#identity_provider_name CcIdentityProvider#identity_provider_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/workspacesweb_identity_provider#identity_provider_name CcIdentityProvider#identity_provider_name}
     */
     readonly identityProviderName: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/workspacesweb_identity_provider#identity_provider_type CcIdentityProvider#identity_provider_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/workspacesweb_identity_provider#identity_provider_type CcIdentityProvider#identity_provider_type}
     */
     readonly identityProviderType: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/workspacesweb_identity_provider#portal_arn CcIdentityProvider#portal_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/workspacesweb_identity_provider#portal_arn CcIdentityProvider#portal_arn}
     */
     readonly portalArn?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/workspacesweb_identity_provider#tags CcIdentityProvider#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/workspacesweb_identity_provider#tags CcIdentityProvider#tags}
     */
     readonly tags?: CcIdentityProvider.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/workspacesweb_identity_provider awscc_workspacesweb_identity_provider}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/workspacesweb_identity_provider awscc_workspacesweb_identity_provider}
 */
 export class CcIdentityProvider extends cdktn.TerraformResource {
 
@@ -45,19 +46,27 @@ export class CcIdentityProvider extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcIdentityProvider resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcIdentityProvider to import
-    * @param importFromId The id of the existing CcIdentityProvider that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/workspacesweb_identity_provider#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcIdentityProvider that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/workspacesweb_identity_provider#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcIdentityProvider to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_workspacesweb_identity_provider", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::WorkSpacesWeb::IdentityProvider",l:[
+        {IdentityProviderDetails:"<s>",IdentityProviderName:1,IdentityProviderType:1,PortalArn:1,Tags:"[@1]"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcIdentityProvider { return cfnRuntime.fromCfn(CcIdentityProvider, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/workspacesweb_identity_provider awscc_workspacesweb_identity_provider} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/workspacesweb_identity_provider awscc_workspacesweb_identity_provider} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -68,7 +77,7 @@ export class CcIdentityProvider extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_workspacesweb_identity_provider',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -78,12 +87,20 @@ export class CcIdentityProvider extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._identityProviderDetails = config.identityProviderDetails;
-        this._identityProviderName = config.identityProviderName;
-        this._identityProviderType = config.identityProviderType;
-        this._portalArn = config.portalArn;
-        this._tags.internalValue = config.tags;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcIdentityProviderProps) {
+        if (config.identityProviderDetails !== undefined) { this._identityProviderDetails = config.identityProviderDetails; }
+        if (config.identityProviderName !== undefined) { this._identityProviderName = config.identityProviderName; }
+        if (config.identityProviderType !== undefined) { this._identityProviderType = config.identityProviderType; }
+        if (config.portalArn !== undefined) { this._portalArn = config.portalArn; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -263,11 +280,11 @@ export function ccIdentityProviderTagPropertyToHclTerraform(struct?: CcIdentityP
 export namespace CcIdentityProvider {
 export interface TagProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/workspacesweb_identity_provider#key CcIdentityProvider#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/workspacesweb_identity_provider#key CcIdentityProvider#key}
     */
     readonly key?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/workspacesweb_identity_provider#value CcIdentityProvider#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/workspacesweb_identity_provider#value CcIdentityProvider#value}
     */
     readonly value?: string;
 }

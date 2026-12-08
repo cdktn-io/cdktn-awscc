@@ -1,43 +1,44 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ssmcontacts_contact
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ssmcontacts_contact
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcContactProps extends cdktn.TerraformMetaArguments {
     /**
     * Alias of the contact. String value with 20 to 256 characters. Only alphabetical, numeric characters, dash, or underscore allowed.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ssmcontacts_contact#alias CcContact#alias}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ssmcontacts_contact#alias CcContact#alias}
     */
     readonly alias: string;
     /**
     * Name of the contact. String value with 3 to 256 characters. Only alphabetical, space, numeric characters, dash, or underscore allowed.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ssmcontacts_contact#display_name CcContact#display_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ssmcontacts_contact#display_name CcContact#display_name}
     */
     readonly displayName: string;
     /**
     * The stages that an escalation plan or engagement plan engages contacts and contact methods in.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ssmcontacts_contact#plan CcContact#plan}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ssmcontacts_contact#plan CcContact#plan}
     */
     readonly plan?: CcContact.StageProperty[] | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ssmcontacts_contact#tags CcContact#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ssmcontacts_contact#tags CcContact#tags}
     */
     readonly tags?: CcContact.TagProperty[] | cdktn.IResolvable;
     /**
     * Contact type, which specify type of contact. Currently supported values: ?PERSONAL?, ?SHARED?, ?OTHER?.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ssmcontacts_contact#type CcContact#type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ssmcontacts_contact#type CcContact#type}
     */
     readonly type: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ssmcontacts_contact awscc_ssmcontacts_contact}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ssmcontacts_contact awscc_ssmcontacts_contact}
 */
 export class CcContact extends cdktn.TerraformResource {
 
@@ -53,19 +54,31 @@ export class CcContact extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcContact resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcContact to import
-    * @param importFromId The id of the existing CcContact that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ssmcontacts_contact#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcContact that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ssmcontacts_contact#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcContact to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_ssmcontacts_contact", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::SSMContacts::Contact",l:[
+        {Alias:1,DisplayName:1,Plan:"[@1]",Tags:"[@5]",Type:1},
+        {DurationInMinutes:"n",RotationIds:"[s]",Targets:"[@2]"},
+        {ChannelTargetInfo:"@3",ContactTargetInfo:"@4"},
+        {ChannelId:1,RetryIntervalInMinutes:"n"},
+        {ContactId:1,IsEssential:"b"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcContact { return cfnRuntime.fromCfn(CcContact, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ssmcontacts_contact awscc_ssmcontacts_contact} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ssmcontacts_contact awscc_ssmcontacts_contact} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -76,7 +89,7 @@ export class CcContact extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_ssmcontacts_contact',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -86,12 +99,20 @@ export class CcContact extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._alias = config.alias;
-        this._displayName = config.displayName;
-        this._plan.internalValue = config.plan;
-        this._tags.internalValue = config.tags;
-        this._type = config.type;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcContactProps) {
+        if (config.alias !== undefined) { this._alias = config.alias; }
+        if (config.displayName !== undefined) { this._displayName = config.displayName; }
+        if (config.plan !== undefined) { this._plan.internalValue = config.plan; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.type !== undefined) { this._type = config.type; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -428,13 +449,13 @@ export interface ChannelTargetInfoProperty {
     /**
     * The Amazon Resource Name (ARN) of the contact channel.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ssmcontacts_contact#channel_id CcContact#channel_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ssmcontacts_contact#channel_id CcContact#channel_id}
     */
     readonly channelId?: string;
     /**
     * The number of minutes to wait to retry sending engagement in the case the engagement initially fails.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ssmcontacts_contact#retry_interval_in_minutes CcContact#retry_interval_in_minutes}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ssmcontacts_contact#retry_interval_in_minutes CcContact#retry_interval_in_minutes}
     */
     readonly retryIntervalInMinutes?: number;
 }
@@ -522,13 +543,13 @@ export interface ContactTargetInfoProperty {
     /**
     * The Amazon Resource Name (ARN) of the contact.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ssmcontacts_contact#contact_id CcContact#contact_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ssmcontacts_contact#contact_id CcContact#contact_id}
     */
     readonly contactId?: string;
     /**
     * A Boolean value determining if the contact's acknowledgement stops the progress of stages in the plan.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ssmcontacts_contact#is_essential CcContact#is_essential}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ssmcontacts_contact#is_essential CcContact#is_essential}
     */
     readonly isEssential?: boolean | cdktn.IResolvable;
 }
@@ -616,13 +637,13 @@ export interface TargetsProperty {
     /**
     * Information about the contact channel that SSM Incident Manager uses to engage the contact.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ssmcontacts_contact#channel_target_info CcContact#channel_target_info}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ssmcontacts_contact#channel_target_info CcContact#channel_target_info}
     */
     readonly channelTargetInfo?: ChannelTargetInfoProperty;
     /**
     * The contact that SSM Incident Manager is engaging during an incident.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ssmcontacts_contact#contact_target_info CcContact#contact_target_info}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ssmcontacts_contact#contact_target_info CcContact#contact_target_info}
     */
     readonly contactTargetInfo?: ContactTargetInfoProperty;
 }
@@ -732,19 +753,19 @@ export interface StageProperty {
     /**
     * The time to wait until beginning the next stage.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ssmcontacts_contact#duration_in_minutes CcContact#duration_in_minutes}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ssmcontacts_contact#duration_in_minutes CcContact#duration_in_minutes}
     */
     readonly durationInMinutes?: number;
     /**
     * List of Rotation Ids to associate with Contact
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ssmcontacts_contact#rotation_ids CcContact#rotation_ids}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ssmcontacts_contact#rotation_ids CcContact#rotation_ids}
     */
     readonly rotationIds?: string[];
     /**
     * The contacts or contact methods that the escalation plan or engagement plan is engaging.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ssmcontacts_contact#targets CcContact#targets}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ssmcontacts_contact#targets CcContact#targets}
     */
     readonly targets?: TargetsProperty[] | cdktn.IResolvable;
 }
@@ -876,13 +897,13 @@ export interface TagProperty {
     /**
     * The key name of the tag
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ssmcontacts_contact#key CcContact#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ssmcontacts_contact#key CcContact#key}
     */
     readonly key?: string;
     /**
     * The value for the tag.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ssmcontacts_contact#value CcContact#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ssmcontacts_contact#value CcContact#value}
     */
     readonly value?: string;
 }

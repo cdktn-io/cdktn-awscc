@@ -1,45 +1,46 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/detective_member_invitation
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/detective_member_invitation
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcMemberInvitationProps extends cdktn.TerraformMetaArguments {
     /**
     * When set to true, invitation emails are not sent to the member accounts. Member accounts must still accept the invitation before they are added to the behavior graph. Updating this field has no effect.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/detective_member_invitation#disable_email_notification CcMemberInvitation#disable_email_notification}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/detective_member_invitation#disable_email_notification CcMemberInvitation#disable_email_notification}
     */
     readonly disableEmailNotification?: boolean | cdktn.IResolvable;
     /**
     * The ARN of the graph to which the member account will be invited
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/detective_member_invitation#graph_arn CcMemberInvitation#graph_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/detective_member_invitation#graph_arn CcMemberInvitation#graph_arn}
     */
     readonly graphArn: string;
     /**
     * The root email address for the account to be invited, for validation. Updating this field has no effect.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/detective_member_invitation#member_email_address CcMemberInvitation#member_email_address}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/detective_member_invitation#member_email_address CcMemberInvitation#member_email_address}
     */
     readonly memberEmailAddress: string;
     /**
     * The AWS account ID to be invited to join the graph as a member
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/detective_member_invitation#member_id CcMemberInvitation#member_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/detective_member_invitation#member_id CcMemberInvitation#member_id}
     */
     readonly memberId: string;
     /**
     * A message to be included in the email invitation sent to the invited account. Updating this field has no effect.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/detective_member_invitation#message CcMemberInvitation#message}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/detective_member_invitation#message CcMemberInvitation#message}
     */
     readonly message?: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/detective_member_invitation awscc_detective_member_invitation}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/detective_member_invitation awscc_detective_member_invitation}
 */
 export class CcMemberInvitation extends cdktn.TerraformResource {
 
@@ -55,19 +56,26 @@ export class CcMemberInvitation extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcMemberInvitation resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcMemberInvitation to import
-    * @param importFromId The id of the existing CcMemberInvitation that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/detective_member_invitation#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcMemberInvitation that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/detective_member_invitation#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcMemberInvitation to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_detective_member_invitation", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Detective::MemberInvitation",l:[
+        {DisableEmailNotification:"b",GraphArn:1,MemberEmailAddress:1,MemberId:1,Message:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcMemberInvitation { return cfnRuntime.fromCfn(CcMemberInvitation, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/detective_member_invitation awscc_detective_member_invitation} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/detective_member_invitation awscc_detective_member_invitation} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -78,7 +86,7 @@ export class CcMemberInvitation extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_detective_member_invitation',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -88,12 +96,20 @@ export class CcMemberInvitation extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._disableEmailNotification = config.disableEmailNotification;
-        this._graphArn = config.graphArn;
-        this._memberEmailAddress = config.memberEmailAddress;
-        this._memberId = config.memberId;
-        this._message = config.message;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcMemberInvitationProps) {
+        if (config.disableEmailNotification !== undefined) { this._disableEmailNotification = config.disableEmailNotification; }
+        if (config.graphArn !== undefined) { this._graphArn = config.graphArn; }
+        if (config.memberEmailAddress !== undefined) { this._memberEmailAddress = config.memberEmailAddress; }
+        if (config.memberId !== undefined) { this._memberId = config.memberId; }
+        if (config.message !== undefined) { this._message = config.message; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

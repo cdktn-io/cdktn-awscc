@@ -1,87 +1,88 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/quicksight_agent
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_agent
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcAgentProps extends cdktn.TerraformMetaArguments {
     /**
     * A list of ActionConnector ARNs (max 10) attached to the agent.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/quicksight_agent#action_connectors CcAgent#action_connectors}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_agent#action_connectors CcAgent#action_connectors}
     */
     readonly actionConnectors?: string[];
     /**
     * The unique identifier for the agent.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/quicksight_agent#agent_id CcAgent#agent_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_agent#agent_id CcAgent#agent_id}
     */
     readonly agentId: string;
     /**
     * The lifecycle stage of the agent. PREVIEW or PUBLISHED.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/quicksight_agent#agent_lifecycle CcAgent#agent_lifecycle}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_agent#agent_lifecycle CcAgent#agent_lifecycle}
     */
     readonly agentLifecycle?: string;
     /**
     * The ID of the Amazon Web Services account where the agent is being created.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/quicksight_agent#aws_account_id CcAgent#aws_account_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_agent#aws_account_id CcAgent#aws_account_id}
     */
     readonly awsAccountId: string;
     /**
     * Custom prompt configuration. Specify either ExistingPrompt or NewPrompt.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/quicksight_agent#custom_prompt_input CcAgent#custom_prompt_input}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_agent#custom_prompt_input CcAgent#custom_prompt_input}
     */
     readonly customPromptInput?: CcAgent.CustomPromptInputProperty;
     /**
     * A description of the agent.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/quicksight_agent#description CcAgent#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_agent#description CcAgent#description}
     */
     readonly description?: string;
     /**
     * The icon identifier for the agent.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/quicksight_agent#icon_id CcAgent#icon_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_agent#icon_id CcAgent#icon_id}
     */
     readonly iconId?: string;
     /**
     * The display name of the agent.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/quicksight_agent#name CcAgent#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_agent#name CcAgent#name}
     */
     readonly name: string;
     /**
     * A list of Space ARNs (max 10) attached to the agent.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/quicksight_agent#spaces CcAgent#spaces}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_agent#spaces CcAgent#spaces}
     */
     readonly spaces?: string[];
     /**
     * A list of up to 3 starter prompts displayed to users.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/quicksight_agent#starter_prompts CcAgent#starter_prompts}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_agent#starter_prompts CcAgent#starter_prompts}
     */
     readonly starterPrompts?: string[];
     /**
     * A list of key-value pairs to associate with the agent resource.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/quicksight_agent#tags CcAgent#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_agent#tags CcAgent#tags}
     */
     readonly tags?: CcAgent.AgentTagProperty[] | cdktn.IResolvable;
     /**
     * The welcome message displayed when a user opens the agent.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/quicksight_agent#welcome_message CcAgent#welcome_message}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_agent#welcome_message CcAgent#welcome_message}
     */
     readonly welcomeMessage?: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/quicksight_agent awscc_quicksight_agent}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_agent awscc_quicksight_agent}
 */
 export class CcAgent extends cdktn.TerraformResource {
 
@@ -97,19 +98,30 @@ export class CcAgent extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcAgent resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcAgent to import
-    * @param importFromId The id of the existing CcAgent that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/quicksight_agent#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcAgent that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_agent#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcAgent to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_quicksight_agent", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::QuickSight::Agent",l:[
+        {ActionConnectors:"[s]",AgentId:1,AgentLifecycle:1,AwsAccountId:1,CustomPromptInput:"@1",Description:1,IconId:1,Name:1,Spaces:"[s]",StarterPrompts:"[s]",Tags:"[@4]",WelcomeMessage:1},
+        {ExistingPrompt:"@2",NewPrompt:"@3"},
+        {ModelProfileId:1,QbsAwsAccountId:1,SubscriptionId:1},
+        {CustomInstructions:1,Identity:1,OutputStyle:1,ResponseLength:1,Tone:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcAgent { return cfnRuntime.fromCfn(CcAgent, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/quicksight_agent awscc_quicksight_agent} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_agent awscc_quicksight_agent} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -120,7 +132,7 @@ export class CcAgent extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_quicksight_agent',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -130,19 +142,27 @@ export class CcAgent extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._actionConnectors = config.actionConnectors;
-        this._agentId = config.agentId;
-        this._agentLifecycle = config.agentLifecycle;
-        this._awsAccountId = config.awsAccountId;
-        this._customPromptInput.internalValue = config.customPromptInput;
-        this._description = config.description;
-        this._iconId = config.iconId;
-        this._name = config.name;
-        this._spaces = config.spaces;
-        this._starterPrompts = config.starterPrompts;
-        this._tags.internalValue = config.tags;
-        this._welcomeMessage = config.welcomeMessage;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcAgentProps) {
+        if (config.actionConnectors !== undefined) { this._actionConnectors = config.actionConnectors; }
+        if (config.agentId !== undefined) { this._agentId = config.agentId; }
+        if (config.agentLifecycle !== undefined) { this._agentLifecycle = config.agentLifecycle; }
+        if (config.awsAccountId !== undefined) { this._awsAccountId = config.awsAccountId; }
+        if (config.customPromptInput !== undefined) { this._customPromptInput.internalValue = config.customPromptInput; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.iconId !== undefined) { this._iconId = config.iconId; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.spaces !== undefined) { this._spaces = config.spaces; }
+        if (config.starterPrompts !== undefined) { this._starterPrompts = config.starterPrompts; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.welcomeMessage !== undefined) { this._welcomeMessage = config.welcomeMessage; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -676,19 +696,19 @@ export interface CustomPromptProfileProperty {
     /**
     * The identifier of the model profile.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/quicksight_agent#model_profile_id CcAgent#model_profile_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_agent#model_profile_id CcAgent#model_profile_id}
     */
     readonly modelProfileId?: string;
     /**
     * The QBS AWS account identifier.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/quicksight_agent#qbs_aws_account_id CcAgent#qbs_aws_account_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_agent#qbs_aws_account_id CcAgent#qbs_aws_account_id}
     */
     readonly qbsAwsAccountId?: string;
     /**
     * The subscription identifier.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/quicksight_agent#subscription_id CcAgent#subscription_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_agent#subscription_id CcAgent#subscription_id}
     */
     readonly subscriptionId?: string;
 }
@@ -798,31 +818,31 @@ export interface CustomPromptInputParametersProperty {
     /**
     * Custom instructions for the agent behavior.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/quicksight_agent#custom_instructions CcAgent#custom_instructions}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_agent#custom_instructions CcAgent#custom_instructions}
     */
     readonly customInstructions?: string;
     /**
     * The identity or persona of the agent.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/quicksight_agent#identity CcAgent#identity}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_agent#identity CcAgent#identity}
     */
     readonly identity?: string;
     /**
     * The output style for the agent responses.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/quicksight_agent#output_style CcAgent#output_style}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_agent#output_style CcAgent#output_style}
     */
     readonly outputStyle?: string;
     /**
     * The desired response length for the agent.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/quicksight_agent#response_length CcAgent#response_length}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_agent#response_length CcAgent#response_length}
     */
     readonly responseLength?: string;
     /**
     * The tone used in agent responses.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/quicksight_agent#tone CcAgent#tone}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_agent#tone CcAgent#tone}
     */
     readonly tone?: string;
 }
@@ -976,13 +996,13 @@ export interface CustomPromptInputProperty {
     /**
     * Reference to an existing custom prompt profile.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/quicksight_agent#existing_prompt CcAgent#existing_prompt}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_agent#existing_prompt CcAgent#existing_prompt}
     */
     readonly existingPrompt?: CustomPromptProfileProperty;
     /**
     * Parameters for creating a new custom prompt configuration.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/quicksight_agent#new_prompt CcAgent#new_prompt}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_agent#new_prompt CcAgent#new_prompt}
     */
     readonly newPrompt?: CustomPromptInputParametersProperty;
 }
@@ -1143,13 +1163,13 @@ export interface AgentTagProperty {
     /**
     * The key name of the tag.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/quicksight_agent#key CcAgent#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_agent#key CcAgent#key}
     */
     readonly key?: string;
     /**
     * The value for the tag.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/quicksight_agent#value CcAgent#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_agent#value CcAgent#value}
     */
     readonly value?: string;
 }

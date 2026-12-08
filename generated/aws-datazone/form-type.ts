@@ -1,51 +1,52 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/datazone_form_type
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/datazone_form_type
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcFormTypeProps extends cdktn.TerraformMetaArguments {
     /**
     * The description of this Amazon DataZone metadata form type.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/datazone_form_type#description CcFormType#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/datazone_form_type#description CcFormType#description}
     */
     readonly description?: string;
     /**
     * The ID of the Amazon DataZone domain in which this metadata form type is created.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/datazone_form_type#domain_identifier CcFormType#domain_identifier}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/datazone_form_type#domain_identifier CcFormType#domain_identifier}
     */
     readonly domainIdentifier: string;
     /**
     * The model of this Amazon DataZone metadata form type.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/datazone_form_type#model CcFormType#model}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/datazone_form_type#model CcFormType#model}
     */
     readonly model: CcFormType.ModelProperty;
     /**
     * The name of this Amazon DataZone metadata form type.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/datazone_form_type#name CcFormType#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/datazone_form_type#name CcFormType#name}
     */
     readonly name: string;
     /**
     * The ID of the Amazon DataZone project that owns this metadata form type.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/datazone_form_type#owning_project_identifier CcFormType#owning_project_identifier}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/datazone_form_type#owning_project_identifier CcFormType#owning_project_identifier}
     */
     readonly owningProjectIdentifier: string;
     /**
     * The status of this Amazon DataZone metadata form type.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/datazone_form_type#status CcFormType#status}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/datazone_form_type#status CcFormType#status}
     */
     readonly status?: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/datazone_form_type awscc_datazone_form_type}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/datazone_form_type awscc_datazone_form_type}
 */
 export class CcFormType extends cdktn.TerraformResource {
 
@@ -61,19 +62,27 @@ export class CcFormType extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcFormType resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcFormType to import
-    * @param importFromId The id of the existing CcFormType that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/datazone_form_type#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcFormType that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/datazone_form_type#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcFormType to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_datazone_form_type", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::DataZone::FormType",l:[
+        {Description:1,DomainIdentifier:1,Model:"@1",Name:1,OwningProjectIdentifier:1,Status:1},
+        {Smithy:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcFormType { return cfnRuntime.fromCfn(CcFormType, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/datazone_form_type awscc_datazone_form_type} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/datazone_form_type awscc_datazone_form_type} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -84,7 +93,7 @@ export class CcFormType extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_datazone_form_type',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -94,13 +103,21 @@ export class CcFormType extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._description = config.description;
-        this._domainIdentifier = config.domainIdentifier;
-        this._model.internalValue = config.model;
-        this._name = config.name;
-        this._owningProjectIdentifier = config.owningProjectIdentifier;
-        this._status = config.status;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcFormTypeProps) {
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.domainIdentifier !== undefined) { this._domainIdentifier = config.domainIdentifier; }
+        if (config.model !== undefined) { this._model.internalValue = config.model; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.owningProjectIdentifier !== undefined) { this._owningProjectIdentifier = config.owningProjectIdentifier; }
+        if (config.status !== undefined) { this._status = config.status; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -318,7 +335,7 @@ export function ccFormTypeModelPropertyToHclTerraform(struct?: CcFormType.ModelP
 export namespace CcFormType {
 export interface ModelProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/datazone_form_type#smithy CcFormType#smithy}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/datazone_form_type#smithy CcFormType#smithy}
     */
     readonly smithy?: string;
 }

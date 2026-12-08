@@ -1,39 +1,40 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_local_gateway_route
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_local_gateway_route
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcLocalGatewayRouteProps extends cdktn.TerraformMetaArguments {
     /**
     * The CIDR block used for destination matches.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_local_gateway_route#destination_cidr_block CcLocalGatewayRoute#destination_cidr_block}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_local_gateway_route#destination_cidr_block CcLocalGatewayRoute#destination_cidr_block}
     */
     readonly destinationCidrBlock?: string;
     /**
     * The ID of the local gateway route table.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_local_gateway_route#local_gateway_route_table_id CcLocalGatewayRoute#local_gateway_route_table_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_local_gateway_route#local_gateway_route_table_id CcLocalGatewayRoute#local_gateway_route_table_id}
     */
     readonly localGatewayRouteTableId?: string;
     /**
     * The ID of the virtual interface group.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_local_gateway_route#local_gateway_virtual_interface_group_id CcLocalGatewayRoute#local_gateway_virtual_interface_group_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_local_gateway_route#local_gateway_virtual_interface_group_id CcLocalGatewayRoute#local_gateway_virtual_interface_group_id}
     */
     readonly localGatewayVirtualInterfaceGroupId?: string;
     /**
     * The ID of the network interface.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_local_gateway_route#network_interface_id CcLocalGatewayRoute#network_interface_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_local_gateway_route#network_interface_id CcLocalGatewayRoute#network_interface_id}
     */
     readonly networkInterfaceId?: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_local_gateway_route awscc_ec2_local_gateway_route}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_local_gateway_route awscc_ec2_local_gateway_route}
 */
 export class CcLocalGatewayRoute extends cdktn.TerraformResource {
 
@@ -49,19 +50,26 @@ export class CcLocalGatewayRoute extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcLocalGatewayRoute resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcLocalGatewayRoute to import
-    * @param importFromId The id of the existing CcLocalGatewayRoute that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_local_gateway_route#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcLocalGatewayRoute that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_local_gateway_route#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcLocalGatewayRoute to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_ec2_local_gateway_route", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::EC2::LocalGatewayRoute",l:[
+        {DestinationCidrBlock:1,LocalGatewayRouteTableId:1,LocalGatewayVirtualInterfaceGroupId:1,NetworkInterfaceId:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcLocalGatewayRoute { return cfnRuntime.fromCfn(CcLocalGatewayRoute, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_local_gateway_route awscc_ec2_local_gateway_route} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_local_gateway_route awscc_ec2_local_gateway_route} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -72,7 +80,7 @@ export class CcLocalGatewayRoute extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_ec2_local_gateway_route',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -82,11 +90,19 @@ export class CcLocalGatewayRoute extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._destinationCidrBlock = config.destinationCidrBlock;
-        this._localGatewayRouteTableId = config.localGatewayRouteTableId;
-        this._localGatewayVirtualInterfaceGroupId = config.localGatewayVirtualInterfaceGroupId;
-        this._networkInterfaceId = config.networkInterfaceId;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcLocalGatewayRouteProps = {}) {
+        if (config.destinationCidrBlock !== undefined) { this._destinationCidrBlock = config.destinationCidrBlock; }
+        if (config.localGatewayRouteTableId !== undefined) { this._localGatewayRouteTableId = config.localGatewayRouteTableId; }
+        if (config.localGatewayVirtualInterfaceGroupId !== undefined) { this._localGatewayVirtualInterfaceGroupId = config.localGatewayVirtualInterfaceGroupId; }
+        if (config.networkInterfaceId !== undefined) { this._networkInterfaceId = config.networkInterfaceId; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

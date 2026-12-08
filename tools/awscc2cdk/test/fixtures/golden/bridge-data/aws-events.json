@@ -1,0 +1,36 @@
+{
+  "awsccProviderVersion": "1.111.0",
+  "formatVersion": 1,
+  "module": "aws-events",
+  "overrides": {},
+  "resources": {
+    "AWS::Events::Rule": {
+      "attributes": {
+        "Arn": "arn"
+      },
+      "binding": "aws_events.CcRule",
+      "className": "CcRule",
+      "coercions": [],
+      "module": "aws-events",
+      "properties": {
+        "EventBusName": "event_bus_name",
+        "Name": "name"
+      },
+      "ref": {
+        "attributes": [
+          "event_bus_name",
+          "name"
+        ],
+        "composite": true,
+        "optionalParts": [
+          "EventBusName",
+          "Name"
+        ],
+        "reason": "optional-part-in-cfn-ref",
+        "source": "cfnRefIdentifier",
+        "status": "conditional"
+      },
+      "tfType": "awscc_events_rule"
+    }
+  }
+}

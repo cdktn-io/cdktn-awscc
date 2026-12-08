@@ -1,93 +1,94 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/medialive_cloudwatch_alarm_template
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/medialive_cloudwatch_alarm_template
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcCloudWatchAlarmTemplateProps extends cdktn.TerraformMetaArguments {
     /**
     * The comparison operator used to compare the specified statistic and the threshold.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/medialive_cloudwatch_alarm_template#comparison_operator CcCloudWatchAlarmTemplate#comparison_operator}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/medialive_cloudwatch_alarm_template#comparison_operator CcCloudWatchAlarmTemplate#comparison_operator}
     */
     readonly comparisonOperator: string;
     /**
     * The number of datapoints within the evaluation period that must be breaching to trigger the alarm.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/medialive_cloudwatch_alarm_template#datapoints_to_alarm CcCloudWatchAlarmTemplate#datapoints_to_alarm}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/medialive_cloudwatch_alarm_template#datapoints_to_alarm CcCloudWatchAlarmTemplate#datapoints_to_alarm}
     */
     readonly datapointsToAlarm?: number;
     /**
     * A resource's optional description.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/medialive_cloudwatch_alarm_template#description CcCloudWatchAlarmTemplate#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/medialive_cloudwatch_alarm_template#description CcCloudWatchAlarmTemplate#description}
     */
     readonly description?: string;
     /**
     * The number of periods over which data is compared to the specified threshold.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/medialive_cloudwatch_alarm_template#evaluation_periods CcCloudWatchAlarmTemplate#evaluation_periods}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/medialive_cloudwatch_alarm_template#evaluation_periods CcCloudWatchAlarmTemplate#evaluation_periods}
     */
     readonly evaluationPeriods?: number;
     /**
     * A cloudwatch alarm template group's identifier. Can be either be its id or current name.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/medialive_cloudwatch_alarm_template#group_identifier CcCloudWatchAlarmTemplate#group_identifier}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/medialive_cloudwatch_alarm_template#group_identifier CcCloudWatchAlarmTemplate#group_identifier}
     */
     readonly groupIdentifier?: string;
     /**
     * The name of the metric associated with the alarm. Must be compatible with targetResourceType.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/medialive_cloudwatch_alarm_template#metric_name CcCloudWatchAlarmTemplate#metric_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/medialive_cloudwatch_alarm_template#metric_name CcCloudWatchAlarmTemplate#metric_name}
     */
     readonly metricName: string;
     /**
     * A resource's name. Names must be unique within the scope of a resource type in a specific region.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/medialive_cloudwatch_alarm_template#name CcCloudWatchAlarmTemplate#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/medialive_cloudwatch_alarm_template#name CcCloudWatchAlarmTemplate#name}
     */
     readonly name: string;
     /**
     * The period, in seconds, over which the specified statistic is applied.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/medialive_cloudwatch_alarm_template#period CcCloudWatchAlarmTemplate#period}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/medialive_cloudwatch_alarm_template#period CcCloudWatchAlarmTemplate#period}
     */
     readonly period?: number;
     /**
     * The statistic to apply to the alarm's metric data.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/medialive_cloudwatch_alarm_template#statistic CcCloudWatchAlarmTemplate#statistic}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/medialive_cloudwatch_alarm_template#statistic CcCloudWatchAlarmTemplate#statistic}
     */
     readonly statistic: string;
     /**
     * Represents the tags associated with a resource.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/medialive_cloudwatch_alarm_template#tags CcCloudWatchAlarmTemplate#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/medialive_cloudwatch_alarm_template#tags CcCloudWatchAlarmTemplate#tags}
     */
     readonly tags?: { [key: string]: string };
     /**
     * The resource type this template should dynamically generate cloudwatch metric alarms for.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/medialive_cloudwatch_alarm_template#target_resource_type CcCloudWatchAlarmTemplate#target_resource_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/medialive_cloudwatch_alarm_template#target_resource_type CcCloudWatchAlarmTemplate#target_resource_type}
     */
     readonly targetResourceType: string;
     /**
     * The threshold value to compare with the specified statistic.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/medialive_cloudwatch_alarm_template#threshold CcCloudWatchAlarmTemplate#threshold}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/medialive_cloudwatch_alarm_template#threshold CcCloudWatchAlarmTemplate#threshold}
     */
     readonly threshold?: number;
     /**
     * Specifies how missing data points are treated when evaluating the alarm's condition.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/medialive_cloudwatch_alarm_template#treat_missing_data CcCloudWatchAlarmTemplate#treat_missing_data}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/medialive_cloudwatch_alarm_template#treat_missing_data CcCloudWatchAlarmTemplate#treat_missing_data}
     */
     readonly treatMissingData: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/medialive_cloudwatch_alarm_template awscc_medialive_cloudwatch_alarm_template}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/medialive_cloudwatch_alarm_template awscc_medialive_cloudwatch_alarm_template}
 */
 export class CcCloudWatchAlarmTemplate extends cdktn.TerraformResource {
 
@@ -103,19 +104,26 @@ export class CcCloudWatchAlarmTemplate extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcCloudWatchAlarmTemplate resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcCloudWatchAlarmTemplate to import
-    * @param importFromId The id of the existing CcCloudWatchAlarmTemplate that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/medialive_cloudwatch_alarm_template#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcCloudWatchAlarmTemplate that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/medialive_cloudwatch_alarm_template#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcCloudWatchAlarmTemplate to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_medialive_cloudwatch_alarm_template", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::MediaLive::CloudWatchAlarmTemplate",l:[
+        {ComparisonOperator:1,DatapointsToAlarm:"n",Description:1,EvaluationPeriods:"n",GroupIdentifier:1,MetricName:1,Name:1,Period:"n",Statistic:1,Tags:"<s>",TargetResourceType:1,Threshold:"n",TreatMissingData:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcCloudWatchAlarmTemplate { return cfnRuntime.fromCfn(CcCloudWatchAlarmTemplate, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/medialive_cloudwatch_alarm_template awscc_medialive_cloudwatch_alarm_template} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/medialive_cloudwatch_alarm_template awscc_medialive_cloudwatch_alarm_template} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -126,7 +134,7 @@ export class CcCloudWatchAlarmTemplate extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_medialive_cloudwatch_alarm_template',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -136,20 +144,28 @@ export class CcCloudWatchAlarmTemplate extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._comparisonOperator = config.comparisonOperator;
-        this._datapointsToAlarm = config.datapointsToAlarm;
-        this._description = config.description;
-        this._evaluationPeriods = config.evaluationPeriods;
-        this._groupIdentifier = config.groupIdentifier;
-        this._metricName = config.metricName;
-        this._name = config.name;
-        this._period = config.period;
-        this._statistic = config.statistic;
-        this._tags = config.tags;
-        this._targetResourceType = config.targetResourceType;
-        this._threshold = config.threshold;
-        this._treatMissingData = config.treatMissingData;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcCloudWatchAlarmTemplateProps) {
+        if (config.comparisonOperator !== undefined) { this._comparisonOperator = config.comparisonOperator; }
+        if (config.datapointsToAlarm !== undefined) { this._datapointsToAlarm = config.datapointsToAlarm; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.evaluationPeriods !== undefined) { this._evaluationPeriods = config.evaluationPeriods; }
+        if (config.groupIdentifier !== undefined) { this._groupIdentifier = config.groupIdentifier; }
+        if (config.metricName !== undefined) { this._metricName = config.metricName; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.period !== undefined) { this._period = config.period; }
+        if (config.statistic !== undefined) { this._statistic = config.statistic; }
+        if (config.tags !== undefined) { this._tags = config.tags; }
+        if (config.targetResourceType !== undefined) { this._targetResourceType = config.targetResourceType; }
+        if (config.threshold !== undefined) { this._threshold = config.threshold; }
+        if (config.treatMissingData !== undefined) { this._treatMissingData = config.treatMissingData; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

@@ -1,69 +1,70 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_traffic_mirror_session
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_traffic_mirror_session
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcTrafficMirrorSessionProps extends cdktn.TerraformMetaArguments {
     /**
     * The description of the Traffic Mirror session.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_traffic_mirror_session#description CcTrafficMirrorSession#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_traffic_mirror_session#description CcTrafficMirrorSession#description}
     */
     readonly description?: string;
     /**
     * The ID of the source network interface.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_traffic_mirror_session#network_interface_id CcTrafficMirrorSession#network_interface_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_traffic_mirror_session#network_interface_id CcTrafficMirrorSession#network_interface_id}
     */
     readonly networkInterfaceId: string;
     /**
     * The ID of the account that owns the Traffic Mirror session.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_traffic_mirror_session#owner_id CcTrafficMirrorSession#owner_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_traffic_mirror_session#owner_id CcTrafficMirrorSession#owner_id}
     */
     readonly ownerId?: string;
     /**
     * The number of bytes in each packet to mirror.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_traffic_mirror_session#packet_length CcTrafficMirrorSession#packet_length}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_traffic_mirror_session#packet_length CcTrafficMirrorSession#packet_length}
     */
     readonly packetLength?: number;
     /**
     * The session number determines the order in which sessions are evaluated when an interface is used by multiple sessions. The first session with a matching filter is the one that mirrors the packets.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_traffic_mirror_session#session_number CcTrafficMirrorSession#session_number}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_traffic_mirror_session#session_number CcTrafficMirrorSession#session_number}
     */
     readonly sessionNumber: number;
     /**
     * The tags assigned to the Traffic Mirror session.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_traffic_mirror_session#tags CcTrafficMirrorSession#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_traffic_mirror_session#tags CcTrafficMirrorSession#tags}
     */
     readonly tags?: CcTrafficMirrorSession.TagProperty[] | cdktn.IResolvable;
     /**
     * The ID of a Traffic Mirror filter.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_traffic_mirror_session#traffic_mirror_filter_id CcTrafficMirrorSession#traffic_mirror_filter_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_traffic_mirror_session#traffic_mirror_filter_id CcTrafficMirrorSession#traffic_mirror_filter_id}
     */
     readonly trafficMirrorFilterId: string;
     /**
     * The ID of a Traffic Mirror target.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_traffic_mirror_session#traffic_mirror_target_id CcTrafficMirrorSession#traffic_mirror_target_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_traffic_mirror_session#traffic_mirror_target_id CcTrafficMirrorSession#traffic_mirror_target_id}
     */
     readonly trafficMirrorTargetId: string;
     /**
     * The VXLAN ID for the Traffic Mirror session.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_traffic_mirror_session#virtual_network_id CcTrafficMirrorSession#virtual_network_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_traffic_mirror_session#virtual_network_id CcTrafficMirrorSession#virtual_network_id}
     */
     readonly virtualNetworkId?: number;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_traffic_mirror_session awscc_ec2_traffic_mirror_session}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_traffic_mirror_session awscc_ec2_traffic_mirror_session}
 */
 export class CcTrafficMirrorSession extends cdktn.TerraformResource {
 
@@ -79,19 +80,27 @@ export class CcTrafficMirrorSession extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcTrafficMirrorSession resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcTrafficMirrorSession to import
-    * @param importFromId The id of the existing CcTrafficMirrorSession that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_traffic_mirror_session#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcTrafficMirrorSession that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_traffic_mirror_session#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcTrafficMirrorSession to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_ec2_traffic_mirror_session", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::EC2::TrafficMirrorSession",l:[
+        {Description:1,NetworkInterfaceId:1,OwnerId:1,PacketLength:"n",SessionNumber:"n",Tags:"[@1]",TrafficMirrorFilterId:1,TrafficMirrorTargetId:1,VirtualNetworkId:"n"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcTrafficMirrorSession { return cfnRuntime.fromCfn(CcTrafficMirrorSession, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_traffic_mirror_session awscc_ec2_traffic_mirror_session} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_traffic_mirror_session awscc_ec2_traffic_mirror_session} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -102,7 +111,7 @@ export class CcTrafficMirrorSession extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_ec2_traffic_mirror_session',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -112,16 +121,24 @@ export class CcTrafficMirrorSession extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._description = config.description;
-        this._networkInterfaceId = config.networkInterfaceId;
-        this._ownerId = config.ownerId;
-        this._packetLength = config.packetLength;
-        this._sessionNumber = config.sessionNumber;
-        this._tags.internalValue = config.tags;
-        this._trafficMirrorFilterId = config.trafficMirrorFilterId;
-        this._trafficMirrorTargetId = config.trafficMirrorTargetId;
-        this._virtualNetworkId = config.virtualNetworkId;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcTrafficMirrorSessionProps) {
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.networkInterfaceId !== undefined) { this._networkInterfaceId = config.networkInterfaceId; }
+        if (config.ownerId !== undefined) { this._ownerId = config.ownerId; }
+        if (config.packetLength !== undefined) { this._packetLength = config.packetLength; }
+        if (config.sessionNumber !== undefined) { this._sessionNumber = config.sessionNumber; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.trafficMirrorFilterId !== undefined) { this._trafficMirrorFilterId = config.trafficMirrorFilterId; }
+        if (config.trafficMirrorTargetId !== undefined) { this._trafficMirrorTargetId = config.trafficMirrorTargetId; }
+        if (config.virtualNetworkId !== undefined) { this._virtualNetworkId = config.virtualNetworkId; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -390,11 +407,11 @@ export function ccTrafficMirrorSessionTagPropertyToHclTerraform(struct?: CcTraff
 export namespace CcTrafficMirrorSession {
 export interface TagProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_traffic_mirror_session#key CcTrafficMirrorSession#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_traffic_mirror_session#key CcTrafficMirrorSession#key}
     */
     readonly key?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_traffic_mirror_session#value CcTrafficMirrorSession#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_traffic_mirror_session#value CcTrafficMirrorSession#value}
     */
     readonly value?: string;
 }

@@ -1,69 +1,70 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/servicecatalog_stack_set_constraint
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/servicecatalog_stack_set_constraint
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcStackSetConstraintProps extends cdktn.TerraformMetaArguments {
     /**
     * The language code.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/servicecatalog_stack_set_constraint#accept_language CcStackSetConstraint#accept_language}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/servicecatalog_stack_set_constraint#accept_language CcStackSetConstraint#accept_language}
     */
     readonly acceptLanguage?: string;
     /**
     * One or more AWS accounts that will have access to the provisioned product.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/servicecatalog_stack_set_constraint#account_list CcStackSetConstraint#account_list}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/servicecatalog_stack_set_constraint#account_list CcStackSetConstraint#account_list}
     */
     readonly accountList: string[];
     /**
     * AdminRole ARN.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/servicecatalog_stack_set_constraint#admin_role CcStackSetConstraint#admin_role}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/servicecatalog_stack_set_constraint#admin_role CcStackSetConstraint#admin_role}
     */
     readonly adminRole: string;
     /**
     * The description of the constraint.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/servicecatalog_stack_set_constraint#description CcStackSetConstraint#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/servicecatalog_stack_set_constraint#description CcStackSetConstraint#description}
     */
     readonly description: string;
     /**
     * ExecutionRole name.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/servicecatalog_stack_set_constraint#execution_role CcStackSetConstraint#execution_role}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/servicecatalog_stack_set_constraint#execution_role CcStackSetConstraint#execution_role}
     */
     readonly executionRole: string;
     /**
     * The portfolio identifier.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/servicecatalog_stack_set_constraint#portfolio_id CcStackSetConstraint#portfolio_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/servicecatalog_stack_set_constraint#portfolio_id CcStackSetConstraint#portfolio_id}
     */
     readonly portfolioId: string;
     /**
     * The product identifier.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/servicecatalog_stack_set_constraint#product_id CcStackSetConstraint#product_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/servicecatalog_stack_set_constraint#product_id CcStackSetConstraint#product_id}
     */
     readonly productId: string;
     /**
     * One or more AWS Regions where the provisioned product will be available.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/servicecatalog_stack_set_constraint#region_list CcStackSetConstraint#region_list}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/servicecatalog_stack_set_constraint#region_list CcStackSetConstraint#region_list}
     */
     readonly regionList: string[];
     /**
     * Permission to create, update, and delete stack instances. Choose from ALLOWED and NOT_ALLOWED.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/servicecatalog_stack_set_constraint#stack_instance_control CcStackSetConstraint#stack_instance_control}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/servicecatalog_stack_set_constraint#stack_instance_control CcStackSetConstraint#stack_instance_control}
     */
     readonly stackInstanceControl: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/servicecatalog_stack_set_constraint awscc_servicecatalog_stack_set_constraint}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/servicecatalog_stack_set_constraint awscc_servicecatalog_stack_set_constraint}
 */
 export class CcStackSetConstraint extends cdktn.TerraformResource {
 
@@ -79,19 +80,26 @@ export class CcStackSetConstraint extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcStackSetConstraint resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcStackSetConstraint to import
-    * @param importFromId The id of the existing CcStackSetConstraint that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/servicecatalog_stack_set_constraint#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcStackSetConstraint that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/servicecatalog_stack_set_constraint#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcStackSetConstraint to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_servicecatalog_stack_set_constraint", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::ServiceCatalog::StackSetConstraint",l:[
+        {AcceptLanguage:1,AccountList:"[s]",AdminRole:1,Description:1,ExecutionRole:1,PortfolioId:1,ProductId:1,RegionList:"[s]",StackInstanceControl:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcStackSetConstraint { return cfnRuntime.fromCfn(CcStackSetConstraint, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/servicecatalog_stack_set_constraint awscc_servicecatalog_stack_set_constraint} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/servicecatalog_stack_set_constraint awscc_servicecatalog_stack_set_constraint} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -102,7 +110,7 @@ export class CcStackSetConstraint extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_servicecatalog_stack_set_constraint',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -112,16 +120,24 @@ export class CcStackSetConstraint extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._acceptLanguage = config.acceptLanguage;
-        this._accountList = config.accountList;
-        this._adminRole = config.adminRole;
-        this._description = config.description;
-        this._executionRole = config.executionRole;
-        this._portfolioId = config.portfolioId;
-        this._productId = config.productId;
-        this._regionList = config.regionList;
-        this._stackInstanceControl = config.stackInstanceControl;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcStackSetConstraintProps) {
+        if (config.acceptLanguage !== undefined) { this._acceptLanguage = config.acceptLanguage; }
+        if (config.accountList !== undefined) { this._accountList = config.accountList; }
+        if (config.adminRole !== undefined) { this._adminRole = config.adminRole; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.executionRole !== undefined) { this._executionRole = config.executionRole; }
+        if (config.portfolioId !== undefined) { this._portfolioId = config.portfolioId; }
+        if (config.productId !== undefined) { this._productId = config.productId; }
+        if (config.regionList !== undefined) { this._regionList = config.regionList; }
+        if (config.stackInstanceControl !== undefined) { this._stackInstanceControl = config.stackInstanceControl; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

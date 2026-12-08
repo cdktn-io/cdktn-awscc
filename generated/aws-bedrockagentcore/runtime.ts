@@ -1,93 +1,112 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_runtime
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_runtime
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcRuntimeProps extends cdktn.TerraformMetaArguments {
     /**
     * The artifact of the agent
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_runtime#agent_runtime_artifact CcRuntime#agent_runtime_artifact}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_runtime#agent_runtime_artifact CcRuntime#agent_runtime_artifact}
     */
     readonly agentRuntimeArtifact: CcRuntime.AgentRuntimeArtifactProperty;
     /**
     * Name for a resource
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_runtime#agent_runtime_name CcRuntime#agent_runtime_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_runtime#agent_runtime_name CcRuntime#agent_runtime_name}
     */
     readonly agentRuntimeName: string;
     /**
     * Authorizer configuration for the agent runtime
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_runtime#authorizer_configuration CcRuntime#authorizer_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_runtime#authorizer_configuration CcRuntime#authorizer_configuration}
     */
     readonly authorizerConfiguration?: CcRuntime.AuthorizerConfigurationProperty;
     /**
     * Capacity provider configuration for the agent runtime
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_runtime#capacity_provider_configuration CcRuntime#capacity_provider_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_runtime#capacity_provider_configuration CcRuntime#capacity_provider_configuration}
     */
     readonly capacityProviderConfiguration?: CcRuntime.CapacityProviderConfigurationProperty;
     /**
     * Description of the resource
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_runtime#description CcRuntime#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_runtime#description CcRuntime#description}
     */
     readonly description?: string;
     /**
     * Environment variables for the agent runtime
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_runtime#environment_variables CcRuntime#environment_variables}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_runtime#environment_variables CcRuntime#environment_variables}
     */
     readonly environmentVariables?: { [key: string]: string };
     /**
     * Filesystem configurations for the agent runtime
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_runtime#filesystem_configurations CcRuntime#filesystem_configurations}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_runtime#filesystem_configurations CcRuntime#filesystem_configurations}
     */
     readonly filesystemConfigurations?: CcRuntime.FilesystemConfigurationProperty[] | cdktn.IResolvable;
     /**
+    * Lifecycle hooks for the agent runtime
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_runtime#hooks_configuration CcRuntime#hooks_configuration}
+    */
+    readonly hooksConfiguration?: CcRuntime.HooksConfigurationProperty;
+    /**
     * Lifecycle configuration for managing runtime sessions
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_runtime#lifecycle_configuration CcRuntime#lifecycle_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_runtime#lifecycle_configuration CcRuntime#lifecycle_configuration}
     */
     readonly lifecycleConfiguration?: CcRuntime.LifecycleConfigurationProperty;
     /**
     * Network access configuration for the Agent
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_runtime#network_configuration CcRuntime#network_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_runtime#network_configuration CcRuntime#network_configuration}
     */
     readonly networkConfiguration?: CcRuntime.NetworkConfigurationProperty;
     /**
+    * The version of the runtime platform
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_runtime#platform_version CcRuntime#platform_version}
+    */
+    readonly platformVersion?: string;
+    /**
     * Protocol configuration for the agent runtime
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_runtime#protocol_configuration CcRuntime#protocol_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_runtime#protocol_configuration CcRuntime#protocol_configuration}
     */
     readonly protocolConfiguration?: string;
     /**
     * Configuration for HTTP request headers
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_runtime#request_header_configuration CcRuntime#request_header_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_runtime#request_header_configuration CcRuntime#request_header_configuration}
     */
     readonly requestHeaderConfiguration?: CcRuntime.RequestHeaderConfigurationProperty;
     /**
+    * Resource configurations for the agent runtime
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_runtime#resource_configurations CcRuntime#resource_configurations}
+    */
+    readonly resourceConfigurations?: CcRuntime.ResourceConfigurationsProperty[] | cdktn.IResolvable;
+    /**
     * Amazon Resource Name (ARN) of an IAM role
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_runtime#role_arn CcRuntime#role_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_runtime#role_arn CcRuntime#role_arn}
     */
     readonly roleArn: string;
     /**
     * A map of tag keys and values
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_runtime#tags CcRuntime#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_runtime#tags CcRuntime#tags}
     */
     readonly tags?: { [key: string]: string };
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_runtime awscc_bedrockagentcore_runtime}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_runtime awscc_bedrockagentcore_runtime}
 */
 export class CcRuntime extends cdktn.TerraformResource {
 
@@ -103,19 +122,51 @@ export class CcRuntime extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcRuntime resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcRuntime to import
-    * @param importFromId The id of the existing CcRuntime that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_runtime#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcRuntime that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_runtime#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcRuntime to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_bedrockagentcore_runtime", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::BedrockAgentCore::Runtime",l:[
+        {AgentRuntimeArtifact:"@1",AgentRuntimeName:1,AuthorizerConfiguration:"@6",CapacityProviderConfiguration:"@17",Description:1,EnvironmentVariables:"<s>",FilesystemConfigurations:"[@18]",LifecycleConfiguration:"@22",NetworkConfiguration:"@23",PlatformVersion:1,ProtocolConfiguration:1,RequestHeaderConfiguration:"@25",RoleArn:1,Tags:"<s>"},
+        {CodeConfiguration:"@2",ContainerConfiguration:"@5"},
+        {Code:"@3",EntryPoint:"[s]",Runtime:1},
+        {S3:"@4"},
+        {Bucket:1,Prefix:1,VersionId:1},
+        {ContainerUri:1},
+        {CustomJWTAuthorizer:"@7"},
+        {AllowedAudience:"[s]",AllowedClients:"[s]",AllowedScopes:"[s]",AllowedWorkloadConfiguration:"@8",CustomClaims:"[@10]",DiscoveryUrl:1,PrivateEndpoint:"@13",PrivateEndpointOverrides:"[@16]"},
+        {HostingEnvironments:"(@9)",WorkloadIdentities:"(s)"},
+        {Arn:1},
+        {AuthorizingClaimMatchValue:"@11",InboundTokenClaimName:1,InboundTokenClaimValueType:1},
+        {ClaimMatchOperator:1,ClaimMatchValue:"@12"},
+        {MatchValueString:1,MatchValueStringList:"[s]"},
+        {ManagedVpcResource:"@14",SelfManagedLatticeResource:"@15"},
+        {EndpointIpAddressType:1,RoutingDomain:1,SecurityGroupIds:"[s]",SubnetIds:"[s]",Tags:"<s>",VpcIdentifier:1},
+        {ResourceConfigurationIdentifier:1},
+        {Domain:1,PrivateEndpoint:"@13"},
+        {CapacityProviderArn:1},
+        {CapacityProviderVolume:"@19",EfsAccessPoint:"@20",S3FilesAccessPoint:"@20",SessionStorage:"@21"},
+        {MountPath:1,VolumeName:1},
+        {AccessPointArn:1,MountPath:1},
+        {MountPath:1},
+        {IdleRuntimeSessionTimeout:"n",MaxLifetime:"n"},
+        {NetworkMode:1,NetworkModeConfig:"@24"},
+        {SecurityGroups:"[s]",Subnets:"[s]"},
+        {RequestHeaderAllowlist:"(s)"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcRuntime { return cfnRuntime.fromCfn(CcRuntime, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_runtime awscc_bedrockagentcore_runtime} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_runtime awscc_bedrockagentcore_runtime} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -126,7 +177,7 @@ export class CcRuntime extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_bedrockagentcore_runtime',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -136,20 +187,31 @@ export class CcRuntime extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._agentRuntimeArtifact.internalValue = config.agentRuntimeArtifact;
-        this._agentRuntimeName = config.agentRuntimeName;
-        this._authorizerConfiguration.internalValue = config.authorizerConfiguration;
-        this._capacityProviderConfiguration.internalValue = config.capacityProviderConfiguration;
-        this._description = config.description;
-        this._environmentVariables = config.environmentVariables;
-        this._filesystemConfigurations.internalValue = config.filesystemConfigurations;
-        this._lifecycleConfiguration.internalValue = config.lifecycleConfiguration;
-        this._networkConfiguration.internalValue = config.networkConfiguration;
-        this._protocolConfiguration = config.protocolConfiguration;
-        this._requestHeaderConfiguration.internalValue = config.requestHeaderConfiguration;
-        this._roleArn = config.roleArn;
-        this._tags = config.tags;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcRuntimeProps) {
+        if (config.agentRuntimeArtifact !== undefined) { this._agentRuntimeArtifact.internalValue = config.agentRuntimeArtifact; }
+        if (config.agentRuntimeName !== undefined) { this._agentRuntimeName = config.agentRuntimeName; }
+        if (config.authorizerConfiguration !== undefined) { this._authorizerConfiguration.internalValue = config.authorizerConfiguration; }
+        if (config.capacityProviderConfiguration !== undefined) { this._capacityProviderConfiguration.internalValue = config.capacityProviderConfiguration; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.environmentVariables !== undefined) { this._environmentVariables = config.environmentVariables; }
+        if (config.filesystemConfigurations !== undefined) { this._filesystemConfigurations.internalValue = config.filesystemConfigurations; }
+        if (config.hooksConfiguration !== undefined) { this._hooksConfiguration.internalValue = config.hooksConfiguration; }
+        if (config.lifecycleConfiguration !== undefined) { this._lifecycleConfiguration.internalValue = config.lifecycleConfiguration; }
+        if (config.networkConfiguration !== undefined) { this._networkConfiguration.internalValue = config.networkConfiguration; }
+        if (config.platformVersion !== undefined) { this._platformVersion = config.platformVersion; }
+        if (config.protocolConfiguration !== undefined) { this._protocolConfiguration = config.protocolConfiguration; }
+        if (config.requestHeaderConfiguration !== undefined) { this._requestHeaderConfiguration.internalValue = config.requestHeaderConfiguration; }
+        if (config.resourceConfigurations !== undefined) { this._resourceConfigurations.internalValue = config.resourceConfigurations; }
+        if (config.roleArn !== undefined) { this._roleArn = config.roleArn; }
+        if (config.tags !== undefined) { this._tags = config.tags; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -286,6 +348,22 @@ export class CcRuntime extends cdktn.TerraformResource {
         return this._filesystemConfigurations.internalValue;
     }
 
+    // hooks_configuration - computed: true, optional: true, required: false
+    private _hooksConfiguration = new CcRuntime.HooksConfigurationPropertyOutputReference(this, "hooks_configuration");
+    public get hooksConfiguration() {
+        return this._hooksConfiguration;
+    }
+    public putHooksConfiguration(value: CcRuntime.HooksConfigurationProperty) {
+        this._hooksConfiguration.internalValue = value;
+    }
+    public resetHooksConfiguration() {
+        this._hooksConfiguration.internalValue = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get hooksConfigurationInput() {
+        return this._hooksConfiguration.internalValue;
+    }
+
     // id - computed: true, optional: false, required: false
     public get id() {
         return this.getStringAttribute('id');
@@ -328,6 +406,22 @@ export class CcRuntime extends cdktn.TerraformResource {
         return this._networkConfiguration.internalValue;
     }
 
+    // platform_version - computed: true, optional: true, required: false
+    private _platformVersion?: string; 
+    public get platformVersion() {
+        return this.getStringAttribute('platform_version');
+    }
+    public set platformVersion(value: string) {
+        this._platformVersion = value;
+    }
+    public resetPlatformVersion() {
+        this._platformVersion = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get platformVersionInput() {
+        return this._platformVersion;
+    }
+
     // protocol_configuration - computed: true, optional: true, required: false
     private _protocolConfiguration?: string; 
     public get protocolConfiguration() {
@@ -358,6 +452,22 @@ export class CcRuntime extends cdktn.TerraformResource {
     // Temporarily expose input value. Use with caution.
     public get requestHeaderConfigurationInput() {
         return this._requestHeaderConfiguration.internalValue;
+    }
+
+    // resource_configurations - computed: true, optional: true, required: false
+    private _resourceConfigurations = new CcRuntime.ResourceConfigurationsPropertyList(this, "resource_configurations", false);
+    public get resourceConfigurations() {
+        return this._resourceConfigurations;
+    }
+    public putResourceConfigurations(value: CcRuntime.ResourceConfigurationsProperty[] | cdktn.IResolvable) {
+        this._resourceConfigurations.internalValue = value;
+    }
+    public resetResourceConfigurations() {
+        this._resourceConfigurations.internalValue = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get resourceConfigurationsInput() {
+        return this._resourceConfigurations.internalValue;
     }
 
     // role_arn - computed: false, optional: false, required: true
@@ -413,10 +523,13 @@ export class CcRuntime extends cdktn.TerraformResource {
             description: cdktn.stringToTerraform(this._description),
             environment_variables: cdktn.hashMapper(cdktn.stringToTerraform)(this._environmentVariables),
             filesystem_configurations: cdktn.listMapper(ccRuntimeFilesystemConfigurationPropertyToTerraform, false)(this._filesystemConfigurations.internalValue),
+            hooks_configuration: ccRuntimeHooksConfigurationPropertyToTerraform(this._hooksConfiguration.internalValue),
             lifecycle_configuration: ccRuntimeLifecycleConfigurationPropertyToTerraform(this._lifecycleConfiguration.internalValue),
             network_configuration: ccRuntimeNetworkConfigurationPropertyToTerraform(this._networkConfiguration.internalValue),
+            platform_version: cdktn.stringToTerraform(this._platformVersion),
             protocol_configuration: cdktn.stringToTerraform(this._protocolConfiguration),
             request_header_configuration: ccRuntimeRequestHeaderConfigurationPropertyToTerraform(this._requestHeaderConfiguration.internalValue),
+            resource_configurations: cdktn.listMapper(ccRuntimeResourceConfigurationsPropertyToTerraform, false)(this._resourceConfigurations.internalValue),
             role_arn: cdktn.stringToTerraform(this._roleArn),
             tags: cdktn.hashMapper(cdktn.stringToTerraform)(this._tags),
         };
@@ -466,6 +579,12 @@ export class CcRuntime extends cdktn.TerraformResource {
                 type: "list",
                 storageClassType: "CcRuntime.FilesystemConfigurationPropertyList",
             },
+            hooks_configuration: {
+                value: ccRuntimeHooksConfigurationPropertyToHclTerraform(this._hooksConfiguration.internalValue),
+                isBlock: true,
+                type: "struct",
+                storageClassType: "CcRuntime.HooksConfigurationProperty",
+            },
             lifecycle_configuration: {
                 value: ccRuntimeLifecycleConfigurationPropertyToHclTerraform(this._lifecycleConfiguration.internalValue),
                 isBlock: true,
@@ -478,6 +597,12 @@ export class CcRuntime extends cdktn.TerraformResource {
                 type: "struct",
                 storageClassType: "CcRuntime.NetworkConfigurationProperty",
             },
+            platform_version: {
+                value: cdktn.stringToHclTerraform(this._platformVersion),
+                isBlock: false,
+                type: "simple",
+                storageClassType: "string",
+            },
             protocol_configuration: {
                 value: cdktn.stringToHclTerraform(this._protocolConfiguration),
                 isBlock: false,
@@ -489,6 +614,12 @@ export class CcRuntime extends cdktn.TerraformResource {
                 isBlock: true,
                 type: "struct",
                 storageClassType: "CcRuntime.RequestHeaderConfigurationProperty",
+            },
+            resource_configurations: {
+                value: cdktn.listMapperHcl(ccRuntimeResourceConfigurationsPropertyToHclTerraform, false)(this._resourceConfigurations.internalValue),
+                isBlock: true,
+                type: "list",
+                storageClassType: "CcRuntime.ResourceConfigurationsPropertyList",
             },
             role_arn: {
                 value: cdktn.stringToHclTerraform(this._roleArn),
@@ -1511,6 +1642,163 @@ export function ccRuntimeFilesystemConfigurationPropertyToHclTerraform(struct?: 
 }
 
 
+export function ccRuntimeHttpPostPropertyToTerraform(struct?: CcRuntime.HttpPostProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    return {
+        path: cdktn.stringToTerraform(struct!.path),
+        port: cdktn.numberToTerraform(struct!.port),
+    }
+}
+
+
+export function ccRuntimeHttpPostPropertyToHclTerraform(struct?: CcRuntime.HttpPostProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    const attrs = {
+        path: {
+            value: cdktn.stringToHclTerraform(struct!.path),
+            isBlock: false,
+            type: "simple",
+            storageClassType: "string",
+        },
+        port: {
+            value: cdktn.numberToHclTerraform(struct!.port),
+            isBlock: false,
+            type: "simple",
+            storageClassType: "number",
+        },
+    };
+
+    // remove undefined attributes
+    return Object.fromEntries(Object.entries(attrs).filter(([_, value]) => value !== undefined && value.value !== undefined));
+}
+
+
+export function ccRuntimeActionPropertyToTerraform(struct?: CcRuntime.ActionProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    return {
+        http_post: ccRuntimeHttpPostPropertyToTerraform(struct!.httpPost),
+    }
+}
+
+
+export function ccRuntimeActionPropertyToHclTerraform(struct?: CcRuntime.ActionProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    const attrs = {
+        http_post: {
+            value: ccRuntimeHttpPostPropertyToHclTerraform(struct!.httpPost),
+            isBlock: true,
+            type: "struct",
+            storageClassType: "HttpPostProperty",
+        },
+    };
+
+    // remove undefined attributes
+    return Object.fromEntries(Object.entries(attrs).filter(([_, value]) => value !== undefined && value.value !== undefined));
+}
+
+
+export function ccRuntimeWarmupPropertyToTerraform(struct?: CcRuntime.WarmupProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    return {
+        action: ccRuntimeActionPropertyToTerraform(struct!.action),
+    }
+}
+
+
+export function ccRuntimeWarmupPropertyToHclTerraform(struct?: CcRuntime.WarmupProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    const attrs = {
+        action: {
+            value: ccRuntimeActionPropertyToHclTerraform(struct!.action),
+            isBlock: true,
+            type: "struct",
+            storageClassType: "ActionProperty",
+        },
+    };
+
+    // remove undefined attributes
+    return Object.fromEntries(Object.entries(attrs).filter(([_, value]) => value !== undefined && value.value !== undefined));
+}
+
+
+export function ccRuntimeBuildPropertyToTerraform(struct?: CcRuntime.BuildProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    return {
+        warmup: ccRuntimeWarmupPropertyToTerraform(struct!.warmup),
+    }
+}
+
+
+export function ccRuntimeBuildPropertyToHclTerraform(struct?: CcRuntime.BuildProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    const attrs = {
+        warmup: {
+            value: ccRuntimeWarmupPropertyToHclTerraform(struct!.warmup),
+            isBlock: true,
+            type: "struct",
+            storageClassType: "WarmupProperty",
+        },
+    };
+
+    // remove undefined attributes
+    return Object.fromEntries(Object.entries(attrs).filter(([_, value]) => value !== undefined && value.value !== undefined));
+}
+
+
+export function ccRuntimeHooksConfigurationPropertyToTerraform(struct?: CcRuntime.HooksConfigurationProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    return {
+        build: ccRuntimeBuildPropertyToTerraform(struct!.buildAttribute),
+    }
+}
+
+
+export function ccRuntimeHooksConfigurationPropertyToHclTerraform(struct?: CcRuntime.HooksConfigurationProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    const attrs = {
+        build: {
+            value: ccRuntimeBuildPropertyToHclTerraform(struct!.buildAttribute),
+            isBlock: true,
+            type: "struct",
+            storageClassType: "BuildProperty",
+        },
+    };
+
+    // remove undefined attributes
+    return Object.fromEntries(Object.entries(attrs).filter(([_, value]) => value !== undefined && value.value !== undefined));
+}
+
+
 export function ccRuntimeLifecycleConfigurationPropertyToTerraform(struct?: CcRuntime.LifecycleConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
@@ -1652,6 +1940,36 @@ export function ccRuntimeRequestHeaderConfigurationPropertyToHclTerraform(struct
 }
 
 
+export function ccRuntimeResourceConfigurationsPropertyToTerraform(struct?: CcRuntime.ResourceConfigurationsProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    return {
+        minimum_memory_in_mi_b: cdktn.numberToTerraform(struct!.minimumMemoryInMiB),
+    }
+}
+
+
+export function ccRuntimeResourceConfigurationsPropertyToHclTerraform(struct?: CcRuntime.ResourceConfigurationsProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    const attrs = {
+        minimum_memory_in_mi_b: {
+            value: cdktn.numberToHclTerraform(struct!.minimumMemoryInMiB),
+            isBlock: false,
+            type: "simple",
+            storageClassType: "number",
+        },
+    };
+
+    // remove undefined attributes
+    return Object.fromEntries(Object.entries(attrs).filter(([_, value]) => value !== undefined && value.value !== undefined));
+}
+
+
 export function ccRuntimeWorkloadIdentityDetailsPropertyToTerraform(struct?: CcRuntime.WorkloadIdentityDetailsProperty): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
@@ -1678,19 +1996,19 @@ export interface S3LocationProperty {
     /**
     * S3 bucket name
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_runtime#bucket CcRuntime#bucket}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_runtime#bucket CcRuntime#bucket}
     */
     readonly bucket?: string;
     /**
     * S3 object key prefix
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_runtime#prefix CcRuntime#prefix}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_runtime#prefix CcRuntime#prefix}
     */
     readonly prefix?: string;
     /**
     * S3 object version ID
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_runtime#version_id CcRuntime#version_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_runtime#version_id CcRuntime#version_id}
     */
     readonly versionId?: string;
 }
@@ -1800,7 +2118,7 @@ export interface CodeProperty {
     /**
     * S3 Location Configuration
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_runtime#s3 CcRuntime#s3}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_runtime#s3 CcRuntime#s3}
     */
     readonly s3?: S3LocationProperty;
 }
@@ -1866,19 +2184,19 @@ export interface CodeConfigurationProperty {
     /**
     * Object represents source code from zip file
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_runtime#code CcRuntime#code}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_runtime#code CcRuntime#code}
     */
     readonly code?: CodeProperty;
     /**
     * List of entry points
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_runtime#entry_point CcRuntime#entry_point}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_runtime#entry_point CcRuntime#entry_point}
     */
     readonly entryPoint?: string[];
     /**
     * Managed runtime types
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_runtime#runtime CcRuntime#runtime}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_runtime#runtime CcRuntime#runtime}
     */
     readonly runtime?: string;
 }
@@ -1988,7 +2306,7 @@ export interface ContainerConfigurationProperty {
     /**
     * The ECR URI of the container
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_runtime#container_uri CcRuntime#container_uri}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_runtime#container_uri CcRuntime#container_uri}
     */
     readonly containerUri?: string;
 }
@@ -2054,11 +2372,11 @@ export interface AgentRuntimeArtifactProperty {
     /**
     * Representation of a code configuration
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_runtime#code_configuration CcRuntime#code_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_runtime#code_configuration CcRuntime#code_configuration}
     */
     readonly codeConfiguration?: CodeConfigurationProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_runtime#container_configuration CcRuntime#container_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_runtime#container_configuration CcRuntime#container_configuration}
     */
     readonly containerConfiguration?: ContainerConfigurationProperty;
 }
@@ -2146,7 +2464,7 @@ export interface HostingEnvironmentProperty {
     /**
     * The ARN of the bedrock-agentcore hosting environment
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_runtime#arn CcRuntime#arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_runtime#arn CcRuntime#arn}
     */
     readonly arn?: string;
 }
@@ -2234,13 +2552,13 @@ export interface AllowedWorkloadConfigurationProperty {
     /**
     * List of allow-listed hosting environments
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_runtime#hosting_environments CcRuntime#hosting_environments}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_runtime#hosting_environments CcRuntime#hosting_environments}
     */
     readonly hostingEnvironments?: HostingEnvironmentProperty[] | cdktn.IResolvable;
     /**
     * List of allow-listed workload identity names
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_runtime#workload_identities CcRuntime#workload_identities}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_runtime#workload_identities CcRuntime#workload_identities}
     */
     readonly workloadIdentities?: string[];
 }
@@ -2328,13 +2646,13 @@ export interface ClaimMatchValueTypeProperty {
     /**
     * The string value to match for
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_runtime#match_value_string CcRuntime#match_value_string}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_runtime#match_value_string CcRuntime#match_value_string}
     */
     readonly matchValueString?: string;
     /**
     * The list of strings to check for a match
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_runtime#match_value_string_list CcRuntime#match_value_string_list}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_runtime#match_value_string_list CcRuntime#match_value_string_list}
     */
     readonly matchValueStringList?: string[];
 }
@@ -2422,13 +2740,13 @@ export interface AuthorizingClaimMatchValueTypeProperty {
     /**
     * The relationship between the claim field value and the value or values being matched
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_runtime#claim_match_operator CcRuntime#claim_match_operator}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_runtime#claim_match_operator CcRuntime#claim_match_operator}
     */
     readonly claimMatchOperator?: string;
     /**
     * The value or values in the custom claim to match for
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_runtime#claim_match_value CcRuntime#claim_match_value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_runtime#claim_match_value CcRuntime#claim_match_value}
     */
     readonly claimMatchValue?: ClaimMatchValueTypeProperty;
 }
@@ -2516,19 +2834,19 @@ export interface CustomClaimValidationTypeProperty {
     /**
     * The value or values in the custom claim to match and relationship of match
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_runtime#authorizing_claim_match_value CcRuntime#authorizing_claim_match_value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_runtime#authorizing_claim_match_value CcRuntime#authorizing_claim_match_value}
     */
     readonly authorizingClaimMatchValue?: AuthorizingClaimMatchValueTypeProperty;
     /**
     * The name of the custom claim to validate
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_runtime#inbound_token_claim_name CcRuntime#inbound_token_claim_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_runtime#inbound_token_claim_name CcRuntime#inbound_token_claim_name}
     */
     readonly inboundTokenClaimName?: string;
     /**
     * Token claim data type
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_runtime#inbound_token_claim_value_type CcRuntime#inbound_token_claim_value_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_runtime#inbound_token_claim_value_type CcRuntime#inbound_token_claim_value_type}
     */
     readonly inboundTokenClaimValueType?: string;
 }
@@ -2660,37 +2978,37 @@ export interface ManagedVpcResourceProperty {
     /**
     * The IP address type for the endpoint
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_runtime#endpoint_ip_address_type CcRuntime#endpoint_ip_address_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_runtime#endpoint_ip_address_type CcRuntime#endpoint_ip_address_type}
     */
     readonly endpointIpAddressType?: string;
     /**
     * An intermediate domain to use as the resource configuration endpoint instead of the actual target domain
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_runtime#routing_domain CcRuntime#routing_domain}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_runtime#routing_domain CcRuntime#routing_domain}
     */
     readonly routingDomain?: string;
     /**
     * The security group IDs
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_runtime#security_group_ids CcRuntime#security_group_ids}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_runtime#security_group_ids CcRuntime#security_group_ids}
     */
     readonly securityGroupIds?: string[];
     /**
     * The subnet IDs
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_runtime#subnet_ids CcRuntime#subnet_ids}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_runtime#subnet_ids CcRuntime#subnet_ids}
     */
     readonly subnetIds?: string[];
     /**
     * Tags to apply to the managed VPC Lattice resource gateway
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_runtime#tags CcRuntime#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_runtime#tags CcRuntime#tags}
     */
     readonly tags?: { [key: string]: string };
     /**
     * The VPC identifier
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_runtime#vpc_identifier CcRuntime#vpc_identifier}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_runtime#vpc_identifier CcRuntime#vpc_identifier}
     */
     readonly vpcIdentifier?: string;
 }
@@ -2866,7 +3184,7 @@ export interface SelfManagedLatticeResourceProperty {
     /**
     * The identifier of the VPC Lattice resource configuration
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_runtime#resource_configuration_identifier CcRuntime#resource_configuration_identifier}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_runtime#resource_configuration_identifier CcRuntime#resource_configuration_identifier}
     */
     readonly resourceConfigurationIdentifier?: string;
 }
@@ -2932,13 +3250,13 @@ export interface PrivateEndpointProperty {
     /**
     * Managed VPC resource configuration
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_runtime#managed_vpc_resource CcRuntime#managed_vpc_resource}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_runtime#managed_vpc_resource CcRuntime#managed_vpc_resource}
     */
     readonly managedVpcResource?: ManagedVpcResourceProperty;
     /**
     * Self-managed VPC Lattice resource configuration
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_runtime#self_managed_lattice_resource CcRuntime#self_managed_lattice_resource}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_runtime#self_managed_lattice_resource CcRuntime#self_managed_lattice_resource}
     */
     readonly selfManagedLatticeResource?: SelfManagedLatticeResourceProperty;
 }
@@ -3026,37 +3344,37 @@ export interface AuthorizerConfigurationCustomJwtAuthorizerPrivateEndpointOverri
     /**
     * The IP address type for the endpoint
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_runtime#endpoint_ip_address_type CcRuntime#endpoint_ip_address_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_runtime#endpoint_ip_address_type CcRuntime#endpoint_ip_address_type}
     */
     readonly endpointIpAddressType?: string;
     /**
     * An intermediate domain to use as the resource configuration endpoint instead of the actual target domain
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_runtime#routing_domain CcRuntime#routing_domain}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_runtime#routing_domain CcRuntime#routing_domain}
     */
     readonly routingDomain?: string;
     /**
     * The security group IDs
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_runtime#security_group_ids CcRuntime#security_group_ids}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_runtime#security_group_ids CcRuntime#security_group_ids}
     */
     readonly securityGroupIds?: string[];
     /**
     * The subnet IDs
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_runtime#subnet_ids CcRuntime#subnet_ids}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_runtime#subnet_ids CcRuntime#subnet_ids}
     */
     readonly subnetIds?: string[];
     /**
     * Tags to apply to the managed VPC Lattice resource gateway
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_runtime#tags CcRuntime#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_runtime#tags CcRuntime#tags}
     */
     readonly tags?: { [key: string]: string };
     /**
     * The VPC identifier
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_runtime#vpc_identifier CcRuntime#vpc_identifier}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_runtime#vpc_identifier CcRuntime#vpc_identifier}
     */
     readonly vpcIdentifier?: string;
 }
@@ -3232,7 +3550,7 @@ export interface AuthorizerConfigurationCustomJwtAuthorizerPrivateEndpointOverri
     /**
     * The identifier of the VPC Lattice resource configuration
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_runtime#resource_configuration_identifier CcRuntime#resource_configuration_identifier}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_runtime#resource_configuration_identifier CcRuntime#resource_configuration_identifier}
     */
     readonly resourceConfigurationIdentifier?: string;
 }
@@ -3298,13 +3616,13 @@ export interface AuthorizerConfigurationCustomJwtAuthorizerPrivateEndpointOverri
     /**
     * Managed VPC resource configuration
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_runtime#managed_vpc_resource CcRuntime#managed_vpc_resource}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_runtime#managed_vpc_resource CcRuntime#managed_vpc_resource}
     */
     readonly managedVpcResource?: AuthorizerConfigurationCustomJwtAuthorizerPrivateEndpointOverridesPrivateEndpointManagedVpcResourceProperty;
     /**
     * Self-managed VPC Lattice resource configuration
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_runtime#self_managed_lattice_resource CcRuntime#self_managed_lattice_resource}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_runtime#self_managed_lattice_resource CcRuntime#self_managed_lattice_resource}
     */
     readonly selfManagedLatticeResource?: AuthorizerConfigurationCustomJwtAuthorizerPrivateEndpointOverridesPrivateEndpointSelfManagedLatticeResourceProperty;
 }
@@ -3392,13 +3710,13 @@ export interface PrivateEndpointOverrideProperty {
     /**
     * The domain to override
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_runtime#domain CcRuntime#domain}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_runtime#domain CcRuntime#domain}
     */
     readonly domain?: string;
     /**
     * Private endpoint configuration. Exactly one of SelfManagedLatticeResource or ManagedVpcResource must be specified.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_runtime#private_endpoint CcRuntime#private_endpoint}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_runtime#private_endpoint CcRuntime#private_endpoint}
     */
     readonly privateEndpoint?: AuthorizerConfigurationCustomJwtAuthorizerPrivateEndpointOverridesPrivateEndpointProperty;
 }
@@ -3508,49 +3826,49 @@ export interface CustomJWTAuthorizerConfigurationProperty {
     /**
     * List of allowed audiences
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_runtime#allowed_audience CcRuntime#allowed_audience}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_runtime#allowed_audience CcRuntime#allowed_audience}
     */
     readonly allowedAudience?: string[];
     /**
     * List of allowed clients
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_runtime#allowed_clients CcRuntime#allowed_clients}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_runtime#allowed_clients CcRuntime#allowed_clients}
     */
     readonly allowedClients?: string[];
     /**
     * List of allowed scopes
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_runtime#allowed_scopes CcRuntime#allowed_scopes}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_runtime#allowed_scopes CcRuntime#allowed_scopes}
     */
     readonly allowedScopes?: string[];
     /**
     * Allow-list of upstream workloads permitted to reach this resource via the workload identity chain. When set, the data plane enforces that the introspected workload chain's caller matches one of the configured hosting environments or workload identities; absent means no chain enforcement.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_runtime#allowed_workload_configuration CcRuntime#allowed_workload_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_runtime#allowed_workload_configuration CcRuntime#allowed_workload_configuration}
     */
     readonly allowedWorkloadConfiguration?: AllowedWorkloadConfigurationProperty;
     /**
     * List of required custom claims
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_runtime#custom_claims CcRuntime#custom_claims}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_runtime#custom_claims CcRuntime#custom_claims}
     */
     readonly customClaims?: CustomClaimValidationTypeProperty[] | cdktn.IResolvable;
     /**
-    * OpenID Connect discovery URL
+    * OpenID Connect discovery URL or OAuth 2.0 authorization server metadata URL
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_runtime#discovery_url CcRuntime#discovery_url}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_runtime#discovery_url CcRuntime#discovery_url}
     */
     readonly discoveryUrl?: string;
     /**
     * Private endpoint configuration. Exactly one of SelfManagedLatticeResource or ManagedVpcResource must be specified.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_runtime#private_endpoint CcRuntime#private_endpoint}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_runtime#private_endpoint CcRuntime#private_endpoint}
     */
     readonly privateEndpoint?: PrivateEndpointProperty;
     /**
     * List of private endpoint overrides
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_runtime#private_endpoint_overrides CcRuntime#private_endpoint_overrides}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_runtime#private_endpoint_overrides CcRuntime#private_endpoint_overrides}
     */
     readonly privateEndpointOverrides?: PrivateEndpointOverrideProperty[] | cdktn.IResolvable;
 }
@@ -3770,7 +4088,7 @@ export interface AuthorizerConfigurationProperty {
     /**
     * Configuration for custom JWT authorizer
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_runtime#custom_jwt_authorizer CcRuntime#custom_jwt_authorizer}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_runtime#custom_jwt_authorizer CcRuntime#custom_jwt_authorizer}
     */
     readonly customJwtAuthorizer?: CustomJWTAuthorizerConfigurationProperty;
 }
@@ -3836,7 +4154,7 @@ export interface CapacityProviderConfigurationProperty {
     /**
     * ARN of the capacity provider
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_runtime#capacity_provider_arn CcRuntime#capacity_provider_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_runtime#capacity_provider_arn CcRuntime#capacity_provider_arn}
     */
     readonly capacityProviderArn?: string;
 }
@@ -3902,13 +4220,13 @@ export interface CapacityProviderVolumeConfigurationProperty {
     /**
     * Mount path for filesystem configuration
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_runtime#mount_path CcRuntime#mount_path}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_runtime#mount_path CcRuntime#mount_path}
     */
     readonly mountPath?: string;
     /**
     * Name of the capacity provider volume
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_runtime#volume_name CcRuntime#volume_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_runtime#volume_name CcRuntime#volume_name}
     */
     readonly volumeName?: string;
 }
@@ -3996,13 +4314,13 @@ export interface EfsAccessPointConfigurationProperty {
     /**
     * ARN of the EFS access point
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_runtime#access_point_arn CcRuntime#access_point_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_runtime#access_point_arn CcRuntime#access_point_arn}
     */
     readonly accessPointArn?: string;
     /**
     * Mount path for filesystem configuration
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_runtime#mount_path CcRuntime#mount_path}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_runtime#mount_path CcRuntime#mount_path}
     */
     readonly mountPath?: string;
 }
@@ -4090,13 +4408,13 @@ export interface S3FilesAccessPointConfigurationProperty {
     /**
     * ARN of the S3 Files access point
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_runtime#access_point_arn CcRuntime#access_point_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_runtime#access_point_arn CcRuntime#access_point_arn}
     */
     readonly accessPointArn?: string;
     /**
     * Mount path for filesystem configuration
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_runtime#mount_path CcRuntime#mount_path}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_runtime#mount_path CcRuntime#mount_path}
     */
     readonly mountPath?: string;
 }
@@ -4184,7 +4502,7 @@ export interface SessionStorageConfigurationProperty {
     /**
     * Mount path for filesystem configuration
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_runtime#mount_path CcRuntime#mount_path}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_runtime#mount_path CcRuntime#mount_path}
     */
     readonly mountPath?: string;
 }
@@ -4250,25 +4568,25 @@ export interface FilesystemConfigurationProperty {
     /**
     * Configuration for a CapacityProvider-managed volume to mount into the agent runtime
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_runtime#capacity_provider_volume CcRuntime#capacity_provider_volume}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_runtime#capacity_provider_volume CcRuntime#capacity_provider_volume}
     */
     readonly capacityProviderVolume?: CapacityProviderVolumeConfigurationProperty;
     /**
     * Configuration for EFS access point filesystem
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_runtime#efs_access_point CcRuntime#efs_access_point}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_runtime#efs_access_point CcRuntime#efs_access_point}
     */
     readonly efsAccessPoint?: EfsAccessPointConfigurationProperty;
     /**
     * Configuration for S3 Files access point filesystem
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_runtime#s3_files_access_point CcRuntime#s3_files_access_point}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_runtime#s3_files_access_point CcRuntime#s3_files_access_point}
     */
     readonly s3FilesAccessPoint?: S3FilesAccessPointConfigurationProperty;
     /**
     * Configuration for session storage
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_runtime#session_storage CcRuntime#session_storage}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_runtime#session_storage CcRuntime#session_storage}
     */
     readonly sessionStorage?: SessionStorageConfigurationProperty;
 }
@@ -4418,17 +4736,375 @@ export class FilesystemConfigurationPropertyList extends cdktn.ComplexList {
         return new FilesystemConfigurationPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
+export interface HttpPostProperty {
+    /**
+    * Path the platform sends the POST to. Must start with a slash.
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_runtime#path CcRuntime#path}
+    */
+    readonly path?: string;
+    /**
+    * Port in the agent's container the platform sends the POST to. Defaults to the runtime's server port.
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_runtime#port CcRuntime#port}
+    */
+    readonly port?: number;
+}
+export class HttpPostPropertyOutputReference extends cdktn.ComplexObject {
+    private isEmptyObject = false;
+    private resolvableValue?: cdktn.IResolvable;
+
+    /**
+    * @param terraformResource The parent resource
+    * @param terraformAttribute The attribute on the parent resource this class is referencing
+    */
+    public constructor(terraformResource: cdktn.IInterpolatingParent, terraformAttribute: string) {
+        super(terraformResource, terraformAttribute, false);
+    }
+
+    public get internalValue(): HttpPostProperty | cdktn.IResolvable | undefined {
+        if (this.resolvableValue) {
+            return this.resolvableValue;
+        }
+        let hasAnyValues = this.isEmptyObject;
+        const internalValueResult: any = {};
+        if (this._path !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.path = this._path;
+        }
+        if (this._port !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.port = this._port;
+        }
+        return hasAnyValues ? internalValueResult : undefined;
+    }
+
+    public set internalValue(value: HttpPostProperty | cdktn.IResolvable | undefined) {
+        if (value === undefined) {
+            this.isEmptyObject = false;
+            this.resolvableValue = undefined;
+            this._path = undefined;
+            this._port = undefined;
+        }
+        else if (cdktn.Tokenization.isResolvable(value)) {
+            this.isEmptyObject = false;
+            this.resolvableValue = value;
+        }
+        else {
+            this.isEmptyObject = Object.keys(value).length === 0;
+            this.resolvableValue = undefined;
+            this._path = value.path;
+            this._port = value.port;
+        }
+    }
+
+    // path - computed: true, optional: true, required: false
+    private _path?: string; 
+    public get path() {
+        return this.getStringAttribute('path');
+    }
+    public set path(value: string) {
+        this._path = value;
+    }
+    public resetPath() {
+        this._path = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get pathInput() {
+        return this._path;
+    }
+
+    // port - computed: true, optional: true, required: false
+    private _port?: number; 
+    public get port() {
+        return this.getNumberAttribute('port');
+    }
+    public set port(value: number) {
+        this._port = value;
+    }
+    public resetPort() {
+        this._port = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get portInput() {
+        return this._port;
+    }
+}
+export interface ActionProperty {
+    /**
+    * Sends an HTTP POST to the agent's container. Any 2xx response ends the hook; anything else fails it. The path and port must not be a route the platform already calls on the container, such as the protocol's invocation path or the default health check.
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_runtime#http_post CcRuntime#http_post}
+    */
+    readonly httpPost?: HttpPostProperty;
+}
+export class ActionPropertyOutputReference extends cdktn.ComplexObject {
+    private isEmptyObject = false;
+    private resolvableValue?: cdktn.IResolvable;
+
+    /**
+    * @param terraformResource The parent resource
+    * @param terraformAttribute The attribute on the parent resource this class is referencing
+    */
+    public constructor(terraformResource: cdktn.IInterpolatingParent, terraformAttribute: string) {
+        super(terraformResource, terraformAttribute, false);
+    }
+
+    public get internalValue(): ActionProperty | cdktn.IResolvable | undefined {
+        if (this.resolvableValue) {
+            return this.resolvableValue;
+        }
+        let hasAnyValues = this.isEmptyObject;
+        const internalValueResult: any = {};
+        if (this._httpPost?.internalValue !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.httpPost = this._httpPost?.internalValue;
+        }
+        return hasAnyValues ? internalValueResult : undefined;
+    }
+
+    public set internalValue(value: ActionProperty | cdktn.IResolvable | undefined) {
+        if (value === undefined) {
+            this.isEmptyObject = false;
+            this.resolvableValue = undefined;
+            this._httpPost.internalValue = undefined;
+        }
+        else if (cdktn.Tokenization.isResolvable(value)) {
+            this.isEmptyObject = false;
+            this.resolvableValue = value;
+        }
+        else {
+            this.isEmptyObject = Object.keys(value).length === 0;
+            this.resolvableValue = undefined;
+            this._httpPost.internalValue = value.httpPost;
+        }
+    }
+
+    // http_post - computed: true, optional: true, required: false
+    private _httpPost = new HttpPostPropertyOutputReference(this, "http_post");
+    public get httpPost() {
+        return this._httpPost;
+    }
+    public putHttpPost(value: HttpPostProperty) {
+        this._httpPost.internalValue = value;
+    }
+    public resetHttpPost() {
+        this._httpPost.internalValue = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get httpPostInput() {
+        return this._httpPost.internalValue;
+    }
+}
+export interface WarmupProperty {
+    /**
+    * The action a lifecycle hook runs. HttpPost is the only action.
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_runtime#action CcRuntime#action}
+    */
+    readonly action?: ActionProperty;
+}
+export class WarmupPropertyOutputReference extends cdktn.ComplexObject {
+    private isEmptyObject = false;
+    private resolvableValue?: cdktn.IResolvable;
+
+    /**
+    * @param terraformResource The parent resource
+    * @param terraformAttribute The attribute on the parent resource this class is referencing
+    */
+    public constructor(terraformResource: cdktn.IInterpolatingParent, terraformAttribute: string) {
+        super(terraformResource, terraformAttribute, false);
+    }
+
+    public get internalValue(): WarmupProperty | cdktn.IResolvable | undefined {
+        if (this.resolvableValue) {
+            return this.resolvableValue;
+        }
+        let hasAnyValues = this.isEmptyObject;
+        const internalValueResult: any = {};
+        if (this._action?.internalValue !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.action = this._action?.internalValue;
+        }
+        return hasAnyValues ? internalValueResult : undefined;
+    }
+
+    public set internalValue(value: WarmupProperty | cdktn.IResolvable | undefined) {
+        if (value === undefined) {
+            this.isEmptyObject = false;
+            this.resolvableValue = undefined;
+            this._action.internalValue = undefined;
+        }
+        else if (cdktn.Tokenization.isResolvable(value)) {
+            this.isEmptyObject = false;
+            this.resolvableValue = value;
+        }
+        else {
+            this.isEmptyObject = Object.keys(value).length === 0;
+            this.resolvableValue = undefined;
+            this._action.internalValue = value.action;
+        }
+    }
+
+    // action - computed: true, optional: true, required: false
+    private _action = new ActionPropertyOutputReference(this, "action");
+    public get action() {
+        return this._action;
+    }
+    public putAction(value: ActionProperty) {
+        this._action.internalValue = value;
+    }
+    public resetAction() {
+        this._action.internalValue = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get actionInput() {
+        return this._action.internalValue;
+    }
+}
+export interface BuildProperty {
+    /**
+    * A lifecycle hook and the action it runs
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_runtime#warmup CcRuntime#warmup}
+    */
+    readonly warmup?: WarmupProperty;
+}
+export class BuildPropertyOutputReference extends cdktn.ComplexObject {
+    private isEmptyObject = false;
+    private resolvableValue?: cdktn.IResolvable;
+
+    /**
+    * @param terraformResource The parent resource
+    * @param terraformAttribute The attribute on the parent resource this class is referencing
+    */
+    public constructor(terraformResource: cdktn.IInterpolatingParent, terraformAttribute: string) {
+        super(terraformResource, terraformAttribute, false);
+    }
+
+    public get internalValue(): BuildProperty | cdktn.IResolvable | undefined {
+        if (this.resolvableValue) {
+            return this.resolvableValue;
+        }
+        let hasAnyValues = this.isEmptyObject;
+        const internalValueResult: any = {};
+        if (this._warmup?.internalValue !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.warmup = this._warmup?.internalValue;
+        }
+        return hasAnyValues ? internalValueResult : undefined;
+    }
+
+    public set internalValue(value: BuildProperty | cdktn.IResolvable | undefined) {
+        if (value === undefined) {
+            this.isEmptyObject = false;
+            this.resolvableValue = undefined;
+            this._warmup.internalValue = undefined;
+        }
+        else if (cdktn.Tokenization.isResolvable(value)) {
+            this.isEmptyObject = false;
+            this.resolvableValue = value;
+        }
+        else {
+            this.isEmptyObject = Object.keys(value).length === 0;
+            this.resolvableValue = undefined;
+            this._warmup.internalValue = value.warmup;
+        }
+    }
+
+    // warmup - computed: true, optional: true, required: false
+    private _warmup = new WarmupPropertyOutputReference(this, "warmup");
+    public get warmup() {
+        return this._warmup;
+    }
+    public putWarmup(value: WarmupProperty) {
+        this._warmup.internalValue = value;
+    }
+    public resetWarmup() {
+        this._warmup.internalValue = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get warmupInput() {
+        return this._warmup.internalValue;
+    }
+}
+export interface HooksConfigurationProperty {
+    /**
+    * Hooks that run while the platform builds a runtime version, before any session exists
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_runtime#build CcRuntime#build}
+    */
+    readonly buildAttribute?: BuildProperty;
+}
+export class HooksConfigurationPropertyOutputReference extends cdktn.ComplexObject {
+    private isEmptyObject = false;
+    private resolvableValue?: cdktn.IResolvable;
+
+    /**
+    * @param terraformResource The parent resource
+    * @param terraformAttribute The attribute on the parent resource this class is referencing
+    */
+    public constructor(terraformResource: cdktn.IInterpolatingParent, terraformAttribute: string) {
+        super(terraformResource, terraformAttribute, false);
+    }
+
+    public get internalValue(): HooksConfigurationProperty | cdktn.IResolvable | undefined {
+        if (this.resolvableValue) {
+            return this.resolvableValue;
+        }
+        let hasAnyValues = this.isEmptyObject;
+        const internalValueResult: any = {};
+        if (this._build?.internalValue !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.buildAttribute = this._build?.internalValue;
+        }
+        return hasAnyValues ? internalValueResult : undefined;
+    }
+
+    public set internalValue(value: HooksConfigurationProperty | cdktn.IResolvable | undefined) {
+        if (value === undefined) {
+            this.isEmptyObject = false;
+            this.resolvableValue = undefined;
+            this._build.internalValue = undefined;
+        }
+        else if (cdktn.Tokenization.isResolvable(value)) {
+            this.isEmptyObject = false;
+            this.resolvableValue = value;
+        }
+        else {
+            this.isEmptyObject = Object.keys(value).length === 0;
+            this.resolvableValue = undefined;
+            this._build.internalValue = value.buildAttribute;
+        }
+    }
+
+    // build - computed: true, optional: true, required: false
+    private _build = new BuildPropertyOutputReference(this, "build");
+    public get buildAttribute() {
+        return this._build;
+    }
+    public putBuildAttribute(value: BuildProperty) {
+        this._build.internalValue = value;
+    }
+    public resetBuildAttribute() {
+        this._build.internalValue = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get buildAttributeInput() {
+        return this._build.internalValue;
+    }
+}
 export interface LifecycleConfigurationProperty {
     /**
     * Timeout in seconds for idle runtime sessions
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_runtime#idle_runtime_session_timeout CcRuntime#idle_runtime_session_timeout}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_runtime#idle_runtime_session_timeout CcRuntime#idle_runtime_session_timeout}
     */
     readonly idleRuntimeSessionTimeout?: number;
     /**
     * Maximum lifetime in seconds for runtime sessions
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_runtime#max_lifetime CcRuntime#max_lifetime}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_runtime#max_lifetime CcRuntime#max_lifetime}
     */
     readonly maxLifetime?: number;
 }
@@ -4516,13 +5192,13 @@ export interface VpcConfigProperty {
     /**
     * Security groups for VPC
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_runtime#security_groups CcRuntime#security_groups}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_runtime#security_groups CcRuntime#security_groups}
     */
     readonly securityGroups?: string[];
     /**
     * Subnets for VPC
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_runtime#subnets CcRuntime#subnets}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_runtime#subnets CcRuntime#subnets}
     */
     readonly subnets?: string[];
 }
@@ -4610,13 +5286,13 @@ export interface NetworkConfigurationProperty {
     /**
     * Network mode configuration type
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_runtime#network_mode CcRuntime#network_mode}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_runtime#network_mode CcRuntime#network_mode}
     */
     readonly networkMode?: string;
     /**
     * Network mode configuration for VPC
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_runtime#network_mode_config CcRuntime#network_mode_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_runtime#network_mode_config CcRuntime#network_mode_config}
     */
     readonly networkModeConfig?: VpcConfigProperty;
 }
@@ -4704,7 +5380,7 @@ export interface RequestHeaderConfigurationProperty {
     /**
     * List of allowed HTTP headers for agent runtime requests
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_runtime#request_header_allowlist CcRuntime#request_header_allowlist}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_runtime#request_header_allowlist CcRuntime#request_header_allowlist}
     */
     readonly requestHeaderAllowlist?: string[];
 }
@@ -4764,6 +5440,94 @@ export class RequestHeaderConfigurationPropertyOutputReference extends cdktn.Com
     // Temporarily expose input value. Use with caution.
     public get requestHeaderAllowlistInput() {
         return this._requestHeaderAllowlist;
+    }
+}
+export interface ResourceConfigurationsProperty {
+    /**
+    * The minimum amount of memory in MiB to allocate to the agent runtime
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_runtime#minimum_memory_in_mi_b CcRuntime#minimum_memory_in_mi_b}
+    */
+    readonly minimumMemoryInMiB?: number;
+}
+export class ResourceConfigurationsPropertyOutputReference extends cdktn.ComplexObject {
+    private isEmptyObject = false;
+    private resolvableValue?: cdktn.IResolvable;
+
+    /**
+    * @param terraformResource The parent resource
+    * @param terraformAttribute The attribute on the parent resource this class is referencing
+    * @param complexObjectIndex the index of this item in the list
+    * @param complexObjectIsFromSet whether the list is wrapping a set (will add tolist() to be able to access an item via an index)
+    */
+    public constructor(terraformResource: cdktn.IInterpolatingParent, terraformAttribute: string, complexObjectIndex: number, complexObjectIsFromSet: boolean) {
+        super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
+    }
+
+    public get internalValue(): ResourceConfigurationsProperty | cdktn.IResolvable | undefined {
+        if (this.resolvableValue) {
+            return this.resolvableValue;
+        }
+        let hasAnyValues = this.isEmptyObject;
+        const internalValueResult: any = {};
+        if (this._minimumMemoryInMiB !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.minimumMemoryInMiB = this._minimumMemoryInMiB;
+        }
+        return hasAnyValues ? internalValueResult : undefined;
+    }
+
+    public set internalValue(value: ResourceConfigurationsProperty | cdktn.IResolvable | undefined) {
+        if (value === undefined) {
+            this.isEmptyObject = false;
+            this.resolvableValue = undefined;
+            this._minimumMemoryInMiB = undefined;
+        }
+        else if (cdktn.Tokenization.isResolvable(value)) {
+            this.isEmptyObject = false;
+            this.resolvableValue = value;
+        }
+        else {
+            this.isEmptyObject = Object.keys(value).length === 0;
+            this.resolvableValue = undefined;
+            this._minimumMemoryInMiB = value.minimumMemoryInMiB;
+        }
+    }
+
+    // minimum_memory_in_mi_b - computed: true, optional: true, required: false
+    private _minimumMemoryInMiB?: number; 
+    public get minimumMemoryInMiB() {
+        return this.getNumberAttribute('minimum_memory_in_mi_b');
+    }
+    public set minimumMemoryInMiB(value: number) {
+        this._minimumMemoryInMiB = value;
+    }
+    public resetMinimumMemoryInMiB() {
+        this._minimumMemoryInMiB = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get minimumMemoryInMiBInput() {
+        return this._minimumMemoryInMiB;
+    }
+}
+
+export class ResourceConfigurationsPropertyList extends cdktn.ComplexList {
+    public internalValue? : ResourceConfigurationsProperty[] | cdktn.IResolvable
+
+    /**
+    * @param terraformResource The parent resource
+    * @param terraformAttribute The attribute on the parent resource this class is referencing
+    * @param wrapsSet whether the list is wrapping a set (will add tolist() to be able to access an item via an index)
+    */
+    constructor(terraformResource: cdktn.IInterpolatingParent, terraformAttribute: string, wrapsSet: boolean) {
+        super(terraformResource, terraformAttribute, wrapsSet);
+    }
+
+    /**
+    * @param index the index of the item to return
+    */
+    public get(index: number): ResourceConfigurationsPropertyOutputReference {
+        return new ResourceConfigurationsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
 export interface WorkloadIdentityDetailsProperty {

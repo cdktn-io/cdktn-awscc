@@ -1,93 +1,94 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/datazone_environment
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/datazone_environment
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcEnvironmentProps extends cdktn.TerraformMetaArguments {
     /**
     * The deployment order for the environment.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/datazone_environment#deployment_order CcEnvironment#deployment_order}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/datazone_environment#deployment_order CcEnvironment#deployment_order}
     */
     readonly deploymentOrder?: number;
     /**
     * The description of the Amazon DataZone environment.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/datazone_environment#description CcEnvironment#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/datazone_environment#description CcEnvironment#description}
     */
     readonly description?: string;
     /**
     * The identifier of the Amazon DataZone domain in which the environment would be created.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/datazone_environment#domain_identifier CcEnvironment#domain_identifier}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/datazone_environment#domain_identifier CcEnvironment#domain_identifier}
     */
     readonly domainIdentifier: string;
     /**
     * The AWS account in which the Amazon DataZone environment is created.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/datazone_environment#environment_account_identifier CcEnvironment#environment_account_identifier}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/datazone_environment#environment_account_identifier CcEnvironment#environment_account_identifier}
     */
     readonly environmentAccountIdentifier?: string;
     /**
     * The AWS region in which the Amazon DataZone environment is created.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/datazone_environment#environment_account_region CcEnvironment#environment_account_region}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/datazone_environment#environment_account_region CcEnvironment#environment_account_region}
     */
     readonly environmentAccountRegion?: string;
     /**
     * The identifier of the environment blueprint.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/datazone_environment#environment_blueprint_identifier CcEnvironment#environment_blueprint_identifier}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/datazone_environment#environment_blueprint_identifier CcEnvironment#environment_blueprint_identifier}
     */
     readonly environmentBlueprintIdentifier?: string;
     /**
     * The identifier of the environment configuration.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/datazone_environment#environment_configuration_id CcEnvironment#environment_configuration_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/datazone_environment#environment_configuration_id CcEnvironment#environment_configuration_id}
     */
     readonly environmentConfigurationId?: string;
     /**
     * The ID of the environment profile with which the Amazon DataZone environment would be created.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/datazone_environment#environment_profile_identifier CcEnvironment#environment_profile_identifier}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/datazone_environment#environment_profile_identifier CcEnvironment#environment_profile_identifier}
     */
     readonly environmentProfileIdentifier?: string;
     /**
     * Environment role arn for custom aws environment permissions
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/datazone_environment#environment_role_arn CcEnvironment#environment_role_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/datazone_environment#environment_role_arn CcEnvironment#environment_role_arn}
     */
     readonly environmentRoleArn?: string;
     /**
     * The glossary terms that can be used in the Amazon DataZone environment.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/datazone_environment#glossary_terms CcEnvironment#glossary_terms}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/datazone_environment#glossary_terms CcEnvironment#glossary_terms}
     */
     readonly glossaryTerms?: string[];
     /**
     * The name of the environment.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/datazone_environment#name CcEnvironment#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/datazone_environment#name CcEnvironment#name}
     */
     readonly name: string;
     /**
     * The ID of the Amazon DataZone project in which the environment would be created.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/datazone_environment#project_identifier CcEnvironment#project_identifier}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/datazone_environment#project_identifier CcEnvironment#project_identifier}
     */
     readonly projectIdentifier: string;
     /**
     * The user parameters of the Amazon DataZone environment.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/datazone_environment#user_parameters CcEnvironment#user_parameters}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/datazone_environment#user_parameters CcEnvironment#user_parameters}
     */
     readonly userParameters?: CcEnvironment.EnvironmentParameterProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/datazone_environment awscc_datazone_environment}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/datazone_environment awscc_datazone_environment}
 */
 export class CcEnvironment extends cdktn.TerraformResource {
 
@@ -103,19 +104,27 @@ export class CcEnvironment extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcEnvironment resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcEnvironment to import
-    * @param importFromId The id of the existing CcEnvironment that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/datazone_environment#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcEnvironment that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/datazone_environment#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcEnvironment to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_datazone_environment", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::DataZone::Environment",l:[
+        {DeploymentOrder:"n",Description:1,DomainIdentifier:1,EnvironmentAccountIdentifier:1,EnvironmentAccountRegion:1,EnvironmentBlueprintIdentifier:1,EnvironmentConfigurationId:1,EnvironmentProfileIdentifier:1,EnvironmentRoleArn:1,GlossaryTerms:"[s]",Name:1,ProjectIdentifier:1,UserParameters:"[@1]"},
+        {Name:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcEnvironment { return cfnRuntime.fromCfn(CcEnvironment, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/datazone_environment awscc_datazone_environment} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/datazone_environment awscc_datazone_environment} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -126,7 +135,7 @@ export class CcEnvironment extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_datazone_environment',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -136,20 +145,28 @@ export class CcEnvironment extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._deploymentOrder = config.deploymentOrder;
-        this._description = config.description;
-        this._domainIdentifier = config.domainIdentifier;
-        this._environmentAccountIdentifier = config.environmentAccountIdentifier;
-        this._environmentAccountRegion = config.environmentAccountRegion;
-        this._environmentBlueprintIdentifier = config.environmentBlueprintIdentifier;
-        this._environmentConfigurationId = config.environmentConfigurationId;
-        this._environmentProfileIdentifier = config.environmentProfileIdentifier;
-        this._environmentRoleArn = config.environmentRoleArn;
-        this._glossaryTerms = config.glossaryTerms;
-        this._name = config.name;
-        this._projectIdentifier = config.projectIdentifier;
-        this._userParameters.internalValue = config.userParameters;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcEnvironmentProps) {
+        if (config.deploymentOrder !== undefined) { this._deploymentOrder = config.deploymentOrder; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.domainIdentifier !== undefined) { this._domainIdentifier = config.domainIdentifier; }
+        if (config.environmentAccountIdentifier !== undefined) { this._environmentAccountIdentifier = config.environmentAccountIdentifier; }
+        if (config.environmentAccountRegion !== undefined) { this._environmentAccountRegion = config.environmentAccountRegion; }
+        if (config.environmentBlueprintIdentifier !== undefined) { this._environmentBlueprintIdentifier = config.environmentBlueprintIdentifier; }
+        if (config.environmentConfigurationId !== undefined) { this._environmentConfigurationId = config.environmentConfigurationId; }
+        if (config.environmentProfileIdentifier !== undefined) { this._environmentProfileIdentifier = config.environmentProfileIdentifier; }
+        if (config.environmentRoleArn !== undefined) { this._environmentRoleArn = config.environmentRoleArn; }
+        if (config.glossaryTerms !== undefined) { this._glossaryTerms = config.glossaryTerms; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.projectIdentifier !== undefined) { this._projectIdentifier = config.projectIdentifier; }
+        if (config.userParameters !== undefined) { this._userParameters.internalValue = config.userParameters; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -570,13 +587,13 @@ export interface EnvironmentParameterProperty {
     /**
     * The name of an environment parameter.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/datazone_environment#name CcEnvironment#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/datazone_environment#name CcEnvironment#name}
     */
     readonly name?: string;
     /**
     * The value of an environment parameter.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/datazone_environment#value CcEnvironment#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/datazone_environment#value CcEnvironment#value}
     */
     readonly value?: string;
 }

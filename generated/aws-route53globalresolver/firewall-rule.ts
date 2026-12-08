@@ -1,71 +1,72 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/route53globalresolver_firewall_rule
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/route53globalresolver_firewall_rule
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcFirewallRuleProps extends cdktn.TerraformMetaArguments {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/route53globalresolver_firewall_rule#action CcFirewallRule#action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/route53globalresolver_firewall_rule#action CcFirewallRule#action}
     */
     readonly action: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/route53globalresolver_firewall_rule#block_override_dns_type CcFirewallRule#block_override_dns_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/route53globalresolver_firewall_rule#block_override_dns_type CcFirewallRule#block_override_dns_type}
     */
     readonly blockOverrideDnsType?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/route53globalresolver_firewall_rule#block_override_domain CcFirewallRule#block_override_domain}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/route53globalresolver_firewall_rule#block_override_domain CcFirewallRule#block_override_domain}
     */
     readonly blockOverrideDomain?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/route53globalresolver_firewall_rule#block_override_ttl CcFirewallRule#block_override_ttl}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/route53globalresolver_firewall_rule#block_override_ttl CcFirewallRule#block_override_ttl}
     */
     readonly blockOverrideTtl?: number;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/route53globalresolver_firewall_rule#block_response CcFirewallRule#block_response}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/route53globalresolver_firewall_rule#block_response CcFirewallRule#block_response}
     */
     readonly blockResponse?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/route53globalresolver_firewall_rule#client_token CcFirewallRule#client_token}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/route53globalresolver_firewall_rule#client_token CcFirewallRule#client_token}
     */
     readonly clientToken?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/route53globalresolver_firewall_rule#confidence_threshold CcFirewallRule#confidence_threshold}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/route53globalresolver_firewall_rule#confidence_threshold CcFirewallRule#confidence_threshold}
     */
     readonly confidenceThreshold?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/route53globalresolver_firewall_rule#description CcFirewallRule#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/route53globalresolver_firewall_rule#description CcFirewallRule#description}
     */
     readonly description?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/route53globalresolver_firewall_rule#dns_advanced_protection CcFirewallRule#dns_advanced_protection}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/route53globalresolver_firewall_rule#dns_advanced_protection CcFirewallRule#dns_advanced_protection}
     */
     readonly dnsAdvancedProtection?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/route53globalresolver_firewall_rule#dns_view_id CcFirewallRule#dns_view_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/route53globalresolver_firewall_rule#dns_view_id CcFirewallRule#dns_view_id}
     */
     readonly dnsViewId: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/route53globalresolver_firewall_rule#firewall_domain_list_id CcFirewallRule#firewall_domain_list_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/route53globalresolver_firewall_rule#firewall_domain_list_id CcFirewallRule#firewall_domain_list_id}
     */
     readonly firewallDomainListId?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/route53globalresolver_firewall_rule#name CcFirewallRule#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/route53globalresolver_firewall_rule#name CcFirewallRule#name}
     */
     readonly name: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/route53globalresolver_firewall_rule#priority CcFirewallRule#priority}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/route53globalresolver_firewall_rule#priority CcFirewallRule#priority}
     */
     readonly priority?: number;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/route53globalresolver_firewall_rule#q_type CcFirewallRule#q_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/route53globalresolver_firewall_rule#q_type CcFirewallRule#q_type}
     */
     readonly qType?: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/route53globalresolver_firewall_rule awscc_route53globalresolver_firewall_rule}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/route53globalresolver_firewall_rule awscc_route53globalresolver_firewall_rule}
 */
 export class CcFirewallRule extends cdktn.TerraformResource {
 
@@ -81,19 +82,26 @@ export class CcFirewallRule extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcFirewallRule resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcFirewallRule to import
-    * @param importFromId The id of the existing CcFirewallRule that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/route53globalresolver_firewall_rule#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcFirewallRule that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/route53globalresolver_firewall_rule#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcFirewallRule to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_route53globalresolver_firewall_rule", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Route53GlobalResolver::FirewallRule",l:[
+        {Action:1,BlockOverrideDnsType:1,BlockOverrideDomain:1,BlockOverrideTtl:"n",BlockResponse:1,ClientToken:1,ConfidenceThreshold:1,Description:1,DnsAdvancedProtection:1,DnsViewId:1,FirewallDomainListId:1,Name:1,Priority:"n",QType:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcFirewallRule { return cfnRuntime.fromCfn(CcFirewallRule, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/route53globalresolver_firewall_rule awscc_route53globalresolver_firewall_rule} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/route53globalresolver_firewall_rule awscc_route53globalresolver_firewall_rule} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -104,7 +112,7 @@ export class CcFirewallRule extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_route53globalresolver_firewall_rule',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -114,21 +122,29 @@ export class CcFirewallRule extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._action = config.action;
-        this._blockOverrideDnsType = config.blockOverrideDnsType;
-        this._blockOverrideDomain = config.blockOverrideDomain;
-        this._blockOverrideTtl = config.blockOverrideTtl;
-        this._blockResponse = config.blockResponse;
-        this._clientToken = config.clientToken;
-        this._confidenceThreshold = config.confidenceThreshold;
-        this._description = config.description;
-        this._dnsAdvancedProtection = config.dnsAdvancedProtection;
-        this._dnsViewId = config.dnsViewId;
-        this._firewallDomainListId = config.firewallDomainListId;
-        this._name = config.name;
-        this._priority = config.priority;
-        this._qType = config.qType;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcFirewallRuleProps) {
+        if (config.action !== undefined) { this._action = config.action; }
+        if (config.blockOverrideDnsType !== undefined) { this._blockOverrideDnsType = config.blockOverrideDnsType; }
+        if (config.blockOverrideDomain !== undefined) { this._blockOverrideDomain = config.blockOverrideDomain; }
+        if (config.blockOverrideTtl !== undefined) { this._blockOverrideTtl = config.blockOverrideTtl; }
+        if (config.blockResponse !== undefined) { this._blockResponse = config.blockResponse; }
+        if (config.clientToken !== undefined) { this._clientToken = config.clientToken; }
+        if (config.confidenceThreshold !== undefined) { this._confidenceThreshold = config.confidenceThreshold; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.dnsAdvancedProtection !== undefined) { this._dnsAdvancedProtection = config.dnsAdvancedProtection; }
+        if (config.dnsViewId !== undefined) { this._dnsViewId = config.dnsViewId; }
+        if (config.firewallDomainListId !== undefined) { this._firewallDomainListId = config.firewallDomainListId; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.priority !== undefined) { this._priority = config.priority; }
+        if (config.qType !== undefined) { this._qType = config.qType; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

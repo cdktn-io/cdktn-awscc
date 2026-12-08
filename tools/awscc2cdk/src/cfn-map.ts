@@ -7,8 +7,7 @@
 import type { SpecDatabase } from "@aws-cdk/service-spec-types";
 import type { ProviderSchema } from "@cdktn/commons";
 import { moduleForCfnType } from "./scope-map";
-
-const DEFAULT_FQPN = "registry.terraform.io/hashicorp/awscc";
+import { AWSCC_FQPN as DEFAULT_FQPN } from "./provider-address";
 
 /** s.toLowerCase().replace(/[^a-z0-9]/g, "") */
 export function normalizeKey(s: string): string {

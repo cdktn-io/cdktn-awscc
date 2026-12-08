@@ -1,63 +1,64 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/kendra_faq
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/kendra_faq
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcFaqProps extends cdktn.TerraformMetaArguments {
     /**
     * FAQ description
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/kendra_faq#description CcFaq#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/kendra_faq#description CcFaq#description}
     */
     readonly description?: string;
     /**
     * FAQ file format
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/kendra_faq#file_format CcFaq#file_format}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/kendra_faq#file_format CcFaq#file_format}
     */
     readonly fileFormat?: string;
     /**
     * Index ID
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/kendra_faq#index_id CcFaq#index_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/kendra_faq#index_id CcFaq#index_id}
     */
     readonly indexId: string;
     /**
     * The code for a language.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/kendra_faq#language_code CcFaq#language_code}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/kendra_faq#language_code CcFaq#language_code}
     */
     readonly languageCode?: string;
     /**
     * FAQ name
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/kendra_faq#name CcFaq#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/kendra_faq#name CcFaq#name}
     */
     readonly name: string;
     /**
     * FAQ role ARN
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/kendra_faq#role_arn CcFaq#role_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/kendra_faq#role_arn CcFaq#role_arn}
     */
     readonly roleArn: string;
     /**
     * FAQ S3 path
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/kendra_faq#s3_path CcFaq#s3_path}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/kendra_faq#s3_path CcFaq#s3_path}
     */
     readonly s3Path: CcFaq.S3PathProperty;
     /**
     * Tags for labeling the FAQ
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/kendra_faq#tags CcFaq#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/kendra_faq#tags CcFaq#tags}
     */
     readonly tags?: CcFaq.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/kendra_faq awscc_kendra_faq}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/kendra_faq awscc_kendra_faq}
 */
 export class CcFaq extends cdktn.TerraformResource {
 
@@ -73,19 +74,28 @@ export class CcFaq extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcFaq resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcFaq to import
-    * @param importFromId The id of the existing CcFaq that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/kendra_faq#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcFaq that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/kendra_faq#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcFaq to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_kendra_faq", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Kendra::Faq",l:[
+        {Description:1,FileFormat:1,IndexId:1,LanguageCode:1,Name:1,RoleArn:1,S3Path:"@1",Tags:"[@2]"},
+        {Bucket:1,Key:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcFaq { return cfnRuntime.fromCfn(CcFaq, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/kendra_faq awscc_kendra_faq} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/kendra_faq awscc_kendra_faq} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -96,7 +106,7 @@ export class CcFaq extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_kendra_faq',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -106,15 +116,23 @@ export class CcFaq extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._description = config.description;
-        this._fileFormat = config.fileFormat;
-        this._indexId = config.indexId;
-        this._languageCode = config.languageCode;
-        this._name = config.name;
-        this._roleArn = config.roleArn;
-        this._s3Path.internalValue = config.s3Path;
-        this._tags.internalValue = config.tags;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcFaqProps) {
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.fileFormat !== undefined) { this._fileFormat = config.fileFormat; }
+        if (config.indexId !== undefined) { this._indexId = config.indexId; }
+        if (config.languageCode !== undefined) { this._languageCode = config.languageCode; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.roleArn !== undefined) { this._roleArn = config.roleArn; }
+        if (config.s3Path !== undefined) { this._s3Path.internalValue = config.s3Path; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -402,11 +420,11 @@ export function ccFaqTagPropertyToHclTerraform(struct?: CcFaq.TagProperty | cdkt
 export namespace CcFaq {
 export interface S3PathProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/kendra_faq#bucket CcFaq#bucket}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/kendra_faq#bucket CcFaq#bucket}
     */
     readonly bucket: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/kendra_faq#key CcFaq#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/kendra_faq#key CcFaq#key}
     */
     readonly key: string;
 }
@@ -488,13 +506,13 @@ export interface TagProperty {
     /**
     * A string used to identify this tag
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/kendra_faq#key CcFaq#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/kendra_faq#key CcFaq#key}
     */
     readonly key?: string;
     /**
     * A string containing the value for the tag
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/kendra_faq#value CcFaq#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/kendra_faq#value CcFaq#value}
     */
     readonly value?: string;
 }

@@ -1,49 +1,50 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/connect_instance_storage_config
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/connect_instance_storage_config
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcInstanceStorageConfigProps extends cdktn.TerraformMetaArguments {
     /**
     * Connect Instance ID with which the storage config will be associated
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/connect_instance_storage_config#instance_arn CcInstanceStorageConfig#instance_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/connect_instance_storage_config#instance_arn CcInstanceStorageConfig#instance_arn}
     */
     readonly instanceArn: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/connect_instance_storage_config#kinesis_firehose_config CcInstanceStorageConfig#kinesis_firehose_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/connect_instance_storage_config#kinesis_firehose_config CcInstanceStorageConfig#kinesis_firehose_config}
     */
     readonly kinesisFirehoseConfig?: CcInstanceStorageConfig.KinesisFirehoseConfigProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/connect_instance_storage_config#kinesis_stream_config CcInstanceStorageConfig#kinesis_stream_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/connect_instance_storage_config#kinesis_stream_config CcInstanceStorageConfig#kinesis_stream_config}
     */
     readonly kinesisStreamConfig?: CcInstanceStorageConfig.KinesisStreamConfigProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/connect_instance_storage_config#kinesis_video_stream_config CcInstanceStorageConfig#kinesis_video_stream_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/connect_instance_storage_config#kinesis_video_stream_config CcInstanceStorageConfig#kinesis_video_stream_config}
     */
     readonly kinesisVideoStreamConfig?: CcInstanceStorageConfig.KinesisVideoStreamConfigProperty;
     /**
     * Specifies the type of storage resource available for the instance
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/connect_instance_storage_config#resource_type CcInstanceStorageConfig#resource_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/connect_instance_storage_config#resource_type CcInstanceStorageConfig#resource_type}
     */
     readonly resourceType: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/connect_instance_storage_config#s3_config CcInstanceStorageConfig#s3_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/connect_instance_storage_config#s3_config CcInstanceStorageConfig#s3_config}
     */
     readonly s3Config?: CcInstanceStorageConfig.S3ConfigProperty;
     /**
     * Specifies the storage type to be associated with the instance
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/connect_instance_storage_config#storage_type CcInstanceStorageConfig#storage_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/connect_instance_storage_config#storage_type CcInstanceStorageConfig#storage_type}
     */
     readonly storageType: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/connect_instance_storage_config awscc_connect_instance_storage_config}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/connect_instance_storage_config awscc_connect_instance_storage_config}
 */
 export class CcInstanceStorageConfig extends cdktn.TerraformResource {
 
@@ -59,19 +60,31 @@ export class CcInstanceStorageConfig extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcInstanceStorageConfig resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcInstanceStorageConfig to import
-    * @param importFromId The id of the existing CcInstanceStorageConfig that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/connect_instance_storage_config#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcInstanceStorageConfig that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/connect_instance_storage_config#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcInstanceStorageConfig to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_connect_instance_storage_config", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Connect::InstanceStorageConfig",l:[
+        {InstanceArn:1,KinesisFirehoseConfig:"@1",KinesisStreamConfig:"@2",KinesisVideoStreamConfig:"@3",ResourceType:1,S3Config:"@5",StorageType:1},
+        {FirehoseArn:1},
+        {StreamArn:1},
+        {EncryptionConfig:"@4",Prefix:1,RetentionPeriodHours:"n"},
+        {EncryptionType:1,KeyId:1},
+        {BucketName:1,BucketPrefix:1,EncryptionConfig:"@4"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcInstanceStorageConfig { return cfnRuntime.fromCfn(CcInstanceStorageConfig, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/connect_instance_storage_config awscc_connect_instance_storage_config} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/connect_instance_storage_config awscc_connect_instance_storage_config} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -82,7 +95,7 @@ export class CcInstanceStorageConfig extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_connect_instance_storage_config',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -92,14 +105,22 @@ export class CcInstanceStorageConfig extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._instanceArn = config.instanceArn;
-        this._kinesisFirehoseConfig.internalValue = config.kinesisFirehoseConfig;
-        this._kinesisStreamConfig.internalValue = config.kinesisStreamConfig;
-        this._kinesisVideoStreamConfig.internalValue = config.kinesisVideoStreamConfig;
-        this._resourceType = config.resourceType;
-        this._s3Config.internalValue = config.s3Config;
-        this._storageType = config.storageType;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcInstanceStorageConfigProps) {
+        if (config.instanceArn !== undefined) { this._instanceArn = config.instanceArn; }
+        if (config.kinesisFirehoseConfig !== undefined) { this._kinesisFirehoseConfig.internalValue = config.kinesisFirehoseConfig; }
+        if (config.kinesisStreamConfig !== undefined) { this._kinesisStreamConfig.internalValue = config.kinesisStreamConfig; }
+        if (config.kinesisVideoStreamConfig !== undefined) { this._kinesisVideoStreamConfig.internalValue = config.kinesisVideoStreamConfig; }
+        if (config.resourceType !== undefined) { this._resourceType = config.resourceType; }
+        if (config.s3Config !== undefined) { this._s3Config.internalValue = config.s3Config; }
+        if (config.storageType !== undefined) { this._storageType = config.storageType; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -512,7 +533,7 @@ export interface KinesisFirehoseConfigProperty {
     /**
     * An ARN is a unique AWS resource identifier.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/connect_instance_storage_config#firehose_arn CcInstanceStorageConfig#firehose_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/connect_instance_storage_config#firehose_arn CcInstanceStorageConfig#firehose_arn}
     */
     readonly firehoseArn?: string;
 }
@@ -578,7 +599,7 @@ export interface KinesisStreamConfigProperty {
     /**
     * An ARN is a unique AWS resource identifier.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/connect_instance_storage_config#stream_arn CcInstanceStorageConfig#stream_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/connect_instance_storage_config#stream_arn CcInstanceStorageConfig#stream_arn}
     */
     readonly streamArn?: string;
 }
@@ -644,13 +665,13 @@ export interface EncryptionConfigProperty {
     /**
     * Specifies default encryption using AWS KMS-Managed Keys
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/connect_instance_storage_config#encryption_type CcInstanceStorageConfig#encryption_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/connect_instance_storage_config#encryption_type CcInstanceStorageConfig#encryption_type}
     */
     readonly encryptionType?: string;
     /**
     * Specifies the encryption key id
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/connect_instance_storage_config#key_id CcInstanceStorageConfig#key_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/connect_instance_storage_config#key_id CcInstanceStorageConfig#key_id}
     */
     readonly keyId?: string;
 }
@@ -736,19 +757,19 @@ export class EncryptionConfigPropertyOutputReference extends cdktn.ComplexObject
 }
 export interface KinesisVideoStreamConfigProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/connect_instance_storage_config#encryption_config CcInstanceStorageConfig#encryption_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/connect_instance_storage_config#encryption_config CcInstanceStorageConfig#encryption_config}
     */
     readonly encryptionConfig?: EncryptionConfigProperty;
     /**
     * Prefixes are used to infer logical hierarchy
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/connect_instance_storage_config#prefix CcInstanceStorageConfig#prefix}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/connect_instance_storage_config#prefix CcInstanceStorageConfig#prefix}
     */
     readonly prefix?: string;
     /**
     * Number of hours
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/connect_instance_storage_config#retention_period_hours CcInstanceStorageConfig#retention_period_hours}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/connect_instance_storage_config#retention_period_hours CcInstanceStorageConfig#retention_period_hours}
     */
     readonly retentionPeriodHours?: number;
 }
@@ -858,13 +879,13 @@ export interface S3ConfigEncryptionConfigProperty {
     /**
     * Specifies default encryption using AWS KMS-Managed Keys
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/connect_instance_storage_config#encryption_type CcInstanceStorageConfig#encryption_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/connect_instance_storage_config#encryption_type CcInstanceStorageConfig#encryption_type}
     */
     readonly encryptionType?: string;
     /**
     * Specifies the encryption key id
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/connect_instance_storage_config#key_id CcInstanceStorageConfig#key_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/connect_instance_storage_config#key_id CcInstanceStorageConfig#key_id}
     */
     readonly keyId?: string;
 }
@@ -952,17 +973,17 @@ export interface S3ConfigProperty {
     /**
     * A name for the S3 Bucket
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/connect_instance_storage_config#bucket_name CcInstanceStorageConfig#bucket_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/connect_instance_storage_config#bucket_name CcInstanceStorageConfig#bucket_name}
     */
     readonly bucketName?: string;
     /**
     * Prefixes are used to infer logical hierarchy
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/connect_instance_storage_config#bucket_prefix CcInstanceStorageConfig#bucket_prefix}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/connect_instance_storage_config#bucket_prefix CcInstanceStorageConfig#bucket_prefix}
     */
     readonly bucketPrefix?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/connect_instance_storage_config#encryption_config CcInstanceStorageConfig#encryption_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/connect_instance_storage_config#encryption_config CcInstanceStorageConfig#encryption_config}
     */
     readonly encryptionConfig?: S3ConfigEncryptionConfigProperty;
 }

@@ -1,63 +1,76 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/config_conformance_pack
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/config_conformance_pack
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcConformancePackProps extends cdktn.TerraformMetaArguments {
     /**
     * A list of ConformancePackInputParameter objects.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/config_conformance_pack#conformance_pack_input_parameters CcConformancePack#conformance_pack_input_parameters}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/config_conformance_pack#conformance_pack_input_parameters CcConformancePack#conformance_pack_input_parameters}
     */
     readonly conformancePackInputParameters?: CcConformancePack.ConformancePackInputParameterProperty[] | cdktn.IResolvable;
     /**
     * Name of the conformance pack which will be assigned as the unique identifier.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/config_conformance_pack#conformance_pack_name CcConformancePack#conformance_pack_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/config_conformance_pack#conformance_pack_name CcConformancePack#conformance_pack_name}
     */
     readonly conformancePackName: string;
     /**
     * AWS Config stores intermediate files while processing conformance pack template.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/config_conformance_pack#delivery_s3_bucket CcConformancePack#delivery_s3_bucket}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/config_conformance_pack#delivery_s3_bucket CcConformancePack#delivery_s3_bucket}
     */
     readonly deliveryS3Bucket?: string;
     /**
     * The prefix for delivery S3 bucket.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/config_conformance_pack#delivery_s3_key_prefix CcConformancePack#delivery_s3_key_prefix}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/config_conformance_pack#delivery_s3_key_prefix CcConformancePack#delivery_s3_key_prefix}
     */
     readonly deliveryS3KeyPrefix?: string;
     /**
+    * The global tag scope of the managed conformance pack. If specified, only resources with this tag key and value pair are in scope of the conformance pack.
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/config_conformance_pack#scope CcConformancePack#scope}
+    */
+    readonly scope?: CcConformancePack.ScopeProperty;
+    /**
+    * The source of a managed conformance pack. Specifying Source creates a managed conformance pack, whose Config rules are managed by AWS. You can only specify one of Source or the template body or template S3Uri fields.
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/config_conformance_pack#source CcConformancePack#source}
+    */
+    readonly source?: CcConformancePack.SourceProperty;
+    /**
     * The tags for the conformance pack.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/config_conformance_pack#tags CcConformancePack#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/config_conformance_pack#tags CcConformancePack#tags}
     */
     readonly tags?: CcConformancePack.TagProperty[] | cdktn.IResolvable;
     /**
     * A string containing full conformance pack template body. You can only specify one of the template body or template S3Uri fields.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/config_conformance_pack#template_body CcConformancePack#template_body}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/config_conformance_pack#template_body CcConformancePack#template_body}
     */
     readonly templateBody?: string;
     /**
     * Location of file containing the template body which points to the conformance pack template that is located in an Amazon S3 bucket. You can only specify one of the template body or template S3Uri fields.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/config_conformance_pack#template_s3_uri CcConformancePack#template_s3_uri}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/config_conformance_pack#template_s3_uri CcConformancePack#template_s3_uri}
     */
     readonly templateS3Uri?: string;
     /**
     * The TemplateSSMDocumentDetails object contains the name of the SSM document and the version of the SSM document.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/config_conformance_pack#template_ssm_document_details CcConformancePack#template_ssm_document_details}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/config_conformance_pack#template_ssm_document_details CcConformancePack#template_ssm_document_details}
     */
     readonly templateSsmDocumentDetails?: CcConformancePack.TemplateSSMDocumentDetailsProperty;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/config_conformance_pack awscc_config_conformance_pack}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/config_conformance_pack awscc_config_conformance_pack}
 */
 export class CcConformancePack extends cdktn.TerraformResource {
 
@@ -73,19 +86,29 @@ export class CcConformancePack extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcConformancePack resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcConformancePack to import
-    * @param importFromId The id of the existing CcConformancePack that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/config_conformance_pack#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcConformancePack that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/config_conformance_pack#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcConformancePack to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_config_conformance_pack", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Config::ConformancePack",l:[
+        {ConformancePackInputParameters:"[@1]",ConformancePackName:1,DeliveryS3Bucket:1,DeliveryS3KeyPrefix:1,Tags:"[@2]",TemplateBody:1,TemplateS3Uri:1,TemplateSSMDocumentDetails:"@3"},
+        {ParameterName:1,ParameterValue:1},
+        {Key:1,Value:1},
+        {DocumentName:1,DocumentVersion:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcConformancePack { return cfnRuntime.fromCfn(CcConformancePack, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/config_conformance_pack awscc_config_conformance_pack} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/config_conformance_pack awscc_config_conformance_pack} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -96,7 +119,7 @@ export class CcConformancePack extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_config_conformance_pack',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -106,15 +129,25 @@ export class CcConformancePack extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._conformancePackInputParameters.internalValue = config.conformancePackInputParameters;
-        this._conformancePackName = config.conformancePackName;
-        this._deliveryS3Bucket = config.deliveryS3Bucket;
-        this._deliveryS3KeyPrefix = config.deliveryS3KeyPrefix;
-        this._tags.internalValue = config.tags;
-        this._templateBody = config.templateBody;
-        this._templateS3Uri = config.templateS3Uri;
-        this._templateSsmDocumentDetails.internalValue = config.templateSsmDocumentDetails;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcConformancePackProps) {
+        if (config.conformancePackInputParameters !== undefined) { this._conformancePackInputParameters.internalValue = config.conformancePackInputParameters; }
+        if (config.conformancePackName !== undefined) { this._conformancePackName = config.conformancePackName; }
+        if (config.deliveryS3Bucket !== undefined) { this._deliveryS3Bucket = config.deliveryS3Bucket; }
+        if (config.deliveryS3KeyPrefix !== undefined) { this._deliveryS3KeyPrefix = config.deliveryS3KeyPrefix; }
+        if (config.scope !== undefined) { this._scope.internalValue = config.scope; }
+        if (config.source !== undefined) { this._source.internalValue = config.source; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.templateBody !== undefined) { this._templateBody = config.templateBody; }
+        if (config.templateS3Uri !== undefined) { this._templateS3Uri = config.templateS3Uri; }
+        if (config.templateSsmDocumentDetails !== undefined) { this._templateSsmDocumentDetails.internalValue = config.templateSsmDocumentDetails; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -191,6 +224,38 @@ export class CcConformancePack extends cdktn.TerraformResource {
         return this.getStringAttribute('id');
     }
 
+    // scope - computed: true, optional: true, required: false
+    private _scope = new CcConformancePack.ScopePropertyOutputReference(this, "scope");
+    public get scope() {
+        return this._scope;
+    }
+    public putScope(value: CcConformancePack.ScopeProperty) {
+        this._scope.internalValue = value;
+    }
+    public resetScope() {
+        this._scope.internalValue = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get scopeInput() {
+        return this._scope.internalValue;
+    }
+
+    // source - computed: true, optional: true, required: false
+    private _source = new CcConformancePack.SourcePropertyOutputReference(this, "source");
+    public get source() {
+        return this._source;
+    }
+    public putSource(value: CcConformancePack.SourceProperty) {
+        this._source.internalValue = value;
+    }
+    public resetSource() {
+        this._source.internalValue = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get sourceInput() {
+        return this._source.internalValue;
+    }
+
     // tags - computed: true, optional: true, required: false
     private _tags = new CcConformancePack.TagPropertyList(this, "tags", false);
     public get tags() {
@@ -255,6 +320,11 @@ export class CcConformancePack extends cdktn.TerraformResource {
         return this._templateSsmDocumentDetails.internalValue;
     }
 
+    // type - computed: true, optional: false, required: false
+    public get type() {
+        return this.getStringAttribute('type');
+    }
+
     // =========
     // SYNTHESIS
     // =========
@@ -265,6 +335,8 @@ export class CcConformancePack extends cdktn.TerraformResource {
             conformance_pack_name: cdktn.stringToTerraform(this._conformancePackName),
             delivery_s3_bucket: cdktn.stringToTerraform(this._deliveryS3Bucket),
             delivery_s3_key_prefix: cdktn.stringToTerraform(this._deliveryS3KeyPrefix),
+            scope: ccConformancePackScopePropertyToTerraform(this._scope.internalValue),
+            source: ccConformancePackSourcePropertyToTerraform(this._source.internalValue),
             tags: cdktn.listMapper(ccConformancePackTagPropertyToTerraform, false)(this._tags.internalValue),
             template_body: cdktn.stringToTerraform(this._templateBody),
             template_s3_uri: cdktn.stringToTerraform(this._templateS3Uri),
@@ -297,6 +369,18 @@ export class CcConformancePack extends cdktn.TerraformResource {
                 isBlock: false,
                 type: "simple",
                 storageClassType: "string",
+            },
+            scope: {
+                value: ccConformancePackScopePropertyToHclTerraform(this._scope.internalValue),
+                isBlock: true,
+                type: "struct",
+                storageClassType: "CcConformancePack.ScopeProperty",
+            },
+            source: {
+                value: ccConformancePackSourcePropertyToHclTerraform(this._source.internalValue),
+                isBlock: true,
+                type: "struct",
+                storageClassType: "CcConformancePack.SourceProperty",
             },
             tags: {
                 value: cdktn.listMapperHcl(ccConformancePackTagPropertyToHclTerraform, false)(this._tags.internalValue),
@@ -355,6 +439,73 @@ export function ccConformancePackConformancePackInputParameterPropertyToHclTerra
         },
         parameter_value: {
             value: cdktn.stringToHclTerraform(struct!.parameterValue),
+            isBlock: false,
+            type: "simple",
+            storageClassType: "string",
+        },
+    };
+
+    // remove undefined attributes
+    return Object.fromEntries(Object.entries(attrs).filter(([_, value]) => value !== undefined && value.value !== undefined));
+}
+
+
+export function ccConformancePackScopePropertyToTerraform(struct?: CcConformancePack.ScopeProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    return {
+        tag_key: cdktn.stringToTerraform(struct!.tagKey),
+        tag_value: cdktn.stringToTerraform(struct!.tagValue),
+    }
+}
+
+
+export function ccConformancePackScopePropertyToHclTerraform(struct?: CcConformancePack.ScopeProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    const attrs = {
+        tag_key: {
+            value: cdktn.stringToHclTerraform(struct!.tagKey),
+            isBlock: false,
+            type: "simple",
+            storageClassType: "string",
+        },
+        tag_value: {
+            value: cdktn.stringToHclTerraform(struct!.tagValue),
+            isBlock: false,
+            type: "simple",
+            storageClassType: "string",
+        },
+    };
+
+    // remove undefined attributes
+    return Object.fromEntries(Object.entries(attrs).filter(([_, value]) => value !== undefined && value.value !== undefined));
+}
+
+
+export function ccConformancePackSourcePropertyToTerraform(struct?: CcConformancePack.SourceProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    return {
+        source_identifier: cdktn.stringToTerraform(struct!.sourceIdentifier),
+    }
+}
+
+
+export function ccConformancePackSourcePropertyToHclTerraform(struct?: CcConformancePack.SourceProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    const attrs = {
+        source_identifier: {
+            value: cdktn.stringToHclTerraform(struct!.sourceIdentifier),
             isBlock: false,
             type: "simple",
             storageClassType: "string",
@@ -445,13 +596,13 @@ export interface ConformancePackInputParameterProperty {
     /**
     * Key part of key-value pair with value being parameter value
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/config_conformance_pack#parameter_name CcConformancePack#parameter_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/config_conformance_pack#parameter_name CcConformancePack#parameter_name}
     */
     readonly parameterName?: string;
     /**
     * Value part of key-value pair with key being parameter Name
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/config_conformance_pack#parameter_value CcConformancePack#parameter_value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/config_conformance_pack#parameter_value CcConformancePack#parameter_value}
     */
     readonly parameterValue?: string;
 }
@@ -557,17 +708,177 @@ export class ConformancePackInputParameterPropertyList extends cdktn.ComplexList
         return new ConformancePackInputParameterPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
+export interface ScopeProperty {
+    /**
+    * The tag key of the tag scope. Only resources with this tag key are in scope of the conformance pack.
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/config_conformance_pack#tag_key CcConformancePack#tag_key}
+    */
+    readonly tagKey?: string;
+    /**
+    * The tag value of the tag scope. If omitted, resources are in scope based on the presence of the tag key alone, regardless of its value.
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/config_conformance_pack#tag_value CcConformancePack#tag_value}
+    */
+    readonly tagValue?: string;
+}
+export class ScopePropertyOutputReference extends cdktn.ComplexObject {
+    private isEmptyObject = false;
+    private resolvableValue?: cdktn.IResolvable;
+
+    /**
+    * @param terraformResource The parent resource
+    * @param terraformAttribute The attribute on the parent resource this class is referencing
+    */
+    public constructor(terraformResource: cdktn.IInterpolatingParent, terraformAttribute: string) {
+        super(terraformResource, terraformAttribute, false);
+    }
+
+    public get internalValue(): ScopeProperty | cdktn.IResolvable | undefined {
+        if (this.resolvableValue) {
+            return this.resolvableValue;
+        }
+        let hasAnyValues = this.isEmptyObject;
+        const internalValueResult: any = {};
+        if (this._tagKey !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.tagKey = this._tagKey;
+        }
+        if (this._tagValue !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.tagValue = this._tagValue;
+        }
+        return hasAnyValues ? internalValueResult : undefined;
+    }
+
+    public set internalValue(value: ScopeProperty | cdktn.IResolvable | undefined) {
+        if (value === undefined) {
+            this.isEmptyObject = false;
+            this.resolvableValue = undefined;
+            this._tagKey = undefined;
+            this._tagValue = undefined;
+        }
+        else if (cdktn.Tokenization.isResolvable(value)) {
+            this.isEmptyObject = false;
+            this.resolvableValue = value;
+        }
+        else {
+            this.isEmptyObject = Object.keys(value).length === 0;
+            this.resolvableValue = undefined;
+            this._tagKey = value.tagKey;
+            this._tagValue = value.tagValue;
+        }
+    }
+
+    // tag_key - computed: true, optional: true, required: false
+    private _tagKey?: string; 
+    public get tagKey() {
+        return this.getStringAttribute('tag_key');
+    }
+    public set tagKey(value: string) {
+        this._tagKey = value;
+    }
+    public resetTagKey() {
+        this._tagKey = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get tagKeyInput() {
+        return this._tagKey;
+    }
+
+    // tag_value - computed: true, optional: true, required: false
+    private _tagValue?: string; 
+    public get tagValue() {
+        return this.getStringAttribute('tag_value');
+    }
+    public set tagValue(value: string) {
+        this._tagValue = value;
+    }
+    public resetTagValue() {
+        this._tagValue = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get tagValueInput() {
+        return this._tagValue;
+    }
+}
+export interface SourceProperty {
+    /**
+    * The identifier specifying which managed conformance pack is being deployed.
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/config_conformance_pack#source_identifier CcConformancePack#source_identifier}
+    */
+    readonly sourceIdentifier?: string;
+}
+export class SourcePropertyOutputReference extends cdktn.ComplexObject {
+    private isEmptyObject = false;
+    private resolvableValue?: cdktn.IResolvable;
+
+    /**
+    * @param terraformResource The parent resource
+    * @param terraformAttribute The attribute on the parent resource this class is referencing
+    */
+    public constructor(terraformResource: cdktn.IInterpolatingParent, terraformAttribute: string) {
+        super(terraformResource, terraformAttribute, false);
+    }
+
+    public get internalValue(): SourceProperty | cdktn.IResolvable | undefined {
+        if (this.resolvableValue) {
+            return this.resolvableValue;
+        }
+        let hasAnyValues = this.isEmptyObject;
+        const internalValueResult: any = {};
+        if (this._sourceIdentifier !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.sourceIdentifier = this._sourceIdentifier;
+        }
+        return hasAnyValues ? internalValueResult : undefined;
+    }
+
+    public set internalValue(value: SourceProperty | cdktn.IResolvable | undefined) {
+        if (value === undefined) {
+            this.isEmptyObject = false;
+            this.resolvableValue = undefined;
+            this._sourceIdentifier = undefined;
+        }
+        else if (cdktn.Tokenization.isResolvable(value)) {
+            this.isEmptyObject = false;
+            this.resolvableValue = value;
+        }
+        else {
+            this.isEmptyObject = Object.keys(value).length === 0;
+            this.resolvableValue = undefined;
+            this._sourceIdentifier = value.sourceIdentifier;
+        }
+    }
+
+    // source_identifier - computed: true, optional: true, required: false
+    private _sourceIdentifier?: string; 
+    public get sourceIdentifier() {
+        return this.getStringAttribute('source_identifier');
+    }
+    public set sourceIdentifier(value: string) {
+        this._sourceIdentifier = value;
+    }
+    public resetSourceIdentifier() {
+        this._sourceIdentifier = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get sourceIdentifierInput() {
+        return this._sourceIdentifier;
+    }
+}
 export interface TagProperty {
     /**
     * The key name of the tag. You can specify a value that is 1 to 127 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -. 
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/config_conformance_pack#key CcConformancePack#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/config_conformance_pack#key CcConformancePack#key}
     */
     readonly key?: string;
     /**
     * The value for the tag. You can specify a value that is 1 to 255 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -. 
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/config_conformance_pack#value CcConformancePack#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/config_conformance_pack#value CcConformancePack#value}
     */
     readonly value?: string;
 }
@@ -675,11 +986,11 @@ export class TagPropertyList extends cdktn.ComplexList {
 }
 export interface TemplateSSMDocumentDetailsProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/config_conformance_pack#document_name CcConformancePack#document_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/config_conformance_pack#document_name CcConformancePack#document_name}
     */
     readonly documentName?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/config_conformance_pack#document_version CcConformancePack#document_version}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/config_conformance_pack#document_version CcConformancePack#document_version}
     */
     readonly documentVersion?: string;
 }

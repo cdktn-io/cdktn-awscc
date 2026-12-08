@@ -1,57 +1,58 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/sagemaker_experiment_trial_component
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_experiment_trial_component
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcExperimentTrialComponentProps extends cdktn.TerraformMetaArguments {
     /**
     * The name of the component as displayed. The name doesn't need to be unique. If DisplayName isn't specified, TrialComponentName is displayed.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/sagemaker_experiment_trial_component#display_name CcExperimentTrialComponent#display_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_experiment_trial_component#display_name CcExperimentTrialComponent#display_name}
     */
     readonly displayName?: string;
     /**
     * When the component ended.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/sagemaker_experiment_trial_component#end_time CcExperimentTrialComponent#end_time}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_experiment_trial_component#end_time CcExperimentTrialComponent#end_time}
     */
     readonly endTime?: string;
     /**
     * Metadata properties of the tracking entity, trial, or trial component.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/sagemaker_experiment_trial_component#metadata_properties CcExperimentTrialComponent#metadata_properties}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_experiment_trial_component#metadata_properties CcExperimentTrialComponent#metadata_properties}
     */
     readonly metadataProperties?: CcExperimentTrialComponent.MetadataPropertiesProperty;
     /**
     * When the component started.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/sagemaker_experiment_trial_component#start_time CcExperimentTrialComponent#start_time}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_experiment_trial_component#start_time CcExperimentTrialComponent#start_time}
     */
     readonly startTime?: string;
     /**
     * The status of the trial component.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/sagemaker_experiment_trial_component#status CcExperimentTrialComponent#status}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_experiment_trial_component#status CcExperimentTrialComponent#status}
     */
     readonly status?: CcExperimentTrialComponent.StatusProperty;
     /**
     * A list of tags to associate with the component.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/sagemaker_experiment_trial_component#tags CcExperimentTrialComponent#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_experiment_trial_component#tags CcExperimentTrialComponent#tags}
     */
     readonly tags?: CcExperimentTrialComponent.TagsItemsProperty[] | cdktn.IResolvable;
     /**
     * The name of the trial component. The name must be unique in your AWS account and is not case-sensitive.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/sagemaker_experiment_trial_component#trial_component_name CcExperimentTrialComponent#trial_component_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_experiment_trial_component#trial_component_name CcExperimentTrialComponent#trial_component_name}
     */
     readonly trialComponentName: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/sagemaker_experiment_trial_component awscc_sagemaker_experiment_trial_component}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_experiment_trial_component awscc_sagemaker_experiment_trial_component}
 */
 export class CcExperimentTrialComponent extends cdktn.TerraformResource {
 
@@ -67,19 +68,29 @@ export class CcExperimentTrialComponent extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcExperimentTrialComponent resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcExperimentTrialComponent to import
-    * @param importFromId The id of the existing CcExperimentTrialComponent that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/sagemaker_experiment_trial_component#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcExperimentTrialComponent that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_experiment_trial_component#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcExperimentTrialComponent to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_sagemaker_experiment_trial_component", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::SageMaker::ExperimentTrialComponent",l:[
+        {DisplayName:1,EndTime:1,MetadataProperties:"@1",StartTime:1,Status:"@2",Tags:"[@3]",TrialComponentName:1},
+        {CommitId:1,GeneratedBy:1,ProjectId:1,Repository:1},
+        {Message:1,PrimaryStatus:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcExperimentTrialComponent { return cfnRuntime.fromCfn(CcExperimentTrialComponent, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/sagemaker_experiment_trial_component awscc_sagemaker_experiment_trial_component} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_experiment_trial_component awscc_sagemaker_experiment_trial_component} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -90,7 +101,7 @@ export class CcExperimentTrialComponent extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_sagemaker_experiment_trial_component',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -100,14 +111,22 @@ export class CcExperimentTrialComponent extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._displayName = config.displayName;
-        this._endTime = config.endTime;
-        this._metadataProperties.internalValue = config.metadataProperties;
-        this._startTime = config.startTime;
-        this._status.internalValue = config.status;
-        this._tags.internalValue = config.tags;
-        this._trialComponentName = config.trialComponentName;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcExperimentTrialComponentProps) {
+        if (config.displayName !== undefined) { this._displayName = config.displayName; }
+        if (config.endTime !== undefined) { this._endTime = config.endTime; }
+        if (config.metadataProperties !== undefined) { this._metadataProperties.internalValue = config.metadataProperties; }
+        if (config.startTime !== undefined) { this._startTime = config.startTime; }
+        if (config.status !== undefined) { this._status.internalValue = config.status; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.trialComponentName !== undefined) { this._trialComponentName = config.trialComponentName; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -444,25 +463,25 @@ export interface MetadataPropertiesProperty {
     /**
     * The commit ID.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/sagemaker_experiment_trial_component#commit_id CcExperimentTrialComponent#commit_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_experiment_trial_component#commit_id CcExperimentTrialComponent#commit_id}
     */
     readonly commitId?: string;
     /**
     * The entity this entity was generated by.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/sagemaker_experiment_trial_component#generated_by CcExperimentTrialComponent#generated_by}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_experiment_trial_component#generated_by CcExperimentTrialComponent#generated_by}
     */
     readonly generatedBy?: string;
     /**
     * The project ID.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/sagemaker_experiment_trial_component#project_id CcExperimentTrialComponent#project_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_experiment_trial_component#project_id CcExperimentTrialComponent#project_id}
     */
     readonly projectId?: string;
     /**
     * The repository.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/sagemaker_experiment_trial_component#repository CcExperimentTrialComponent#repository}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_experiment_trial_component#repository CcExperimentTrialComponent#repository}
     */
     readonly repository?: string;
 }
@@ -594,13 +613,13 @@ export interface StatusProperty {
     /**
     * If the component failed, a message describing why.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/sagemaker_experiment_trial_component#message CcExperimentTrialComponent#message}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_experiment_trial_component#message CcExperimentTrialComponent#message}
     */
     readonly message?: string;
     /**
     * The status of the trial component.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/sagemaker_experiment_trial_component#primary_status CcExperimentTrialComponent#primary_status}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_experiment_trial_component#primary_status CcExperimentTrialComponent#primary_status}
     */
     readonly primaryStatus?: string;
 }
@@ -688,13 +707,13 @@ export interface TagsItemsProperty {
     /**
     * The tag key.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/sagemaker_experiment_trial_component#key CcExperimentTrialComponent#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_experiment_trial_component#key CcExperimentTrialComponent#key}
     */
     readonly key?: string;
     /**
     * The tag value.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/sagemaker_experiment_trial_component#value CcExperimentTrialComponent#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_experiment_trial_component#value CcExperimentTrialComponent#value}
     */
     readonly value?: string;
 }

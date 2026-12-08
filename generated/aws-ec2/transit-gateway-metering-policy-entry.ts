@@ -1,87 +1,88 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_transit_gateway_metering_policy_entry
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_transit_gateway_metering_policy_entry
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcTransitGatewayMeteringPolicyEntryProps extends cdktn.TerraformMetaArguments {
     /**
     * The list of IP addresses of the instances receiving traffic from the transit gateway
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_transit_gateway_metering_policy_entry#destination_cidr_block CcTransitGatewayMeteringPolicyEntry#destination_cidr_block}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_transit_gateway_metering_policy_entry#destination_cidr_block CcTransitGatewayMeteringPolicyEntry#destination_cidr_block}
     */
     readonly destinationCidrBlock?: string;
     /**
     * The list of ports on destination instances receiving traffic from the transit gateway
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_transit_gateway_metering_policy_entry#destination_port_range CcTransitGatewayMeteringPolicyEntry#destination_port_range}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_transit_gateway_metering_policy_entry#destination_port_range CcTransitGatewayMeteringPolicyEntry#destination_port_range}
     */
     readonly destinationPortRange?: string;
     /**
     * The ID of the source attachment through which traffic leaves a transit gateway
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_transit_gateway_metering_policy_entry#destination_transit_gateway_attachment_id CcTransitGatewayMeteringPolicyEntry#destination_transit_gateway_attachment_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_transit_gateway_metering_policy_entry#destination_transit_gateway_attachment_id CcTransitGatewayMeteringPolicyEntry#destination_transit_gateway_attachment_id}
     */
     readonly destinationTransitGatewayAttachmentId?: string;
     /**
     * The type of the attachment through which traffic leaves a transit gateway
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_transit_gateway_metering_policy_entry#destination_transit_gateway_attachment_type CcTransitGatewayMeteringPolicyEntry#destination_transit_gateway_attachment_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_transit_gateway_metering_policy_entry#destination_transit_gateway_attachment_type CcTransitGatewayMeteringPolicyEntry#destination_transit_gateway_attachment_type}
     */
     readonly destinationTransitGatewayAttachmentType?: string;
     /**
     * The resource owner information responsible for paying default billable charges for the traffic flow
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_transit_gateway_metering_policy_entry#metered_account CcTransitGatewayMeteringPolicyEntry#metered_account}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_transit_gateway_metering_policy_entry#metered_account CcTransitGatewayMeteringPolicyEntry#metered_account}
     */
     readonly meteredAccount: string;
     /**
     * The rule number of the metering policy entry
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_transit_gateway_metering_policy_entry#policy_rule_number CcTransitGatewayMeteringPolicyEntry#policy_rule_number}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_transit_gateway_metering_policy_entry#policy_rule_number CcTransitGatewayMeteringPolicyEntry#policy_rule_number}
     */
     readonly policyRuleNumber: number;
     /**
     * The protocol of the traffic
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_transit_gateway_metering_policy_entry#protocol CcTransitGatewayMeteringPolicyEntry#protocol}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_transit_gateway_metering_policy_entry#protocol CcTransitGatewayMeteringPolicyEntry#protocol}
     */
     readonly protocol?: string;
     /**
     * The list of IP addresses of the instances sending traffic to the transit gateway for which the metering policy entry is applicable
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_transit_gateway_metering_policy_entry#source_cidr_block CcTransitGatewayMeteringPolicyEntry#source_cidr_block}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_transit_gateway_metering_policy_entry#source_cidr_block CcTransitGatewayMeteringPolicyEntry#source_cidr_block}
     */
     readonly sourceCidrBlock?: string;
     /**
     * The list of ports on source instances sending traffic to the transit gateway
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_transit_gateway_metering_policy_entry#source_port_range CcTransitGatewayMeteringPolicyEntry#source_port_range}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_transit_gateway_metering_policy_entry#source_port_range CcTransitGatewayMeteringPolicyEntry#source_port_range}
     */
     readonly sourcePortRange?: string;
     /**
     * The ID of the source attachment through which traffic enters a transit gateway
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_transit_gateway_metering_policy_entry#source_transit_gateway_attachment_id CcTransitGatewayMeteringPolicyEntry#source_transit_gateway_attachment_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_transit_gateway_metering_policy_entry#source_transit_gateway_attachment_id CcTransitGatewayMeteringPolicyEntry#source_transit_gateway_attachment_id}
     */
     readonly sourceTransitGatewayAttachmentId?: string;
     /**
     * The type of the attachment through which traffic enters a  transit gateway
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_transit_gateway_metering_policy_entry#source_transit_gateway_attachment_type CcTransitGatewayMeteringPolicyEntry#source_transit_gateway_attachment_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_transit_gateway_metering_policy_entry#source_transit_gateway_attachment_type CcTransitGatewayMeteringPolicyEntry#source_transit_gateway_attachment_type}
     */
     readonly sourceTransitGatewayAttachmentType?: string;
     /**
     * The ID of the transit gateway metering policy for which the entry is being created
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_transit_gateway_metering_policy_entry#transit_gateway_metering_policy_id CcTransitGatewayMeteringPolicyEntry#transit_gateway_metering_policy_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_transit_gateway_metering_policy_entry#transit_gateway_metering_policy_id CcTransitGatewayMeteringPolicyEntry#transit_gateway_metering_policy_id}
     */
     readonly transitGatewayMeteringPolicyId: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_transit_gateway_metering_policy_entry awscc_ec2_transit_gateway_metering_policy_entry}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_transit_gateway_metering_policy_entry awscc_ec2_transit_gateway_metering_policy_entry}
 */
 export class CcTransitGatewayMeteringPolicyEntry extends cdktn.TerraformResource {
 
@@ -97,19 +98,26 @@ export class CcTransitGatewayMeteringPolicyEntry extends cdktn.TerraformResource
     * Generates CDKTN code for importing a CcTransitGatewayMeteringPolicyEntry resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcTransitGatewayMeteringPolicyEntry to import
-    * @param importFromId The id of the existing CcTransitGatewayMeteringPolicyEntry that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_transit_gateway_metering_policy_entry#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcTransitGatewayMeteringPolicyEntry that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_transit_gateway_metering_policy_entry#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcTransitGatewayMeteringPolicyEntry to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_ec2_transit_gateway_metering_policy_entry", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::EC2::TransitGatewayMeteringPolicyEntry",l:[
+        {DestinationCidrBlock:1,DestinationPortRange:1,DestinationTransitGatewayAttachmentId:1,DestinationTransitGatewayAttachmentType:1,MeteredAccount:1,PolicyRuleNumber:"n",Protocol:1,SourceCidrBlock:1,SourcePortRange:1,SourceTransitGatewayAttachmentId:1,SourceTransitGatewayAttachmentType:1,TransitGatewayMeteringPolicyId:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcTransitGatewayMeteringPolicyEntry { return cfnRuntime.fromCfn(CcTransitGatewayMeteringPolicyEntry, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_transit_gateway_metering_policy_entry awscc_ec2_transit_gateway_metering_policy_entry} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_transit_gateway_metering_policy_entry awscc_ec2_transit_gateway_metering_policy_entry} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -120,7 +128,7 @@ export class CcTransitGatewayMeteringPolicyEntry extends cdktn.TerraformResource
             terraformResourceType: 'awscc_ec2_transit_gateway_metering_policy_entry',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -130,19 +138,27 @@ export class CcTransitGatewayMeteringPolicyEntry extends cdktn.TerraformResource
             connection: config.connection,
             forEach: config.forEach
         });
-        this._destinationCidrBlock = config.destinationCidrBlock;
-        this._destinationPortRange = config.destinationPortRange;
-        this._destinationTransitGatewayAttachmentId = config.destinationTransitGatewayAttachmentId;
-        this._destinationTransitGatewayAttachmentType = config.destinationTransitGatewayAttachmentType;
-        this._meteredAccount = config.meteredAccount;
-        this._policyRuleNumber = config.policyRuleNumber;
-        this._protocol = config.protocol;
-        this._sourceCidrBlock = config.sourceCidrBlock;
-        this._sourcePortRange = config.sourcePortRange;
-        this._sourceTransitGatewayAttachmentId = config.sourceTransitGatewayAttachmentId;
-        this._sourceTransitGatewayAttachmentType = config.sourceTransitGatewayAttachmentType;
-        this._transitGatewayMeteringPolicyId = config.transitGatewayMeteringPolicyId;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcTransitGatewayMeteringPolicyEntryProps) {
+        if (config.destinationCidrBlock !== undefined) { this._destinationCidrBlock = config.destinationCidrBlock; }
+        if (config.destinationPortRange !== undefined) { this._destinationPortRange = config.destinationPortRange; }
+        if (config.destinationTransitGatewayAttachmentId !== undefined) { this._destinationTransitGatewayAttachmentId = config.destinationTransitGatewayAttachmentId; }
+        if (config.destinationTransitGatewayAttachmentType !== undefined) { this._destinationTransitGatewayAttachmentType = config.destinationTransitGatewayAttachmentType; }
+        if (config.meteredAccount !== undefined) { this._meteredAccount = config.meteredAccount; }
+        if (config.policyRuleNumber !== undefined) { this._policyRuleNumber = config.policyRuleNumber; }
+        if (config.protocol !== undefined) { this._protocol = config.protocol; }
+        if (config.sourceCidrBlock !== undefined) { this._sourceCidrBlock = config.sourceCidrBlock; }
+        if (config.sourcePortRange !== undefined) { this._sourcePortRange = config.sourcePortRange; }
+        if (config.sourceTransitGatewayAttachmentId !== undefined) { this._sourceTransitGatewayAttachmentId = config.sourceTransitGatewayAttachmentId; }
+        if (config.sourceTransitGatewayAttachmentType !== undefined) { this._sourceTransitGatewayAttachmentType = config.sourceTransitGatewayAttachmentType; }
+        if (config.transitGatewayMeteringPolicyId !== undefined) { this._transitGatewayMeteringPolicyId = config.transitGatewayMeteringPolicyId; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

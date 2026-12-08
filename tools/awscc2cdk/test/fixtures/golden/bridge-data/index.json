@@ -1,0 +1,296 @@
+{
+  "awsccProviderVersion": "1.111.0",
+  "coverage": {
+    "attributes": {
+      "mapped": 15,
+      "total": 27
+    },
+    "coercions": {
+      "byKind": {
+        "json-string": 14,
+        "list": 9,
+        "map": 0,
+        "set": 5
+      },
+      "resourcesWithCoercions": 12,
+      "total": 28
+    },
+    "properties": {
+      "entries": 101,
+      "nestedMapped": 49,
+      "nestedTotal": 50,
+      "topLevelMapped": 53,
+      "topLevelTotal": 101
+    },
+    "ref": {
+      "composite": 6,
+      "conditional": 1,
+      "overridden": 1,
+      "resolved": 16,
+      "unresolved": 0,
+      "unresolvedByReason": {}
+    },
+    "resources": {
+      "awscc": 17,
+      "matched": 17,
+      "overrides": 3,
+      "unmatchedAwscc": 0
+    }
+  },
+  "formatVersion": 1,
+  "modules": {
+    "aws-apigateway": "aws-apigateway.json",
+    "aws-codepipeline": "aws-codepipeline.json",
+    "aws-ec2": "aws-ec2.json",
+    "aws-events": "aws-events.json",
+    "aws-glue": "aws-glue.json",
+    "aws-iam": "aws-iam.json",
+    "aws-iotevents": "aws-iotevents.json",
+    "aws-sns": "aws-sns.json",
+    "aws-sqs": "aws-sqs.json"
+  },
+  "types": {
+    "AWS::ApiGateway::Resource": {
+      "binding": "aws_apigateway.CcResource",
+      "className": "CcResource",
+      "module": "aws-apigateway",
+      "state": "generated",
+      "tfType": "awscc_apigateway_resource"
+    },
+    "AWS::CodePipeline::CustomActionType": {
+      "binding": "aws_codepipeline.CcCustomActionType",
+      "className": "CcCustomActionType",
+      "module": "aws-codepipeline",
+      "state": "generated",
+      "tfType": "awscc_codepipeline_custom_action_type"
+    },
+    "AWS::EC2::EIP": {
+      "binding": "aws_ec2.CcEIP",
+      "className": "CcEIP",
+      "module": "aws-ec2",
+      "state": "generated",
+      "tfType": "awscc_ec2_eip"
+    },
+    "AWS::EC2::VPCCidrBlock": {
+      "binding": "aws_ec2.CcVPCCidrBlock",
+      "className": "CcVPCCidrBlock",
+      "module": "aws-ec2",
+      "state": "generated",
+      "tfType": "awscc_ec2_vpc_cidr_block"
+    },
+    "AWS::Events::Rule": {
+      "binding": "aws_events.CcRule",
+      "className": "CcRule",
+      "module": "aws-events",
+      "state": "generated",
+      "tfType": "awscc_events_rule"
+    },
+    "AWS::Glue::Connection": {
+      "binding": "aws_glue.CcConnection",
+      "className": "CcConnection",
+      "module": "aws-glue",
+      "state": "generated",
+      "tfType": "awscc_glue_connection"
+    },
+    "AWS::Glue::Session": {
+      "binding": "aws_glue.CcSession",
+      "className": "CcSession",
+      "module": "aws-glue",
+      "state": "generated",
+      "tfType": "awscc_glue_session"
+    },
+    "AWS::IAM::GroupPolicy": {
+      "binding": "aws_iam.CcGroupPolicy",
+      "className": "CcGroupPolicy",
+      "module": "aws-iam",
+      "state": "generated",
+      "tfType": "awscc_iam_group_policy"
+    },
+    "AWS::IAM::InstanceProfile": {
+      "binding": "aws_iam.CcInstanceProfile",
+      "className": "CcInstanceProfile",
+      "module": "aws-iam",
+      "state": "generated",
+      "tfType": "awscc_iam_instance_profile"
+    },
+    "AWS::IAM::ManagedPolicy": {
+      "binding": "aws_iam.CcManagedPolicy",
+      "className": "CcManagedPolicy",
+      "module": "aws-iam",
+      "state": "generated",
+      "tfType": "awscc_iam_managed_policy"
+    },
+    "AWS::IAM::OIDCProvider": {
+      "binding": "aws_iam.CcOIDCProvider",
+      "className": "CcOIDCProvider",
+      "module": "aws-iam",
+      "state": "generated",
+      "tfType": "awscc_iam_oidc_provider"
+    },
+    "AWS::IAM::Policy": {
+      "copiedCoercions": [
+        {
+          "kind": "json-string",
+          "path": "PolicyDocument"
+        }
+      ],
+      "copiedProperties": [
+        "PolicyDocument",
+        "PolicyName"
+      ],
+      "copiedPropertyKeys": {
+        "PolicyDocument": "policy_document",
+        "PolicyName": "policy_name"
+      },
+      "kind": "decompose",
+      "module": "aws-iam",
+      "noGetAtt": {
+        "names": [
+          "Id"
+        ],
+        "reason": "GetAtt Id is the policy's own stable id; each child has its own, none is the parent's (docs/iam-policy-decomposition.md)"
+      },
+      "note": "no awscc_iam_policy exists; one inline document fans out to one child per principal (docs/iam-policy-decomposition.md)",
+      "ref": {
+        "attributes": [
+          "policy_name"
+        ],
+        "property": "PolicyName",
+        "resolveAgainst": "any-child"
+      },
+      "state": "override",
+      "targets": [
+        {
+          "childCfnType": "AWS::IAM::RolePolicy",
+          "principalKey": "role_name",
+          "property": "Roles",
+          "tfType": "awscc_iam_role_policy"
+        },
+        {
+          "childCfnType": "AWS::IAM::UserPolicy",
+          "principalKey": "user_name",
+          "property": "Users",
+          "tfType": "awscc_iam_user_policy"
+        },
+        {
+          "childCfnType": "AWS::IAM::GroupPolicy",
+          "principalKey": "group_name",
+          "property": "Groups",
+          "tfType": "awscc_iam_group_policy"
+        }
+      ]
+    },
+    "AWS::IAM::Role": {
+      "binding": "aws_iam.CcRole",
+      "className": "CcRole",
+      "module": "aws-iam",
+      "state": "generated",
+      "tfType": "awscc_iam_role"
+    },
+    "AWS::IAM::RolePolicy": {
+      "binding": "aws_iam.CcRolePolicy",
+      "className": "CcRolePolicy",
+      "module": "aws-iam",
+      "state": "generated",
+      "tfType": "awscc_iam_role_policy"
+    },
+    "AWS::IAM::UserPolicy": {
+      "binding": "aws_iam.CcUserPolicy",
+      "className": "CcUserPolicy",
+      "module": "aws-iam",
+      "state": "generated",
+      "tfType": "awscc_iam_user_policy"
+    },
+    "AWS::IoTEvents::AlarmModel": {
+      "binding": "aws_iotevents.CcAlarmModel",
+      "className": "CcAlarmModel",
+      "module": "aws-iotevents",
+      "state": "generated",
+      "tfType": "awscc_iotevents_alarm_model"
+    },
+    "AWS::SNS::TopicInlinePolicy": {
+      "binding": "aws_sns.CcTopicInlinePolicy",
+      "className": "CcTopicInlinePolicy",
+      "module": "aws-sns",
+      "state": "generated",
+      "tfType": "awscc_sns_topic_inline_policy"
+    },
+    "AWS::SNS::TopicPolicy": {
+      "copiedCoercions": [
+        {
+          "kind": "json-string",
+          "path": "PolicyDocument"
+        }
+      ],
+      "copiedProperties": [
+        "PolicyDocument"
+      ],
+      "copiedPropertyKeys": {
+        "PolicyDocument": "policy_document"
+      },
+      "kind": "decompose",
+      "module": "aws-sns",
+      "noGetAtt": {
+        "names": [
+          "Id"
+        ],
+        "reason": "GetAtt Id is the parent's provider-assigned id; each child has its own, none is the parent's"
+      },
+      "noRef": {
+        "reason": "CloudFormation documents no Ref return value for this type"
+      },
+      "note": "no awscc resource for this type; one document fans out to one AWS::SNS::TopicInlinePolicy per topic ARN, as AWS::IAM::Policy does per principal",
+      "state": "override",
+      "targets": [
+        {
+          "childCfnType": "AWS::SNS::TopicInlinePolicy",
+          "principalKey": "topic_arn",
+          "property": "Topics",
+          "tfType": "awscc_sns_topic_inline_policy"
+        }
+      ]
+    },
+    "AWS::SQS::QueueInlinePolicy": {
+      "binding": "aws_sqs.CcQueueInlinePolicy",
+      "className": "CcQueueInlinePolicy",
+      "module": "aws-sqs",
+      "state": "generated",
+      "tfType": "awscc_sqs_queue_inline_policy"
+    },
+    "AWS::SQS::QueuePolicy": {
+      "copiedCoercions": [
+        {
+          "kind": "json-string",
+          "path": "PolicyDocument"
+        }
+      ],
+      "copiedProperties": [
+        "PolicyDocument"
+      ],
+      "copiedPropertyKeys": {
+        "PolicyDocument": "policy_document"
+      },
+      "kind": "decompose",
+      "module": "aws-sqs",
+      "noGetAtt": {
+        "names": [
+          "Id"
+        ],
+        "reason": "GetAtt Id is the parent's provider-assigned id; each child has its own, none is the parent's"
+      },
+      "noRef": {
+        "reason": "CloudFormation documents no Ref return value for this type"
+      },
+      "note": "no awscc resource for this type; one document fans out to one AWS::SQS::QueueInlinePolicy per queue URL, as AWS::IAM::Policy does per principal",
+      "state": "override",
+      "targets": [
+        {
+          "childCfnType": "AWS::SQS::QueueInlinePolicy",
+          "principalKey": "queue",
+          "property": "Queues",
+          "tfType": "awscc_sqs_queue_inline_policy"
+        }
+      ]
+    }
+  }
+}

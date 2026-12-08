@@ -1,39 +1,40 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_transit_gateway_route
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_transit_gateway_route
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcTransitGatewayRouteProps extends cdktn.TerraformMetaArguments {
     /**
     * Indicates whether to drop traffic that matches this route.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_transit_gateway_route#blackhole CcTransitGatewayRoute#blackhole}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_transit_gateway_route#blackhole CcTransitGatewayRoute#blackhole}
     */
     readonly blackhole?: boolean | cdktn.IResolvable;
     /**
     * The CIDR range used for destination matches. Routing decisions are based on the most specific match.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_transit_gateway_route#destination_cidr_block CcTransitGatewayRoute#destination_cidr_block}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_transit_gateway_route#destination_cidr_block CcTransitGatewayRoute#destination_cidr_block}
     */
     readonly destinationCidrBlock: string;
     /**
     * The ID of transit gateway attachment.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_transit_gateway_route#transit_gateway_attachment_id CcTransitGatewayRoute#transit_gateway_attachment_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_transit_gateway_route#transit_gateway_attachment_id CcTransitGatewayRoute#transit_gateway_attachment_id}
     */
     readonly transitGatewayAttachmentId?: string;
     /**
     * The ID of transit gateway route table.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_transit_gateway_route#transit_gateway_route_table_id CcTransitGatewayRoute#transit_gateway_route_table_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_transit_gateway_route#transit_gateway_route_table_id CcTransitGatewayRoute#transit_gateway_route_table_id}
     */
     readonly transitGatewayRouteTableId: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_transit_gateway_route awscc_ec2_transit_gateway_route}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_transit_gateway_route awscc_ec2_transit_gateway_route}
 */
 export class CcTransitGatewayRoute extends cdktn.TerraformResource {
 
@@ -49,19 +50,26 @@ export class CcTransitGatewayRoute extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcTransitGatewayRoute resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcTransitGatewayRoute to import
-    * @param importFromId The id of the existing CcTransitGatewayRoute that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_transit_gateway_route#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcTransitGatewayRoute that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_transit_gateway_route#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcTransitGatewayRoute to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_ec2_transit_gateway_route", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::EC2::TransitGatewayRoute",l:[
+        {Blackhole:"b",DestinationCidrBlock:1,TransitGatewayAttachmentId:1,TransitGatewayRouteTableId:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcTransitGatewayRoute { return cfnRuntime.fromCfn(CcTransitGatewayRoute, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_transit_gateway_route awscc_ec2_transit_gateway_route} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_transit_gateway_route awscc_ec2_transit_gateway_route} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -72,7 +80,7 @@ export class CcTransitGatewayRoute extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_ec2_transit_gateway_route',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -82,11 +90,19 @@ export class CcTransitGatewayRoute extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._blackhole = config.blackhole;
-        this._destinationCidrBlock = config.destinationCidrBlock;
-        this._transitGatewayAttachmentId = config.transitGatewayAttachmentId;
-        this._transitGatewayRouteTableId = config.transitGatewayRouteTableId;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcTransitGatewayRouteProps) {
+        if (config.blackhole !== undefined) { this._blackhole = config.blackhole; }
+        if (config.destinationCidrBlock !== undefined) { this._destinationCidrBlock = config.destinationCidrBlock; }
+        if (config.transitGatewayAttachmentId !== undefined) { this._transitGatewayAttachmentId = config.transitGatewayAttachmentId; }
+        if (config.transitGatewayRouteTableId !== undefined) { this._transitGatewayRouteTableId = config.transitGatewayRouteTableId; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

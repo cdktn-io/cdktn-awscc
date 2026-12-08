@@ -1,57 +1,58 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/rds_db_proxy_endpoint
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/rds_db_proxy_endpoint
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcDBProxyEndpointProps extends cdktn.TerraformMetaArguments {
     /**
     * The identifier for the DB proxy endpoint. This name must be unique for all DB proxy endpoints owned by your AWS account in the specified AWS Region.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/rds_db_proxy_endpoint#db_proxy_endpoint_name CcDBProxyEndpoint#db_proxy_endpoint_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/rds_db_proxy_endpoint#db_proxy_endpoint_name CcDBProxyEndpoint#db_proxy_endpoint_name}
     */
     readonly dbProxyEndpointName: string;
     /**
     * The identifier for the proxy. This name must be unique for all proxies owned by your AWS account in the specified AWS Region.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/rds_db_proxy_endpoint#db_proxy_name CcDBProxyEndpoint#db_proxy_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/rds_db_proxy_endpoint#db_proxy_name CcDBProxyEndpoint#db_proxy_name}
     */
     readonly dbProxyName: string;
     /**
     * The network type of the DB proxy endpoint. The network type determines the IP version that the proxy endpoint supports.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/rds_db_proxy_endpoint#endpoint_network_type CcDBProxyEndpoint#endpoint_network_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/rds_db_proxy_endpoint#endpoint_network_type CcDBProxyEndpoint#endpoint_network_type}
     */
     readonly endpointNetworkType?: string;
     /**
     * An optional set of key-value pairs to associate arbitrary data of your choosing with the DB proxy endpoint.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/rds_db_proxy_endpoint#tags CcDBProxyEndpoint#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/rds_db_proxy_endpoint#tags CcDBProxyEndpoint#tags}
     */
     readonly tags?: CcDBProxyEndpoint.TagFormatProperty[] | cdktn.IResolvable;
     /**
     * A value that indicates whether the DB proxy endpoint can be used for read/write or read-only operations.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/rds_db_proxy_endpoint#target_role CcDBProxyEndpoint#target_role}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/rds_db_proxy_endpoint#target_role CcDBProxyEndpoint#target_role}
     */
     readonly targetRole?: string;
     /**
     * VPC security group IDs to associate with the new DB proxy endpoint.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/rds_db_proxy_endpoint#vpc_security_group_ids CcDBProxyEndpoint#vpc_security_group_ids}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/rds_db_proxy_endpoint#vpc_security_group_ids CcDBProxyEndpoint#vpc_security_group_ids}
     */
     readonly vpcSecurityGroupIds?: string[];
     /**
     * VPC subnet IDs to associate with the new DB proxy endpoint.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/rds_db_proxy_endpoint#vpc_subnet_ids CcDBProxyEndpoint#vpc_subnet_ids}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/rds_db_proxy_endpoint#vpc_subnet_ids CcDBProxyEndpoint#vpc_subnet_ids}
     */
     readonly vpcSubnetIds: string[];
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/rds_db_proxy_endpoint awscc_rds_db_proxy_endpoint}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/rds_db_proxy_endpoint awscc_rds_db_proxy_endpoint}
 */
 export class CcDBProxyEndpoint extends cdktn.TerraformResource {
 
@@ -67,19 +68,27 @@ export class CcDBProxyEndpoint extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcDBProxyEndpoint resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcDBProxyEndpoint to import
-    * @param importFromId The id of the existing CcDBProxyEndpoint that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/rds_db_proxy_endpoint#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcDBProxyEndpoint that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/rds_db_proxy_endpoint#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcDBProxyEndpoint to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_rds_db_proxy_endpoint", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::RDS::DBProxyEndpoint",l:[
+        {DBProxyEndpointName:1,DBProxyName:1,EndpointNetworkType:1,Tags:"[@1]",TargetRole:1,VpcSecurityGroupIds:"[s]",VpcSubnetIds:"[s]"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcDBProxyEndpoint { return cfnRuntime.fromCfn(CcDBProxyEndpoint, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/rds_db_proxy_endpoint awscc_rds_db_proxy_endpoint} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/rds_db_proxy_endpoint awscc_rds_db_proxy_endpoint} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -90,7 +99,7 @@ export class CcDBProxyEndpoint extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_rds_db_proxy_endpoint',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -100,14 +109,22 @@ export class CcDBProxyEndpoint extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._dbProxyEndpointName = config.dbProxyEndpointName;
-        this._dbProxyName = config.dbProxyName;
-        this._endpointNetworkType = config.endpointNetworkType;
-        this._tags.internalValue = config.tags;
-        this._targetRole = config.targetRole;
-        this._vpcSecurityGroupIds = config.vpcSecurityGroupIds;
-        this._vpcSubnetIds = config.vpcSubnetIds;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcDBProxyEndpointProps) {
+        if (config.dbProxyEndpointName !== undefined) { this._dbProxyEndpointName = config.dbProxyEndpointName; }
+        if (config.dbProxyName !== undefined) { this._dbProxyName = config.dbProxyName; }
+        if (config.endpointNetworkType !== undefined) { this._endpointNetworkType = config.endpointNetworkType; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.targetRole !== undefined) { this._targetRole = config.targetRole; }
+        if (config.vpcSecurityGroupIds !== undefined) { this._vpcSecurityGroupIds = config.vpcSecurityGroupIds; }
+        if (config.vpcSubnetIds !== undefined) { this._vpcSubnetIds = config.vpcSubnetIds; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -348,11 +365,11 @@ export function ccDBProxyEndpointTagFormatPropertyToHclTerraform(struct?: CcDBPr
 export namespace CcDBProxyEndpoint {
 export interface TagFormatProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/rds_db_proxy_endpoint#key CcDBProxyEndpoint#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/rds_db_proxy_endpoint#key CcDBProxyEndpoint#key}
     */
     readonly key?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/rds_db_proxy_endpoint#value CcDBProxyEndpoint#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/rds_db_proxy_endpoint#value CcDBProxyEndpoint#value}
     */
     readonly value?: string;
 }

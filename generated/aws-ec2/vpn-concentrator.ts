@@ -1,33 +1,34 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_vpn_concentrator
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_vpn_concentrator
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcVPNConcentratorProps extends cdktn.TerraformMetaArguments {
     /**
     * Any tags assigned to the VPN concentrator.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_vpn_concentrator#tags CcVPNConcentrator#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_vpn_concentrator#tags CcVPNConcentrator#tags}
     */
     readonly tags?: CcVPNConcentrator.TagProperty[] | cdktn.IResolvable;
     /**
     * The ID of the transit gateway associated with the VPN concentrator.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_vpn_concentrator#transit_gateway_id CcVPNConcentrator#transit_gateway_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_vpn_concentrator#transit_gateway_id CcVPNConcentrator#transit_gateway_id}
     */
-    readonly transitGatewayId: string;
+    readonly transitGatewayId?: string;
     /**
     * The type of VPN concentrator.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_vpn_concentrator#type CcVPNConcentrator#type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_vpn_concentrator#type CcVPNConcentrator#type}
     */
     readonly type: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_vpn_concentrator awscc_ec2_vpn_concentrator}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_vpn_concentrator awscc_ec2_vpn_concentrator}
 */
 export class CcVPNConcentrator extends cdktn.TerraformResource {
 
@@ -43,19 +44,27 @@ export class CcVPNConcentrator extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcVPNConcentrator resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcVPNConcentrator to import
-    * @param importFromId The id of the existing CcVPNConcentrator that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_vpn_concentrator#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcVPNConcentrator that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_vpn_concentrator#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcVPNConcentrator to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_ec2_vpn_concentrator", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::EC2::VPNConcentrator",l:[
+        {Tags:"[@1]",TransitGatewayId:1,Type:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcVPNConcentrator { return cfnRuntime.fromCfn(CcVPNConcentrator, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_vpn_concentrator awscc_ec2_vpn_concentrator} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_vpn_concentrator awscc_ec2_vpn_concentrator} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -66,7 +75,7 @@ export class CcVPNConcentrator extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_ec2_vpn_concentrator',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -76,10 +85,18 @@ export class CcVPNConcentrator extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._tags.internalValue = config.tags;
-        this._transitGatewayId = config.transitGatewayId;
-        this._type = config.type;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcVPNConcentratorProps) {
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.transitGatewayId !== undefined) { this._transitGatewayId = config.transitGatewayId; }
+        if (config.type !== undefined) { this._type = config.type; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -111,13 +128,16 @@ export class CcVPNConcentrator extends cdktn.TerraformResource {
         return this.getStringAttribute('transit_gateway_attachment_id');
     }
 
-    // transit_gateway_id - computed: false, optional: false, required: true
+    // transit_gateway_id - computed: true, optional: true, required: false
     private _transitGatewayId?: string; 
     public get transitGatewayId() {
         return this.getStringAttribute('transit_gateway_id');
     }
     public set transitGatewayId(value: string) {
         this._transitGatewayId = value;
+    }
+    public resetTransitGatewayId() {
+        this._transitGatewayId = undefined;
     }
     // Temporarily expose input value. Use with caution.
     public get transitGatewayIdInput() {
@@ -224,14 +244,14 @@ export interface TagProperty {
     * The key of the tag.
     *  Constraints: Tag keys are case-sensitive and accept a maximum of 127 Unicode characters. May not begin with ``aws:``.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_vpn_concentrator#key CcVPNConcentrator#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_vpn_concentrator#key CcVPNConcentrator#key}
     */
     readonly key?: string;
     /**
     * The value of the tag.
     *  Constraints: Tag values are case-sensitive and accept a maximum of 256 Unicode characters.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_vpn_concentrator#value CcVPNConcentrator#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_vpn_concentrator#value CcVPNConcentrator#value}
     */
     readonly value?: string;
 }

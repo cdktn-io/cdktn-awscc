@@ -1,57 +1,58 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/amazonmq_configuration
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/amazonmq_configuration
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcConfigurationProps extends cdktn.TerraformMetaArguments {
     /**
     * The authentication strategy associated with the configuration. The default is SIMPLE.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/amazonmq_configuration#authentication_strategy CcConfiguration#authentication_strategy}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/amazonmq_configuration#authentication_strategy CcConfiguration#authentication_strategy}
     */
     readonly authenticationStrategy?: string;
     /**
     * The base64-encoded XML configuration.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/amazonmq_configuration#data CcConfiguration#data}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/amazonmq_configuration#data CcConfiguration#data}
     */
     readonly data?: string;
     /**
     * The description of the configuration.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/amazonmq_configuration#description CcConfiguration#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/amazonmq_configuration#description CcConfiguration#description}
     */
     readonly description?: string;
     /**
     * The type of broker engine. Note: Currently, Amazon MQ only supports ACTIVEMQ for creating and editing broker configurations.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/amazonmq_configuration#engine_type CcConfiguration#engine_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/amazonmq_configuration#engine_type CcConfiguration#engine_type}
     */
     readonly engineType: string;
     /**
     * The version of the broker engine.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/amazonmq_configuration#engine_version CcConfiguration#engine_version}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/amazonmq_configuration#engine_version CcConfiguration#engine_version}
     */
     readonly engineVersion?: string;
     /**
     * The name of the configuration.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/amazonmq_configuration#name CcConfiguration#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/amazonmq_configuration#name CcConfiguration#name}
     */
     readonly name: string;
     /**
     * Create tags when creating the configuration.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/amazonmq_configuration#tags CcConfiguration#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/amazonmq_configuration#tags CcConfiguration#tags}
     */
     readonly tags?: CcConfiguration.TagsEntryProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/amazonmq_configuration awscc_amazonmq_configuration}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/amazonmq_configuration awscc_amazonmq_configuration}
 */
 export class CcConfiguration extends cdktn.TerraformResource {
 
@@ -67,19 +68,27 @@ export class CcConfiguration extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcConfiguration resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcConfiguration to import
-    * @param importFromId The id of the existing CcConfiguration that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/amazonmq_configuration#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcConfiguration that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/amazonmq_configuration#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcConfiguration to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_amazonmq_configuration", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::AmazonMQ::Configuration",l:[
+        {AuthenticationStrategy:1,Data:1,Description:1,EngineType:1,EngineVersion:1,Name:1,Tags:"[@1]"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcConfiguration { return cfnRuntime.fromCfn(CcConfiguration, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/amazonmq_configuration awscc_amazonmq_configuration} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/amazonmq_configuration awscc_amazonmq_configuration} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -90,7 +99,7 @@ export class CcConfiguration extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_amazonmq_configuration',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -100,14 +109,22 @@ export class CcConfiguration extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._authenticationStrategy = config.authenticationStrategy;
-        this._data = config.data;
-        this._description = config.description;
-        this._engineType = config.engineType;
-        this._engineVersion = config.engineVersion;
-        this._name = config.name;
-        this._tags.internalValue = config.tags;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcConfigurationProps) {
+        if (config.authenticationStrategy !== undefined) { this._authenticationStrategy = config.authenticationStrategy; }
+        if (config.data !== undefined) { this._data = config.data; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.engineType !== undefined) { this._engineType = config.engineType; }
+        if (config.engineVersion !== undefined) { this._engineVersion = config.engineVersion; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -346,11 +363,11 @@ export function ccConfigurationTagsEntryPropertyToHclTerraform(struct?: CcConfig
 export namespace CcConfiguration {
 export interface TagsEntryProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/amazonmq_configuration#key CcConfiguration#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/amazonmq_configuration#key CcConfiguration#key}
     */
     readonly key?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/amazonmq_configuration#value CcConfiguration#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/amazonmq_configuration#value CcConfiguration#value}
     */
     readonly value?: string;
 }

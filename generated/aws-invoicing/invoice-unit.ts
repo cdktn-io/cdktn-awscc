@@ -1,39 +1,40 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/invoicing_invoice_unit
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/invoicing_invoice_unit
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcInvoiceUnitProps extends cdktn.TerraformMetaArguments {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/invoicing_invoice_unit#description CcInvoiceUnit#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/invoicing_invoice_unit#description CcInvoiceUnit#description}
     */
     readonly description?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/invoicing_invoice_unit#invoice_receiver CcInvoiceUnit#invoice_receiver}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/invoicing_invoice_unit#invoice_receiver CcInvoiceUnit#invoice_receiver}
     */
     readonly invoiceReceiver: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/invoicing_invoice_unit#name CcInvoiceUnit#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/invoicing_invoice_unit#name CcInvoiceUnit#name}
     */
     readonly name: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/invoicing_invoice_unit#resource_tags CcInvoiceUnit#resource_tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/invoicing_invoice_unit#resource_tags CcInvoiceUnit#resource_tags}
     */
     readonly resourceTags?: CcInvoiceUnit.ResourceTagProperty[] | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/invoicing_invoice_unit#rule CcInvoiceUnit#rule}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/invoicing_invoice_unit#rule CcInvoiceUnit#rule}
     */
     readonly rule: CcInvoiceUnit.RuleProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/invoicing_invoice_unit#tax_inheritance_disabled CcInvoiceUnit#tax_inheritance_disabled}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/invoicing_invoice_unit#tax_inheritance_disabled CcInvoiceUnit#tax_inheritance_disabled}
     */
     readonly taxInheritanceDisabled?: boolean | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/invoicing_invoice_unit awscc_invoicing_invoice_unit}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/invoicing_invoice_unit awscc_invoicing_invoice_unit}
 */
 export class CcInvoiceUnit extends cdktn.TerraformResource {
 
@@ -49,19 +50,28 @@ export class CcInvoiceUnit extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcInvoiceUnit resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcInvoiceUnit to import
-    * @param importFromId The id of the existing CcInvoiceUnit that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/invoicing_invoice_unit#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcInvoiceUnit that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/invoicing_invoice_unit#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcInvoiceUnit to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_invoicing_invoice_unit", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Invoicing::InvoiceUnit",l:[
+        {Description:1,InvoiceReceiver:1,Name:1,ResourceTags:"[@1]",Rule:"@2",TaxInheritanceDisabled:"b"},
+        {Key:1,Value:1},
+        {LinkedAccounts:"[s]"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcInvoiceUnit { return cfnRuntime.fromCfn(CcInvoiceUnit, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/invoicing_invoice_unit awscc_invoicing_invoice_unit} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/invoicing_invoice_unit awscc_invoicing_invoice_unit} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -72,7 +82,7 @@ export class CcInvoiceUnit extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_invoicing_invoice_unit',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -82,13 +92,21 @@ export class CcInvoiceUnit extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._description = config.description;
-        this._invoiceReceiver = config.invoiceReceiver;
-        this._name = config.name;
-        this._resourceTags.internalValue = config.resourceTags;
-        this._rule.internalValue = config.rule;
-        this._taxInheritanceDisabled = config.taxInheritanceDisabled;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcInvoiceUnitProps) {
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.invoiceReceiver !== undefined) { this._invoiceReceiver = config.invoiceReceiver; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.resourceTags !== undefined) { this._resourceTags.internalValue = config.resourceTags; }
+        if (config.rule !== undefined) { this._rule.internalValue = config.rule; }
+        if (config.taxInheritanceDisabled !== undefined) { this._taxInheritanceDisabled = config.taxInheritanceDisabled; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -326,11 +344,11 @@ export function ccInvoiceUnitRulePropertyToHclTerraform(struct?: CcInvoiceUnit.R
 export namespace CcInvoiceUnit {
 export interface ResourceTagProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/invoicing_invoice_unit#key CcInvoiceUnit#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/invoicing_invoice_unit#key CcInvoiceUnit#key}
     */
     readonly key?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/invoicing_invoice_unit#value CcInvoiceUnit#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/invoicing_invoice_unit#value CcInvoiceUnit#value}
     */
     readonly value?: string;
 }
@@ -438,7 +456,7 @@ export class ResourceTagPropertyList extends cdktn.ComplexList {
 }
 export interface RuleProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/invoicing_invoice_unit#linked_accounts CcInvoiceUnit#linked_accounts}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/invoicing_invoice_unit#linked_accounts CcInvoiceUnit#linked_accounts}
     */
     readonly linkedAccounts: string[];
 }

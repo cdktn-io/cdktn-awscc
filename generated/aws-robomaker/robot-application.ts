@@ -1,51 +1,52 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/robomaker_robot_application
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/robomaker_robot_application
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcRobotApplicationProps extends cdktn.TerraformMetaArguments {
     /**
     * The revision ID of robot application.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/robomaker_robot_application#current_revision_id CcRobotApplication#current_revision_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/robomaker_robot_application#current_revision_id CcRobotApplication#current_revision_id}
     */
     readonly currentRevisionId?: string;
     /**
     * The URI of the Docker image for the robot application.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/robomaker_robot_application#environment CcRobotApplication#environment}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/robomaker_robot_application#environment CcRobotApplication#environment}
     */
     readonly environment?: string;
     /**
     * The name of the robot application.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/robomaker_robot_application#name CcRobotApplication#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/robomaker_robot_application#name CcRobotApplication#name}
     */
     readonly name?: string;
     /**
     * The robot software suite used by the robot application.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/robomaker_robot_application#robot_software_suite CcRobotApplication#robot_software_suite}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/robomaker_robot_application#robot_software_suite CcRobotApplication#robot_software_suite}
     */
     readonly robotSoftwareSuite: CcRobotApplication.RobotSoftwareSuiteProperty;
     /**
     * The sources of the robot application.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/robomaker_robot_application#sources CcRobotApplication#sources}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/robomaker_robot_application#sources CcRobotApplication#sources}
     */
     readonly sources?: CcRobotApplication.SourceConfigProperty[] | cdktn.IResolvable;
     /**
     * A key-value pair to associate with a resource.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/robomaker_robot_application#tags CcRobotApplication#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/robomaker_robot_application#tags CcRobotApplication#tags}
     */
     readonly tags?: { [key: string]: string };
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/robomaker_robot_application awscc_robomaker_robot_application}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/robomaker_robot_application awscc_robomaker_robot_application}
 */
 export class CcRobotApplication extends cdktn.TerraformResource {
 
@@ -61,19 +62,28 @@ export class CcRobotApplication extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcRobotApplication resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcRobotApplication to import
-    * @param importFromId The id of the existing CcRobotApplication that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/robomaker_robot_application#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcRobotApplication that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/robomaker_robot_application#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcRobotApplication to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_robomaker_robot_application", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::RoboMaker::RobotApplication",l:[
+        {CurrentRevisionId:1,Environment:1,Name:1,RobotSoftwareSuite:"@1",Sources:"[@2]",Tags:"<s>"},
+        {Name:1,Version:1},
+        {Architecture:1,S3Bucket:1,S3Key:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcRobotApplication { return cfnRuntime.fromCfn(CcRobotApplication, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/robomaker_robot_application awscc_robomaker_robot_application} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/robomaker_robot_application awscc_robomaker_robot_application} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -84,7 +94,7 @@ export class CcRobotApplication extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_robomaker_robot_application',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -94,13 +104,21 @@ export class CcRobotApplication extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._currentRevisionId = config.currentRevisionId;
-        this._environment = config.environment;
-        this._name = config.name;
-        this._robotSoftwareSuite.internalValue = config.robotSoftwareSuite;
-        this._sources.internalValue = config.sources;
-        this._tags = config.tags;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcRobotApplicationProps) {
+        if (config.currentRevisionId !== undefined) { this._currentRevisionId = config.currentRevisionId; }
+        if (config.environment !== undefined) { this._environment = config.environment; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.robotSoftwareSuite !== undefined) { this._robotSoftwareSuite.internalValue = config.robotSoftwareSuite; }
+        if (config.sources !== undefined) { this._sources.internalValue = config.sources; }
+        if (config.tags !== undefined) { this._tags = config.tags; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -355,13 +373,13 @@ export interface RobotSoftwareSuiteProperty {
     /**
     * The name of robot software suite.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/robomaker_robot_application#name CcRobotApplication#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/robomaker_robot_application#name CcRobotApplication#name}
     */
     readonly name: string;
     /**
     * The version of robot software suite.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/robomaker_robot_application#version CcRobotApplication#version}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/robomaker_robot_application#version CcRobotApplication#version}
     */
     readonly version?: string;
 }
@@ -446,19 +464,19 @@ export interface SourceConfigProperty {
     /**
     * The architecture of robot application.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/robomaker_robot_application#architecture CcRobotApplication#architecture}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/robomaker_robot_application#architecture CcRobotApplication#architecture}
     */
     readonly architecture?: string;
     /**
     * The Arn of the S3Bucket that stores the robot application source.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/robomaker_robot_application#s3_bucket CcRobotApplication#s3_bucket}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/robomaker_robot_application#s3_bucket CcRobotApplication#s3_bucket}
     */
     readonly s3Bucket?: string;
     /**
     * The s3 key of robot application source.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/robomaker_robot_application#s3_key CcRobotApplication#s3_key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/robomaker_robot_application#s3_key CcRobotApplication#s3_key}
     */
     readonly s3Key?: string;
 }

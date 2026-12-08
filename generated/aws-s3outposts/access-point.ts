@@ -1,39 +1,40 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/s3outposts_access_point
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/s3outposts_access_point
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcAccessPointProps extends cdktn.TerraformMetaArguments {
     /**
     * The Amazon Resource Name (ARN) of the bucket you want to associate this AccessPoint with.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/s3outposts_access_point#bucket CcAccessPoint#bucket}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/s3outposts_access_point#bucket CcAccessPoint#bucket}
     */
     readonly bucket: string;
     /**
     * A name for the AccessPoint.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/s3outposts_access_point#name CcAccessPoint#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/s3outposts_access_point#name CcAccessPoint#name}
     */
     readonly name: string;
     /**
     * The access point policy associated with this access point.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/s3outposts_access_point#policy CcAccessPoint#policy}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/s3outposts_access_point#policy CcAccessPoint#policy}
     */
     readonly policy?: string;
     /**
     * Virtual Private Cloud (VPC) from which requests can be made to the AccessPoint.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/s3outposts_access_point#vpc_configuration CcAccessPoint#vpc_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/s3outposts_access_point#vpc_configuration CcAccessPoint#vpc_configuration}
     */
     readonly vpcConfiguration: CcAccessPoint.VpcConfigurationProperty;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/s3outposts_access_point awscc_s3outposts_access_point}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/s3outposts_access_point awscc_s3outposts_access_point}
 */
 export class CcAccessPoint extends cdktn.TerraformResource {
 
@@ -49,19 +50,27 @@ export class CcAccessPoint extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcAccessPoint resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcAccessPoint to import
-    * @param importFromId The id of the existing CcAccessPoint that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/s3outposts_access_point#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcAccessPoint that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/s3outposts_access_point#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcAccessPoint to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_s3outposts_access_point", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::S3Outposts::AccessPoint",l:[
+        {Bucket:1,Name:1,Policy:"j",VpcConfiguration:"@1"},
+        {VpcId:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcAccessPoint { return cfnRuntime.fromCfn(CcAccessPoint, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/s3outposts_access_point awscc_s3outposts_access_point} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/s3outposts_access_point awscc_s3outposts_access_point} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -72,7 +81,7 @@ export class CcAccessPoint extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_s3outposts_access_point',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -82,11 +91,19 @@ export class CcAccessPoint extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._bucket = config.bucket;
-        this._name = config.name;
-        this._policy = config.policy;
-        this._vpcConfiguration.internalValue = config.vpcConfiguration;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcAccessPointProps) {
+        if (config.bucket !== undefined) { this._bucket = config.bucket; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.policy !== undefined) { this._policy = config.policy; }
+        if (config.vpcConfiguration !== undefined) { this._vpcConfiguration.internalValue = config.vpcConfiguration; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -238,7 +255,7 @@ export interface VpcConfigurationProperty {
     /**
     * Virtual Private Cloud (VPC) Id from which AccessPoint will allow requests.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/s3outposts_access_point#vpc_id CcAccessPoint#vpc_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/s3outposts_access_point#vpc_id CcAccessPoint#vpc_id}
     */
     readonly vpcId?: string;
 }

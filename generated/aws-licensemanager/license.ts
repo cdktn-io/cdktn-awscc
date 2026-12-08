@@ -1,75 +1,76 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/licensemanager_license
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/licensemanager_license
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcLicenseProps extends cdktn.TerraformMetaArguments {
     /**
     * Beneficiary of the license.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/licensemanager_license#beneficiary CcLicense#beneficiary}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/licensemanager_license#beneficiary CcLicense#beneficiary}
     */
     readonly beneficiary: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/licensemanager_license#consumption_configuration CcLicense#consumption_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/licensemanager_license#consumption_configuration CcLicense#consumption_configuration}
     */
     readonly consumptionConfiguration: CcLicense.ConsumptionConfigurationProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/licensemanager_license#entitlements CcLicense#entitlements}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/licensemanager_license#entitlements CcLicense#entitlements}
     */
     readonly entitlements: CcLicense.EntitlementProperty[] | cdktn.IResolvable;
     /**
     * Home region for the created license.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/licensemanager_license#home_region CcLicense#home_region}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/licensemanager_license#home_region CcLicense#home_region}
     */
     readonly homeRegion: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/licensemanager_license#issuer CcLicense#issuer}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/licensemanager_license#issuer CcLicense#issuer}
     */
     readonly issuer: CcLicense.IssuerDataProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/licensemanager_license#license_metadata CcLicense#license_metadata}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/licensemanager_license#license_metadata CcLicense#license_metadata}
     */
     readonly licenseMetadata?: CcLicense.MetadataProperty[] | cdktn.IResolvable;
     /**
     * Name for the created license.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/licensemanager_license#license_name CcLicense#license_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/licensemanager_license#license_name CcLicense#license_name}
     */
     readonly licenseName: string;
     /**
     * Product name for the created license.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/licensemanager_license#product_name CcLicense#product_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/licensemanager_license#product_name CcLicense#product_name}
     */
     readonly productName: string;
     /**
     * ProductSKU of the license.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/licensemanager_license#product_sku CcLicense#product_sku}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/licensemanager_license#product_sku CcLicense#product_sku}
     */
     readonly productSku: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/licensemanager_license#status CcLicense#status}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/licensemanager_license#status CcLicense#status}
     */
     readonly status?: string;
     /**
     * A list of tags to attach.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/licensemanager_license#tags CcLicense#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/licensemanager_license#tags CcLicense#tags}
     */
     readonly tags?: CcLicense.TagProperty[] | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/licensemanager_license#validity CcLicense#validity}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/licensemanager_license#validity CcLicense#validity}
     */
     readonly validity: CcLicense.ValidityDateFormatProperty;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/licensemanager_license awscc_licensemanager_license}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/licensemanager_license awscc_licensemanager_license}
 */
 export class CcLicense extends cdktn.TerraformResource {
 
@@ -85,19 +86,34 @@ export class CcLicense extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcLicense resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcLicense to import
-    * @param importFromId The id of the existing CcLicense that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/licensemanager_license#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcLicense that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/licensemanager_license#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcLicense to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_licensemanager_license", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::LicenseManager::License",l:[
+        {Beneficiary:1,ConsumptionConfiguration:"@1",Entitlements:"[@4]",HomeRegion:1,Issuer:"@5",LicenseMetadata:"[@6]",LicenseName:1,ProductName:1,ProductSKU:1,Status:1,Tags:"[@7]",Validity:"@8"},
+        {BorrowConfiguration:"@2",ProvisionalConfiguration:"@3",RenewType:1},
+        {AllowEarlyCheckIn:"b",MaxTimeToLiveInMinutes:"n"},
+        {MaxTimeToLiveInMinutes:"n"},
+        {AllowCheckIn:"b",MaxCount:"n",Name:1,Overage:"b",Unit:1,Value:1},
+        {Name:1,SignKey:1},
+        {Name:1,Value:1},
+        {Key:1,Value:1},
+        {Begin:1,End:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcLicense { return cfnRuntime.fromCfn(CcLicense, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/licensemanager_license awscc_licensemanager_license} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/licensemanager_license awscc_licensemanager_license} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -108,7 +124,7 @@ export class CcLicense extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_licensemanager_license',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -118,19 +134,27 @@ export class CcLicense extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._beneficiary = config.beneficiary;
-        this._consumptionConfiguration.internalValue = config.consumptionConfiguration;
-        this._entitlements.internalValue = config.entitlements;
-        this._homeRegion = config.homeRegion;
-        this._issuer.internalValue = config.issuer;
-        this._licenseMetadata.internalValue = config.licenseMetadata;
-        this._licenseName = config.licenseName;
-        this._productName = config.productName;
-        this._productSku = config.productSku;
-        this._status = config.status;
-        this._tags.internalValue = config.tags;
-        this._validity.internalValue = config.validity;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcLicenseProps) {
+        if (config.beneficiary !== undefined) { this._beneficiary = config.beneficiary; }
+        if (config.consumptionConfiguration !== undefined) { this._consumptionConfiguration.internalValue = config.consumptionConfiguration; }
+        if (config.entitlements !== undefined) { this._entitlements.internalValue = config.entitlements; }
+        if (config.homeRegion !== undefined) { this._homeRegion = config.homeRegion; }
+        if (config.issuer !== undefined) { this._issuer.internalValue = config.issuer; }
+        if (config.licenseMetadata !== undefined) { this._licenseMetadata.internalValue = config.licenseMetadata; }
+        if (config.licenseName !== undefined) { this._licenseName = config.licenseName; }
+        if (config.productName !== undefined) { this._productName = config.productName; }
+        if (config.productSku !== undefined) { this._productSku = config.productSku; }
+        if (config.status !== undefined) { this._status = config.status; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.validity !== undefined) { this._validity.internalValue = config.validity; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -745,11 +769,11 @@ export function ccLicenseValidityDateFormatPropertyToHclTerraform(struct?: CcLic
 export namespace CcLicense {
 export interface BorrowConfigurationProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/licensemanager_license#allow_early_check_in CcLicense#allow_early_check_in}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/licensemanager_license#allow_early_check_in CcLicense#allow_early_check_in}
     */
     readonly allowEarlyCheckIn?: boolean | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/licensemanager_license#max_time_to_live_in_minutes CcLicense#max_time_to_live_in_minutes}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/licensemanager_license#max_time_to_live_in_minutes CcLicense#max_time_to_live_in_minutes}
     */
     readonly maxTimeToLiveInMinutes?: number;
 }
@@ -835,7 +859,7 @@ export class BorrowConfigurationPropertyOutputReference extends cdktn.ComplexObj
 }
 export interface ProvisionalConfigurationProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/licensemanager_license#max_time_to_live_in_minutes CcLicense#max_time_to_live_in_minutes}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/licensemanager_license#max_time_to_live_in_minutes CcLicense#max_time_to_live_in_minutes}
     */
     readonly maxTimeToLiveInMinutes?: number;
 }
@@ -899,15 +923,15 @@ export class ProvisionalConfigurationPropertyOutputReference extends cdktn.Compl
 }
 export interface ConsumptionConfigurationProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/licensemanager_license#borrow_configuration CcLicense#borrow_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/licensemanager_license#borrow_configuration CcLicense#borrow_configuration}
     */
     readonly borrowConfiguration?: BorrowConfigurationProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/licensemanager_license#provisional_configuration CcLicense#provisional_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/licensemanager_license#provisional_configuration CcLicense#provisional_configuration}
     */
     readonly provisionalConfiguration?: ProvisionalConfigurationProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/licensemanager_license#renew_type CcLicense#renew_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/licensemanager_license#renew_type CcLicense#renew_type}
     */
     readonly renewType?: string;
 }
@@ -1015,27 +1039,27 @@ export class ConsumptionConfigurationPropertyOutputReference extends cdktn.Compl
 }
 export interface EntitlementProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/licensemanager_license#allow_check_in CcLicense#allow_check_in}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/licensemanager_license#allow_check_in CcLicense#allow_check_in}
     */
     readonly allowCheckIn?: boolean | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/licensemanager_license#max_count CcLicense#max_count}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/licensemanager_license#max_count CcLicense#max_count}
     */
     readonly maxCount?: number;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/licensemanager_license#name CcLicense#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/licensemanager_license#name CcLicense#name}
     */
     readonly name: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/licensemanager_license#overage CcLicense#overage}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/licensemanager_license#overage CcLicense#overage}
     */
     readonly overage?: boolean | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/licensemanager_license#unit CcLicense#unit}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/licensemanager_license#unit CcLicense#unit}
     */
     readonly unit: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/licensemanager_license#value CcLicense#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/licensemanager_license#value CcLicense#value}
     */
     readonly value?: string;
 }
@@ -1225,11 +1249,11 @@ export class EntitlementPropertyList extends cdktn.ComplexList {
 }
 export interface IssuerDataProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/licensemanager_license#name CcLicense#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/licensemanager_license#name CcLicense#name}
     */
     readonly name: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/licensemanager_license#sign_key CcLicense#sign_key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/licensemanager_license#sign_key CcLicense#sign_key}
     */
     readonly signKey?: string;
 }
@@ -1312,11 +1336,11 @@ export class IssuerDataPropertyOutputReference extends cdktn.ComplexObject {
 }
 export interface MetadataProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/licensemanager_license#name CcLicense#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/licensemanager_license#name CcLicense#name}
     */
     readonly name?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/licensemanager_license#value CcLicense#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/licensemanager_license#value CcLicense#value}
     */
     readonly value?: string;
 }
@@ -1426,13 +1450,13 @@ export interface TagProperty {
     /**
     * The key name of the tag.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/licensemanager_license#key CcLicense#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/licensemanager_license#key CcLicense#key}
     */
     readonly key?: string;
     /**
     * The value for the tag.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/licensemanager_license#value CcLicense#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/licensemanager_license#value CcLicense#value}
     */
     readonly value?: string;
 }
@@ -1542,13 +1566,13 @@ export interface ValidityDateFormatProperty {
     /**
     * Validity begin date for the license.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/licensemanager_license#begin CcLicense#begin}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/licensemanager_license#begin CcLicense#begin}
     */
     readonly begin: string;
     /**
     * Validity begin date for the license.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/licensemanager_license#end CcLicense#end}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/licensemanager_license#end CcLicense#end}
     */
     readonly end: string;
 }

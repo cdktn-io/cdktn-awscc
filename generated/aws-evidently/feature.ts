@@ -1,49 +1,50 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/evidently_feature
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/evidently_feature
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcFeatureProps extends cdktn.TerraformMetaArguments {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/evidently_feature#default_variation CcFeature#default_variation}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/evidently_feature#default_variation CcFeature#default_variation}
     */
     readonly defaultVariation?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/evidently_feature#description CcFeature#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/evidently_feature#description CcFeature#description}
     */
     readonly description?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/evidently_feature#entity_overrides CcFeature#entity_overrides}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/evidently_feature#entity_overrides CcFeature#entity_overrides}
     */
     readonly entityOverrides?: CcFeature.EntityOverrideProperty[] | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/evidently_feature#evaluation_strategy CcFeature#evaluation_strategy}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/evidently_feature#evaluation_strategy CcFeature#evaluation_strategy}
     */
     readonly evaluationStrategy?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/evidently_feature#name CcFeature#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/evidently_feature#name CcFeature#name}
     */
     readonly name: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/evidently_feature#project CcFeature#project}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/evidently_feature#project CcFeature#project}
     */
     readonly project: string;
     /**
     * An array of key-value pairs to apply to this resource.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/evidently_feature#tags CcFeature#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/evidently_feature#tags CcFeature#tags}
     */
     readonly tags?: CcFeature.TagProperty[] | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/evidently_feature#variations CcFeature#variations}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/evidently_feature#variations CcFeature#variations}
     */
     readonly variations: CcFeature.VariationObjectProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/evidently_feature awscc_evidently_feature}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/evidently_feature awscc_evidently_feature}
 */
 export class CcFeature extends cdktn.TerraformResource {
 
@@ -59,19 +60,29 @@ export class CcFeature extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcFeature resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcFeature to import
-    * @param importFromId The id of the existing CcFeature that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/evidently_feature#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcFeature that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/evidently_feature#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcFeature to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_evidently_feature", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Evidently::Feature",l:[
+        {DefaultVariation:1,Description:1,EntityOverrides:"(@1)",EvaluationStrategy:1,Name:1,Project:1,Tags:"(@2)",Variations:"[@3]"},
+        {EntityId:1,Variation:1},
+        {Key:1,Value:1},
+        {BooleanValue:"b",DoubleValue:"n",LongValue:"n",StringValue:1,VariationName:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcFeature { return cfnRuntime.fromCfn(CcFeature, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/evidently_feature awscc_evidently_feature} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/evidently_feature awscc_evidently_feature} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -82,7 +93,7 @@ export class CcFeature extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_evidently_feature',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -92,15 +103,23 @@ export class CcFeature extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._defaultVariation = config.defaultVariation;
-        this._description = config.description;
-        this._entityOverrides.internalValue = config.entityOverrides;
-        this._evaluationStrategy = config.evaluationStrategy;
-        this._name = config.name;
-        this._project = config.project;
-        this._tags.internalValue = config.tags;
-        this._variations.internalValue = config.variations;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcFeatureProps) {
+        if (config.defaultVariation !== undefined) { this._defaultVariation = config.defaultVariation; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.entityOverrides !== undefined) { this._entityOverrides.internalValue = config.entityOverrides; }
+        if (config.evaluationStrategy !== undefined) { this._evaluationStrategy = config.evaluationStrategy; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.project !== undefined) { this._project = config.project; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.variations !== undefined) { this._variations.internalValue = config.variations; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -444,11 +463,11 @@ export function ccFeatureVariationObjectPropertyToHclTerraform(struct?: CcFeatur
 export namespace CcFeature {
 export interface EntityOverrideProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/evidently_feature#entity_id CcFeature#entity_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/evidently_feature#entity_id CcFeature#entity_id}
     */
     readonly entityId?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/evidently_feature#variation CcFeature#variation}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/evidently_feature#variation CcFeature#variation}
     */
     readonly variation?: string;
 }
@@ -558,13 +577,13 @@ export interface TagProperty {
     /**
     * The key name of the tag. You can specify a value that is 1 to 128 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/evidently_feature#key CcFeature#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/evidently_feature#key CcFeature#key}
     */
     readonly key?: string;
     /**
     * The value for the tag. You can specify a value that is 0 to 256 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/evidently_feature#value CcFeature#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/evidently_feature#value CcFeature#value}
     */
     readonly value?: string;
 }
@@ -672,23 +691,23 @@ export class TagPropertyList extends cdktn.ComplexList {
 }
 export interface VariationObjectProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/evidently_feature#boolean_value CcFeature#boolean_value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/evidently_feature#boolean_value CcFeature#boolean_value}
     */
     readonly booleanValue?: boolean | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/evidently_feature#double_value CcFeature#double_value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/evidently_feature#double_value CcFeature#double_value}
     */
     readonly doubleValue?: number;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/evidently_feature#long_value CcFeature#long_value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/evidently_feature#long_value CcFeature#long_value}
     */
     readonly longValue?: number;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/evidently_feature#string_value CcFeature#string_value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/evidently_feature#string_value CcFeature#string_value}
     */
     readonly stringValue?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/evidently_feature#variation_name CcFeature#variation_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/evidently_feature#variation_name CcFeature#variation_name}
     */
     readonly variationName?: string;
 }

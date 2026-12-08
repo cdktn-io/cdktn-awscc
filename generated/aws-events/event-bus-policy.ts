@@ -1,51 +1,52 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/events_event_bus_policy
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/events_event_bus_policy
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcEventBusPolicyProps extends cdktn.TerraformMetaArguments {
     /**
     * The action that you are enabling the other account to perform.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/events_event_bus_policy#action CcEventBusPolicy#action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/events_event_bus_policy#action CcEventBusPolicy#action}
     */
     readonly action?: string;
     /**
     * This parameter enables you to limit the permission to accounts that fulfill a certain condition, such as being a member of a certain AWS organization.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/events_event_bus_policy#condition CcEventBusPolicy#condition}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/events_event_bus_policy#condition CcEventBusPolicy#condition}
     */
     readonly condition?: CcEventBusPolicy.ConditionProperty;
     /**
     * The name of the event bus associated with the rule. If you omit this, the default event bus is used.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/events_event_bus_policy#event_bus_name CcEventBusPolicy#event_bus_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/events_event_bus_policy#event_bus_name CcEventBusPolicy#event_bus_name}
     */
     readonly eventBusName?: string;
     /**
     * The 12-digit AWS account ID that you are permitting to put events to your default event bus. Specify "*" to permit any account to put events to your default event bus.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/events_event_bus_policy#principal CcEventBusPolicy#principal}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/events_event_bus_policy#principal CcEventBusPolicy#principal}
     */
     readonly principal?: string;
     /**
     * A JSON string that describes the permission policy statement. You can include a Policy parameter in the request instead of using the StatementId, Action, Principal, or Condition parameters.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/events_event_bus_policy#statement CcEventBusPolicy#statement}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/events_event_bus_policy#statement CcEventBusPolicy#statement}
     */
     readonly statement?: string;
     /**
     * An identifier string for the external account that you are granting permissions to
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/events_event_bus_policy#statement_id CcEventBusPolicy#statement_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/events_event_bus_policy#statement_id CcEventBusPolicy#statement_id}
     */
     readonly statementId: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/events_event_bus_policy awscc_events_event_bus_policy}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/events_event_bus_policy awscc_events_event_bus_policy}
 */
 export class CcEventBusPolicy extends cdktn.TerraformResource {
 
@@ -61,19 +62,27 @@ export class CcEventBusPolicy extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcEventBusPolicy resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcEventBusPolicy to import
-    * @param importFromId The id of the existing CcEventBusPolicy that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/events_event_bus_policy#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcEventBusPolicy that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/events_event_bus_policy#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcEventBusPolicy to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_events_event_bus_policy", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Events::EventBusPolicy",l:[
+        {Action:1,Condition:"@1",EventBusName:1,Principal:1,Statement:"j",StatementId:1},
+        {Key:1,Type:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcEventBusPolicy { return cfnRuntime.fromCfn(CcEventBusPolicy, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/events_event_bus_policy awscc_events_event_bus_policy} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/events_event_bus_policy awscc_events_event_bus_policy} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -84,7 +93,7 @@ export class CcEventBusPolicy extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_events_event_bus_policy',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -94,13 +103,21 @@ export class CcEventBusPolicy extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._action = config.action;
-        this._condition.internalValue = config.condition;
-        this._eventBusName = config.eventBusName;
-        this._principal = config.principal;
-        this._statement = config.statement;
-        this._statementId = config.statementId;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcEventBusPolicyProps) {
+        if (config.action !== undefined) { this._action = config.action; }
+        if (config.condition !== undefined) { this._condition.internalValue = config.condition; }
+        if (config.eventBusName !== undefined) { this._eventBusName = config.eventBusName; }
+        if (config.principal !== undefined) { this._principal = config.principal; }
+        if (config.statement !== undefined) { this._statement = config.statement; }
+        if (config.statementId !== undefined) { this._statementId = config.statementId; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -313,19 +330,19 @@ export interface ConditionProperty {
     /**
     * Specifies the value for the key. Currently, this must be the ID of the organization.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/events_event_bus_policy#key CcEventBusPolicy#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/events_event_bus_policy#key CcEventBusPolicy#key}
     */
     readonly key?: string;
     /**
     * Specifies the type of condition. Currently the only supported value is StringEquals.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/events_event_bus_policy#type CcEventBusPolicy#type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/events_event_bus_policy#type CcEventBusPolicy#type}
     */
     readonly type?: string;
     /**
     * Specifies the key for the condition. Currently the only supported key is aws:PrincipalOrgID.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/events_event_bus_policy#value CcEventBusPolicy#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/events_event_bus_policy#value CcEventBusPolicy#value}
     */
     readonly value?: string;
 }

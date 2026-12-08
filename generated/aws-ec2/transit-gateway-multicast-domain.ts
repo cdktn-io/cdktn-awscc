@@ -1,33 +1,34 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_transit_gateway_multicast_domain
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_transit_gateway_multicast_domain
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcTransitGatewayMulticastDomainProps extends cdktn.TerraformMetaArguments {
     /**
     * The options for the transit gateway multicast domain.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_transit_gateway_multicast_domain#options CcTransitGatewayMulticastDomain#options}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_transit_gateway_multicast_domain#options CcTransitGatewayMulticastDomain#options}
     */
     readonly options?: CcTransitGatewayMulticastDomain.OptionsProperty;
     /**
     * The tags for the transit gateway multicast domain.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_transit_gateway_multicast_domain#tags CcTransitGatewayMulticastDomain#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_transit_gateway_multicast_domain#tags CcTransitGatewayMulticastDomain#tags}
     */
     readonly tags?: CcTransitGatewayMulticastDomain.TagProperty[] | cdktn.IResolvable;
     /**
     * The ID of the transit gateway.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_transit_gateway_multicast_domain#transit_gateway_id CcTransitGatewayMulticastDomain#transit_gateway_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_transit_gateway_multicast_domain#transit_gateway_id CcTransitGatewayMulticastDomain#transit_gateway_id}
     */
     readonly transitGatewayId: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_transit_gateway_multicast_domain awscc_ec2_transit_gateway_multicast_domain}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_transit_gateway_multicast_domain awscc_ec2_transit_gateway_multicast_domain}
 */
 export class CcTransitGatewayMulticastDomain extends cdktn.TerraformResource {
 
@@ -43,19 +44,28 @@ export class CcTransitGatewayMulticastDomain extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcTransitGatewayMulticastDomain resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcTransitGatewayMulticastDomain to import
-    * @param importFromId The id of the existing CcTransitGatewayMulticastDomain that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_transit_gateway_multicast_domain#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcTransitGatewayMulticastDomain that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_transit_gateway_multicast_domain#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcTransitGatewayMulticastDomain to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_ec2_transit_gateway_multicast_domain", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::EC2::TransitGatewayMulticastDomain",l:[
+        {Options:"@1",Tags:"[@2]",TransitGatewayId:1},
+        {AutoAcceptSharedAssociations:1,Igmpv2Support:["s","igmpv_2_support"],StaticSourcesSupport:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcTransitGatewayMulticastDomain { return cfnRuntime.fromCfn(CcTransitGatewayMulticastDomain, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_transit_gateway_multicast_domain awscc_ec2_transit_gateway_multicast_domain} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_transit_gateway_multicast_domain awscc_ec2_transit_gateway_multicast_domain} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -66,7 +76,7 @@ export class CcTransitGatewayMulticastDomain extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_ec2_transit_gateway_multicast_domain',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -76,10 +86,18 @@ export class CcTransitGatewayMulticastDomain extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._options.internalValue = config.options;
-        this._tags.internalValue = config.tags;
-        this._transitGatewayId = config.transitGatewayId;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcTransitGatewayMulticastDomainProps) {
+        if (config.options !== undefined) { this._options.internalValue = config.options; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.transitGatewayId !== undefined) { this._transitGatewayId = config.transitGatewayId; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -280,19 +298,19 @@ export interface OptionsProperty {
     /**
     * Indicates whether to automatically cross-account subnet associations that are associated with the transit gateway multicast domain. Valid Values: enable | disable
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_transit_gateway_multicast_domain#auto_accept_shared_associations CcTransitGatewayMulticastDomain#auto_accept_shared_associations}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_transit_gateway_multicast_domain#auto_accept_shared_associations CcTransitGatewayMulticastDomain#auto_accept_shared_associations}
     */
     readonly autoAcceptSharedAssociations?: string;
     /**
     * Indicates whether Internet Group Management Protocol (IGMP) version 2 is turned on for the transit gateway multicast domain. Valid Values: enable | disable
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_transit_gateway_multicast_domain#igmpv_2_support CcTransitGatewayMulticastDomain#igmpv_2_support}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_transit_gateway_multicast_domain#igmpv_2_support CcTransitGatewayMulticastDomain#igmpv_2_support}
     */
     readonly igmpv2Support?: string;
     /**
     * Indicates whether support for statically configuring transit gateway multicast group sources is turned on. Valid Values: enable | disable
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_transit_gateway_multicast_domain#static_sources_support CcTransitGatewayMulticastDomain#static_sources_support}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_transit_gateway_multicast_domain#static_sources_support CcTransitGatewayMulticastDomain#static_sources_support}
     */
     readonly staticSourcesSupport?: string;
 }
@@ -402,13 +420,13 @@ export interface TagProperty {
     /**
     * The key of the tag. Constraints: Tag keys are case-sensitive and accept a maximum of 127 Unicode characters. May not begin with aws:.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_transit_gateway_multicast_domain#key CcTransitGatewayMulticastDomain#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_transit_gateway_multicast_domain#key CcTransitGatewayMulticastDomain#key}
     */
     readonly key?: string;
     /**
     * The value of the tag. Constraints: Tag values are case-sensitive and accept a maximum of 255 Unicode characters.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_transit_gateway_multicast_domain#value CcTransitGatewayMulticastDomain#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_transit_gateway_multicast_domain#value CcTransitGatewayMulticastDomain#value}
     */
     readonly value?: string;
 }

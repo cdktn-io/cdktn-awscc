@@ -1,31 +1,32 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/backup_tiering_configuration
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/backup_tiering_configuration
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcTieringConfigurationProps extends cdktn.TerraformMetaArguments {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/backup_tiering_configuration#backup_vault_name CcTieringConfiguration#backup_vault_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/backup_tiering_configuration#backup_vault_name CcTieringConfiguration#backup_vault_name}
     */
     readonly backupVaultName: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/backup_tiering_configuration#resource_selection CcTieringConfiguration#resource_selection}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/backup_tiering_configuration#resource_selection CcTieringConfiguration#resource_selection}
     */
     readonly resourceSelection: CcTieringConfiguration.ResourceSelectionProperty[] | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/backup_tiering_configuration#tiering_configuration_name CcTieringConfiguration#tiering_configuration_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/backup_tiering_configuration#tiering_configuration_name CcTieringConfiguration#tiering_configuration_name}
     */
     readonly tieringConfigurationName: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/backup_tiering_configuration#tiering_configuration_tags CcTieringConfiguration#tiering_configuration_tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/backup_tiering_configuration#tiering_configuration_tags CcTieringConfiguration#tiering_configuration_tags}
     */
     readonly tieringConfigurationTags?: { [key: string]: string };
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/backup_tiering_configuration awscc_backup_tiering_configuration}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/backup_tiering_configuration awscc_backup_tiering_configuration}
 */
 export class CcTieringConfiguration extends cdktn.TerraformResource {
 
@@ -41,19 +42,27 @@ export class CcTieringConfiguration extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcTieringConfiguration resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcTieringConfiguration to import
-    * @param importFromId The id of the existing CcTieringConfiguration that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/backup_tiering_configuration#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcTieringConfiguration that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/backup_tiering_configuration#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcTieringConfiguration to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_backup_tiering_configuration", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Backup::TieringConfiguration",l:[
+        {BackupVaultName:1,ResourceSelection:"[@1]",TieringConfigurationName:1,TieringConfigurationTags:"<s>"},
+        {ResourceType:1,Resources:"[s]",TieringDownSettingsInDays:"n"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcTieringConfiguration { return cfnRuntime.fromCfn(CcTieringConfiguration, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/backup_tiering_configuration awscc_backup_tiering_configuration} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/backup_tiering_configuration awscc_backup_tiering_configuration} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -64,7 +73,7 @@ export class CcTieringConfiguration extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_backup_tiering_configuration',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -74,11 +83,19 @@ export class CcTieringConfiguration extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._backupVaultName = config.backupVaultName;
-        this._resourceSelection.internalValue = config.resourceSelection;
-        this._tieringConfigurationName = config.tieringConfigurationName;
-        this._tieringConfigurationTags = config.tieringConfigurationTags;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcTieringConfigurationProps) {
+        if (config.backupVaultName !== undefined) { this._backupVaultName = config.backupVaultName; }
+        if (config.resourceSelection !== undefined) { this._resourceSelection.internalValue = config.resourceSelection; }
+        if (config.tieringConfigurationName !== undefined) { this._tieringConfigurationName = config.tieringConfigurationName; }
+        if (config.tieringConfigurationTags !== undefined) { this._tieringConfigurationTags = config.tieringConfigurationTags; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -252,15 +269,15 @@ export function ccTieringConfigurationResourceSelectionPropertyToHclTerraform(st
 export namespace CcTieringConfiguration {
 export interface ResourceSelectionProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/backup_tiering_configuration#resource_type CcTieringConfiguration#resource_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/backup_tiering_configuration#resource_type CcTieringConfiguration#resource_type}
     */
     readonly resourceType: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/backup_tiering_configuration#resources CcTieringConfiguration#resources}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/backup_tiering_configuration#resources CcTieringConfiguration#resources}
     */
     readonly resources: string[];
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/backup_tiering_configuration#tiering_down_settings_in_days CcTieringConfiguration#tiering_down_settings_in_days}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/backup_tiering_configuration#tiering_down_settings_in_days CcTieringConfiguration#tiering_down_settings_in_days}
     */
     readonly tieringDownSettingsInDays: number;
 }

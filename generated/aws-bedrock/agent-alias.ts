@@ -1,45 +1,46 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrock_agent_alias
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrock_agent_alias
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcAgentAliasProps extends cdktn.TerraformMetaArguments {
     /**
     * Name for a resource.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrock_agent_alias#agent_alias_name CcAgentAlias#agent_alias_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrock_agent_alias#agent_alias_name CcAgentAlias#agent_alias_name}
     */
     readonly agentAliasName: string;
     /**
     * Identifier for a resource.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrock_agent_alias#agent_id CcAgentAlias#agent_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrock_agent_alias#agent_id CcAgentAlias#agent_id}
     */
     readonly agentId: string;
     /**
     * Description of the Resource.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrock_agent_alias#description CcAgentAlias#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrock_agent_alias#description CcAgentAlias#description}
     */
     readonly description?: string;
     /**
     * Routing configuration for an Agent alias.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrock_agent_alias#routing_configuration CcAgentAlias#routing_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrock_agent_alias#routing_configuration CcAgentAlias#routing_configuration}
     */
     readonly routingConfiguration?: CcAgentAlias.AgentAliasRoutingConfigurationListItemProperty[] | cdktn.IResolvable;
     /**
     * A map of tag keys and values
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrock_agent_alias#tags CcAgentAlias#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrock_agent_alias#tags CcAgentAlias#tags}
     */
     readonly tags?: { [key: string]: string };
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrock_agent_alias awscc_bedrock_agent_alias}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrock_agent_alias awscc_bedrock_agent_alias}
 */
 export class CcAgentAlias extends cdktn.TerraformResource {
 
@@ -55,19 +56,27 @@ export class CcAgentAlias extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcAgentAlias resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcAgentAlias to import
-    * @param importFromId The id of the existing CcAgentAlias that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrock_agent_alias#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcAgentAlias that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrock_agent_alias#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcAgentAlias to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_bedrock_agent_alias", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Bedrock::AgentAlias",l:[
+        {AgentAliasName:1,AgentId:1,Description:1,RoutingConfiguration:"[@1]",Tags:"<s>"},
+        {AgentVersion:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcAgentAlias { return cfnRuntime.fromCfn(CcAgentAlias, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrock_agent_alias awscc_bedrock_agent_alias} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrock_agent_alias awscc_bedrock_agent_alias} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -78,7 +87,7 @@ export class CcAgentAlias extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_bedrock_agent_alias',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -88,12 +97,20 @@ export class CcAgentAlias extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._agentAliasName = config.agentAliasName;
-        this._agentId = config.agentId;
-        this._description = config.description;
-        this._routingConfiguration.internalValue = config.routingConfiguration;
-        this._tags = config.tags;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcAgentAliasProps) {
+        if (config.agentAliasName !== undefined) { this._agentAliasName = config.agentAliasName; }
+        if (config.agentId !== undefined) { this._agentId = config.agentId; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.routingConfiguration !== undefined) { this._routingConfiguration.internalValue = config.routingConfiguration; }
+        if (config.tags !== undefined) { this._tags = config.tags; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -458,7 +475,7 @@ export interface AgentAliasRoutingConfigurationListItemProperty {
     /**
     * Agent Version.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrock_agent_alias#agent_version CcAgentAlias#agent_version}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrock_agent_alias#agent_version CcAgentAlias#agent_version}
     */
     readonly agentVersion?: string;
 }

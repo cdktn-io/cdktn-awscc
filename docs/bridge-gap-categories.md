@@ -71,14 +71,15 @@ holding it open for a second design discussion delays the naming fix (PR #2) und
 > with `kind ∈ { "aws-provider", "cfncompat", "decompose" }` — `decompose` pointing at the curated
 > 1:N table (`AWS::IAM::Policy`) rather than a single target. Seed entries: the §3 fallback list
 > (`CloudFront::Distribution`, `Cognito::UserPool`, `CodeBuild::Project`, `EKS::Nodegroup`,
-> `FSx::FileSystem`, DocDB) as `aws-provider`; `SQS::QueuePolicy` / `SNS::TopicPolicy` also as
-> `aws-provider` (`aws_sqs_queue_policy`, `aws_sns_topic_policy` — decided 2026-09-01, no
-> cfncompat resources for these; the `cfncompat` kind stays in the enum for future
-> deploy-protocol cases); `AWS::IAM::Policy` as `decompose`.
+> `FSx::FileSystem`, DocDB) as `aws-provider`; `AWS::IAM::Policy` as `decompose`; `SQS::QueuePolicy` /
+> `SNS::TopicPolicy` as `decompose` too, into `awscc_sqs_queue_inline_policy` /
+> `awscc_sns_topic_inline_policy` per queue/topic (2026-11-10: these exist in awscc 1.99.0, which
+> supersedes the 2026-09-01 `aws-provider` routing; the `cfncompat` kind stays in the enum for
+> future deploy-protocol cases).
 > Invariants to test: an override never shadows a generated entry (CI fails if awscc gains the
 > type — that is the signal to *delete* the override); every override names a real resource type
 > in the pinned schema of its provider; absence of a known-missing type still errors
-> (`AWS::SQS::QueuePolicy` until an override lands). Tests: `AWS::EC2::VPC` → `awscc_ec2_vpc` /
+> (`AWS::IAM::UserToGroupAddition`; `AWS::SQS::QueuePolicy` had this role until its override landed). Tests: `AWS::EC2::VPC` → `awscc_ec2_vpc` /
 > `aws_ec2.CcVPC`; `AWS::Kendra::Index` file quirk; the three-state assertion above.
 
 ## 2. Synthesis backend (Terrain-side renderer/resolvers)
@@ -208,8 +209,10 @@ code; 28 of those in maintained L2s are the real drop-in blockers. Proposal, spl
 - **Small, stable policy/attachment types: default to `terraform-provider-aws` overrides, with
   one spike-worthy tension** (2026-09-02, refining the 2026-09-01 call). `SQS::QueuePolicy`,
   `SNS::TopicPolicy`, and IAM attachment types not covered by decomposition are absent from awscc
-  (QueuePolicy is the canonical known-missing test; verified against 1.99.0 —
-  `awscc_iam_{role,user,group}_policy` exist, `awscc_iam_policy`/queue/topic policies do not).
+  (verified against 1.99.0 — `awscc_iam_{role,user,group}_policy` exist, `awscc_iam_policy` and
+  queue/topic *policies* do not; 2026-11-10 correction: the per-queue/per-topic
+  `awscc_sqs_queue_inline_policy` / `awscc_sns_topic_inline_policy` do, so QueuePolicy/TopicPolicy
+  are now `decompose` overrides and leave this default).
   Default routing: `aws-provider` OVERRIDE entries (`aws_sqs_queue_policy`, `aws_sns_topic_policy`)
   — no splitting the gap surface once the fallback provider is a dependency anyway. **The honest
   cost the default carries: an `aws-provider` override is never just a routing entry.** The aws

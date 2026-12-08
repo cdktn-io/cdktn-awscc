@@ -1,35 +1,36 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/appstream_entitlement
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/appstream_entitlement
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcEntitlementProps extends cdktn.TerraformMetaArguments {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/appstream_entitlement#app_visibility CcEntitlement#app_visibility}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/appstream_entitlement#app_visibility CcEntitlement#app_visibility}
     */
     readonly appVisibility: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/appstream_entitlement#attributes CcEntitlement#attributes}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/appstream_entitlement#attributes CcEntitlement#attributes}
     */
     readonly attributes: CcEntitlement.AttributeProperty[] | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/appstream_entitlement#description CcEntitlement#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/appstream_entitlement#description CcEntitlement#description}
     */
     readonly description?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/appstream_entitlement#name CcEntitlement#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/appstream_entitlement#name CcEntitlement#name}
     */
     readonly name: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/appstream_entitlement#stack_name CcEntitlement#stack_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/appstream_entitlement#stack_name CcEntitlement#stack_name}
     */
     readonly stackName: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/appstream_entitlement awscc_appstream_entitlement}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/appstream_entitlement awscc_appstream_entitlement}
 */
 export class CcEntitlement extends cdktn.TerraformResource {
 
@@ -45,19 +46,27 @@ export class CcEntitlement extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcEntitlement resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcEntitlement to import
-    * @param importFromId The id of the existing CcEntitlement that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/appstream_entitlement#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcEntitlement that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/appstream_entitlement#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcEntitlement to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_appstream_entitlement", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::AppStream::Entitlement",l:[
+        {AppVisibility:1,Attributes:"(@1)",Description:1,Name:1,StackName:1},
+        {Name:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcEntitlement { return cfnRuntime.fromCfn(CcEntitlement, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/appstream_entitlement awscc_appstream_entitlement} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/appstream_entitlement awscc_appstream_entitlement} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -68,7 +77,7 @@ export class CcEntitlement extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_appstream_entitlement',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -78,12 +87,20 @@ export class CcEntitlement extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._appVisibility = config.appVisibility;
-        this._attributes.internalValue = config.attributes;
-        this._description = config.description;
-        this._name = config.name;
-        this._stackName = config.stackName;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcEntitlementProps) {
+        if (config.appVisibility !== undefined) { this._appVisibility = config.appVisibility; }
+        if (config.attributes !== undefined) { this._attributes.internalValue = config.attributes; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.stackName !== undefined) { this._stackName = config.stackName; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -265,11 +282,11 @@ export function ccEntitlementAttributePropertyToHclTerraform(struct?: CcEntitlem
 export namespace CcEntitlement {
 export interface AttributeProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/appstream_entitlement#name CcEntitlement#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/appstream_entitlement#name CcEntitlement#name}
     */
     readonly name: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/appstream_entitlement#value CcEntitlement#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/appstream_entitlement#value CcEntitlement#value}
     */
     readonly value: string;
 }

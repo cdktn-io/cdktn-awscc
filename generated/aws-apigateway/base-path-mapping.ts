@@ -1,31 +1,32 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/apigateway_base_path_mapping
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apigateway_base_path_mapping
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcBasePathMappingProps extends cdktn.TerraformMetaArguments {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/apigateway_base_path_mapping#base_path CcBasePathMapping#base_path}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apigateway_base_path_mapping#base_path CcBasePathMapping#base_path}
     */
     readonly basePath?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/apigateway_base_path_mapping#domain_name CcBasePathMapping#domain_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apigateway_base_path_mapping#domain_name CcBasePathMapping#domain_name}
     */
     readonly domainName: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/apigateway_base_path_mapping#rest_api_id CcBasePathMapping#rest_api_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apigateway_base_path_mapping#rest_api_id CcBasePathMapping#rest_api_id}
     */
     readonly restApiId?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/apigateway_base_path_mapping#stage CcBasePathMapping#stage}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apigateway_base_path_mapping#stage CcBasePathMapping#stage}
     */
     readonly stage?: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/apigateway_base_path_mapping awscc_apigateway_base_path_mapping}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apigateway_base_path_mapping awscc_apigateway_base_path_mapping}
 */
 export class CcBasePathMapping extends cdktn.TerraformResource {
 
@@ -41,19 +42,26 @@ export class CcBasePathMapping extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcBasePathMapping resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcBasePathMapping to import
-    * @param importFromId The id of the existing CcBasePathMapping that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/apigateway_base_path_mapping#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcBasePathMapping that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apigateway_base_path_mapping#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcBasePathMapping to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_apigateway_base_path_mapping", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::ApiGateway::BasePathMapping",l:[
+        {BasePath:1,DomainName:1,Id:0,RestApiId:1,Stage:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcBasePathMapping { return cfnRuntime.fromCfn(CcBasePathMapping, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/apigateway_base_path_mapping awscc_apigateway_base_path_mapping} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apigateway_base_path_mapping awscc_apigateway_base_path_mapping} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -64,7 +72,7 @@ export class CcBasePathMapping extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_apigateway_base_path_mapping',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -74,11 +82,19 @@ export class CcBasePathMapping extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._basePath = config.basePath;
-        this._domainName = config.domainName;
-        this._restApiId = config.restApiId;
-        this._stage = config.stage;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcBasePathMappingProps) {
+        if (config.basePath !== undefined) { this._basePath = config.basePath; }
+        if (config.domainName !== undefined) { this._domainName = config.domainName; }
+        if (config.restApiId !== undefined) { this._restApiId = config.restApiId; }
+        if (config.stage !== undefined) { this._stage = config.stage; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

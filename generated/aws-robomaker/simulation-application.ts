@@ -1,63 +1,64 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/robomaker_simulation_application
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/robomaker_simulation_application
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcSimulationApplicationProps extends cdktn.TerraformMetaArguments {
     /**
     * The current revision id.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/robomaker_simulation_application#current_revision_id CcSimulationApplication#current_revision_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/robomaker_simulation_application#current_revision_id CcSimulationApplication#current_revision_id}
     */
     readonly currentRevisionId?: string;
     /**
     * The URI of the Docker image for the robot application.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/robomaker_simulation_application#environment CcSimulationApplication#environment}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/robomaker_simulation_application#environment CcSimulationApplication#environment}
     */
     readonly environment?: string;
     /**
     * The name of the simulation application.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/robomaker_simulation_application#name CcSimulationApplication#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/robomaker_simulation_application#name CcSimulationApplication#name}
     */
     readonly name?: string;
     /**
     * The rendering engine for the simulation application.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/robomaker_simulation_application#rendering_engine CcSimulationApplication#rendering_engine}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/robomaker_simulation_application#rendering_engine CcSimulationApplication#rendering_engine}
     */
     readonly renderingEngine?: CcSimulationApplication.RenderingEngineProperty;
     /**
     * The robot software suite used by the simulation application.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/robomaker_simulation_application#robot_software_suite CcSimulationApplication#robot_software_suite}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/robomaker_simulation_application#robot_software_suite CcSimulationApplication#robot_software_suite}
     */
     readonly robotSoftwareSuite: CcSimulationApplication.RobotSoftwareSuiteProperty;
     /**
     * The simulation software suite used by the simulation application.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/robomaker_simulation_application#simulation_software_suite CcSimulationApplication#simulation_software_suite}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/robomaker_simulation_application#simulation_software_suite CcSimulationApplication#simulation_software_suite}
     */
     readonly simulationSoftwareSuite: CcSimulationApplication.SimulationSoftwareSuiteProperty;
     /**
     * The sources of the simulation application.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/robomaker_simulation_application#sources CcSimulationApplication#sources}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/robomaker_simulation_application#sources CcSimulationApplication#sources}
     */
     readonly sources?: CcSimulationApplication.SourceConfigProperty[] | cdktn.IResolvable;
     /**
     * A key-value pair to associate with a resource.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/robomaker_simulation_application#tags CcSimulationApplication#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/robomaker_simulation_application#tags CcSimulationApplication#tags}
     */
     readonly tags?: { [key: string]: string };
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/robomaker_simulation_application awscc_robomaker_simulation_application}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/robomaker_simulation_application awscc_robomaker_simulation_application}
 */
 export class CcSimulationApplication extends cdktn.TerraformResource {
 
@@ -73,19 +74,28 @@ export class CcSimulationApplication extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcSimulationApplication resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcSimulationApplication to import
-    * @param importFromId The id of the existing CcSimulationApplication that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/robomaker_simulation_application#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcSimulationApplication that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/robomaker_simulation_application#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcSimulationApplication to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_robomaker_simulation_application", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::RoboMaker::SimulationApplication",l:[
+        {CurrentRevisionId:1,Environment:1,Name:1,RenderingEngine:"@1",RobotSoftwareSuite:"@1",SimulationSoftwareSuite:"@1",Sources:"[@2]",Tags:"<s>"},
+        {Name:1,Version:1},
+        {Architecture:1,S3Bucket:1,S3Key:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcSimulationApplication { return cfnRuntime.fromCfn(CcSimulationApplication, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/robomaker_simulation_application awscc_robomaker_simulation_application} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/robomaker_simulation_application awscc_robomaker_simulation_application} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -96,7 +106,7 @@ export class CcSimulationApplication extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_robomaker_simulation_application',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -106,15 +116,23 @@ export class CcSimulationApplication extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._currentRevisionId = config.currentRevisionId;
-        this._environment = config.environment;
-        this._name = config.name;
-        this._renderingEngine.internalValue = config.renderingEngine;
-        this._robotSoftwareSuite.internalValue = config.robotSoftwareSuite;
-        this._simulationSoftwareSuite.internalValue = config.simulationSoftwareSuite;
-        this._sources.internalValue = config.sources;
-        this._tags = config.tags;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcSimulationApplicationProps) {
+        if (config.currentRevisionId !== undefined) { this._currentRevisionId = config.currentRevisionId; }
+        if (config.environment !== undefined) { this._environment = config.environment; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.renderingEngine !== undefined) { this._renderingEngine.internalValue = config.renderingEngine; }
+        if (config.robotSoftwareSuite !== undefined) { this._robotSoftwareSuite.internalValue = config.robotSoftwareSuite; }
+        if (config.simulationSoftwareSuite !== undefined) { this._simulationSoftwareSuite.internalValue = config.simulationSoftwareSuite; }
+        if (config.sources !== undefined) { this._sources.internalValue = config.sources; }
+        if (config.tags !== undefined) { this._tags = config.tags; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -486,13 +504,13 @@ export interface RenderingEngineProperty {
     /**
     * The name of the rendering engine.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/robomaker_simulation_application#name CcSimulationApplication#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/robomaker_simulation_application#name CcSimulationApplication#name}
     */
     readonly name?: string;
     /**
     * The version of the rendering engine.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/robomaker_simulation_application#version CcSimulationApplication#version}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/robomaker_simulation_application#version CcSimulationApplication#version}
     */
     readonly version?: string;
 }
@@ -580,13 +598,13 @@ export interface RobotSoftwareSuiteProperty {
     /**
     * The name of the robot software suite.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/robomaker_simulation_application#name CcSimulationApplication#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/robomaker_simulation_application#name CcSimulationApplication#name}
     */
     readonly name: string;
     /**
     * The version of the robot software suite.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/robomaker_simulation_application#version CcSimulationApplication#version}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/robomaker_simulation_application#version CcSimulationApplication#version}
     */
     readonly version?: string;
 }
@@ -671,13 +689,13 @@ export interface SimulationSoftwareSuiteProperty {
     /**
     * The name of the simulation software suite.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/robomaker_simulation_application#name CcSimulationApplication#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/robomaker_simulation_application#name CcSimulationApplication#name}
     */
     readonly name: string;
     /**
     * The version of the simulation software suite.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/robomaker_simulation_application#version CcSimulationApplication#version}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/robomaker_simulation_application#version CcSimulationApplication#version}
     */
     readonly version?: string;
 }
@@ -762,19 +780,19 @@ export interface SourceConfigProperty {
     /**
     * The target processor architecture for the application.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/robomaker_simulation_application#architecture CcSimulationApplication#architecture}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/robomaker_simulation_application#architecture CcSimulationApplication#architecture}
     */
     readonly architecture?: string;
     /**
     * The Amazon S3 bucket name.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/robomaker_simulation_application#s3_bucket CcSimulationApplication#s3_bucket}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/robomaker_simulation_application#s3_bucket CcSimulationApplication#s3_bucket}
     */
     readonly s3Bucket?: string;
     /**
     * The s3 object key.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/robomaker_simulation_application#s3_key CcSimulationApplication#s3_key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/robomaker_simulation_application#s3_key CcSimulationApplication#s3_key}
     */
     readonly s3Key?: string;
 }

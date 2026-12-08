@@ -1,65 +1,66 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/rds_global_cluster
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/rds_global_cluster
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcGlobalClusterProps extends cdktn.TerraformMetaArguments {
     /**
     * The deletion protection setting for the new global database. The global database can't be deleted when deletion protection is enabled.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/rds_global_cluster#deletion_protection CcGlobalCluster#deletion_protection}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/rds_global_cluster#deletion_protection CcGlobalCluster#deletion_protection}
     */
     readonly deletionProtection?: boolean | cdktn.IResolvable;
     /**
     * The name of the database engine to be used for this DB cluster. Valid Values: aurora (for MySQL 5.6-compatible Aurora), aurora-mysql (for MySQL 5.7-compatible Aurora).
     * If you specify the SourceDBClusterIdentifier property, don't specify this property. The value is inherited from the cluster.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/rds_global_cluster#engine CcGlobalCluster#engine}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/rds_global_cluster#engine CcGlobalCluster#engine}
     */
     readonly engine?: string;
     /**
     * The life cycle type of the global cluster. You can use this setting to enroll your global cluster into Amazon RDS Extended Support.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/rds_global_cluster#engine_lifecycle_support CcGlobalCluster#engine_lifecycle_support}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/rds_global_cluster#engine_lifecycle_support CcGlobalCluster#engine_lifecycle_support}
     */
     readonly engineLifecycleSupport?: string;
     /**
     * The version number of the database engine to use. If you specify the SourceDBClusterIdentifier property, don't specify this property. The value is inherited from the cluster.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/rds_global_cluster#engine_version CcGlobalCluster#engine_version}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/rds_global_cluster#engine_version CcGlobalCluster#engine_version}
     */
     readonly engineVersion?: string;
     /**
     * The cluster identifier of the new global database cluster. This parameter is stored as a lowercase string.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/rds_global_cluster#global_cluster_identifier CcGlobalCluster#global_cluster_identifier}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/rds_global_cluster#global_cluster_identifier CcGlobalCluster#global_cluster_identifier}
     */
     readonly globalClusterIdentifier?: string;
     /**
     * The Amazon Resource Name (ARN) to use as the primary cluster of the global database. This parameter is optional. This parameter is stored as a lowercase string.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/rds_global_cluster#source_db_cluster_identifier CcGlobalCluster#source_db_cluster_identifier}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/rds_global_cluster#source_db_cluster_identifier CcGlobalCluster#source_db_cluster_identifier}
     */
     readonly sourceDbClusterIdentifier?: string;
     /**
     *  The storage encryption setting for the new global database cluster.
     * If you specify the SourceDBClusterIdentifier property, don't specify this property. The value is inherited from the cluster.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/rds_global_cluster#storage_encrypted CcGlobalCluster#storage_encrypted}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/rds_global_cluster#storage_encrypted CcGlobalCluster#storage_encrypted}
     */
     readonly storageEncrypted?: boolean | cdktn.IResolvable;
     /**
     * An array of key-value pairs to apply to this resource.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/rds_global_cluster#tags CcGlobalCluster#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/rds_global_cluster#tags CcGlobalCluster#tags}
     */
     readonly tags?: CcGlobalCluster.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/rds_global_cluster awscc_rds_global_cluster}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/rds_global_cluster awscc_rds_global_cluster}
 */
 export class CcGlobalCluster extends cdktn.TerraformResource {
 
@@ -75,19 +76,27 @@ export class CcGlobalCluster extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcGlobalCluster resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcGlobalCluster to import
-    * @param importFromId The id of the existing CcGlobalCluster that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/rds_global_cluster#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcGlobalCluster that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/rds_global_cluster#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcGlobalCluster to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_rds_global_cluster", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::RDS::GlobalCluster",l:[
+        {DeletionProtection:"b",Engine:1,EngineLifecycleSupport:1,EngineVersion:1,GlobalClusterIdentifier:1,SourceDBClusterIdentifier:1,StorageEncrypted:"b",Tags:"(@1)"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcGlobalCluster { return cfnRuntime.fromCfn(CcGlobalCluster, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/rds_global_cluster awscc_rds_global_cluster} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/rds_global_cluster awscc_rds_global_cluster} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -98,7 +107,7 @@ export class CcGlobalCluster extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_rds_global_cluster',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -108,15 +117,23 @@ export class CcGlobalCluster extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._deletionProtection = config.deletionProtection;
-        this._engine = config.engine;
-        this._engineLifecycleSupport = config.engineLifecycleSupport;
-        this._engineVersion = config.engineVersion;
-        this._globalClusterIdentifier = config.globalClusterIdentifier;
-        this._sourceDbClusterIdentifier = config.sourceDbClusterIdentifier;
-        this._storageEncrypted = config.storageEncrypted;
-        this._tags.internalValue = config.tags;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcGlobalClusterProps = {}) {
+        if (config.deletionProtection !== undefined) { this._deletionProtection = config.deletionProtection; }
+        if (config.engine !== undefined) { this._engine = config.engine; }
+        if (config.engineLifecycleSupport !== undefined) { this._engineLifecycleSupport = config.engineLifecycleSupport; }
+        if (config.engineVersion !== undefined) { this._engineVersion = config.engineVersion; }
+        if (config.globalClusterIdentifier !== undefined) { this._globalClusterIdentifier = config.globalClusterIdentifier; }
+        if (config.sourceDbClusterIdentifier !== undefined) { this._sourceDbClusterIdentifier = config.sourceDbClusterIdentifier; }
+        if (config.storageEncrypted !== undefined) { this._storageEncrypted = config.storageEncrypted; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -431,13 +448,13 @@ export interface TagProperty {
     /**
     * The key name of the tag. You can specify a value that is 1 to 128 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -. 
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/rds_global_cluster#key CcGlobalCluster#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/rds_global_cluster#key CcGlobalCluster#key}
     */
     readonly key?: string;
     /**
     * The value for the tag. You can specify a value that is 0 to 256 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -. 
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/rds_global_cluster#value CcGlobalCluster#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/rds_global_cluster#value CcGlobalCluster#value}
     */
     readonly value?: string;
 }

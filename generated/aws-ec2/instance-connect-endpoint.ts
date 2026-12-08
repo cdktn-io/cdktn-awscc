@@ -1,45 +1,46 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_instance_connect_endpoint
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_instance_connect_endpoint
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcInstanceConnectEndpointProps extends cdktn.TerraformMetaArguments {
     /**
     * The client token of the instance connect endpoint.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_instance_connect_endpoint#client_token CcInstanceConnectEndpoint#client_token}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_instance_connect_endpoint#client_token CcInstanceConnectEndpoint#client_token}
     */
     readonly clientToken?: string;
     /**
     * Indicates whether your client's IP address is preserved as the source when you connect to a resource.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_instance_connect_endpoint#preserve_client_ip CcInstanceConnectEndpoint#preserve_client_ip}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_instance_connect_endpoint#preserve_client_ip CcInstanceConnectEndpoint#preserve_client_ip}
     */
     readonly preserveClientIp?: boolean | cdktn.IResolvable;
     /**
     * The security groups associated with the endpoint.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_instance_connect_endpoint#security_group_ids CcInstanceConnectEndpoint#security_group_ids}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_instance_connect_endpoint#security_group_ids CcInstanceConnectEndpoint#security_group_ids}
     */
     readonly securityGroupIds?: string[];
     /**
     * The ID of the subnet in which the EC2 Instance Connect Endpoint was created.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_instance_connect_endpoint#subnet_id CcInstanceConnectEndpoint#subnet_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_instance_connect_endpoint#subnet_id CcInstanceConnectEndpoint#subnet_id}
     */
     readonly subnetId: string;
     /**
     * The tags assigned to the EC2 Instance Connect Endpoint.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_instance_connect_endpoint#tags CcInstanceConnectEndpoint#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_instance_connect_endpoint#tags CcInstanceConnectEndpoint#tags}
     */
     readonly tags?: CcInstanceConnectEndpoint.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_instance_connect_endpoint awscc_ec2_instance_connect_endpoint}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_instance_connect_endpoint awscc_ec2_instance_connect_endpoint}
 */
 export class CcInstanceConnectEndpoint extends cdktn.TerraformResource {
 
@@ -55,19 +56,27 @@ export class CcInstanceConnectEndpoint extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcInstanceConnectEndpoint resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcInstanceConnectEndpoint to import
-    * @param importFromId The id of the existing CcInstanceConnectEndpoint that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_instance_connect_endpoint#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcInstanceConnectEndpoint that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_instance_connect_endpoint#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcInstanceConnectEndpoint to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_ec2_instance_connect_endpoint", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::EC2::InstanceConnectEndpoint",l:[
+        {ClientToken:1,PreserveClientIp:"b",SecurityGroupIds:"(s)",SubnetId:1,Tags:"[@1]"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcInstanceConnectEndpoint { return cfnRuntime.fromCfn(CcInstanceConnectEndpoint, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_instance_connect_endpoint awscc_ec2_instance_connect_endpoint} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_instance_connect_endpoint awscc_ec2_instance_connect_endpoint} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -78,7 +87,7 @@ export class CcInstanceConnectEndpoint extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_ec2_instance_connect_endpoint',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -88,12 +97,20 @@ export class CcInstanceConnectEndpoint extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._clientToken = config.clientToken;
-        this._preserveClientIp = config.preserveClientIp;
-        this._securityGroupIds = config.securityGroupIds;
-        this._subnetId = config.subnetId;
-        this._tags.internalValue = config.tags;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcInstanceConnectEndpointProps) {
+        if (config.clientToken !== undefined) { this._clientToken = config.clientToken; }
+        if (config.preserveClientIp !== undefined) { this._preserveClientIp = config.preserveClientIp; }
+        if (config.securityGroupIds !== undefined) { this._securityGroupIds = config.securityGroupIds; }
+        if (config.subnetId !== undefined) { this._subnetId = config.subnetId; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -509,11 +526,11 @@ export class PublicDnsNamesPropertyOutputReference extends cdktn.ComplexObject {
 }
 export interface TagProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_instance_connect_endpoint#key CcInstanceConnectEndpoint#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_instance_connect_endpoint#key CcInstanceConnectEndpoint#key}
     */
     readonly key?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ec2_instance_connect_endpoint#value CcInstanceConnectEndpoint#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_instance_connect_endpoint#value CcInstanceConnectEndpoint#value}
     */
     readonly value?: string;
 }

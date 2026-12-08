@@ -1,67 +1,68 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/evidently_experiment
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/evidently_experiment
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcExperimentProps extends cdktn.TerraformMetaArguments {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/evidently_experiment#description CcExperiment#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/evidently_experiment#description CcExperiment#description}
     */
     readonly description?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/evidently_experiment#metric_goals CcExperiment#metric_goals}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/evidently_experiment#metric_goals CcExperiment#metric_goals}
     */
     readonly metricGoals: CcExperiment.MetricGoalObjectProperty[] | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/evidently_experiment#name CcExperiment#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/evidently_experiment#name CcExperiment#name}
     */
     readonly name: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/evidently_experiment#online_ab_config CcExperiment#online_ab_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/evidently_experiment#online_ab_config CcExperiment#online_ab_config}
     */
     readonly onlineAbConfig: CcExperiment.OnlineAbConfigObjectProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/evidently_experiment#project CcExperiment#project}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/evidently_experiment#project CcExperiment#project}
     */
     readonly project: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/evidently_experiment#randomization_salt CcExperiment#randomization_salt}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/evidently_experiment#randomization_salt CcExperiment#randomization_salt}
     */
     readonly randomizationSalt?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/evidently_experiment#remove_segment CcExperiment#remove_segment}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/evidently_experiment#remove_segment CcExperiment#remove_segment}
     */
     readonly removeSegment?: boolean | cdktn.IResolvable;
     /**
     * Start Experiment. Default is False
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/evidently_experiment#running_status CcExperiment#running_status}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/evidently_experiment#running_status CcExperiment#running_status}
     */
     readonly runningStatus?: CcExperiment.RunningStatusObjectProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/evidently_experiment#sampling_rate CcExperiment#sampling_rate}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/evidently_experiment#sampling_rate CcExperiment#sampling_rate}
     */
     readonly samplingRate?: number;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/evidently_experiment#segment CcExperiment#segment}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/evidently_experiment#segment CcExperiment#segment}
     */
     readonly segment?: string;
     /**
     * An array of key-value pairs to apply to this resource.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/evidently_experiment#tags CcExperiment#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/evidently_experiment#tags CcExperiment#tags}
     */
     readonly tags?: CcExperiment.TagProperty[] | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/evidently_experiment#treatments CcExperiment#treatments}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/evidently_experiment#treatments CcExperiment#treatments}
     */
     readonly treatments: CcExperiment.TreatmentObjectProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/evidently_experiment awscc_evidently_experiment}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/evidently_experiment awscc_evidently_experiment}
 */
 export class CcExperiment extends cdktn.TerraformResource {
 
@@ -77,19 +78,32 @@ export class CcExperiment extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcExperiment resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcExperiment to import
-    * @param importFromId The id of the existing CcExperiment that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/evidently_experiment#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcExperiment that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/evidently_experiment#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcExperiment to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_evidently_experiment", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Evidently::Experiment",l:[
+        {Description:1,MetricGoals:"[@1]",Name:1,OnlineAbConfig:"@2",Project:1,RandomizationSalt:1,RemoveSegment:"b",RunningStatus:"@4",SamplingRate:"n",Segment:1,Tags:"(@5)",Treatments:"[@6]"},
+        {DesiredChange:1,EntityIdKey:1,EventPattern:1,MetricName:1,UnitLabel:1,ValueKey:1},
+        {ControlTreatmentName:1,TreatmentWeights:"(@3)"},
+        {SplitWeight:"n",Treatment:1},
+        {AnalysisCompleteTime:1,DesiredState:1,Reason:1,Status:1},
+        {Key:1,Value:1},
+        {Description:1,Feature:1,TreatmentName:1,Variation:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcExperiment { return cfnRuntime.fromCfn(CcExperiment, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/evidently_experiment awscc_evidently_experiment} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/evidently_experiment awscc_evidently_experiment} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -100,7 +114,7 @@ export class CcExperiment extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_evidently_experiment',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -110,19 +124,27 @@ export class CcExperiment extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._description = config.description;
-        this._metricGoals.internalValue = config.metricGoals;
-        this._name = config.name;
-        this._onlineAbConfig.internalValue = config.onlineAbConfig;
-        this._project = config.project;
-        this._randomizationSalt = config.randomizationSalt;
-        this._removeSegment = config.removeSegment;
-        this._runningStatus.internalValue = config.runningStatus;
-        this._samplingRate = config.samplingRate;
-        this._segment = config.segment;
-        this._tags.internalValue = config.tags;
-        this._treatments.internalValue = config.treatments;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcExperimentProps) {
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.metricGoals !== undefined) { this._metricGoals.internalValue = config.metricGoals; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.onlineAbConfig !== undefined) { this._onlineAbConfig.internalValue = config.onlineAbConfig; }
+        if (config.project !== undefined) { this._project = config.project; }
+        if (config.randomizationSalt !== undefined) { this._randomizationSalt = config.randomizationSalt; }
+        if (config.removeSegment !== undefined) { this._removeSegment = config.removeSegment; }
+        if (config.runningStatus !== undefined) { this._runningStatus.internalValue = config.runningStatus; }
+        if (config.samplingRate !== undefined) { this._samplingRate = config.samplingRate; }
+        if (config.segment !== undefined) { this._segment = config.segment; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.treatments !== undefined) { this._treatments.internalValue = config.treatments; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -698,33 +720,33 @@ export function ccExperimentTreatmentObjectPropertyToHclTerraform(struct?: CcExp
 export namespace CcExperiment {
 export interface MetricGoalObjectProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/evidently_experiment#desired_change CcExperiment#desired_change}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/evidently_experiment#desired_change CcExperiment#desired_change}
     */
     readonly desiredChange: string;
     /**
     * The JSON path to reference the entity id in the event.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/evidently_experiment#entity_id_key CcExperiment#entity_id_key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/evidently_experiment#entity_id_key CcExperiment#entity_id_key}
     */
     readonly entityIdKey: string;
     /**
     * Event patterns have the same structure as the events they match. Rules use event patterns to select events. An event pattern either matches an event or it doesn't.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/evidently_experiment#event_pattern CcExperiment#event_pattern}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/evidently_experiment#event_pattern CcExperiment#event_pattern}
     */
     readonly eventPattern?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/evidently_experiment#metric_name CcExperiment#metric_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/evidently_experiment#metric_name CcExperiment#metric_name}
     */
     readonly metricName: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/evidently_experiment#unit_label CcExperiment#unit_label}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/evidently_experiment#unit_label CcExperiment#unit_label}
     */
     readonly unitLabel?: string;
     /**
     * The JSON path to reference the numerical metric value in the event.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/evidently_experiment#value_key CcExperiment#value_key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/evidently_experiment#value_key CcExperiment#value_key}
     */
     readonly valueKey: string;
 }
@@ -908,11 +930,11 @@ export class MetricGoalObjectPropertyList extends cdktn.ComplexList {
 }
 export interface TreatmentToWeightProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/evidently_experiment#split_weight CcExperiment#split_weight}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/evidently_experiment#split_weight CcExperiment#split_weight}
     */
     readonly splitWeight?: number;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/evidently_experiment#treatment CcExperiment#treatment}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/evidently_experiment#treatment CcExperiment#treatment}
     */
     readonly treatment?: string;
 }
@@ -1020,11 +1042,11 @@ export class TreatmentToWeightPropertyList extends cdktn.ComplexList {
 }
 export interface OnlineAbConfigObjectProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/evidently_experiment#control_treatment_name CcExperiment#control_treatment_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/evidently_experiment#control_treatment_name CcExperiment#control_treatment_name}
     */
     readonly controlTreatmentName?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/evidently_experiment#treatment_weights CcExperiment#treatment_weights}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/evidently_experiment#treatment_weights CcExperiment#treatment_weights}
     */
     readonly treatmentWeights?: TreatmentToWeightProperty[] | cdktn.IResolvable;
 }
@@ -1112,25 +1134,25 @@ export interface RunningStatusObjectProperty {
     /**
     * Provide the analysis Completion time for an experiment
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/evidently_experiment#analysis_complete_time CcExperiment#analysis_complete_time}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/evidently_experiment#analysis_complete_time CcExperiment#analysis_complete_time}
     */
     readonly analysisCompleteTime?: string;
     /**
     * Provide CANCELLED or COMPLETED desired state when stopping an experiment
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/evidently_experiment#desired_state CcExperiment#desired_state}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/evidently_experiment#desired_state CcExperiment#desired_state}
     */
     readonly desiredState?: string;
     /**
     * Reason is a required input for stopping the experiment
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/evidently_experiment#reason CcExperiment#reason}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/evidently_experiment#reason CcExperiment#reason}
     */
     readonly reason?: string;
     /**
     * Provide START or STOP action to apply on an experiment
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/evidently_experiment#status CcExperiment#status}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/evidently_experiment#status CcExperiment#status}
     */
     readonly status?: string;
 }
@@ -1262,13 +1284,13 @@ export interface TagProperty {
     /**
     * The key name of the tag. You can specify a value that is 1 to 128 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/evidently_experiment#key CcExperiment#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/evidently_experiment#key CcExperiment#key}
     */
     readonly key?: string;
     /**
     * The value for the tag. You can specify a value that is 0 to 256 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/evidently_experiment#value CcExperiment#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/evidently_experiment#value CcExperiment#value}
     */
     readonly value?: string;
 }
@@ -1376,19 +1398,19 @@ export class TagPropertyList extends cdktn.ComplexList {
 }
 export interface TreatmentObjectProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/evidently_experiment#description CcExperiment#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/evidently_experiment#description CcExperiment#description}
     */
     readonly description?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/evidently_experiment#feature CcExperiment#feature}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/evidently_experiment#feature CcExperiment#feature}
     */
     readonly feature: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/evidently_experiment#treatment_name CcExperiment#treatment_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/evidently_experiment#treatment_name CcExperiment#treatment_name}
     */
     readonly treatmentName: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/evidently_experiment#variation CcExperiment#variation}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/evidently_experiment#variation CcExperiment#variation}
     */
     readonly variation: string;
 }

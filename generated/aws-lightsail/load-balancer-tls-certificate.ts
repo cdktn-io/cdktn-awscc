@@ -1,51 +1,52 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/lightsail_load_balancer_tls_certificate
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/lightsail_load_balancer_tls_certificate
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcLoadBalancerTlsCertificateProps extends cdktn.TerraformMetaArguments {
     /**
     * An array of strings listing alternative domains and subdomains for your SSL/TLS certificate.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/lightsail_load_balancer_tls_certificate#certificate_alternative_names CcLoadBalancerTlsCertificate#certificate_alternative_names}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/lightsail_load_balancer_tls_certificate#certificate_alternative_names CcLoadBalancerTlsCertificate#certificate_alternative_names}
     */
     readonly certificateAlternativeNames?: string[];
     /**
     * The domain name (e.g., example.com ) for your SSL/TLS certificate.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/lightsail_load_balancer_tls_certificate#certificate_domain_name CcLoadBalancerTlsCertificate#certificate_domain_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/lightsail_load_balancer_tls_certificate#certificate_domain_name CcLoadBalancerTlsCertificate#certificate_domain_name}
     */
     readonly certificateDomainName: string;
     /**
     * The SSL/TLS certificate name.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/lightsail_load_balancer_tls_certificate#certificate_name CcLoadBalancerTlsCertificate#certificate_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/lightsail_load_balancer_tls_certificate#certificate_name CcLoadBalancerTlsCertificate#certificate_name}
     */
     readonly certificateName: string;
     /**
     * A Boolean value that indicates whether HTTPS redirection is enabled for the load balancer.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/lightsail_load_balancer_tls_certificate#https_redirection_enabled CcLoadBalancerTlsCertificate#https_redirection_enabled}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/lightsail_load_balancer_tls_certificate#https_redirection_enabled CcLoadBalancerTlsCertificate#https_redirection_enabled}
     */
     readonly httpsRedirectionEnabled?: boolean | cdktn.IResolvable;
     /**
     * When true, the SSL/TLS certificate is attached to the Lightsail load balancer.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/lightsail_load_balancer_tls_certificate#is_attached CcLoadBalancerTlsCertificate#is_attached}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/lightsail_load_balancer_tls_certificate#is_attached CcLoadBalancerTlsCertificate#is_attached}
     */
     readonly isAttached?: boolean | cdktn.IResolvable;
     /**
     * The name of your load balancer.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/lightsail_load_balancer_tls_certificate#load_balancer_name CcLoadBalancerTlsCertificate#load_balancer_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/lightsail_load_balancer_tls_certificate#load_balancer_name CcLoadBalancerTlsCertificate#load_balancer_name}
     */
     readonly loadBalancerName: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/lightsail_load_balancer_tls_certificate awscc_lightsail_load_balancer_tls_certificate}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/lightsail_load_balancer_tls_certificate awscc_lightsail_load_balancer_tls_certificate}
 */
 export class CcLoadBalancerTlsCertificate extends cdktn.TerraformResource {
 
@@ -61,19 +62,26 @@ export class CcLoadBalancerTlsCertificate extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcLoadBalancerTlsCertificate resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcLoadBalancerTlsCertificate to import
-    * @param importFromId The id of the existing CcLoadBalancerTlsCertificate that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/lightsail_load_balancer_tls_certificate#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcLoadBalancerTlsCertificate that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/lightsail_load_balancer_tls_certificate#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcLoadBalancerTlsCertificate to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_lightsail_load_balancer_tls_certificate", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Lightsail::LoadBalancerTlsCertificate",l:[
+        {CertificateAlternativeNames:"(s)",CertificateDomainName:1,CertificateName:1,HttpsRedirectionEnabled:"b",IsAttached:"b",LoadBalancerName:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcLoadBalancerTlsCertificate { return cfnRuntime.fromCfn(CcLoadBalancerTlsCertificate, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/lightsail_load_balancer_tls_certificate awscc_lightsail_load_balancer_tls_certificate} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/lightsail_load_balancer_tls_certificate awscc_lightsail_load_balancer_tls_certificate} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -84,7 +92,7 @@ export class CcLoadBalancerTlsCertificate extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_lightsail_load_balancer_tls_certificate',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -94,13 +102,21 @@ export class CcLoadBalancerTlsCertificate extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._certificateAlternativeNames = config.certificateAlternativeNames;
-        this._certificateDomainName = config.certificateDomainName;
-        this._certificateName = config.certificateName;
-        this._httpsRedirectionEnabled = config.httpsRedirectionEnabled;
-        this._isAttached = config.isAttached;
-        this._loadBalancerName = config.loadBalancerName;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcLoadBalancerTlsCertificateProps) {
+        if (config.certificateAlternativeNames !== undefined) { this._certificateAlternativeNames = config.certificateAlternativeNames; }
+        if (config.certificateDomainName !== undefined) { this._certificateDomainName = config.certificateDomainName; }
+        if (config.certificateName !== undefined) { this._certificateName = config.certificateName; }
+        if (config.httpsRedirectionEnabled !== undefined) { this._httpsRedirectionEnabled = config.httpsRedirectionEnabled; }
+        if (config.isAttached !== undefined) { this._isAttached = config.isAttached; }
+        if (config.loadBalancerName !== undefined) { this._loadBalancerName = config.loadBalancerName; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

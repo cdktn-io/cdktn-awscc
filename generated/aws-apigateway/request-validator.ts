@@ -1,31 +1,32 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/apigateway_request_validator
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apigateway_request_validator
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcRequestValidatorProps extends cdktn.TerraformMetaArguments {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/apigateway_request_validator#name CcRequestValidator#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apigateway_request_validator#name CcRequestValidator#name}
     */
     readonly name?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/apigateway_request_validator#rest_api_id CcRequestValidator#rest_api_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apigateway_request_validator#rest_api_id CcRequestValidator#rest_api_id}
     */
     readonly restApiId: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/apigateway_request_validator#validate_request_body CcRequestValidator#validate_request_body}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apigateway_request_validator#validate_request_body CcRequestValidator#validate_request_body}
     */
     readonly validateRequestBody?: boolean | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/apigateway_request_validator#validate_request_parameters CcRequestValidator#validate_request_parameters}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apigateway_request_validator#validate_request_parameters CcRequestValidator#validate_request_parameters}
     */
     readonly validateRequestParameters?: boolean | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/apigateway_request_validator awscc_apigateway_request_validator}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apigateway_request_validator awscc_apigateway_request_validator}
 */
 export class CcRequestValidator extends cdktn.TerraformResource {
 
@@ -41,19 +42,26 @@ export class CcRequestValidator extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcRequestValidator resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcRequestValidator to import
-    * @param importFromId The id of the existing CcRequestValidator that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/apigateway_request_validator#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcRequestValidator that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apigateway_request_validator#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcRequestValidator to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_apigateway_request_validator", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::ApiGateway::RequestValidator",l:[
+        {Name:1,RestApiId:1,ValidateRequestBody:"b",ValidateRequestParameters:"b"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcRequestValidator { return cfnRuntime.fromCfn(CcRequestValidator, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/apigateway_request_validator awscc_apigateway_request_validator} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apigateway_request_validator awscc_apigateway_request_validator} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -64,7 +72,7 @@ export class CcRequestValidator extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_apigateway_request_validator',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -74,11 +82,19 @@ export class CcRequestValidator extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._name = config.name;
-        this._restApiId = config.restApiId;
-        this._validateRequestBody = config.validateRequestBody;
-        this._validateRequestParameters = config.validateRequestParameters;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcRequestValidatorProps) {
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.restApiId !== undefined) { this._restApiId = config.restApiId; }
+        if (config.validateRequestBody !== undefined) { this._validateRequestBody = config.validateRequestBody; }
+        if (config.validateRequestParameters !== undefined) { this._validateRequestParameters = config.validateRequestParameters; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

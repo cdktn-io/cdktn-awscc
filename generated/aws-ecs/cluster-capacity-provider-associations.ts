@@ -1,33 +1,34 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ecs_cluster_capacity_provider_associations
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ecs_cluster_capacity_provider_associations
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcClusterCapacityProviderAssociationsProps extends cdktn.TerraformMetaArguments {
     /**
     * List of capacity providers to associate with the cluster
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ecs_cluster_capacity_provider_associations#capacity_providers CcClusterCapacityProviderAssociations#capacity_providers}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ecs_cluster_capacity_provider_associations#capacity_providers CcClusterCapacityProviderAssociations#capacity_providers}
     */
     readonly capacityProviders?: string[];
     /**
     * The name of the cluster
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ecs_cluster_capacity_provider_associations#cluster CcClusterCapacityProviderAssociations#cluster}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ecs_cluster_capacity_provider_associations#cluster CcClusterCapacityProviderAssociations#cluster}
     */
     readonly cluster: string;
     /**
     * List of capacity providers to associate with the cluster
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ecs_cluster_capacity_provider_associations#default_capacity_provider_strategy CcClusterCapacityProviderAssociations#default_capacity_provider_strategy}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ecs_cluster_capacity_provider_associations#default_capacity_provider_strategy CcClusterCapacityProviderAssociations#default_capacity_provider_strategy}
     */
     readonly defaultCapacityProviderStrategy: CcClusterCapacityProviderAssociations.CapacityProviderStrategyProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ecs_cluster_capacity_provider_associations awscc_ecs_cluster_capacity_provider_associations}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ecs_cluster_capacity_provider_associations awscc_ecs_cluster_capacity_provider_associations}
 */
 export class CcClusterCapacityProviderAssociations extends cdktn.TerraformResource {
 
@@ -43,19 +44,27 @@ export class CcClusterCapacityProviderAssociations extends cdktn.TerraformResour
     * Generates CDKTN code for importing a CcClusterCapacityProviderAssociations resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcClusterCapacityProviderAssociations to import
-    * @param importFromId The id of the existing CcClusterCapacityProviderAssociations that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ecs_cluster_capacity_provider_associations#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcClusterCapacityProviderAssociations that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ecs_cluster_capacity_provider_associations#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcClusterCapacityProviderAssociations to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_ecs_cluster_capacity_provider_associations", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::ECS::ClusterCapacityProviderAssociations",l:[
+        {CapacityProviders:"[s]",Cluster:1,DefaultCapacityProviderStrategy:"[@1]"},
+        {Base:"n",CapacityProvider:1,Weight:"n"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcClusterCapacityProviderAssociations { return cfnRuntime.fromCfn(CcClusterCapacityProviderAssociations, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ecs_cluster_capacity_provider_associations awscc_ecs_cluster_capacity_provider_associations} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ecs_cluster_capacity_provider_associations awscc_ecs_cluster_capacity_provider_associations} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -66,7 +75,7 @@ export class CcClusterCapacityProviderAssociations extends cdktn.TerraformResour
             terraformResourceType: 'awscc_ecs_cluster_capacity_provider_associations',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -76,10 +85,18 @@ export class CcClusterCapacityProviderAssociations extends cdktn.TerraformResour
             connection: config.connection,
             forEach: config.forEach
         });
-        this._capacityProviders = config.capacityProviders;
-        this._cluster = config.cluster;
-        this._defaultCapacityProviderStrategy.internalValue = config.defaultCapacityProviderStrategy;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcClusterCapacityProviderAssociationsProps) {
+        if (config.capacityProviders !== undefined) { this._capacityProviders = config.capacityProviders; }
+        if (config.cluster !== undefined) { this._cluster = config.cluster; }
+        if (config.defaultCapacityProviderStrategy !== undefined) { this._defaultCapacityProviderStrategy.internalValue = config.defaultCapacityProviderStrategy; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -218,17 +235,17 @@ export function ccClusterCapacityProviderAssociationsCapacityProviderStrategyPro
 export namespace CcClusterCapacityProviderAssociations {
 export interface CapacityProviderStrategyProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ecs_cluster_capacity_provider_associations#base CcClusterCapacityProviderAssociations#base}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ecs_cluster_capacity_provider_associations#base CcClusterCapacityProviderAssociations#base}
     */
     readonly base?: number;
     /**
     * If using ec2 auto-scaling, the name of the associated capacity provider. Otherwise FARGATE, FARGATE_SPOT.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ecs_cluster_capacity_provider_associations#capacity_provider CcClusterCapacityProviderAssociations#capacity_provider}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ecs_cluster_capacity_provider_associations#capacity_provider CcClusterCapacityProviderAssociations#capacity_provider}
     */
     readonly capacityProvider: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ecs_cluster_capacity_provider_associations#weight CcClusterCapacityProviderAssociations#weight}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ecs_cluster_capacity_provider_associations#weight CcClusterCapacityProviderAssociations#weight}
     */
     readonly weight?: number;
 }

@@ -1,65 +1,66 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/omics_workflow_version
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/omics_workflow_version
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcWorkflowVersionProps extends cdktn.TerraformMetaArguments {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/omics_workflow_version#accelerators CcWorkflowVersion#accelerators}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/omics_workflow_version#accelerators CcWorkflowVersion#accelerators}
     */
     readonly accelerators?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/omics_workflow_version#definition_uri CcWorkflowVersion#definition_uri}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/omics_workflow_version#definition_uri CcWorkflowVersion#definition_uri}
     */
     readonly definitionUri?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/omics_workflow_version#description CcWorkflowVersion#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/omics_workflow_version#description CcWorkflowVersion#description}
     */
     readonly description?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/omics_workflow_version#engine CcWorkflowVersion#engine}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/omics_workflow_version#engine CcWorkflowVersion#engine}
     */
     readonly engine?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/omics_workflow_version#main CcWorkflowVersion#main}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/omics_workflow_version#main CcWorkflowVersion#main}
     */
     readonly main?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/omics_workflow_version#parameter_template CcWorkflowVersion#parameter_template}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/omics_workflow_version#parameter_template CcWorkflowVersion#parameter_template}
     */
     readonly parameterTemplate?: { [key: string]: CcWorkflowVersion.WorkflowParameterProperty } | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/omics_workflow_version#storage_capacity CcWorkflowVersion#storage_capacity}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/omics_workflow_version#storage_capacity CcWorkflowVersion#storage_capacity}
     */
     readonly storageCapacity?: number;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/omics_workflow_version#storage_type CcWorkflowVersion#storage_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/omics_workflow_version#storage_type CcWorkflowVersion#storage_type}
     */
     readonly storageType?: string;
     /**
     * A map of resource tags
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/omics_workflow_version#tags CcWorkflowVersion#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/omics_workflow_version#tags CcWorkflowVersion#tags}
     */
     readonly tags?: { [key: string]: string };
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/omics_workflow_version#version_name CcWorkflowVersion#version_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/omics_workflow_version#version_name CcWorkflowVersion#version_name}
     */
     readonly versionName: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/omics_workflow_version#workflow_bucket_owner_id CcWorkflowVersion#workflow_bucket_owner_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/omics_workflow_version#workflow_bucket_owner_id CcWorkflowVersion#workflow_bucket_owner_id}
     */
     readonly workflowBucketOwnerId?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/omics_workflow_version#workflow_id CcWorkflowVersion#workflow_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/omics_workflow_version#workflow_id CcWorkflowVersion#workflow_id}
     */
     readonly workflowId: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/omics_workflow_version awscc_omics_workflow_version}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/omics_workflow_version awscc_omics_workflow_version}
 */
 export class CcWorkflowVersion extends cdktn.TerraformResource {
 
@@ -75,19 +76,27 @@ export class CcWorkflowVersion extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcWorkflowVersion resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcWorkflowVersion to import
-    * @param importFromId The id of the existing CcWorkflowVersion that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/omics_workflow_version#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcWorkflowVersion that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/omics_workflow_version#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcWorkflowVersion to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_omics_workflow_version", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Omics::WorkflowVersion",l:[
+        {Accelerators:1,ContainerRegistryMap:0,ContainerRegistryMapUri:0,DefinitionRepository:0,DefinitionUri:1,Description:1,Engine:1,Main:1,ParameterTemplate:"<@1>",ParameterTemplatePath:0,StorageCapacity:"n",StorageType:1,Tags:"<s>",VersionName:1,WorkflowBucketOwnerId:1,WorkflowId:1,readmeMarkdown:0,readmePath:0,readmeUri:0},
+        {Description:1,Optional:"b"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcWorkflowVersion { return cfnRuntime.fromCfn(CcWorkflowVersion, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/omics_workflow_version awscc_omics_workflow_version} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/omics_workflow_version awscc_omics_workflow_version} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -98,7 +107,7 @@ export class CcWorkflowVersion extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_omics_workflow_version',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -108,19 +117,27 @@ export class CcWorkflowVersion extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._accelerators = config.accelerators;
-        this._definitionUri = config.definitionUri;
-        this._description = config.description;
-        this._engine = config.engine;
-        this._main = config.main;
-        this._parameterTemplate.internalValue = config.parameterTemplate;
-        this._storageCapacity = config.storageCapacity;
-        this._storageType = config.storageType;
-        this._tags = config.tags;
-        this._versionName = config.versionName;
-        this._workflowBucketOwnerId = config.workflowBucketOwnerId;
-        this._workflowId = config.workflowId;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcWorkflowVersionProps) {
+        if (config.accelerators !== undefined) { this._accelerators = config.accelerators; }
+        if (config.definitionUri !== undefined) { this._definitionUri = config.definitionUri; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.engine !== undefined) { this._engine = config.engine; }
+        if (config.main !== undefined) { this._main = config.main; }
+        if (config.parameterTemplate !== undefined) { this._parameterTemplate.internalValue = config.parameterTemplate; }
+        if (config.storageCapacity !== undefined) { this._storageCapacity = config.storageCapacity; }
+        if (config.storageType !== undefined) { this._storageType = config.storageType; }
+        if (config.tags !== undefined) { this._tags = config.tags; }
+        if (config.versionName !== undefined) { this._versionName = config.versionName; }
+        if (config.workflowBucketOwnerId !== undefined) { this._workflowBucketOwnerId = config.workflowBucketOwnerId; }
+        if (config.workflowId !== undefined) { this._workflowId = config.workflowId; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -484,11 +501,11 @@ export function ccWorkflowVersionWorkflowParameterPropertyToHclTerraform(struct?
 export namespace CcWorkflowVersion {
 export interface WorkflowParameterProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/omics_workflow_version#description CcWorkflowVersion#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/omics_workflow_version#description CcWorkflowVersion#description}
     */
     readonly description?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/omics_workflow_version#optional CcWorkflowVersion#optional}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/omics_workflow_version#optional CcWorkflowVersion#optional}
     */
     readonly optional?: boolean | cdktn.IResolvable;
 }

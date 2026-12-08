@@ -1,33 +1,34 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/networkmanager_link_association
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkmanager_link_association
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcLinkAssociationProps extends cdktn.TerraformMetaArguments {
     /**
     * The ID of the device
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/networkmanager_link_association#device_id CcLinkAssociation#device_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkmanager_link_association#device_id CcLinkAssociation#device_id}
     */
     readonly deviceId: string;
     /**
     * The ID of the global network.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/networkmanager_link_association#global_network_id CcLinkAssociation#global_network_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkmanager_link_association#global_network_id CcLinkAssociation#global_network_id}
     */
     readonly globalNetworkId: string;
     /**
     * The ID of the link
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/networkmanager_link_association#link_id CcLinkAssociation#link_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkmanager_link_association#link_id CcLinkAssociation#link_id}
     */
     readonly linkId: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/networkmanager_link_association awscc_networkmanager_link_association}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkmanager_link_association awscc_networkmanager_link_association}
 */
 export class CcLinkAssociation extends cdktn.TerraformResource {
 
@@ -43,19 +44,26 @@ export class CcLinkAssociation extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcLinkAssociation resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcLinkAssociation to import
-    * @param importFromId The id of the existing CcLinkAssociation that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/networkmanager_link_association#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcLinkAssociation that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkmanager_link_association#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcLinkAssociation to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_networkmanager_link_association", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::NetworkManager::LinkAssociation",l:[
+        {DeviceId:1,GlobalNetworkId:1,LinkId:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcLinkAssociation { return cfnRuntime.fromCfn(CcLinkAssociation, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/networkmanager_link_association awscc_networkmanager_link_association} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkmanager_link_association awscc_networkmanager_link_association} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -66,7 +74,7 @@ export class CcLinkAssociation extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_networkmanager_link_association',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -76,10 +84,18 @@ export class CcLinkAssociation extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._deviceId = config.deviceId;
-        this._globalNetworkId = config.globalNetworkId;
-        this._linkId = config.linkId;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcLinkAssociationProps) {
+        if (config.deviceId !== undefined) { this._deviceId = config.deviceId; }
+        if (config.globalNetworkId !== undefined) { this._globalNetworkId = config.globalNetworkId; }
+        if (config.linkId !== undefined) { this._linkId = config.linkId; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

@@ -1,43 +1,44 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/iotfleetwise_state_template
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/iotfleetwise_state_template
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcStateTemplateProps extends cdktn.TerraformMetaArguments {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/iotfleetwise_state_template#data_extra_dimensions CcStateTemplate#data_extra_dimensions}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/iotfleetwise_state_template#data_extra_dimensions CcStateTemplate#data_extra_dimensions}
     */
     readonly dataExtraDimensions?: string[];
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/iotfleetwise_state_template#description CcStateTemplate#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/iotfleetwise_state_template#description CcStateTemplate#description}
     */
     readonly description?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/iotfleetwise_state_template#metadata_extra_dimensions CcStateTemplate#metadata_extra_dimensions}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/iotfleetwise_state_template#metadata_extra_dimensions CcStateTemplate#metadata_extra_dimensions}
     */
     readonly metadataExtraDimensions?: string[];
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/iotfleetwise_state_template#name CcStateTemplate#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/iotfleetwise_state_template#name CcStateTemplate#name}
     */
     readonly name: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/iotfleetwise_state_template#signal_catalog_arn CcStateTemplate#signal_catalog_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/iotfleetwise_state_template#signal_catalog_arn CcStateTemplate#signal_catalog_arn}
     */
     readonly signalCatalogArn: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/iotfleetwise_state_template#state_template_properties CcStateTemplate#state_template_properties}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/iotfleetwise_state_template#state_template_properties CcStateTemplate#state_template_properties}
     */
     readonly stateTemplateProperties: string[];
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/iotfleetwise_state_template#tags CcStateTemplate#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/iotfleetwise_state_template#tags CcStateTemplate#tags}
     */
     readonly tags?: CcStateTemplate.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/iotfleetwise_state_template awscc_iotfleetwise_state_template}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/iotfleetwise_state_template awscc_iotfleetwise_state_template}
 */
 export class CcStateTemplate extends cdktn.TerraformResource {
 
@@ -53,19 +54,27 @@ export class CcStateTemplate extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcStateTemplate resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcStateTemplate to import
-    * @param importFromId The id of the existing CcStateTemplate that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/iotfleetwise_state_template#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcStateTemplate that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/iotfleetwise_state_template#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcStateTemplate to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_iotfleetwise_state_template", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::IoTFleetWise::StateTemplate",l:[
+        {DataExtraDimensions:"[s]",Description:1,MetadataExtraDimensions:"[s]",Name:1,SignalCatalogArn:1,StateTemplateProperties:"[s]",Tags:"(@1)"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcStateTemplate { return cfnRuntime.fromCfn(CcStateTemplate, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/iotfleetwise_state_template awscc_iotfleetwise_state_template} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/iotfleetwise_state_template awscc_iotfleetwise_state_template} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -76,7 +85,7 @@ export class CcStateTemplate extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_iotfleetwise_state_template',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -86,14 +95,22 @@ export class CcStateTemplate extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._dataExtraDimensions = config.dataExtraDimensions;
-        this._description = config.description;
-        this._metadataExtraDimensions = config.metadataExtraDimensions;
-        this._name = config.name;
-        this._signalCatalogArn = config.signalCatalogArn;
-        this._stateTemplateProperties = config.stateTemplateProperties;
-        this._tags.internalValue = config.tags;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcStateTemplateProps) {
+        if (config.dataExtraDimensions !== undefined) { this._dataExtraDimensions = config.dataExtraDimensions; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.metadataExtraDimensions !== undefined) { this._metadataExtraDimensions = config.metadataExtraDimensions; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.signalCatalogArn !== undefined) { this._signalCatalogArn = config.signalCatalogArn; }
+        if (config.stateTemplateProperties !== undefined) { this._stateTemplateProperties = config.stateTemplateProperties; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -334,11 +351,11 @@ export function ccStateTemplateTagPropertyToHclTerraform(struct?: CcStateTemplat
 export namespace CcStateTemplate {
 export interface TagProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/iotfleetwise_state_template#key CcStateTemplate#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/iotfleetwise_state_template#key CcStateTemplate#key}
     */
     readonly key?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/iotfleetwise_state_template#value CcStateTemplate#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/iotfleetwise_state_template#value CcStateTemplate#value}
     */
     readonly value?: string;
 }

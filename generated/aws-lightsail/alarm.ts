@@ -1,81 +1,82 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/lightsail_alarm
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/lightsail_alarm
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcAlarmProps extends cdktn.TerraformMetaArguments {
     /**
     * The name for the alarm. Specify the name of an existing alarm to update, and overwrite the previous configuration of the alarm.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/lightsail_alarm#alarm_name CcAlarm#alarm_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/lightsail_alarm#alarm_name CcAlarm#alarm_name}
     */
     readonly alarmName: string;
     /**
     * The arithmetic operation to use when comparing the specified statistic to the threshold. The specified statistic value is used as the first operand.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/lightsail_alarm#comparison_operator CcAlarm#comparison_operator}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/lightsail_alarm#comparison_operator CcAlarm#comparison_operator}
     */
     readonly comparisonOperator: string;
     /**
     * The contact protocols to use for the alarm, such as Email, SMS (text messaging), or both.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/lightsail_alarm#contact_protocols CcAlarm#contact_protocols}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/lightsail_alarm#contact_protocols CcAlarm#contact_protocols}
     */
     readonly contactProtocols?: string[];
     /**
     * The number of data points that must be not within the specified threshold to trigger the alarm. If you are setting an "M out of N" alarm, this value (datapointsToAlarm) is the M.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/lightsail_alarm#datapoints_to_alarm CcAlarm#datapoints_to_alarm}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/lightsail_alarm#datapoints_to_alarm CcAlarm#datapoints_to_alarm}
     */
     readonly datapointsToAlarm?: number;
     /**
     * The number of most recent periods over which data is compared to the specified threshold. If you are setting an "M out of N" alarm, this value (evaluationPeriods) is the N.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/lightsail_alarm#evaluation_periods CcAlarm#evaluation_periods}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/lightsail_alarm#evaluation_periods CcAlarm#evaluation_periods}
     */
     readonly evaluationPeriods: number;
     /**
     * The name of the metric to associate with the alarm.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/lightsail_alarm#metric_name CcAlarm#metric_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/lightsail_alarm#metric_name CcAlarm#metric_name}
     */
     readonly metricName: string;
     /**
     * The name of the Lightsail resource that the alarm monitors.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/lightsail_alarm#monitored_resource_name CcAlarm#monitored_resource_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/lightsail_alarm#monitored_resource_name CcAlarm#monitored_resource_name}
     */
     readonly monitoredResourceName: string;
     /**
     * Indicates whether the alarm is enabled. Notifications are enabled by default if you don't specify this parameter.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/lightsail_alarm#notification_enabled CcAlarm#notification_enabled}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/lightsail_alarm#notification_enabled CcAlarm#notification_enabled}
     */
     readonly notificationEnabled?: boolean | cdktn.IResolvable;
     /**
     * The alarm states that trigger a notification.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/lightsail_alarm#notification_triggers CcAlarm#notification_triggers}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/lightsail_alarm#notification_triggers CcAlarm#notification_triggers}
     */
     readonly notificationTriggers?: string[];
     /**
     * The value against which the specified statistic is compared.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/lightsail_alarm#threshold CcAlarm#threshold}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/lightsail_alarm#threshold CcAlarm#threshold}
     */
     readonly threshold: number;
     /**
     * Sets how this alarm will handle missing data points.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/lightsail_alarm#treat_missing_data CcAlarm#treat_missing_data}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/lightsail_alarm#treat_missing_data CcAlarm#treat_missing_data}
     */
     readonly treatMissingData?: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/lightsail_alarm awscc_lightsail_alarm}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/lightsail_alarm awscc_lightsail_alarm}
 */
 export class CcAlarm extends cdktn.TerraformResource {
 
@@ -91,19 +92,26 @@ export class CcAlarm extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcAlarm resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcAlarm to import
-    * @param importFromId The id of the existing CcAlarm that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/lightsail_alarm#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcAlarm that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/lightsail_alarm#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcAlarm to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_lightsail_alarm", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Lightsail::Alarm",l:[
+        {AlarmName:1,ComparisonOperator:1,ContactProtocols:"(s)",DatapointsToAlarm:"n",EvaluationPeriods:"n",MetricName:1,MonitoredResourceName:1,NotificationEnabled:"b",NotificationTriggers:"(s)",Threshold:"n",TreatMissingData:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcAlarm { return cfnRuntime.fromCfn(CcAlarm, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/lightsail_alarm awscc_lightsail_alarm} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/lightsail_alarm awscc_lightsail_alarm} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -114,7 +122,7 @@ export class CcAlarm extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_lightsail_alarm',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -124,18 +132,26 @@ export class CcAlarm extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._alarmName = config.alarmName;
-        this._comparisonOperator = config.comparisonOperator;
-        this._contactProtocols = config.contactProtocols;
-        this._datapointsToAlarm = config.datapointsToAlarm;
-        this._evaluationPeriods = config.evaluationPeriods;
-        this._metricName = config.metricName;
-        this._monitoredResourceName = config.monitoredResourceName;
-        this._notificationEnabled = config.notificationEnabled;
-        this._notificationTriggers = config.notificationTriggers;
-        this._threshold = config.threshold;
-        this._treatMissingData = config.treatMissingData;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcAlarmProps) {
+        if (config.alarmName !== undefined) { this._alarmName = config.alarmName; }
+        if (config.comparisonOperator !== undefined) { this._comparisonOperator = config.comparisonOperator; }
+        if (config.contactProtocols !== undefined) { this._contactProtocols = config.contactProtocols; }
+        if (config.datapointsToAlarm !== undefined) { this._datapointsToAlarm = config.datapointsToAlarm; }
+        if (config.evaluationPeriods !== undefined) { this._evaluationPeriods = config.evaluationPeriods; }
+        if (config.metricName !== undefined) { this._metricName = config.metricName; }
+        if (config.monitoredResourceName !== undefined) { this._monitoredResourceName = config.monitoredResourceName; }
+        if (config.notificationEnabled !== undefined) { this._notificationEnabled = config.notificationEnabled; }
+        if (config.notificationTriggers !== undefined) { this._notificationTriggers = config.notificationTriggers; }
+        if (config.threshold !== undefined) { this._threshold = config.threshold; }
+        if (config.treatMissingData !== undefined) { this._treatMissingData = config.treatMissingData; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

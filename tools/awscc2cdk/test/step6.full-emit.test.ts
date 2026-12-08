@@ -25,14 +25,13 @@ import {
 } from "./helpers/paths";
 
 /**
- * 1527 matched + the 5 resources the pinned aws-service-spec does not know yet
- * (awscc_datasync_storage_system, awscc_ec2_fpga_image, awscc_identitystore_user,
- * awscc_lightsail_contact_method, awscc_supportauthz_support_permit), which are emitted from their
- * awscc names.
+ * cdktn-io/awscc 1.111.0 (upstream 1.111.0 plus the lifted CloudFront Distribution, Cognito UserPool,
+ * CodeBuild Project, EKS Nodegroup): 1700 matched + the 72 resources the pinned aws-service-spec (0.1.222) does not
+ * know (see step5.scope-map.test.ts), which are emitted from their awscc names.
  */
-const RESOURCE_FILES = 1532;
+const RESOURCE_FILES = 1772;
 /** distinct module directories over the effective (auto-extended) scope map */
-const MODULE_DIRS = 283;
+const MODULE_DIRS = 300;
 const GENERATOR_FILES = ["index.ts", "MANIFEST.sha256", "scope-map.effective.json", "package.exports.json"];
 
 const full = process.env.RUN_FULL === "1" ? describe : describe.skip;

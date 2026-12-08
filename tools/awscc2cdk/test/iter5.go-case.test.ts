@@ -99,6 +99,7 @@ describe("Go target — case-insensitive type-name uniqueness", () => {
       naming.NAME_GRAMMAR.propertyInterface,
       naming.NAME_GRAMMAR.propertyOutputReference,
       naming.NAME_GRAMMAR.propertyList,
+      naming.NAME_GRAMMAR.propertyListList,
       naming.NAME_GRAMMAR.propertyMap,
     ];
     const offenders: string[] = [];

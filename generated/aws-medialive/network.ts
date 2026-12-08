@@ -1,39 +1,40 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/medialive_network
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/medialive_network
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcNetworkProps extends cdktn.TerraformMetaArguments {
     /**
     * The list of IP address cidr pools for the network
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/medialive_network#ip_pools CcNetwork#ip_pools}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/medialive_network#ip_pools CcNetwork#ip_pools}
     */
     readonly ipPools: CcNetwork.IpPoolProperty[] | cdktn.IResolvable;
     /**
     * The user-specified name of the Network to be created.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/medialive_network#name CcNetwork#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/medialive_network#name CcNetwork#name}
     */
     readonly name: string;
     /**
     * The routes for the network
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/medialive_network#routes CcNetwork#routes}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/medialive_network#routes CcNetwork#routes}
     */
     readonly routes?: CcNetwork.RouteProperty[] | cdktn.IResolvable;
     /**
     * A collection of key-value pairs.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/medialive_network#tags CcNetwork#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/medialive_network#tags CcNetwork#tags}
     */
     readonly tags?: CcNetwork.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/medialive_network awscc_medialive_network}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/medialive_network awscc_medialive_network}
 */
 export class CcNetwork extends cdktn.TerraformResource {
 
@@ -49,19 +50,29 @@ export class CcNetwork extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcNetwork resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcNetwork to import
-    * @param importFromId The id of the existing CcNetwork that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/medialive_network#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcNetwork that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/medialive_network#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcNetwork to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_medialive_network", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::MediaLive::Network",l:[
+        {IpPools:"[@1]",Name:1,Routes:"[@2]",Tags:"[@3]"},
+        {Cidr:1},
+        {Cidr:1,Gateway:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcNetwork { return cfnRuntime.fromCfn(CcNetwork, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/medialive_network awscc_medialive_network} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/medialive_network awscc_medialive_network} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -72,7 +83,7 @@ export class CcNetwork extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_medialive_network',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -82,11 +93,19 @@ export class CcNetwork extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._ipPools.internalValue = config.ipPools;
-        this._name = config.name;
-        this._routes.internalValue = config.routes;
-        this._tags.internalValue = config.tags;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcNetworkProps) {
+        if (config.ipPools !== undefined) { this._ipPools.internalValue = config.ipPools; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.routes !== undefined) { this._routes.internalValue = config.routes; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -330,7 +349,7 @@ export interface IpPoolProperty {
     /**
     * IP address cidr pool
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/medialive_network#cidr CcNetwork#cidr}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/medialive_network#cidr CcNetwork#cidr}
     */
     readonly cidr?: string;
 }
@@ -418,13 +437,13 @@ export interface RouteProperty {
     /**
     * Ip address cidr
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/medialive_network#cidr CcNetwork#cidr}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/medialive_network#cidr CcNetwork#cidr}
     */
     readonly cidr?: string;
     /**
     * IP address for the route packet paths
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/medialive_network#gateway CcNetwork#gateway}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/medialive_network#gateway CcNetwork#gateway}
     */
     readonly gateway?: string;
 }
@@ -532,11 +551,11 @@ export class RoutePropertyList extends cdktn.ComplexList {
 }
 export interface TagProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/medialive_network#key CcNetwork#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/medialive_network#key CcNetwork#key}
     */
     readonly key?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/medialive_network#value CcNetwork#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/medialive_network#value CcNetwork#value}
     */
     readonly value?: string;
 }

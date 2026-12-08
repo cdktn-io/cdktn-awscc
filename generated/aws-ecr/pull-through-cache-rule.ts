@@ -1,51 +1,52 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ecr_pull_through_cache_rule
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ecr_pull_through_cache_rule
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcPullThroughCacheRuleProps extends cdktn.TerraformMetaArguments {
     /**
     * The ARN of the Secrets Manager secret associated with the pull through cache rule.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ecr_pull_through_cache_rule#credential_arn CcPullThroughCacheRule#credential_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ecr_pull_through_cache_rule#credential_arn CcPullThroughCacheRule#credential_arn}
     */
     readonly credentialArn?: string;
     /**
     * The ARN of the IAM role associated with the pull through cache rule.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ecr_pull_through_cache_rule#custom_role_arn CcPullThroughCacheRule#custom_role_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ecr_pull_through_cache_rule#custom_role_arn CcPullThroughCacheRule#custom_role_arn}
     */
     readonly customRoleArn?: string;
     /**
     * The Amazon ECR repository prefix associated with the pull through cache rule.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ecr_pull_through_cache_rule#ecr_repository_prefix CcPullThroughCacheRule#ecr_repository_prefix}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ecr_pull_through_cache_rule#ecr_repository_prefix CcPullThroughCacheRule#ecr_repository_prefix}
     */
     readonly ecrRepositoryPrefix?: string;
     /**
     * The name of the upstream source registry associated with the pull through cache rule.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ecr_pull_through_cache_rule#upstream_registry CcPullThroughCacheRule#upstream_registry}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ecr_pull_through_cache_rule#upstream_registry CcPullThroughCacheRule#upstream_registry}
     */
     readonly upstreamRegistry?: string;
     /**
     * The upstream registry URL associated with the pull through cache rule.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ecr_pull_through_cache_rule#upstream_registry_url CcPullThroughCacheRule#upstream_registry_url}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ecr_pull_through_cache_rule#upstream_registry_url CcPullThroughCacheRule#upstream_registry_url}
     */
     readonly upstreamRegistryUrl?: string;
     /**
     * The upstream repository prefix associated with the pull through cache rule.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ecr_pull_through_cache_rule#upstream_repository_prefix CcPullThroughCacheRule#upstream_repository_prefix}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ecr_pull_through_cache_rule#upstream_repository_prefix CcPullThroughCacheRule#upstream_repository_prefix}
     */
     readonly upstreamRepositoryPrefix?: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ecr_pull_through_cache_rule awscc_ecr_pull_through_cache_rule}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ecr_pull_through_cache_rule awscc_ecr_pull_through_cache_rule}
 */
 export class CcPullThroughCacheRule extends cdktn.TerraformResource {
 
@@ -61,19 +62,26 @@ export class CcPullThroughCacheRule extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcPullThroughCacheRule resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcPullThroughCacheRule to import
-    * @param importFromId The id of the existing CcPullThroughCacheRule that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ecr_pull_through_cache_rule#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcPullThroughCacheRule that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ecr_pull_through_cache_rule#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcPullThroughCacheRule to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_ecr_pull_through_cache_rule", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::ECR::PullThroughCacheRule",l:[
+        {CredentialArn:1,CustomRoleArn:1,EcrRepositoryPrefix:1,UpstreamRegistry:1,UpstreamRegistryUrl:1,UpstreamRepositoryPrefix:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcPullThroughCacheRule { return cfnRuntime.fromCfn(CcPullThroughCacheRule, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ecr_pull_through_cache_rule awscc_ecr_pull_through_cache_rule} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ecr_pull_through_cache_rule awscc_ecr_pull_through_cache_rule} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -84,7 +92,7 @@ export class CcPullThroughCacheRule extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_ecr_pull_through_cache_rule',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -94,13 +102,21 @@ export class CcPullThroughCacheRule extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._credentialArn = config.credentialArn;
-        this._customRoleArn = config.customRoleArn;
-        this._ecrRepositoryPrefix = config.ecrRepositoryPrefix;
-        this._upstreamRegistry = config.upstreamRegistry;
-        this._upstreamRegistryUrl = config.upstreamRegistryUrl;
-        this._upstreamRepositoryPrefix = config.upstreamRepositoryPrefix;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcPullThroughCacheRuleProps = {}) {
+        if (config.credentialArn !== undefined) { this._credentialArn = config.credentialArn; }
+        if (config.customRoleArn !== undefined) { this._customRoleArn = config.customRoleArn; }
+        if (config.ecrRepositoryPrefix !== undefined) { this._ecrRepositoryPrefix = config.ecrRepositoryPrefix; }
+        if (config.upstreamRegistry !== undefined) { this._upstreamRegistry = config.upstreamRegistry; }
+        if (config.upstreamRegistryUrl !== undefined) { this._upstreamRegistryUrl = config.upstreamRegistryUrl; }
+        if (config.upstreamRepositoryPrefix !== undefined) { this._upstreamRepositoryPrefix = config.upstreamRepositoryPrefix; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

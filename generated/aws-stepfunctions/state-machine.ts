@@ -1,55 +1,56 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/stepfunctions_state_machine
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/stepfunctions_state_machine
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcStateMachineProps extends cdktn.TerraformMetaArguments {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/stepfunctions_state_machine#definition CcStateMachine#definition}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/stepfunctions_state_machine#definition CcStateMachine#definition}
     */
     readonly definition?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/stepfunctions_state_machine#definition_s3_location CcStateMachine#definition_s3_location}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/stepfunctions_state_machine#definition_s3_location CcStateMachine#definition_s3_location}
     */
     readonly definitionS3Location?: CcStateMachine.S3LocationProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/stepfunctions_state_machine#definition_string CcStateMachine#definition_string}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/stepfunctions_state_machine#definition_string CcStateMachine#definition_string}
     */
     readonly definitionString?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/stepfunctions_state_machine#definition_substitutions CcStateMachine#definition_substitutions}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/stepfunctions_state_machine#definition_substitutions CcStateMachine#definition_substitutions}
     */
     readonly definitionSubstitutions?: { [key: string]: string };
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/stepfunctions_state_machine#logging_configuration CcStateMachine#logging_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/stepfunctions_state_machine#logging_configuration CcStateMachine#logging_configuration}
     */
     readonly loggingConfiguration?: CcStateMachine.LoggingConfigurationProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/stepfunctions_state_machine#role_arn CcStateMachine#role_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/stepfunctions_state_machine#role_arn CcStateMachine#role_arn}
     */
     readonly roleArn: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/stepfunctions_state_machine#state_machine_name CcStateMachine#state_machine_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/stepfunctions_state_machine#state_machine_name CcStateMachine#state_machine_name}
     */
     readonly stateMachineName?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/stepfunctions_state_machine#state_machine_type CcStateMachine#state_machine_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/stepfunctions_state_machine#state_machine_type CcStateMachine#state_machine_type}
     */
     readonly stateMachineType?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/stepfunctions_state_machine#tags CcStateMachine#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/stepfunctions_state_machine#tags CcStateMachine#tags}
     */
     readonly tags?: CcStateMachine.TagsEntryProperty[] | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/stepfunctions_state_machine#tracing_configuration CcStateMachine#tracing_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/stepfunctions_state_machine#tracing_configuration CcStateMachine#tracing_configuration}
     */
     readonly tracingConfiguration?: CcStateMachine.TracingConfigurationProperty;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/stepfunctions_state_machine awscc_stepfunctions_state_machine}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/stepfunctions_state_machine awscc_stepfunctions_state_machine}
 */
 export class CcStateMachine extends cdktn.TerraformResource {
 
@@ -65,19 +66,32 @@ export class CcStateMachine extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcStateMachine resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcStateMachine to import
-    * @param importFromId The id of the existing CcStateMachine that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/stepfunctions_state_machine#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcStateMachine that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/stepfunctions_state_machine#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcStateMachine to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_stepfunctions_state_machine", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::StepFunctions::StateMachine",l:[
+        {Definition:"j",DefinitionS3Location:"@1",DefinitionString:1,DefinitionSubstitutions:"<s>",EncryptionConfiguration:0,LoggingConfiguration:"@2",RoleArn:1,StateMachineName:1,StateMachineType:1,Tags:"[@5]",TracingConfiguration:"@6"},
+        {Bucket:1,Key:1,Version:1},
+        {Destinations:"[@3]",IncludeExecutionData:"b",Level:1},
+        {CloudWatchLogsLogGroup:["@4","cloudwatch_logs_log_group"]},
+        {LogGroupArn:1},
+        {Key:1,Value:1},
+        {Enabled:"b"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcStateMachine { return cfnRuntime.fromCfn(CcStateMachine, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/stepfunctions_state_machine awscc_stepfunctions_state_machine} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/stepfunctions_state_machine awscc_stepfunctions_state_machine} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -88,7 +102,7 @@ export class CcStateMachine extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_stepfunctions_state_machine',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -98,17 +112,25 @@ export class CcStateMachine extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._definition = config.definition;
-        this._definitionS3Location.internalValue = config.definitionS3Location;
-        this._definitionString = config.definitionString;
-        this._definitionSubstitutions = config.definitionSubstitutions;
-        this._loggingConfiguration.internalValue = config.loggingConfiguration;
-        this._roleArn = config.roleArn;
-        this._stateMachineName = config.stateMachineName;
-        this._stateMachineType = config.stateMachineType;
-        this._tags.internalValue = config.tags;
-        this._tracingConfiguration.internalValue = config.tracingConfiguration;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcStateMachineProps) {
+        if (config.definition !== undefined) { this._definition = config.definition; }
+        if (config.definitionS3Location !== undefined) { this._definitionS3Location.internalValue = config.definitionS3Location; }
+        if (config.definitionString !== undefined) { this._definitionString = config.definitionString; }
+        if (config.definitionSubstitutions !== undefined) { this._definitionSubstitutions = config.definitionSubstitutions; }
+        if (config.loggingConfiguration !== undefined) { this._loggingConfiguration.internalValue = config.loggingConfiguration; }
+        if (config.roleArn !== undefined) { this._roleArn = config.roleArn; }
+        if (config.stateMachineName !== undefined) { this._stateMachineName = config.stateMachineName; }
+        if (config.stateMachineType !== undefined) { this._stateMachineType = config.stateMachineType; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.tracingConfiguration !== undefined) { this._tracingConfiguration.internalValue = config.tracingConfiguration; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -592,15 +614,15 @@ export function ccStateMachineTracingConfigurationPropertyToHclTerraform(struct?
 export namespace CcStateMachine {
 export interface S3LocationProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/stepfunctions_state_machine#bucket CcStateMachine#bucket}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/stepfunctions_state_machine#bucket CcStateMachine#bucket}
     */
     readonly bucket?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/stepfunctions_state_machine#key CcStateMachine#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/stepfunctions_state_machine#key CcStateMachine#key}
     */
     readonly key?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/stepfunctions_state_machine#version CcStateMachine#version}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/stepfunctions_state_machine#version CcStateMachine#version}
     */
     readonly version?: string;
 }
@@ -708,7 +730,7 @@ export class S3LocationPropertyOutputReference extends cdktn.ComplexObject {
 }
 export interface CloudWatchLogsLogGroupProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/stepfunctions_state_machine#log_group_arn CcStateMachine#log_group_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/stepfunctions_state_machine#log_group_arn CcStateMachine#log_group_arn}
     */
     readonly logGroupArn?: string;
 }
@@ -772,7 +794,7 @@ export class CloudWatchLogsLogGroupPropertyOutputReference extends cdktn.Complex
 }
 export interface LogDestinationProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/stepfunctions_state_machine#cloudwatch_logs_log_group CcStateMachine#cloudwatch_logs_log_group}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/stepfunctions_state_machine#cloudwatch_logs_log_group CcStateMachine#cloudwatch_logs_log_group}
     */
     readonly cloudwatchLogsLogGroup?: CloudWatchLogsLogGroupProperty;
 }
@@ -858,15 +880,15 @@ export class LogDestinationPropertyList extends cdktn.ComplexList {
 }
 export interface LoggingConfigurationProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/stepfunctions_state_machine#destinations CcStateMachine#destinations}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/stepfunctions_state_machine#destinations CcStateMachine#destinations}
     */
     readonly destinations?: LogDestinationProperty[] | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/stepfunctions_state_machine#include_execution_data CcStateMachine#include_execution_data}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/stepfunctions_state_machine#include_execution_data CcStateMachine#include_execution_data}
     */
     readonly includeExecutionData?: boolean | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/stepfunctions_state_machine#level CcStateMachine#level}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/stepfunctions_state_machine#level CcStateMachine#level}
     */
     readonly level?: string;
 }
@@ -974,11 +996,11 @@ export class LoggingConfigurationPropertyOutputReference extends cdktn.ComplexOb
 }
 export interface TagsEntryProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/stepfunctions_state_machine#key CcStateMachine#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/stepfunctions_state_machine#key CcStateMachine#key}
     */
     readonly key?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/stepfunctions_state_machine#value CcStateMachine#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/stepfunctions_state_machine#value CcStateMachine#value}
     */
     readonly value?: string;
 }
@@ -1086,7 +1108,7 @@ export class TagsEntryPropertyList extends cdktn.ComplexList {
 }
 export interface TracingConfigurationProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/stepfunctions_state_machine#enabled CcStateMachine#enabled}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/stepfunctions_state_machine#enabled CcStateMachine#enabled}
     */
     readonly enabled?: boolean | cdktn.IResolvable;
 }

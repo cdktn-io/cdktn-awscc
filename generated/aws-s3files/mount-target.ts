@@ -1,39 +1,40 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/s3files_mount_target
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/s3files_mount_target
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcMountTargetProps extends cdktn.TerraformMetaArguments {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/s3files_mount_target#file_system_id CcMountTarget#file_system_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/s3files_mount_target#file_system_id CcMountTarget#file_system_id}
     */
     readonly fileSystemId: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/s3files_mount_target#ip_address_type CcMountTarget#ip_address_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/s3files_mount_target#ip_address_type CcMountTarget#ip_address_type}
     */
     readonly ipAddressType?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/s3files_mount_target#ipv_4_address CcMountTarget#ipv_4_address}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/s3files_mount_target#ipv_4_address CcMountTarget#ipv_4_address}
     */
     readonly ipv4Address?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/s3files_mount_target#ipv_6_address CcMountTarget#ipv_6_address}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/s3files_mount_target#ipv_6_address CcMountTarget#ipv_6_address}
     */
     readonly ipv6Address?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/s3files_mount_target#security_groups CcMountTarget#security_groups}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/s3files_mount_target#security_groups CcMountTarget#security_groups}
     */
     readonly securityGroups?: string[];
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/s3files_mount_target#subnet_id CcMountTarget#subnet_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/s3files_mount_target#subnet_id CcMountTarget#subnet_id}
     */
     readonly subnetId: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/s3files_mount_target awscc_s3files_mount_target}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/s3files_mount_target awscc_s3files_mount_target}
 */
 export class CcMountTarget extends cdktn.TerraformResource {
 
@@ -49,19 +50,26 @@ export class CcMountTarget extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcMountTarget resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcMountTarget to import
-    * @param importFromId The id of the existing CcMountTarget that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/s3files_mount_target#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcMountTarget that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/s3files_mount_target#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcMountTarget to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_s3files_mount_target", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::S3Files::MountTarget",l:[
+        {FileSystemId:1,IpAddressType:1,Ipv4Address:["s","ipv_4_address"],Ipv6Address:["s","ipv_6_address"],SecurityGroups:"(s)",SubnetId:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcMountTarget { return cfnRuntime.fromCfn(CcMountTarget, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/s3files_mount_target awscc_s3files_mount_target} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/s3files_mount_target awscc_s3files_mount_target} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -72,7 +80,7 @@ export class CcMountTarget extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_s3files_mount_target',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -82,13 +90,21 @@ export class CcMountTarget extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._fileSystemId = config.fileSystemId;
-        this._ipAddressType = config.ipAddressType;
-        this._ipv4Address = config.ipv4Address;
-        this._ipv6Address = config.ipv6Address;
-        this._securityGroups = config.securityGroups;
-        this._subnetId = config.subnetId;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcMountTargetProps) {
+        if (config.fileSystemId !== undefined) { this._fileSystemId = config.fileSystemId; }
+        if (config.ipAddressType !== undefined) { this._ipAddressType = config.ipAddressType; }
+        if (config.ipv4Address !== undefined) { this._ipv4Address = config.ipv4Address; }
+        if (config.ipv6Address !== undefined) { this._ipv6Address = config.ipv6Address; }
+        if (config.securityGroups !== undefined) { this._securityGroups = config.securityGroups; }
+        if (config.subnetId !== undefined) { this._subnetId = config.subnetId; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

@@ -1,39 +1,40 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/neptunegraph_private_graph_endpoint
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/neptunegraph_private_graph_endpoint
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcPrivateGraphEndpointProps extends cdktn.TerraformMetaArguments {
     /**
     * The auto-generated Graph Id assigned by the service.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/neptunegraph_private_graph_endpoint#graph_identifier CcPrivateGraphEndpoint#graph_identifier}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/neptunegraph_private_graph_endpoint#graph_identifier CcPrivateGraphEndpoint#graph_identifier}
     */
     readonly graphIdentifier: string;
     /**
     * The security group Ids associated with the VPC where you want the private graph endpoint to be created, ie, the graph will be reachable from within the VPC.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/neptunegraph_private_graph_endpoint#security_group_ids CcPrivateGraphEndpoint#security_group_ids}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/neptunegraph_private_graph_endpoint#security_group_ids CcPrivateGraphEndpoint#security_group_ids}
     */
     readonly securityGroupIds?: string[];
     /**
     * The subnet Ids associated with the VPC where you want the private graph endpoint to be created, ie, the graph will be reachable from within the VPC.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/neptunegraph_private_graph_endpoint#subnet_ids CcPrivateGraphEndpoint#subnet_ids}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/neptunegraph_private_graph_endpoint#subnet_ids CcPrivateGraphEndpoint#subnet_ids}
     */
     readonly subnetIds?: string[];
     /**
     * The VPC where you want the private graph endpoint to be created, ie, the graph will be reachable from within the VPC.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/neptunegraph_private_graph_endpoint#vpc_id CcPrivateGraphEndpoint#vpc_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/neptunegraph_private_graph_endpoint#vpc_id CcPrivateGraphEndpoint#vpc_id}
     */
     readonly vpcId: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/neptunegraph_private_graph_endpoint awscc_neptunegraph_private_graph_endpoint}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/neptunegraph_private_graph_endpoint awscc_neptunegraph_private_graph_endpoint}
 */
 export class CcPrivateGraphEndpoint extends cdktn.TerraformResource {
 
@@ -49,19 +50,26 @@ export class CcPrivateGraphEndpoint extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcPrivateGraphEndpoint resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcPrivateGraphEndpoint to import
-    * @param importFromId The id of the existing CcPrivateGraphEndpoint that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/neptunegraph_private_graph_endpoint#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcPrivateGraphEndpoint that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/neptunegraph_private_graph_endpoint#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcPrivateGraphEndpoint to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_neptunegraph_private_graph_endpoint", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::NeptuneGraph::PrivateGraphEndpoint",l:[
+        {GraphIdentifier:1,SecurityGroupIds:"[s]",SubnetIds:"[s]",VpcId:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcPrivateGraphEndpoint { return cfnRuntime.fromCfn(CcPrivateGraphEndpoint, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/neptunegraph_private_graph_endpoint awscc_neptunegraph_private_graph_endpoint} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/neptunegraph_private_graph_endpoint awscc_neptunegraph_private_graph_endpoint} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -72,7 +80,7 @@ export class CcPrivateGraphEndpoint extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_neptunegraph_private_graph_endpoint',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -82,11 +90,19 @@ export class CcPrivateGraphEndpoint extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
-        this._graphIdentifier = config.graphIdentifier;
-        this._securityGroupIds = config.securityGroupIds;
-        this._subnetIds = config.subnetIds;
-        this._vpcId = config.vpcId;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcPrivateGraphEndpointProps) {
+        if (config.graphIdentifier !== undefined) { this._graphIdentifier = config.graphIdentifier; }
+        if (config.securityGroupIds !== undefined) { this._securityGroupIds = config.securityGroupIds; }
+        if (config.subnetIds !== undefined) { this._subnetIds = config.subnetIds; }
+        if (config.vpcId !== undefined) { this._vpcId = config.vpcId; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

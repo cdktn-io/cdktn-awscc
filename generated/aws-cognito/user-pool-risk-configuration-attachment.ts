@@ -1,35 +1,36 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cognito_user_pool_risk_configuration_attachment
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool_risk_configuration_attachment
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcUserPoolRiskConfigurationAttachmentProps extends cdktn.TerraformMetaArguments {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cognito_user_pool_risk_configuration_attachment#account_takeover_risk_configuration CcUserPoolRiskConfigurationAttachment#account_takeover_risk_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool_risk_configuration_attachment#account_takeover_risk_configuration CcUserPoolRiskConfigurationAttachment#account_takeover_risk_configuration}
     */
     readonly accountTakeoverRiskConfiguration?: CcUserPoolRiskConfigurationAttachment.AccountTakeoverRiskConfigurationTypeProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cognito_user_pool_risk_configuration_attachment#client_id CcUserPoolRiskConfigurationAttachment#client_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool_risk_configuration_attachment#client_id CcUserPoolRiskConfigurationAttachment#client_id}
     */
     readonly clientId: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cognito_user_pool_risk_configuration_attachment#compromised_credentials_risk_configuration CcUserPoolRiskConfigurationAttachment#compromised_credentials_risk_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool_risk_configuration_attachment#compromised_credentials_risk_configuration CcUserPoolRiskConfigurationAttachment#compromised_credentials_risk_configuration}
     */
     readonly compromisedCredentialsRiskConfiguration?: CcUserPoolRiskConfigurationAttachment.CompromisedCredentialsRiskConfigurationTypeProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cognito_user_pool_risk_configuration_attachment#risk_exception_configuration CcUserPoolRiskConfigurationAttachment#risk_exception_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool_risk_configuration_attachment#risk_exception_configuration CcUserPoolRiskConfigurationAttachment#risk_exception_configuration}
     */
     readonly riskExceptionConfiguration?: CcUserPoolRiskConfigurationAttachment.RiskExceptionConfigurationTypeProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cognito_user_pool_risk_configuration_attachment#user_pool_id CcUserPoolRiskConfigurationAttachment#user_pool_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool_risk_configuration_attachment#user_pool_id CcUserPoolRiskConfigurationAttachment#user_pool_id}
     */
     readonly userPoolId: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cognito_user_pool_risk_configuration_attachment awscc_cognito_user_pool_risk_configuration_attachment}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool_risk_configuration_attachment awscc_cognito_user_pool_risk_configuration_attachment}
 */
 export class CcUserPoolRiskConfigurationAttachment extends cdktn.TerraformResource {
 
@@ -45,19 +46,34 @@ export class CcUserPoolRiskConfigurationAttachment extends cdktn.TerraformResour
     * Generates CDKTN code for importing a CcUserPoolRiskConfigurationAttachment resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcUserPoolRiskConfigurationAttachment to import
-    * @param importFromId The id of the existing CcUserPoolRiskConfigurationAttachment that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cognito_user_pool_risk_configuration_attachment#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcUserPoolRiskConfigurationAttachment that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool_risk_configuration_attachment#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcUserPoolRiskConfigurationAttachment to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_cognito_user_pool_risk_configuration_attachment", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Cognito::UserPoolRiskConfigurationAttachment",l:[
+        {AccountTakeoverRiskConfiguration:"@1",ClientId:1,CompromisedCredentialsRiskConfiguration:"@6",RiskExceptionConfiguration:"@8",UserPoolId:1},
+        {Actions:"@2",NotifyConfiguration:"@4"},
+        {HighAction:"@3",LowAction:"@3",MediumAction:"@3"},
+        {EventAction:1,Notify:"b"},
+        {BlockEmail:"@5",From:1,MfaEmail:"@5",NoActionEmail:"@5",ReplyTo:1,SourceArn:1},
+        {HtmlBody:1,Subject:1,TextBody:1},
+        {Actions:"@7",EventFilter:"[s]"},
+        {EventAction:1},
+        {BlockedIPRangeList:"[s]",SkippedIPRangeList:"[s]"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcUserPoolRiskConfigurationAttachment { return cfnRuntime.fromCfn(CcUserPoolRiskConfigurationAttachment, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cognito_user_pool_risk_configuration_attachment awscc_cognito_user_pool_risk_configuration_attachment} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool_risk_configuration_attachment awscc_cognito_user_pool_risk_configuration_attachment} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -68,7 +84,7 @@ export class CcUserPoolRiskConfigurationAttachment extends cdktn.TerraformResour
             terraformResourceType: 'awscc_cognito_user_pool_risk_configuration_attachment',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -78,12 +94,20 @@ export class CcUserPoolRiskConfigurationAttachment extends cdktn.TerraformResour
             connection: config.connection,
             forEach: config.forEach
         });
-        this._accountTakeoverRiskConfiguration.internalValue = config.accountTakeoverRiskConfiguration;
-        this._clientId = config.clientId;
-        this._compromisedCredentialsRiskConfiguration.internalValue = config.compromisedCredentialsRiskConfiguration;
-        this._riskExceptionConfiguration.internalValue = config.riskExceptionConfiguration;
-        this._userPoolId = config.userPoolId;
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(config: CcUserPoolRiskConfigurationAttachmentProps) {
+        if (config.accountTakeoverRiskConfiguration !== undefined) { this._accountTakeoverRiskConfiguration.internalValue = config.accountTakeoverRiskConfiguration; }
+        if (config.clientId !== undefined) { this._clientId = config.clientId; }
+        if (config.compromisedCredentialsRiskConfiguration !== undefined) { this._compromisedCredentialsRiskConfiguration.internalValue = config.compromisedCredentialsRiskConfiguration; }
+        if (config.riskExceptionConfiguration !== undefined) { this._riskExceptionConfiguration.internalValue = config.riskExceptionConfiguration; }
+        if (config.userPoolId !== undefined) { this._userPoolId = config.userPoolId; }
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
@@ -717,11 +741,11 @@ export function ccUserPoolRiskConfigurationAttachmentRiskExceptionConfigurationT
 export namespace CcUserPoolRiskConfigurationAttachment {
 export interface AccountTakeoverActionTypeProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cognito_user_pool_risk_configuration_attachment#event_action CcUserPoolRiskConfigurationAttachment#event_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool_risk_configuration_attachment#event_action CcUserPoolRiskConfigurationAttachment#event_action}
     */
     readonly eventAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cognito_user_pool_risk_configuration_attachment#notify CcUserPoolRiskConfigurationAttachment#notify}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool_risk_configuration_attachment#notify CcUserPoolRiskConfigurationAttachment#notify}
     */
     readonly notify?: boolean | cdktn.IResolvable;
 }
@@ -807,11 +831,11 @@ export class AccountTakeoverActionTypePropertyOutputReference extends cdktn.Comp
 }
 export interface LowActionProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cognito_user_pool_risk_configuration_attachment#event_action CcUserPoolRiskConfigurationAttachment#event_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool_risk_configuration_attachment#event_action CcUserPoolRiskConfigurationAttachment#event_action}
     */
     readonly eventAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cognito_user_pool_risk_configuration_attachment#notify CcUserPoolRiskConfigurationAttachment#notify}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool_risk_configuration_attachment#notify CcUserPoolRiskConfigurationAttachment#notify}
     */
     readonly notify?: boolean | cdktn.IResolvable;
 }
@@ -897,11 +921,11 @@ export class LowActionPropertyOutputReference extends cdktn.ComplexObject {
 }
 export interface MediumActionProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cognito_user_pool_risk_configuration_attachment#event_action CcUserPoolRiskConfigurationAttachment#event_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool_risk_configuration_attachment#event_action CcUserPoolRiskConfigurationAttachment#event_action}
     */
     readonly eventAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cognito_user_pool_risk_configuration_attachment#notify CcUserPoolRiskConfigurationAttachment#notify}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool_risk_configuration_attachment#notify CcUserPoolRiskConfigurationAttachment#notify}
     */
     readonly notify?: boolean | cdktn.IResolvable;
 }
@@ -987,15 +1011,15 @@ export class MediumActionPropertyOutputReference extends cdktn.ComplexObject {
 }
 export interface AccountTakeoverActionsTypeProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cognito_user_pool_risk_configuration_attachment#high_action CcUserPoolRiskConfigurationAttachment#high_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool_risk_configuration_attachment#high_action CcUserPoolRiskConfigurationAttachment#high_action}
     */
     readonly highAction?: AccountTakeoverActionTypeProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cognito_user_pool_risk_configuration_attachment#low_action CcUserPoolRiskConfigurationAttachment#low_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool_risk_configuration_attachment#low_action CcUserPoolRiskConfigurationAttachment#low_action}
     */
     readonly lowAction?: LowActionProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cognito_user_pool_risk_configuration_attachment#medium_action CcUserPoolRiskConfigurationAttachment#medium_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool_risk_configuration_attachment#medium_action CcUserPoolRiskConfigurationAttachment#medium_action}
     */
     readonly mediumAction?: MediumActionProperty;
 }
@@ -1103,15 +1127,15 @@ export class AccountTakeoverActionsTypePropertyOutputReference extends cdktn.Com
 }
 export interface NotifyEmailTypeProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cognito_user_pool_risk_configuration_attachment#html_body CcUserPoolRiskConfigurationAttachment#html_body}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool_risk_configuration_attachment#html_body CcUserPoolRiskConfigurationAttachment#html_body}
     */
     readonly htmlBody?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cognito_user_pool_risk_configuration_attachment#subject CcUserPoolRiskConfigurationAttachment#subject}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool_risk_configuration_attachment#subject CcUserPoolRiskConfigurationAttachment#subject}
     */
     readonly subject?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cognito_user_pool_risk_configuration_attachment#text_body CcUserPoolRiskConfigurationAttachment#text_body}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool_risk_configuration_attachment#text_body CcUserPoolRiskConfigurationAttachment#text_body}
     */
     readonly textBody?: string;
 }
@@ -1219,15 +1243,15 @@ export class NotifyEmailTypePropertyOutputReference extends cdktn.ComplexObject 
 }
 export interface MfaEmailProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cognito_user_pool_risk_configuration_attachment#html_body CcUserPoolRiskConfigurationAttachment#html_body}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool_risk_configuration_attachment#html_body CcUserPoolRiskConfigurationAttachment#html_body}
     */
     readonly htmlBody?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cognito_user_pool_risk_configuration_attachment#subject CcUserPoolRiskConfigurationAttachment#subject}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool_risk_configuration_attachment#subject CcUserPoolRiskConfigurationAttachment#subject}
     */
     readonly subject?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cognito_user_pool_risk_configuration_attachment#text_body CcUserPoolRiskConfigurationAttachment#text_body}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool_risk_configuration_attachment#text_body CcUserPoolRiskConfigurationAttachment#text_body}
     */
     readonly textBody?: string;
 }
@@ -1335,15 +1359,15 @@ export class MfaEmailPropertyOutputReference extends cdktn.ComplexObject {
 }
 export interface NoActionEmailProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cognito_user_pool_risk_configuration_attachment#html_body CcUserPoolRiskConfigurationAttachment#html_body}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool_risk_configuration_attachment#html_body CcUserPoolRiskConfigurationAttachment#html_body}
     */
     readonly htmlBody?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cognito_user_pool_risk_configuration_attachment#subject CcUserPoolRiskConfigurationAttachment#subject}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool_risk_configuration_attachment#subject CcUserPoolRiskConfigurationAttachment#subject}
     */
     readonly subject?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cognito_user_pool_risk_configuration_attachment#text_body CcUserPoolRiskConfigurationAttachment#text_body}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool_risk_configuration_attachment#text_body CcUserPoolRiskConfigurationAttachment#text_body}
     */
     readonly textBody?: string;
 }
@@ -1451,27 +1475,27 @@ export class NoActionEmailPropertyOutputReference extends cdktn.ComplexObject {
 }
 export interface NotifyConfigurationTypeProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cognito_user_pool_risk_configuration_attachment#block_email CcUserPoolRiskConfigurationAttachment#block_email}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool_risk_configuration_attachment#block_email CcUserPoolRiskConfigurationAttachment#block_email}
     */
     readonly blockEmail?: NotifyEmailTypeProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cognito_user_pool_risk_configuration_attachment#from CcUserPoolRiskConfigurationAttachment#from}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool_risk_configuration_attachment#from CcUserPoolRiskConfigurationAttachment#from}
     */
     readonly from?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cognito_user_pool_risk_configuration_attachment#mfa_email CcUserPoolRiskConfigurationAttachment#mfa_email}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool_risk_configuration_attachment#mfa_email CcUserPoolRiskConfigurationAttachment#mfa_email}
     */
     readonly mfaEmail?: MfaEmailProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cognito_user_pool_risk_configuration_attachment#no_action_email CcUserPoolRiskConfigurationAttachment#no_action_email}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool_risk_configuration_attachment#no_action_email CcUserPoolRiskConfigurationAttachment#no_action_email}
     */
     readonly noActionEmail?: NoActionEmailProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cognito_user_pool_risk_configuration_attachment#reply_to CcUserPoolRiskConfigurationAttachment#reply_to}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool_risk_configuration_attachment#reply_to CcUserPoolRiskConfigurationAttachment#reply_to}
     */
     readonly replyTo?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cognito_user_pool_risk_configuration_attachment#source_arn CcUserPoolRiskConfigurationAttachment#source_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool_risk_configuration_attachment#source_arn CcUserPoolRiskConfigurationAttachment#source_arn}
     */
     readonly sourceArn?: string;
 }
@@ -1645,11 +1669,11 @@ export class NotifyConfigurationTypePropertyOutputReference extends cdktn.Comple
 }
 export interface AccountTakeoverRiskConfigurationTypeProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cognito_user_pool_risk_configuration_attachment#actions CcUserPoolRiskConfigurationAttachment#actions}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool_risk_configuration_attachment#actions CcUserPoolRiskConfigurationAttachment#actions}
     */
     readonly actions?: AccountTakeoverActionsTypeProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cognito_user_pool_risk_configuration_attachment#notify_configuration CcUserPoolRiskConfigurationAttachment#notify_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool_risk_configuration_attachment#notify_configuration CcUserPoolRiskConfigurationAttachment#notify_configuration}
     */
     readonly notifyConfiguration?: NotifyConfigurationTypeProperty;
 }
@@ -1735,7 +1759,7 @@ export class AccountTakeoverRiskConfigurationTypePropertyOutputReference extends
 }
 export interface CompromisedCredentialsActionsTypeProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cognito_user_pool_risk_configuration_attachment#event_action CcUserPoolRiskConfigurationAttachment#event_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool_risk_configuration_attachment#event_action CcUserPoolRiskConfigurationAttachment#event_action}
     */
     readonly eventAction?: string;
 }
@@ -1799,11 +1823,11 @@ export class CompromisedCredentialsActionsTypePropertyOutputReference extends cd
 }
 export interface CompromisedCredentialsRiskConfigurationTypeProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cognito_user_pool_risk_configuration_attachment#actions CcUserPoolRiskConfigurationAttachment#actions}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool_risk_configuration_attachment#actions CcUserPoolRiskConfigurationAttachment#actions}
     */
     readonly actions?: CompromisedCredentialsActionsTypeProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cognito_user_pool_risk_configuration_attachment#event_filter CcUserPoolRiskConfigurationAttachment#event_filter}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool_risk_configuration_attachment#event_filter CcUserPoolRiskConfigurationAttachment#event_filter}
     */
     readonly eventFilter?: string[];
 }
@@ -1889,11 +1913,11 @@ export class CompromisedCredentialsRiskConfigurationTypePropertyOutputReference 
 }
 export interface RiskExceptionConfigurationTypeProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cognito_user_pool_risk_configuration_attachment#blocked_ip_range_list CcUserPoolRiskConfigurationAttachment#blocked_ip_range_list}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool_risk_configuration_attachment#blocked_ip_range_list CcUserPoolRiskConfigurationAttachment#blocked_ip_range_list}
     */
     readonly blockedIpRangeList?: string[];
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cognito_user_pool_risk_configuration_attachment#skipped_ip_range_list CcUserPoolRiskConfigurationAttachment#skipped_ip_range_list}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool_risk_configuration_attachment#skipped_ip_range_list CcUserPoolRiskConfigurationAttachment#skipped_ip_range_list}
     */
     readonly skippedIpRangeList?: string[];
 }
