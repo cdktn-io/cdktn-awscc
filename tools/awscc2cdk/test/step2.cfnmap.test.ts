@@ -167,7 +167,7 @@ describe("moduleForCfnType via the vendored scope-map", () => {
 const full = process.env.RUN_FULL === "1" ? describe : describe.skip;
 
 full("full schema (RUN_FULL=1)", () => {
-  it("maps at least 1700 of the 1772 awscc resources (cdktn-io/awscc 1.111.0) with no ambiguity", () => {
+  it("maps at least 1703 of the 1794 awscc resources (cdktn-io/awscc 1.112.0) with no ambiguity", () => {
     const schema = JSON.parse(fs.readFileSync(fullSchemaPath, "utf8"));
     const full_report: CfnMapReport = cfnMap.buildCfnMap(schema, db, {
       fqpn: AWSCC_FQPN,
@@ -178,7 +178,7 @@ full("full schema (RUN_FULL=1)", () => {
       JSON.stringify(full_report, null, 2) + "\n",
     );
     expect(full_report.ambiguous).toEqual([]);
-    expect(full_report.counts.awscc).toBe(1772);
-    expect(full_report.counts.matched).toBeGreaterThanOrEqual(1700);
+    expect(full_report.counts.awscc).toBe(1794);
+    expect(full_report.counts.matched).toBeGreaterThanOrEqual(1703);
   }, 300000);
 });

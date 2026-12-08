@@ -28,8 +28,8 @@ import {
   repoRoot,
 } from "./helpers/paths";
 
-/** same count as step6.full-emit.test.ts: cdktn-io/awscc 1.111.0 over the effective scope map */
-const MODULE_DIRS = 300;
+/** same count as step6.full-emit.test.ts: cdktn-io/awscc 1.112.0 over the effective scope map */
+const MODULE_DIRS = 305;
 const jsiiRun = process.env.RUN_FULL_JSII === "1" ? describe : describe.skip;
 
 /**

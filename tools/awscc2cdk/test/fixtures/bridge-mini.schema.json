@@ -828,6 +828,6 @@
   }
  },
  "provider_versions": {
-  "registry.terraform.io/cdktn-io/awscc": "1.111.0"
+  "registry.terraform.io/cdktn-io/awscc": "1.112.0"
  }
 }
