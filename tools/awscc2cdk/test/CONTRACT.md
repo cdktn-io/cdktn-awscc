@@ -914,7 +914,7 @@ aws-ec2/index.ts .jsiirc.json vpc.ts subnet.ts …
 
 Asserted:
 
-* **1,794 resource files** for cdktn-io/awscc 1.112.0 — 1,753 matched plus 41 the pinned spec does
+* **1,794 resource files** for cdktn-io/awscc 1.112.1 — 1,753 matched plus 41 the pinned spec does
   not know (frozen as 1,494 = 1,493 + `awscc_datasync_storage_system` on the upstream schema).
   **Rule for an unmatched awscc resource** (plan §2 step 4's fallback, made explicit):
   module = `aws-<awscc service token>` resolved through the effective map (auto-extended if absent), class = `Cc` + PascalCase of the awscc name minus the service token, file = the
@@ -996,7 +996,7 @@ Gated on `RUN_FULL_JSII=1`:
 * `jsii --project-references=false --silence-warnings=reserved-word` exits **0**; `.jsii` exists and
   has **304** submodules including `@cdktn/awscc.aws_ec2`, the type `@cdktn/awscc.aws_ec2.CcVPC`,
   and more than 1,794 types (the counts `step6.full-emit.test.ts` asserts for cdktn-io/awscc
-  1.112.0; written as 276 / 1,494 against the upstream schema this contract was frozen on);
+  1.112.1; written as 276 / 1,494 against the upstream schema this contract was frozen on);
 * `jsii-pacmak --targets python` exits **0**, `dist/python/src/cdktn_awscc/aws_ec2/__init__.py`
   exists and exactly one `.whl` is produced. Escape hatch, auditable: `PACMAK_WHEEL=0` downgrades
   to `--code-only` when this machine's pip cannot provision pacmak's venv (measured in iteration 2)

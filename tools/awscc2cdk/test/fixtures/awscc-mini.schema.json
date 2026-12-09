@@ -6220,6 +6220,23 @@
         "awscc_lambda_function": {
           "block": {
             "attributes": {
+              "accelerator_config": {
+                "computed": true,
+                "description_kind": "plain",
+                "nested_type": {
+                  "attributes": {
+                    "accelerator_memory_size": {
+                      "computed": true,
+                      "description": "The minimum amount of memory (in GB) of each accelerator device exposed to the execution environment. Lambda might allocate more, depending on the accelerator instance types available. Valid values: 3, 6, 12, 16, 24, 48.",
+                      "description_kind": "plain",
+                      "optional": true,
+                      "type": "number"
+                    }
+                  },
+                  "nesting_mode": "single"
+                },
+                "optional": true
+              },
               "architectures": {
                 "computed": true,
                 "description": "The instruction set architecture that the function supports. Enter a string array with one of the valid values (arm64 or x86_64). The default value is ``x86_64``.",
@@ -6306,6 +6323,7 @@
                     },
                     "s3_object_storage_mode": {
                       "computed": true,
+                      "description": "Specifies the storage mode for the deployment package. Use ``COPY`` to store the package in LAMlong-managed storage. Use ``REFERENCE`` to read the package directly from the Amazon S3 bucket. If omitted, the default is ``COPY``.",
                       "description_kind": "plain",
                       "optional": true,
                       "type": "string"
@@ -6370,7 +6388,7 @@
               },
               "durable_config": {
                 "computed": true,
-                "description": "Configuration settings for [durable functions](https://docs.aws.amazon.com/lambda/latest/dg/durable-functions.html), including execution timeout and retention period for execution history.",
+                "description": "Configuration settings for [durable functions](https://docs.aws.amazon.com/lambda/latest/dg/durable-functions.html), including execution timeout, retention period for execution history, and an optional ARN of the KMSlong (KMS) customer managed key that is used to encrypt your durable execution's payload data, including input, output, and error payloads.",
                 "description_kind": "plain",
                 "nested_type": {
                   "attributes": {
@@ -6380,6 +6398,13 @@
                       "description_kind": "plain",
                       "optional": true,
                       "type": "number"
+                    },
+                    "kms_key_arn": {
+                      "computed": true,
+                      "description": "The ARN of the KMSlong (KMS) customer managed key that is used to encrypt your durable execution's payload data, including input, output, and error payloads.",
+                      "description_kind": "plain",
+                      "optional": true,
+                      "type": "string"
                     },
                     "retention_period_in_days": {
                       "computed": true,
@@ -6451,6 +6476,24 @@
                       "description_kind": "plain",
                       "optional": true,
                       "type": "string"
+                    },
+                    "s3_files_config": {
+                      "computed": true,
+                      "description": "The configuration for how your function accesses data on an Amazon S3 file system. Valid only when the file system access point ARN is an Amazon S3 Files access point. If you specify a different access point type (for example, Amazon Elastic File System), the operation returns an ``InvalidParameterException``.",
+                      "description_kind": "plain",
+                      "nested_type": {
+                        "attributes": {
+                          "direct_s3_read": {
+                            "computed": true,
+                            "description": "Specifies if a function reads from the file system for the lowest latency, or through Amazon S3 Files feature \"direct Amazon S3 bucket reads\" for the highest throughput. Valid values:\n  +  ``AUTO`` (default) \u2013 Direct reads are active for functions you configure with 512 MB or more of memory.\n  +  ``ENABLED`` \u2013 Enforces all reads are directly from the Amazon S3 bucket, regardless of available memory (less than 512 MB).\n  +  ``DISABLED`` \u2013 Routes all reads through the file system, regardless of memory configuration.\n  \n To use direct reads, you must grant the execution role the ``s3:GetObject`` and ``s3:GetObjectVersion`` permissions. If a direct read fails, Lambda automatically falls back to reading through the file system.",
+                            "description_kind": "plain",
+                            "optional": true,
+                            "type": "string"
+                          }
+                        },
+                        "nesting_mode": "single"
+                      },
+                      "optional": true
                     }
                   },
                   "nesting_mode": "list"
@@ -6643,6 +6686,30 @@
                 "optional": true,
                 "type": "string"
               },
+              "runtime_config": {
+                "computed": true,
+                "description_kind": "plain",
+                "nested_type": {
+                  "attributes": {
+                    "runtime_alias": {
+                      "computed": true,
+                      "description": "The name of the runtime alias that controls the function's runtime update cadence (for example, stable or latest).",
+                      "description_kind": "plain",
+                      "optional": true,
+                      "type": "string"
+                    },
+                    "runtime_arn": {
+                      "computed": true,
+                      "description": "The Amazon Resource Name (ARN) of the runtime that the function uses.",
+                      "description_kind": "plain",
+                      "optional": true,
+                      "type": "string"
+                    }
+                  },
+                  "nesting_mode": "single"
+                },
+                "optional": true
+              },
               "runtime_management_config": {
                 "computed": true,
                 "description": "Sets the runtime management configuration for a function's version. For more information, see [Runtime updates](https://docs.aws.amazon.com/lambda/latest/dg/runtimes-update.html).",
@@ -6753,7 +6820,7 @@
               },
               "timeout": {
                 "computed": true,
-                "description": "The amount of time (in seconds) that Lambda allows a function to run before stopping it. The default is 3 seconds. The maximum allowed value is 900 seconds. For more information, see [Lambda execution environment](https://docs.aws.amazon.com/lambda/latest/dg/runtimes-context.html).",
+                "description": "The amount of time (in seconds) that Lambda allows a function to run before stopping it. The default is 3 seconds, and the maximum allowed value is 900 seconds. For functions using Lambda Managed Instances, asynchronous invocations and event source mapping invocations (except Amazon MQ and Amazon DocumentDB) support a maximum allowed value of 5,400 seconds (90 minutes). For more information, see [Lambda execution environment](https://docs.aws.amazon.com/lambda/latest/dg/runtimes-context.html).",
                 "description_kind": "plain",
                 "optional": true,
                 "type": "number"
@@ -13673,6 +13740,6 @@
     }
   },
   "provider_versions": {
-    "registry.terraform.io/cdktn-io/awscc": "1.112.0"
+    "registry.terraform.io/cdktn-io/awscc": "1.112.1"
   }
 }
