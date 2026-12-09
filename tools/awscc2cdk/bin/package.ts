@@ -2,7 +2,7 @@
 /**
  * `pnpm package` — builds the publishable `@cdktn/awscc` artifacts: stage the package
  * (`src/stage.ts#stagePackage`, the same model `step6.full-jsii.test.ts` /
- * `step7.lazify.test.ts` use), run `jsii` over it, run `lazify` over the compiled output
+ * `step7.lazify.test.ts` use) with the bridge data under `bridge-data/`, run `jsii` over it, run `lazify` over the compiled output
  * (README.md, "post-build lazify pass"), then `jsii-pacmak` for the requested targets into
  * `dist/{js,python,java,dotnet,go}`.
  *
@@ -20,6 +20,7 @@
 import { execFileSync } from "node:child_process";
 import * as fs from "node:fs";
 import * as path from "node:path";
+import { writePinnedBridgeData } from "../src/bridge/write-pinned";
 import { stagePackage } from "../src/stage";
 
 const PACKAGE_ROOT = path.resolve(__dirname, "..", "..", "..");
@@ -93,6 +94,9 @@ async function main(): Promise<void> {
 
   fs.rmSync(OUT_DIR, { recursive: true, force: true });
   stagePackage({ packageRoot: PACKAGE_ROOT, version, stageDir: STAGE_DIR });
+  // `@cdktn/awscc/bridge-data` (BRIDGE_DATA_EXPORT): needs the fetched schema of the pinned version
+  const { files } = writePinnedBridgeData({ packageRoot: PACKAGE_ROOT, outDir: path.join(STAGE_DIR, "bridge-data") });
+  console.log(`[package] bridge-data: ${files.length} files`);
 
   run(bin("jsii"), ["--project-references=false", "--silence-warnings=reserved-word"], STAGE_DIR);
 

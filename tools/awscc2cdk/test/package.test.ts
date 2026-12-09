@@ -71,7 +71,10 @@ jsiiRun("pnpm package --targets js (RUN_FULL_JSII=1)", () => {
       process.execPath,
       [
         "-e",
-        "if (typeof require('@cdktn/awscc/aws-ec2').CcVPC !== 'function') process.exit(3); require('@cdktn/awscc');",
+        "if (typeof require('@cdktn/awscc/aws-ec2').CcVPC !== 'function') process.exit(3); require('@cdktn/awscc');" +
+          // the bridge data ships with the classes: index.json at the bare subpath, module files next to it
+          "const idx = require('@cdktn/awscc/bridge-data'); if (idx.types['AWS::EC2::VPC'].module !== 'aws-ec2') process.exit(4);" +
+          "require.resolve('@cdktn/awscc/bridge-data/' + idx.modules['aws-ec2']);",
       ],
       { cwd: consumer, encoding: "utf8" },
     );

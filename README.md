@@ -123,7 +123,9 @@ touching `main` directly.
 
 `pnpm bridge-data <outDir>` writes, as JSON, what a non-CloudFormation synthesis backend needs to render a
 resolved CFN L1 resource as an awscc resource (CFN type index, property/attribute maps, Ref table, coercions,
-curated overrides). Format and semantics: [docs/bridge-data.md](docs/bridge-data.md).
+curated overrides). Format and semantics: [docs/bridge-data.md](docs/bridge-data.md). `pnpm package` writes the same
+files into the npm package: `require.resolve("@cdktn/awscc/bridge-data")` is `index.json`, and
+`@cdktn/awscc/bridge-data/<file>` reaches the module files next to it.
 
 ## Build gates
 

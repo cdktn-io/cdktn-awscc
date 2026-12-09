@@ -4,7 +4,10 @@
 resolved CFN L1 resource as an awscc resource, as JSON: `<module>.json` per module plus `index.json`.
 It never touches `generated/`; the output directory is not committed (`/bridge-data/` is gitignored, and
 `tools/awscc2cdk/test/fixtures/golden/bridge-data/` is the committed format contract). Output is
-deterministic (sorted keys) and carries `formatVersion` and `awsccProviderVersion`.
+deterministic (sorted keys) and carries `formatVersion` and `awsccProviderVersion`. The npm package ships the
+same files under `bridge-data/` (`pnpm package`, from the pinned schema): the subpath export
+`@cdktn/awscc/bridge-data` resolves to `index.json` and `@cdktn/awscc/bridge-data/*` to the module files, so a
+backend reads the data of exactly the awscc version whose classes it loads.
 
 - `index.json`: `types` maps each CFN type to `{state: "generated", tfType, module, className, binding}` or
   `{state: "override", module, kind, ...}`; a CFN type **absent from `types` is unsupported**. Also `coverage`
