@@ -31,8 +31,8 @@ RESOURCES = {
     # composite primaryIdentifier [CatalogId, Name] (aws-service-spec 0.1.222; [Id] before), so Ref is no longer `id`
     "awscc_glue_connection": ["catalog_id", "connection_input", "id", "name"],
     # primaryIdentifier is exactly [Id] with no renamed attribute: Ref/GetAtt Id is awscc's `id`
-    # (the Cloud Control identifier, alarm_model_name; CFN's Ref is the alarm model name too)
-    "awscc_iotevents_alarm_model": ["alarm_model_name", "alarm_rule", "id", "role_arn"],
+    # (the Cloud Control identifier); stable across aws-service-spec 0.1.222 to 0.1.240
+    "awscc_sagemaker_experiment_trial_component": ["arn", "display_name", "id", "trial_component_name"],
     # awscc renames the reserved CFN property Provider to provider_name; Ref needs a curated override
     "awscc_codepipeline_custom_action_type": ["category", "custom_action_type_id", "id", "provider_name", "version"],
     # cfnRefIdentifier [EventBusName, Name] is composite with an optional part: Ref is conditional

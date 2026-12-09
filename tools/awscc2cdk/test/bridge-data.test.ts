@@ -212,12 +212,12 @@ describe("Ref table", () => {
   });
 
   it("CFN `Id` falls back to awscc `id` only when the primaryIdentifier is exactly [Id] and no <resource>_id exists", () => {
-    // IoTEvents::AlarmModel: Cloud Control identifier == [Id] == CFN Ref, so `id` carries the same value.
+    // SageMaker::ExperimentTrialComponent: Cloud Control identifier == [Id] == CFN Ref, so `id` carries the same value.
     // Regression: either refusing `id` here (Ref unresolved) or allowing it for composites (VPCCidrBlock).
-    const alarm = build().modules["aws-iotevents"].resources["AWS::IoTEvents::AlarmModel"];
-    expect(alarm.ref).toEqual({ status: "resolved", attributes: ["id"], composite: false, source: "primaryIdentifier" });
-    expect(alarm.attributes.Id).toBe("id");
-    expect(Object.values(alarm.properties)).not.toContain("id");
+    const instance = build().modules["aws-sagemaker"].resources["AWS::SageMaker::ExperimentTrialComponent"];
+    expect(instance.ref).toEqual({ status: "resolved", attributes: ["id"], composite: false, source: "primaryIdentifier" });
+    expect(instance.attributes.Id).toBe("id");
+    expect(Object.values(instance.properties)).not.toContain("id");
   });
 
   it("a curated ref override resolves an irregular tf name (CodePipeline Provider -> provider_name)", () => {
