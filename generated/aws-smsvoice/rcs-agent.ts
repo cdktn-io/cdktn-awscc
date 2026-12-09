@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/smsvoice_rcs_agent
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/smsvoice_rcs_agent
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,73 +10,73 @@ export interface CcRcsAgentProps extends cdktn.TerraformMetaArguments {
     /**
     * When set to true the RCS agent can't be deleted. By default this is false.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/smsvoice_rcs_agent#deletion_protection_enabled CcRcsAgent#deletion_protection_enabled}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/smsvoice_rcs_agent#deletion_protection_enabled CcRcsAgent#deletion_protection_enabled}
     */
     readonly deletionProtectionEnabled?: boolean | cdktn.IResolvable;
     /**
     * The name of the opt-out list associated with the RCS agent.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/smsvoice_rcs_agent#opt_out_list_name CcRcsAgent#opt_out_list_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/smsvoice_rcs_agent#opt_out_list_name CcRcsAgent#opt_out_list_name}
     */
     readonly optOutListName?: string;
     /**
     * When set to true you're responsible for responding to HELP and STOP requests, and for tracking and honoring opt-out requests. By default this is false.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/smsvoice_rcs_agent#self_managed_opt_outs_enabled CcRcsAgent#self_managed_opt_outs_enabled}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/smsvoice_rcs_agent#self_managed_opt_outs_enabled CcRcsAgent#self_managed_opt_outs_enabled}
     */
     readonly selfManagedOptOutsEnabled?: boolean | cdktn.IResolvable;
     /**
     * An array of key-value pairs to apply to the RCS agent.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/smsvoice_rcs_agent#tags CcRcsAgent#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/smsvoice_rcs_agent#tags CcRcsAgent#tags}
     */
     readonly tags?: CcRcsAgent.TagProperty[] | cdktn.IResolvable;
     /**
     * The Amazon Resource Name (ARN) of the two way channel where inbound messages are delivered.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/smsvoice_rcs_agent#two_way_channel_arn CcRcsAgent#two_way_channel_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/smsvoice_rcs_agent#two_way_channel_arn CcRcsAgent#two_way_channel_arn}
     */
     readonly twoWayChannelArn?: string;
     /**
     * The Amazon Resource Name (ARN) of an IAM role for the service to assume in order to post inbound messages to the two way channel.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/smsvoice_rcs_agent#two_way_channel_role CcRcsAgent#two_way_channel_role}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/smsvoice_rcs_agent#two_way_channel_role CcRcsAgent#two_way_channel_role}
     */
     readonly twoWayChannelRole?: string;
     /**
     * When set to true two-way messaging is enabled for the RCS agent.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/smsvoice_rcs_agent#two_way_enabled CcRcsAgent#two_way_enabled}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/smsvoice_rcs_agent#two_way_enabled CcRcsAgent#two_way_enabled}
     */
     readonly twoWayEnabled?: boolean | cdktn.IResolvable;
     /**
     * The name of the Amazon S3 bucket where inbound RCS media objects are written.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/smsvoice_rcs_agent#two_way_media_s3_bucket_name CcRcsAgent#two_way_media_s3_bucket_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/smsvoice_rcs_agent#two_way_media_s3_bucket_name CcRcsAgent#two_way_media_s3_bucket_name}
     */
     readonly twoWayMediaS3BucketName?: string;
     /**
     * The key prefix used for inbound RCS media objects in the Amazon S3 bucket.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/smsvoice_rcs_agent#two_way_media_s3_key_prefix CcRcsAgent#two_way_media_s3_key_prefix}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/smsvoice_rcs_agent#two_way_media_s3_key_prefix CcRcsAgent#two_way_media_s3_key_prefix}
     */
     readonly twoWayMediaS3KeyPrefix?: string;
     /**
     * The Amazon Resource Name (ARN) of the IAM role used to write inbound RCS media files to the Amazon S3 bucket. The role must have s3:PutObject permission on the bucket and a trust policy allowing sms-voice.amazonaws.com to assume it.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/smsvoice_rcs_agent#two_way_media_s3_role CcRcsAgent#two_way_media_s3_role}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/smsvoice_rcs_agent#two_way_media_s3_role CcRcsAgent#two_way_media_s3_role}
     */
     readonly twoWayMediaS3Role?: string;
     /**
     * The list of RCS event types enabled for two-way messaging. An empty list disables all event types. The special value ALL enables all current and future event types and must be the only element if used. Requires TwoWayEnabled to be true.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/smsvoice_rcs_agent#two_way_rcs_events_enabled CcRcsAgent#two_way_rcs_events_enabled}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/smsvoice_rcs_agent#two_way_rcs_events_enabled CcRcsAgent#two_way_rcs_events_enabled}
     */
     readonly twoWayRcsEventsEnabled?: string[];
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/smsvoice_rcs_agent awscc_smsvoice_rcs_agent}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/smsvoice_rcs_agent awscc_smsvoice_rcs_agent}
 */
 export class CcRcsAgent extends cdktn.TerraformResource {
 
@@ -92,7 +92,7 @@ export class CcRcsAgent extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcRcsAgent resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcRcsAgent to import
-    * @param importFromId The id of the existing CcRcsAgent that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/smsvoice_rcs_agent#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcRcsAgent that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/smsvoice_rcs_agent#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcRcsAgent to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -112,7 +112,7 @@ export class CcRcsAgent extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/smsvoice_rcs_agent awscc_smsvoice_rcs_agent} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/smsvoice_rcs_agent awscc_smsvoice_rcs_agent} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -123,7 +123,7 @@ export class CcRcsAgent extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_smsvoice_rcs_agent',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.112.0'
+                providerVersion: '1.112.1'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -528,13 +528,13 @@ export interface TagProperty {
     /**
     * The key of the tag.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/smsvoice_rcs_agent#key CcRcsAgent#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/smsvoice_rcs_agent#key CcRcsAgent#key}
     */
     readonly key?: string;
     /**
     * The value of the tag.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/smsvoice_rcs_agent#value CcRcsAgent#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/smsvoice_rcs_agent#value CcRcsAgent#value}
     */
     readonly value?: string;
 }

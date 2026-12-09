@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/scn_data_integration_flow
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/scn_data_integration_flow
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,43 +10,43 @@ export interface CcDataIntegrationFlowProps extends cdktn.TerraformMetaArguments
     /**
     * The Amazon Web Services Supply Chain instance identifier.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/scn_data_integration_flow#instance_id CcDataIntegrationFlow#instance_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/scn_data_integration_flow#instance_id CcDataIntegrationFlow#instance_id}
     */
     readonly instanceId: string;
     /**
     * The name of the DataIntegrationFlow.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/scn_data_integration_flow#name CcDataIntegrationFlow#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/scn_data_integration_flow#name CcDataIntegrationFlow#name}
     */
     readonly name: string;
     /**
     * The source configurations for the DataIntegrationFlow.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/scn_data_integration_flow#sources CcDataIntegrationFlow#sources}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/scn_data_integration_flow#sources CcDataIntegrationFlow#sources}
     */
     readonly sources: CcDataIntegrationFlow.DataIntegrationFlowSourceProperty[] | cdktn.IResolvable;
     /**
     * The tags for the DataIntegrationFlow.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/scn_data_integration_flow#tags CcDataIntegrationFlow#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/scn_data_integration_flow#tags CcDataIntegrationFlow#tags}
     */
     readonly tags?: CcDataIntegrationFlow.TagProperty[] | cdktn.IResolvable;
     /**
     * The DataIntegrationFlow target parameters.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/scn_data_integration_flow#target CcDataIntegrationFlow#target}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/scn_data_integration_flow#target CcDataIntegrationFlow#target}
     */
     readonly target: CcDataIntegrationFlow.DataIntegrationFlowTargetProperty;
     /**
     * The DataIntegrationFlow transformation parameters.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/scn_data_integration_flow#transformation CcDataIntegrationFlow#transformation}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/scn_data_integration_flow#transformation CcDataIntegrationFlow#transformation}
     */
     readonly transformation: CcDataIntegrationFlow.DataIntegrationFlowTransformationProperty;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/scn_data_integration_flow awscc_scn_data_integration_flow}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/scn_data_integration_flow awscc_scn_data_integration_flow}
 */
 export class CcDataIntegrationFlow extends cdktn.TerraformResource {
 
@@ -62,7 +62,7 @@ export class CcDataIntegrationFlow extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcDataIntegrationFlow resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcDataIntegrationFlow to import
-    * @param importFromId The id of the existing CcDataIntegrationFlow that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/scn_data_integration_flow#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcDataIntegrationFlow that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/scn_data_integration_flow#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcDataIntegrationFlow to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -93,7 +93,7 @@ export class CcDataIntegrationFlow extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/scn_data_integration_flow awscc_scn_data_integration_flow} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/scn_data_integration_flow awscc_scn_data_integration_flow} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -104,7 +104,7 @@ export class CcDataIntegrationFlow extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_scn_data_integration_flow',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.112.0'
+                providerVersion: '1.112.1'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -936,13 +936,13 @@ export interface FieldPriorityDedupeFieldProperty {
     /**
     * The name of the deduplication field.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/scn_data_integration_flow#name CcDataIntegrationFlow#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/scn_data_integration_flow#name CcDataIntegrationFlow#name}
     */
     readonly name?: string;
     /**
     * The sort order.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/scn_data_integration_flow#sort_order CcDataIntegrationFlow#sort_order}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/scn_data_integration_flow#sort_order CcDataIntegrationFlow#sort_order}
     */
     readonly sortOrder?: string;
 }
@@ -1052,7 +1052,7 @@ export interface FieldPriorityDedupeStrategyConfigurationProperty {
     /**
     * The list of field names and their sort order for deduplication.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/scn_data_integration_flow#fields CcDataIntegrationFlow#fields}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/scn_data_integration_flow#fields CcDataIntegrationFlow#fields}
     */
     readonly fields?: FieldPriorityDedupeFieldProperty[] | cdktn.IResolvable;
 }
@@ -1118,13 +1118,13 @@ export interface DedupeStrategyProperty {
     /**
     * The field priority deduplication strategy configuration.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/scn_data_integration_flow#field_priority CcDataIntegrationFlow#field_priority}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/scn_data_integration_flow#field_priority CcDataIntegrationFlow#field_priority}
     */
     readonly fieldPriority?: FieldPriorityDedupeStrategyConfigurationProperty;
     /**
     * The deduplication strategy type.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/scn_data_integration_flow#type CcDataIntegrationFlow#type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/scn_data_integration_flow#type CcDataIntegrationFlow#type}
     */
     readonly type?: string;
 }
@@ -1212,19 +1212,19 @@ export interface DatasetOptionsProperty {
     /**
     * The option to perform deduplication on data records sharing same primary key values.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/scn_data_integration_flow#dedupe_records CcDataIntegrationFlow#dedupe_records}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/scn_data_integration_flow#dedupe_records CcDataIntegrationFlow#dedupe_records}
     */
     readonly dedupeRecords?: boolean | cdktn.IResolvable;
     /**
     * The deduplication strategy.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/scn_data_integration_flow#dedupe_strategy CcDataIntegrationFlow#dedupe_strategy}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/scn_data_integration_flow#dedupe_strategy CcDataIntegrationFlow#dedupe_strategy}
     */
     readonly dedupeStrategy?: DedupeStrategyProperty;
     /**
     * The load type.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/scn_data_integration_flow#load_type CcDataIntegrationFlow#load_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/scn_data_integration_flow#load_type CcDataIntegrationFlow#load_type}
     */
     readonly loadType?: string;
 }
@@ -1334,13 +1334,13 @@ export interface DatasetSourceConfigurationProperty {
     /**
     * The ARN of the dataset.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/scn_data_integration_flow#dataset_identifier CcDataIntegrationFlow#dataset_identifier}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/scn_data_integration_flow#dataset_identifier CcDataIntegrationFlow#dataset_identifier}
     */
     readonly datasetIdentifier?: string;
     /**
     * The dataset options.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/scn_data_integration_flow#options CcDataIntegrationFlow#options}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/scn_data_integration_flow#options CcDataIntegrationFlow#options}
     */
     readonly options?: DatasetOptionsProperty;
 }
@@ -1428,7 +1428,7 @@ export interface S3OptionsProperty {
     /**
     * The file type.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/scn_data_integration_flow#file_type CcDataIntegrationFlow#file_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/scn_data_integration_flow#file_type CcDataIntegrationFlow#file_type}
     */
     readonly fileType?: string;
 }
@@ -1494,19 +1494,19 @@ export interface S3SourceConfigurationProperty {
     /**
     * The S3 bucket name.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/scn_data_integration_flow#bucket_name CcDataIntegrationFlow#bucket_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/scn_data_integration_flow#bucket_name CcDataIntegrationFlow#bucket_name}
     */
     readonly bucketName?: string;
     /**
     * The Amazon S3 options.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/scn_data_integration_flow#options CcDataIntegrationFlow#options}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/scn_data_integration_flow#options CcDataIntegrationFlow#options}
     */
     readonly options?: S3OptionsProperty;
     /**
     * The S3 prefix.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/scn_data_integration_flow#prefix CcDataIntegrationFlow#prefix}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/scn_data_integration_flow#prefix CcDataIntegrationFlow#prefix}
     */
     readonly prefix?: string;
 }
@@ -1616,25 +1616,25 @@ export interface DataIntegrationFlowSourceProperty {
     /**
     * The dataset source configuration parameters.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/scn_data_integration_flow#dataset_source CcDataIntegrationFlow#dataset_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/scn_data_integration_flow#dataset_source CcDataIntegrationFlow#dataset_source}
     */
     readonly datasetSource?: DatasetSourceConfigurationProperty;
     /**
     * The S3 source configuration parameters.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/scn_data_integration_flow#s3_source CcDataIntegrationFlow#s3_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/scn_data_integration_flow#s3_source CcDataIntegrationFlow#s3_source}
     */
     readonly s3Source?: S3SourceConfigurationProperty;
     /**
     * The source name that can be used as table alias in SQL transformation query.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/scn_data_integration_flow#source_name CcDataIntegrationFlow#source_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/scn_data_integration_flow#source_name CcDataIntegrationFlow#source_name}
     */
     readonly sourceName: string;
     /**
     * The source type.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/scn_data_integration_flow#source_type CcDataIntegrationFlow#source_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/scn_data_integration_flow#source_type CcDataIntegrationFlow#source_type}
     */
     readonly sourceType: string;
 }
@@ -1782,13 +1782,13 @@ export interface TagProperty {
     /**
     * The key name of the tag.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/scn_data_integration_flow#key CcDataIntegrationFlow#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/scn_data_integration_flow#key CcDataIntegrationFlow#key}
     */
     readonly key?: string;
     /**
     * The value for the tag.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/scn_data_integration_flow#value CcDataIntegrationFlow#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/scn_data_integration_flow#value CcDataIntegrationFlow#value}
     */
     readonly value?: string;
 }
@@ -1898,13 +1898,13 @@ export interface FieldsProperty {
     /**
     * The name of the deduplication field.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/scn_data_integration_flow#name CcDataIntegrationFlow#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/scn_data_integration_flow#name CcDataIntegrationFlow#name}
     */
     readonly name?: string;
     /**
     * The sort order.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/scn_data_integration_flow#sort_order CcDataIntegrationFlow#sort_order}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/scn_data_integration_flow#sort_order CcDataIntegrationFlow#sort_order}
     */
     readonly sortOrder?: string;
 }
@@ -2014,7 +2014,7 @@ export interface FieldPriorityProperty {
     /**
     * The list of field names and their sort order for deduplication.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/scn_data_integration_flow#fields CcDataIntegrationFlow#fields}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/scn_data_integration_flow#fields CcDataIntegrationFlow#fields}
     */
     readonly fields?: FieldsProperty[] | cdktn.IResolvable;
 }
@@ -2080,13 +2080,13 @@ export interface TargetDatasetTargetOptionsDedupeStrategyProperty {
     /**
     * The field priority deduplication strategy configuration.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/scn_data_integration_flow#field_priority CcDataIntegrationFlow#field_priority}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/scn_data_integration_flow#field_priority CcDataIntegrationFlow#field_priority}
     */
     readonly fieldPriority?: FieldPriorityProperty;
     /**
     * The deduplication strategy type.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/scn_data_integration_flow#type CcDataIntegrationFlow#type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/scn_data_integration_flow#type CcDataIntegrationFlow#type}
     */
     readonly type?: string;
 }
@@ -2174,19 +2174,19 @@ export interface OptionsProperty {
     /**
     * The option to perform deduplication on data records sharing same primary key values.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/scn_data_integration_flow#dedupe_records CcDataIntegrationFlow#dedupe_records}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/scn_data_integration_flow#dedupe_records CcDataIntegrationFlow#dedupe_records}
     */
     readonly dedupeRecords?: boolean | cdktn.IResolvable;
     /**
     * The deduplication strategy.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/scn_data_integration_flow#dedupe_strategy CcDataIntegrationFlow#dedupe_strategy}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/scn_data_integration_flow#dedupe_strategy CcDataIntegrationFlow#dedupe_strategy}
     */
     readonly dedupeStrategy?: TargetDatasetTargetOptionsDedupeStrategyProperty;
     /**
     * The load type.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/scn_data_integration_flow#load_type CcDataIntegrationFlow#load_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/scn_data_integration_flow#load_type CcDataIntegrationFlow#load_type}
     */
     readonly loadType?: string;
 }
@@ -2296,13 +2296,13 @@ export interface DatasetTargetConfigurationProperty {
     /**
     * The dataset ARN.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/scn_data_integration_flow#dataset_identifier CcDataIntegrationFlow#dataset_identifier}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/scn_data_integration_flow#dataset_identifier CcDataIntegrationFlow#dataset_identifier}
     */
     readonly datasetIdentifier?: string;
     /**
     * The dataset options.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/scn_data_integration_flow#options CcDataIntegrationFlow#options}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/scn_data_integration_flow#options CcDataIntegrationFlow#options}
     */
     readonly options?: OptionsProperty;
 }
@@ -2390,13 +2390,13 @@ export interface DataIntegrationFlowTargetProperty {
     /**
     * The dataset target configuration parameters.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/scn_data_integration_flow#dataset_target CcDataIntegrationFlow#dataset_target}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/scn_data_integration_flow#dataset_target CcDataIntegrationFlow#dataset_target}
     */
     readonly datasetTarget?: DatasetTargetConfigurationProperty;
     /**
     * The target type.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/scn_data_integration_flow#target_type CcDataIntegrationFlow#target_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/scn_data_integration_flow#target_type CcDataIntegrationFlow#target_type}
     */
     readonly targetType: string;
 }
@@ -2481,7 +2481,7 @@ export interface SqlTransformationConfigurationProperty {
     /**
     * The transformation SQL query body based on SparkSQL.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/scn_data_integration_flow#query CcDataIntegrationFlow#query}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/scn_data_integration_flow#query CcDataIntegrationFlow#query}
     */
     readonly query?: string;
 }
@@ -2547,13 +2547,13 @@ export interface DataIntegrationFlowTransformationProperty {
     /**
     * The SQL transformation configuration parameters.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/scn_data_integration_flow#sql_transformation CcDataIntegrationFlow#sql_transformation}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/scn_data_integration_flow#sql_transformation CcDataIntegrationFlow#sql_transformation}
     */
     readonly sqlTransformation?: SqlTransformationConfigurationProperty;
     /**
     * The transformation type.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/scn_data_integration_flow#transformation_type CcDataIntegrationFlow#transformation_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/scn_data_integration_flow#transformation_type CcDataIntegrationFlow#transformation_type}
     */
     readonly transformationType: string;
 }

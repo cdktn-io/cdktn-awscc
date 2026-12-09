@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_ipam_internet_registry_association
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ec2_ipam_internet_registry_association
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,37 +10,37 @@ export interface CcIpamInternetRegistryAssociationProps extends cdktn.TerraformM
     /**
     * A description for the internet registry association.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_ipam_internet_registry_association#description CcIpamInternetRegistryAssociation#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ec2_ipam_internet_registry_association#description CcIpamInternetRegistryAssociation#description}
     */
     readonly description?: string;
     /**
     * The ID of the IPAM to associate with the internet registry.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_ipam_internet_registry_association#ipam_id CcIpamInternetRegistryAssociation#ipam_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ec2_ipam_internet_registry_association#ipam_id CcIpamInternetRegistryAssociation#ipam_id}
     */
     readonly ipamId: string;
     /**
     * The organization handle at the internet registry (for example, a RIPE NCC organization ID or ARIN Org ID).
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_ipam_internet_registry_association#organization_handle CcIpamInternetRegistryAssociation#organization_handle}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ec2_ipam_internet_registry_association#organization_handle CcIpamInternetRegistryAssociation#organization_handle}
     */
     readonly organizationHandle: string;
     /**
     * The Regional Internet Registry to associate with. The service returns these values in upper case, so the enum uses the round-tripping form.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_ipam_internet_registry_association#rir CcIpamInternetRegistryAssociation#rir}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ec2_ipam_internet_registry_association#rir CcIpamInternetRegistryAssociation#rir}
     */
     readonly rir: string;
     /**
     * The tags assigned to the internet registry association.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_ipam_internet_registry_association#tags CcIpamInternetRegistryAssociation#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ec2_ipam_internet_registry_association#tags CcIpamInternetRegistryAssociation#tags}
     */
     readonly tags?: CcIpamInternetRegistryAssociation.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_ipam_internet_registry_association awscc_ec2_ipam_internet_registry_association}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ec2_ipam_internet_registry_association awscc_ec2_ipam_internet_registry_association}
 */
 export class CcIpamInternetRegistryAssociation extends cdktn.TerraformResource {
 
@@ -56,7 +56,7 @@ export class CcIpamInternetRegistryAssociation extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcIpamInternetRegistryAssociation resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcIpamInternetRegistryAssociation to import
-    * @param importFromId The id of the existing CcIpamInternetRegistryAssociation that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_ipam_internet_registry_association#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcIpamInternetRegistryAssociation that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ec2_ipam_internet_registry_association#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcIpamInternetRegistryAssociation to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -76,7 +76,7 @@ export class CcIpamInternetRegistryAssociation extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_ipam_internet_registry_association awscc_ec2_ipam_internet_registry_association} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ec2_ipam_internet_registry_association awscc_ec2_ipam_internet_registry_association} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -87,7 +87,7 @@ export class CcIpamInternetRegistryAssociation extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_ec2_ipam_internet_registry_association',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.112.0'
+                providerVersion: '1.112.1'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -317,13 +317,13 @@ export interface TagProperty {
     /**
     * The key of the tag.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_ipam_internet_registry_association#key CcIpamInternetRegistryAssociation#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ec2_ipam_internet_registry_association#key CcIpamInternetRegistryAssociation#key}
     */
     readonly key?: string;
     /**
     * The value of the tag.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_ipam_internet_registry_association#value CcIpamInternetRegistryAssociation#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ec2_ipam_internet_registry_association#value CcIpamInternetRegistryAssociation#value}
     */
     readonly value?: string;
 }

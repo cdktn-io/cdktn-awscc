@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/macie_member
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/macie_member
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,25 +10,25 @@ export interface CcMemberProps extends cdktn.TerraformMetaArguments {
     /**
     * The AWS account ID for the account to associate with the Amazon Macie administrator account.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/macie_member#account_id CcMember#account_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/macie_member#account_id CcMember#account_id}
     */
     readonly accountId: string;
     /**
     * The email address for the account to associate with the Amazon Macie administrator account. Required by the Amazon Macie CreateMember API at creation time; it is write-only because the service does not return it (it is null when the account is associated through AWS Organizations).
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/macie_member#email CcMember#email}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/macie_member#email CcMember#email}
     */
     readonly email?: string;
     /**
     * The tags to associate with the member account in Amazon Macie.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/macie_member#tags CcMember#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/macie_member#tags CcMember#tags}
     */
     readonly tags?: CcMember.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/macie_member awscc_macie_member}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/macie_member awscc_macie_member}
 */
 export class CcMember extends cdktn.TerraformResource {
 
@@ -44,7 +44,7 @@ export class CcMember extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcMember resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcMember to import
-    * @param importFromId The id of the existing CcMember that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/macie_member#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcMember that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/macie_member#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcMember to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -64,7 +64,7 @@ export class CcMember extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/macie_member awscc_macie_member} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/macie_member awscc_macie_member} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -75,7 +75,7 @@ export class CcMember extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_macie_member',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.112.0'
+                providerVersion: '1.112.1'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -253,13 +253,13 @@ export interface TagProperty {
     /**
     * The key of the tag. The maximum length of a tag key is 128 characters.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/macie_member#key CcMember#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/macie_member#key CcMember#key}
     */
     readonly key?: string;
     /**
     * The value of the tag. The maximum length of a tag value is 256 characters.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/macie_member#value CcMember#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/macie_member#value CcMember#value}
     */
     readonly value?: string;
 }

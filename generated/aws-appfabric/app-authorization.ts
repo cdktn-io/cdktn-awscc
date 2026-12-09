@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/appfabric_app_authorization
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/appfabric_app_authorization
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,43 +10,43 @@ export interface CcAppAuthorizationProps extends cdktn.TerraformMetaArguments {
     /**
     * The name of the application.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/appfabric_app_authorization#app CcAppAuthorization#app}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/appfabric_app_authorization#app CcAppAuthorization#app}
     */
     readonly app: string;
     /**
     * The Amazon Resource Name (ARN) or Universal Unique Identifier (UUID) of the app bundle to use for the request.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/appfabric_app_authorization#app_bundle_identifier CcAppAuthorization#app_bundle_identifier}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/appfabric_app_authorization#app_bundle_identifier CcAppAuthorization#app_bundle_identifier}
     */
     readonly appBundleIdentifier: string;
     /**
     * The authorization type.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/appfabric_app_authorization#auth_type CcAppAuthorization#auth_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/appfabric_app_authorization#auth_type CcAppAuthorization#auth_type}
     */
     readonly authType: string;
     /**
     * Contains credentials for the application.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/appfabric_app_authorization#credential CcAppAuthorization#credential}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/appfabric_app_authorization#credential CcAppAuthorization#credential}
     */
     readonly credential?: CcAppAuthorization.CredentialProperty;
     /**
     * Tags to apply to the app authorization.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/appfabric_app_authorization#tags CcAppAuthorization#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/appfabric_app_authorization#tags CcAppAuthorization#tags}
     */
     readonly tags?: CcAppAuthorization.TagProperty[] | cdktn.IResolvable;
     /**
     * Contains information about an application tenant.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/appfabric_app_authorization#tenant CcAppAuthorization#tenant}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/appfabric_app_authorization#tenant CcAppAuthorization#tenant}
     */
     readonly tenant: CcAppAuthorization.TenantProperty;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/appfabric_app_authorization awscc_appfabric_app_authorization}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/appfabric_app_authorization awscc_appfabric_app_authorization}
 */
 export class CcAppAuthorization extends cdktn.TerraformResource {
 
@@ -62,7 +62,7 @@ export class CcAppAuthorization extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcAppAuthorization resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcAppAuthorization to import
-    * @param importFromId The id of the existing CcAppAuthorization that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/appfabric_app_authorization#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcAppAuthorization that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/appfabric_app_authorization#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcAppAuthorization to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -86,7 +86,7 @@ export class CcAppAuthorization extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/appfabric_app_authorization awscc_appfabric_app_authorization} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/appfabric_app_authorization awscc_appfabric_app_authorization} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -97,7 +97,7 @@ export class CcAppAuthorization extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_appfabric_app_authorization',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.112.0'
+                providerVersion: '1.112.1'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -494,7 +494,7 @@ export interface ApiKeyCredentialProperty {
     /**
     * An API key for an application.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/appfabric_app_authorization#api_key CcAppAuthorization#api_key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/appfabric_app_authorization#api_key CcAppAuthorization#api_key}
     */
     readonly apiKey?: string;
 }
@@ -560,13 +560,13 @@ export interface Oauth2CredentialProperty {
     /**
     * The client ID of the client application.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/appfabric_app_authorization#client_id CcAppAuthorization#client_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/appfabric_app_authorization#client_id CcAppAuthorization#client_id}
     */
     readonly clientId?: string;
     /**
     * The client secret of the client application.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/appfabric_app_authorization#client_secret CcAppAuthorization#client_secret}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/appfabric_app_authorization#client_secret CcAppAuthorization#client_secret}
     */
     readonly clientSecret?: string;
 }
@@ -654,13 +654,13 @@ export interface CredentialProperty {
     /**
     * Contains API key credential information.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/appfabric_app_authorization#api_key_credential CcAppAuthorization#api_key_credential}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/appfabric_app_authorization#api_key_credential CcAppAuthorization#api_key_credential}
     */
     readonly apiKeyCredential?: ApiKeyCredentialProperty;
     /**
     * Contains OAuth2 client credential information.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/appfabric_app_authorization#oauth_2_credential CcAppAuthorization#oauth_2_credential}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/appfabric_app_authorization#oauth_2_credential CcAppAuthorization#oauth_2_credential}
     */
     readonly oauth2Credential?: Oauth2CredentialProperty;
 }
@@ -748,13 +748,13 @@ export interface TagProperty {
     /**
     * The key name of the tag.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/appfabric_app_authorization#key CcAppAuthorization#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/appfabric_app_authorization#key CcAppAuthorization#key}
     */
     readonly key?: string;
     /**
     * The value for the tag.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/appfabric_app_authorization#value CcAppAuthorization#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/appfabric_app_authorization#value CcAppAuthorization#value}
     */
     readonly value?: string;
 }
@@ -864,13 +864,13 @@ export interface TenantProperty {
     /**
     * The display name of the tenant.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/appfabric_app_authorization#tenant_display_name CcAppAuthorization#tenant_display_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/appfabric_app_authorization#tenant_display_name CcAppAuthorization#tenant_display_name}
     */
     readonly tenantDisplayName: string;
     /**
     * The ID of the application tenant.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/appfabric_app_authorization#tenant_identifier CcAppAuthorization#tenant_identifier}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/appfabric_app_authorization#tenant_identifier CcAppAuthorization#tenant_identifier}
     */
     readonly tenantIdentifier: string;
 }

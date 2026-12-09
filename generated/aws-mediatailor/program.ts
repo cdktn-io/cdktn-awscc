@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediatailor_program
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediatailor_program
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,55 +10,55 @@ export interface CcProgramProps extends cdktn.TerraformMetaArguments {
     /**
     * The ad break configuration settings.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediatailor_program#ad_breaks CcProgram#ad_breaks}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediatailor_program#ad_breaks CcProgram#ad_breaks}
     */
     readonly adBreaks?: CcProgram.AdBreakProperty[] | cdktn.IResolvable;
     /**
     * The list of AudienceMedia defined in program.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediatailor_program#audience_media CcProgram#audience_media}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediatailor_program#audience_media CcProgram#audience_media}
     */
     readonly audienceMedia?: CcProgram.AudienceMediaProperty[] | cdktn.IResolvable;
     /**
     * The name of the channel for this Program.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediatailor_program#channel_name CcProgram#channel_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediatailor_program#channel_name CcProgram#channel_name}
     */
     readonly channelName: string;
     /**
     * The name of the LiveSource for this Program.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediatailor_program#live_source_name CcProgram#live_source_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediatailor_program#live_source_name CcProgram#live_source_name}
     */
     readonly liveSourceName?: string;
     /**
     * The name of the Program.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediatailor_program#program_name CcProgram#program_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediatailor_program#program_name CcProgram#program_name}
     */
     readonly programName: string;
     /**
     * The schedule configuration settings.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediatailor_program#schedule_configuration CcProgram#schedule_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediatailor_program#schedule_configuration CcProgram#schedule_configuration}
     */
     readonly scheduleConfiguration?: CcProgram.ScheduleConfigurationProperty;
     /**
     * The name of the source location.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediatailor_program#source_location_name CcProgram#source_location_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediatailor_program#source_location_name CcProgram#source_location_name}
     */
     readonly sourceLocationName: string;
     /**
     * The name that's used to refer to a VOD source.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediatailor_program#vod_source_name CcProgram#vod_source_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediatailor_program#vod_source_name CcProgram#vod_source_name}
     */
     readonly vodSourceName?: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediatailor_program awscc_mediatailor_program}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediatailor_program awscc_mediatailor_program}
 */
 export class CcProgram extends cdktn.TerraformResource {
 
@@ -74,7 +74,7 @@ export class CcProgram extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcProgram resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcProgram to import
-    * @param importFromId The id of the existing CcProgram that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediatailor_program#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcProgram that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediatailor_program#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcProgram to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -104,7 +104,7 @@ export class CcProgram extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediatailor_program awscc_mediatailor_program} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediatailor_program awscc_mediatailor_program} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -115,7 +115,7 @@ export class CcProgram extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_mediatailor_program',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.112.0'
+                providerVersion: '1.112.1'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -1273,13 +1273,13 @@ export interface KeyValuePairProperty {
     /**
     * The key.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediatailor_program#key CcProgram#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediatailor_program#key CcProgram#key}
     */
     readonly key?: string;
     /**
     * The value.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediatailor_program#value CcProgram#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediatailor_program#value CcProgram#value}
     */
     readonly value?: string;
 }
@@ -1389,13 +1389,13 @@ export interface SlateSourceProperty {
     /**
     * The name of the source location where the slate VOD source is stored.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediatailor_program#source_location_name CcProgram#source_location_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediatailor_program#source_location_name CcProgram#source_location_name}
     */
     readonly sourceLocationName?: string;
     /**
     * The slate VOD source name.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediatailor_program#vod_source_name CcProgram#vod_source_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediatailor_program#vod_source_name CcProgram#vod_source_name}
     */
     readonly vodSourceName?: string;
 }
@@ -1483,25 +1483,25 @@ export interface SpliceInsertMessageProperty {
     /**
     * This is written to splice_insert.avail_num.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediatailor_program#avail_num CcProgram#avail_num}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediatailor_program#avail_num CcProgram#avail_num}
     */
     readonly availNum?: number;
     /**
     * This is written to splice_insert.avails_expected.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediatailor_program#avails_expected CcProgram#avails_expected}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediatailor_program#avails_expected CcProgram#avails_expected}
     */
     readonly availsExpected?: number;
     /**
     * This is written to splice_insert.splice_event_id.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediatailor_program#splice_event_id CcProgram#splice_event_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediatailor_program#splice_event_id CcProgram#splice_event_id}
     */
     readonly spliceEventId?: number;
     /**
     * This is written to splice_insert.unique_program_id.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediatailor_program#unique_program_id CcProgram#unique_program_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediatailor_program#unique_program_id CcProgram#unique_program_id}
     */
     readonly uniqueProgramId?: number;
 }
@@ -1633,49 +1633,49 @@ export interface SegmentationDescriptorProperty {
     /**
     * The segment number to assign.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediatailor_program#segment_num CcProgram#segment_num}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediatailor_program#segment_num CcProgram#segment_num}
     */
     readonly segmentNum?: number;
     /**
     * The Event Identifier to assign.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediatailor_program#segmentation_event_id CcProgram#segmentation_event_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediatailor_program#segmentation_event_id CcProgram#segmentation_event_id}
     */
     readonly segmentationEventId?: number;
     /**
     * The Type Identifier to assign.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediatailor_program#segmentation_type_id CcProgram#segmentation_type_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediatailor_program#segmentation_type_id CcProgram#segmentation_type_id}
     */
     readonly segmentationTypeId?: number;
     /**
     * The Upid to assign.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediatailor_program#segmentation_upid CcProgram#segmentation_upid}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediatailor_program#segmentation_upid CcProgram#segmentation_upid}
     */
     readonly segmentationUpid?: string;
     /**
     * The Upid Type to assign.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediatailor_program#segmentation_upid_type CcProgram#segmentation_upid_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediatailor_program#segmentation_upid_type CcProgram#segmentation_upid_type}
     */
     readonly segmentationUpidType?: number;
     /**
     * The number of segments expected.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediatailor_program#segments_expected CcProgram#segments_expected}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediatailor_program#segments_expected CcProgram#segments_expected}
     */
     readonly segmentsExpected?: number;
     /**
     * The sub-segment number to assign.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediatailor_program#sub_segment_num CcProgram#sub_segment_num}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediatailor_program#sub_segment_num CcProgram#sub_segment_num}
     */
     readonly subSegmentNum?: number;
     /**
     * The number of sub-segments expected.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediatailor_program#sub_segments_expected CcProgram#sub_segments_expected}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediatailor_program#sub_segments_expected CcProgram#sub_segments_expected}
     */
     readonly subSegmentsExpected?: number;
 }
@@ -1917,7 +1917,7 @@ export interface TimeSignalMessageProperty {
     /**
     * The configurations for the SCTE-35 segmentation_descriptor message(s).
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediatailor_program#segmentation_descriptors CcProgram#segmentation_descriptors}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediatailor_program#segmentation_descriptors CcProgram#segmentation_descriptors}
     */
     readonly segmentationDescriptors?: SegmentationDescriptorProperty[] | cdktn.IResolvable;
 }
@@ -1983,37 +1983,37 @@ export interface AdBreakProperty {
     /**
     * Defines a list of key/value pairs that MediaTailor generates within the EXT-X-ASSET tag for SCTE35_ENHANCED output.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediatailor_program#ad_break_metadata CcProgram#ad_break_metadata}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediatailor_program#ad_break_metadata CcProgram#ad_break_metadata}
     */
     readonly adBreakMetadata?: KeyValuePairProperty[] | cdktn.IResolvable;
     /**
     * The SCTE-35 ad insertion type.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediatailor_program#message_type CcProgram#message_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediatailor_program#message_type CcProgram#message_type}
     */
     readonly messageType?: string;
     /**
     * How long (in milliseconds) after the beginning of the program that an ad starts.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediatailor_program#offset_millis CcProgram#offset_millis}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediatailor_program#offset_millis CcProgram#offset_millis}
     */
     readonly offsetMillis?: number;
     /**
     * Slate VOD source configuration.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediatailor_program#slate CcProgram#slate}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediatailor_program#slate CcProgram#slate}
     */
     readonly slate?: SlateSourceProperty;
     /**
     * Splice insert message configuration.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediatailor_program#splice_insert_message CcProgram#splice_insert_message}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediatailor_program#splice_insert_message CcProgram#splice_insert_message}
     */
     readonly spliceInsertMessage?: SpliceInsertMessageProperty;
     /**
     * The SCTE-35 time_signal message configuration.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediatailor_program#time_signal_message CcProgram#time_signal_message}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediatailor_program#time_signal_message CcProgram#time_signal_message}
     */
     readonly timeSignalMessage?: TimeSignalMessageProperty;
 }
@@ -2211,13 +2211,13 @@ export interface AdBreakMetadataProperty {
     /**
     * The key.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediatailor_program#key CcProgram#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediatailor_program#key CcProgram#key}
     */
     readonly key?: string;
     /**
     * The value.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediatailor_program#value CcProgram#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediatailor_program#value CcProgram#value}
     */
     readonly value?: string;
 }
@@ -2327,13 +2327,13 @@ export interface SlateProperty {
     /**
     * The name of the source location where the slate VOD source is stored.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediatailor_program#source_location_name CcProgram#source_location_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediatailor_program#source_location_name CcProgram#source_location_name}
     */
     readonly sourceLocationName?: string;
     /**
     * The slate VOD source name.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediatailor_program#vod_source_name CcProgram#vod_source_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediatailor_program#vod_source_name CcProgram#vod_source_name}
     */
     readonly vodSourceName?: string;
 }
@@ -2421,25 +2421,25 @@ export interface AudienceMediaAlternateMediaAdBreaksSpliceInsertMessageProperty 
     /**
     * This is written to splice_insert.avail_num.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediatailor_program#avail_num CcProgram#avail_num}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediatailor_program#avail_num CcProgram#avail_num}
     */
     readonly availNum?: number;
     /**
     * This is written to splice_insert.avails_expected.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediatailor_program#avails_expected CcProgram#avails_expected}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediatailor_program#avails_expected CcProgram#avails_expected}
     */
     readonly availsExpected?: number;
     /**
     * This is written to splice_insert.splice_event_id.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediatailor_program#splice_event_id CcProgram#splice_event_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediatailor_program#splice_event_id CcProgram#splice_event_id}
     */
     readonly spliceEventId?: number;
     /**
     * This is written to splice_insert.unique_program_id.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediatailor_program#unique_program_id CcProgram#unique_program_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediatailor_program#unique_program_id CcProgram#unique_program_id}
     */
     readonly uniqueProgramId?: number;
 }
@@ -2571,49 +2571,49 @@ export interface SegmentationDescriptorsProperty {
     /**
     * The segment number to assign.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediatailor_program#segment_num CcProgram#segment_num}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediatailor_program#segment_num CcProgram#segment_num}
     */
     readonly segmentNum?: number;
     /**
     * The Event Identifier to assign.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediatailor_program#segmentation_event_id CcProgram#segmentation_event_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediatailor_program#segmentation_event_id CcProgram#segmentation_event_id}
     */
     readonly segmentationEventId?: number;
     /**
     * The Type Identifier to assign.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediatailor_program#segmentation_type_id CcProgram#segmentation_type_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediatailor_program#segmentation_type_id CcProgram#segmentation_type_id}
     */
     readonly segmentationTypeId?: number;
     /**
     * The Upid to assign.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediatailor_program#segmentation_upid CcProgram#segmentation_upid}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediatailor_program#segmentation_upid CcProgram#segmentation_upid}
     */
     readonly segmentationUpid?: string;
     /**
     * The Upid Type to assign.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediatailor_program#segmentation_upid_type CcProgram#segmentation_upid_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediatailor_program#segmentation_upid_type CcProgram#segmentation_upid_type}
     */
     readonly segmentationUpidType?: number;
     /**
     * The number of segments expected.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediatailor_program#segments_expected CcProgram#segments_expected}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediatailor_program#segments_expected CcProgram#segments_expected}
     */
     readonly segmentsExpected?: number;
     /**
     * The sub-segment number to assign.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediatailor_program#sub_segment_num CcProgram#sub_segment_num}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediatailor_program#sub_segment_num CcProgram#sub_segment_num}
     */
     readonly subSegmentNum?: number;
     /**
     * The number of sub-segments expected.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediatailor_program#sub_segments_expected CcProgram#sub_segments_expected}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediatailor_program#sub_segments_expected CcProgram#sub_segments_expected}
     */
     readonly subSegmentsExpected?: number;
 }
@@ -2855,7 +2855,7 @@ export interface AudienceMediaAlternateMediaAdBreaksTimeSignalMessageProperty {
     /**
     * The configurations for the SCTE-35 segmentation_descriptor message(s).
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediatailor_program#segmentation_descriptors CcProgram#segmentation_descriptors}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediatailor_program#segmentation_descriptors CcProgram#segmentation_descriptors}
     */
     readonly segmentationDescriptors?: SegmentationDescriptorsProperty[] | cdktn.IResolvable;
 }
@@ -2921,37 +2921,37 @@ export interface AdBreaksProperty {
     /**
     * Defines a list of key/value pairs that MediaTailor generates within the EXT-X-ASSET tag for SCTE35_ENHANCED output.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediatailor_program#ad_break_metadata CcProgram#ad_break_metadata}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediatailor_program#ad_break_metadata CcProgram#ad_break_metadata}
     */
     readonly adBreakMetadata?: AdBreakMetadataProperty[] | cdktn.IResolvable;
     /**
     * The SCTE-35 ad insertion type.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediatailor_program#message_type CcProgram#message_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediatailor_program#message_type CcProgram#message_type}
     */
     readonly messageType?: string;
     /**
     * How long (in milliseconds) after the beginning of the program that an ad starts.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediatailor_program#offset_millis CcProgram#offset_millis}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediatailor_program#offset_millis CcProgram#offset_millis}
     */
     readonly offsetMillis?: number;
     /**
     * Slate VOD source configuration.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediatailor_program#slate CcProgram#slate}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediatailor_program#slate CcProgram#slate}
     */
     readonly slate?: SlateProperty;
     /**
     * Splice insert message configuration.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediatailor_program#splice_insert_message CcProgram#splice_insert_message}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediatailor_program#splice_insert_message CcProgram#splice_insert_message}
     */
     readonly spliceInsertMessage?: AudienceMediaAlternateMediaAdBreaksSpliceInsertMessageProperty;
     /**
     * The SCTE-35 time_signal message configuration.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediatailor_program#time_signal_message CcProgram#time_signal_message}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediatailor_program#time_signal_message CcProgram#time_signal_message}
     */
     readonly timeSignalMessage?: AudienceMediaAlternateMediaAdBreaksTimeSignalMessageProperty;
 }
@@ -3149,13 +3149,13 @@ export interface AudienceMediaAlternateMediaClipRangeProperty {
     /**
     * The end offset of the clip range, in milliseconds.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediatailor_program#end_offset_millis CcProgram#end_offset_millis}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediatailor_program#end_offset_millis CcProgram#end_offset_millis}
     */
     readonly endOffsetMillis?: number;
     /**
     * The start offset of the clip range, in milliseconds.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediatailor_program#start_offset_millis CcProgram#start_offset_millis}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediatailor_program#start_offset_millis CcProgram#start_offset_millis}
     */
     readonly startOffsetMillis?: number;
 }
@@ -3243,43 +3243,43 @@ export interface AlternateMediaProperty {
     /**
     * Ad break configuration parameters defined in AlternateMedia.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediatailor_program#ad_breaks CcProgram#ad_breaks}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediatailor_program#ad_breaks CcProgram#ad_breaks}
     */
     readonly adBreaks?: AdBreaksProperty[] | cdktn.IResolvable;
     /**
     * Clip range configuration for the VOD source associated with the program.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediatailor_program#clip_range CcProgram#clip_range}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediatailor_program#clip_range CcProgram#clip_range}
     */
     readonly clipRange?: AudienceMediaAlternateMediaClipRangeProperty;
     /**
     * The duration of the alternateMedia in milliseconds.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediatailor_program#duration_millis CcProgram#duration_millis}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediatailor_program#duration_millis CcProgram#duration_millis}
     */
     readonly durationMillis?: number;
     /**
     * The name of the live source for alternateMedia.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediatailor_program#live_source_name CcProgram#live_source_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediatailor_program#live_source_name CcProgram#live_source_name}
     */
     readonly liveSourceName?: string;
     /**
     * The date and time that the alternateMedia is scheduled to start, in epoch milliseconds.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediatailor_program#scheduled_start_time_millis CcProgram#scheduled_start_time_millis}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediatailor_program#scheduled_start_time_millis CcProgram#scheduled_start_time_millis}
     */
     readonly scheduledStartTimeMillis?: number;
     /**
     * The name of the source location for alternateMedia.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediatailor_program#source_location_name CcProgram#source_location_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediatailor_program#source_location_name CcProgram#source_location_name}
     */
     readonly sourceLocationName?: string;
     /**
     * The name of the VOD source for alternateMedia.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediatailor_program#vod_source_name CcProgram#vod_source_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediatailor_program#vod_source_name CcProgram#vod_source_name}
     */
     readonly vodSourceName?: string;
 }
@@ -3499,13 +3499,13 @@ export interface AudienceMediaProperty {
     /**
     * The list of AlternateMedia defined in AudienceMedia.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediatailor_program#alternate_media CcProgram#alternate_media}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediatailor_program#alternate_media CcProgram#alternate_media}
     */
     readonly alternateMedia?: AlternateMediaProperty[] | cdktn.IResolvable;
     /**
     * The Audience defined in AudienceMedia.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediatailor_program#audience CcProgram#audience}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediatailor_program#audience CcProgram#audience}
     */
     readonly audience?: string;
 }
@@ -3653,13 +3653,13 @@ export interface ScheduleConfigurationClipRangeProperty {
     /**
     * The end offset of the clip range, in milliseconds.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediatailor_program#end_offset_millis CcProgram#end_offset_millis}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediatailor_program#end_offset_millis CcProgram#end_offset_millis}
     */
     readonly endOffsetMillis?: number;
     /**
     * The start offset of the clip range, in milliseconds.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediatailor_program#start_offset_millis CcProgram#start_offset_millis}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediatailor_program#start_offset_millis CcProgram#start_offset_millis}
     */
     readonly startOffsetMillis?: number;
 }
@@ -3747,31 +3747,31 @@ export interface TransitionProperty {
     /**
     * The duration of the live program in seconds.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediatailor_program#duration_millis CcProgram#duration_millis}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediatailor_program#duration_millis CcProgram#duration_millis}
     */
     readonly durationMillis?: number;
     /**
     * The position where this program will be inserted relative to the RelativePosition.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediatailor_program#relative_position CcProgram#relative_position}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediatailor_program#relative_position CcProgram#relative_position}
     */
     readonly relativePosition?: string;
     /**
     * The name of the program that this program will be inserted next to.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediatailor_program#relative_program CcProgram#relative_program}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediatailor_program#relative_program CcProgram#relative_program}
     */
     readonly relativeProgram?: string;
     /**
     * The date and time that the program is scheduled to start, in epoch milliseconds.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediatailor_program#scheduled_start_time_millis CcProgram#scheduled_start_time_millis}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediatailor_program#scheduled_start_time_millis CcProgram#scheduled_start_time_millis}
     */
     readonly scheduledStartTimeMillis?: number;
     /**
     * Defines when the program plays in the schedule. You can set the value to ABSOLUTE or RELATIVE.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediatailor_program#type CcProgram#type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediatailor_program#type CcProgram#type}
     */
     readonly type?: string;
 }
@@ -3925,13 +3925,13 @@ export interface ScheduleConfigurationProperty {
     /**
     * Clip range configuration for the VOD source associated with the program.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediatailor_program#clip_range CcProgram#clip_range}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediatailor_program#clip_range CcProgram#clip_range}
     */
     readonly clipRange?: ScheduleConfigurationClipRangeProperty;
     /**
     * Program transition configuration.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediatailor_program#transition CcProgram#transition}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediatailor_program#transition CcProgram#transition}
     */
     readonly transition?: TransitionProperty;
 }

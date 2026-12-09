@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_inference_component
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/sagemaker_inference_component
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,61 +10,61 @@ export interface CcInferenceComponentProps extends cdktn.TerraformMetaArguments 
     /**
     * The deployment config for the inference component
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_inference_component#deployment_config CcInferenceComponent#deployment_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/sagemaker_inference_component#deployment_config CcInferenceComponent#deployment_config}
     */
     readonly deploymentConfig?: CcInferenceComponent.InferenceComponentDeploymentConfigProperty;
     /**
     * The Amazon Resource Name (ARN) of the endpoint the inference component is associated with
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_inference_component#endpoint_arn CcInferenceComponent#endpoint_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/sagemaker_inference_component#endpoint_arn CcInferenceComponent#endpoint_arn}
     */
     readonly endpointArn?: string;
     /**
     * The name of the endpoint the inference component is associated with
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_inference_component#endpoint_name CcInferenceComponent#endpoint_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/sagemaker_inference_component#endpoint_name CcInferenceComponent#endpoint_name}
     */
     readonly endpointName: string;
     /**
     * The name of the inference component
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_inference_component#inference_component_name CcInferenceComponent#inference_component_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/sagemaker_inference_component#inference_component_name CcInferenceComponent#inference_component_name}
     */
     readonly inferenceComponentName?: string;
     /**
     * The runtime config for the inference component
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_inference_component#runtime_config CcInferenceComponent#runtime_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/sagemaker_inference_component#runtime_config CcInferenceComponent#runtime_config}
     */
     readonly runtimeConfig?: CcInferenceComponent.InferenceComponentRuntimeConfigProperty;
     /**
     * The specification for the inference component, for an endpoint with a single instance type. Specify exactly one of Specification or Specifications. InstanceType is not accepted here; use Specifications for per instance type configuration.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_inference_component#specification CcInferenceComponent#specification}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/sagemaker_inference_component#specification CcInferenceComponent#specification}
     */
     readonly specification?: CcInferenceComponent.InferenceComponentSpecificationProperty;
     /**
     * A list of specification objects for the inference component, one per instance type. The service requires at least two entries; use the singular Specification for a single instance type.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_inference_component#specifications CcInferenceComponent#specifications}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/sagemaker_inference_component#specifications CcInferenceComponent#specifications}
     */
     readonly specifications?: CcInferenceComponent.InferenceComponentSpecificationForInstanceTypeProperty[] | cdktn.IResolvable;
     /**
     * An array of tags to apply to the resource
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_inference_component#tags CcInferenceComponent#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/sagemaker_inference_component#tags CcInferenceComponent#tags}
     */
     readonly tags?: CcInferenceComponent.TagProperty[] | cdktn.IResolvable;
     /**
     * The name of the endpoint variant the inference component is associated with
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_inference_component#variant_name CcInferenceComponent#variant_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/sagemaker_inference_component#variant_name CcInferenceComponent#variant_name}
     */
     readonly variantName?: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_inference_component awscc_sagemaker_inference_component}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/sagemaker_inference_component awscc_sagemaker_inference_component}
 */
 export class CcInferenceComponent extends cdktn.TerraformResource {
 
@@ -80,7 +80,7 @@ export class CcInferenceComponent extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcInferenceComponent resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcInferenceComponent to import
-    * @param importFromId The id of the existing CcInferenceComponent that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_inference_component#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcInferenceComponent that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/sagemaker_inference_component#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcInferenceComponent to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -117,7 +117,7 @@ export class CcInferenceComponent extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_inference_component awscc_sagemaker_inference_component} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/sagemaker_inference_component awscc_sagemaker_inference_component} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -128,7 +128,7 @@ export class CcInferenceComponent extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_sagemaker_inference_component',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.112.0'
+                providerVersion: '1.112.1'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -1569,7 +1569,7 @@ export function ccInferenceComponentTagPropertyToHclTerraform(struct?: CcInferen
 export namespace CcInferenceComponent {
 export interface AlarmProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_inference_component#alarm_name CcInferenceComponent#alarm_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/sagemaker_inference_component#alarm_name CcInferenceComponent#alarm_name}
     */
     readonly alarmName?: string;
 }
@@ -1655,7 +1655,7 @@ export class AlarmPropertyList extends cdktn.ComplexList {
 }
 export interface AutoRollbackConfigurationProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_inference_component#alarms CcInferenceComponent#alarms}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/sagemaker_inference_component#alarms CcInferenceComponent#alarms}
     */
     readonly alarms?: AlarmProperty[] | cdktn.IResolvable;
 }
@@ -1719,13 +1719,13 @@ export class AutoRollbackConfigurationPropertyOutputReference extends cdktn.Comp
 }
 export interface InferenceComponentCapacitySizeProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_inference_component#type CcInferenceComponent#type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/sagemaker_inference_component#type CcInferenceComponent#type}
     */
     readonly type?: string;
     /**
     * The number of copies for the inference component
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_inference_component#value CcInferenceComponent#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/sagemaker_inference_component#value CcInferenceComponent#value}
     */
     readonly value?: number;
 }
@@ -1811,13 +1811,13 @@ export class InferenceComponentCapacitySizePropertyOutputReference extends cdktn
 }
 export interface RollbackMaximumBatchSizeProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_inference_component#type CcInferenceComponent#type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/sagemaker_inference_component#type CcInferenceComponent#type}
     */
     readonly type?: string;
     /**
     * The number of copies for the inference component
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_inference_component#value CcInferenceComponent#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/sagemaker_inference_component#value CcInferenceComponent#value}
     */
     readonly value?: number;
 }
@@ -1905,21 +1905,21 @@ export interface InferenceComponentRollingUpdatePolicyProperty {
     /**
     * Capacity size configuration for the inference component
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_inference_component#maximum_batch_size CcInferenceComponent#maximum_batch_size}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/sagemaker_inference_component#maximum_batch_size CcInferenceComponent#maximum_batch_size}
     */
     readonly maximumBatchSize?: InferenceComponentCapacitySizeProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_inference_component#maximum_execution_timeout_in_seconds CcInferenceComponent#maximum_execution_timeout_in_seconds}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/sagemaker_inference_component#maximum_execution_timeout_in_seconds CcInferenceComponent#maximum_execution_timeout_in_seconds}
     */
     readonly maximumExecutionTimeoutInSeconds?: number;
     /**
     * Capacity size configuration for the inference component
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_inference_component#rollback_maximum_batch_size CcInferenceComponent#rollback_maximum_batch_size}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/sagemaker_inference_component#rollback_maximum_batch_size CcInferenceComponent#rollback_maximum_batch_size}
     */
     readonly rollbackMaximumBatchSize?: RollbackMaximumBatchSizeProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_inference_component#wait_interval_in_seconds CcInferenceComponent#wait_interval_in_seconds}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/sagemaker_inference_component#wait_interval_in_seconds CcInferenceComponent#wait_interval_in_seconds}
     */
     readonly waitIntervalInSeconds?: number;
 }
@@ -2049,13 +2049,13 @@ export class InferenceComponentRollingUpdatePolicyPropertyOutputReference extend
 }
 export interface InferenceComponentDeploymentConfigProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_inference_component#auto_rollback_configuration CcInferenceComponent#auto_rollback_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/sagemaker_inference_component#auto_rollback_configuration CcInferenceComponent#auto_rollback_configuration}
     */
     readonly autoRollbackConfiguration?: AutoRollbackConfigurationProperty;
     /**
     * The rolling update policy for the inference component
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_inference_component#rolling_update_policy CcInferenceComponent#rolling_update_policy}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/sagemaker_inference_component#rolling_update_policy CcInferenceComponent#rolling_update_policy}
     */
     readonly rollingUpdatePolicy?: InferenceComponentRollingUpdatePolicyProperty;
 }
@@ -2202,7 +2202,7 @@ export interface InferenceComponentRuntimeConfigProperty {
     /**
     * The number of copies for the inference component
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_inference_component#copy_count CcInferenceComponent#copy_count}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/sagemaker_inference_component#copy_count CcInferenceComponent#copy_count}
     */
     readonly copyCount?: number;
 }
@@ -2282,19 +2282,19 @@ export class InferenceComponentRuntimeConfigPropertyOutputReference extends cdkt
 }
 export interface InferenceComponentComputeResourceRequirementsProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_inference_component#max_memory_required_in_mb CcInferenceComponent#max_memory_required_in_mb}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/sagemaker_inference_component#max_memory_required_in_mb CcInferenceComponent#max_memory_required_in_mb}
     */
     readonly maxMemoryRequiredInMb?: number;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_inference_component#min_memory_required_in_mb CcInferenceComponent#min_memory_required_in_mb}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/sagemaker_inference_component#min_memory_required_in_mb CcInferenceComponent#min_memory_required_in_mb}
     */
     readonly minMemoryRequiredInMb?: number;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_inference_component#number_of_accelerator_devices_required CcInferenceComponent#number_of_accelerator_devices_required}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/sagemaker_inference_component#number_of_accelerator_devices_required CcInferenceComponent#number_of_accelerator_devices_required}
     */
     readonly numberOfAcceleratorDevicesRequired?: number;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_inference_component#number_of_cpu_cores_required CcInferenceComponent#number_of_cpu_cores_required}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/sagemaker_inference_component#number_of_cpu_cores_required CcInferenceComponent#number_of_cpu_cores_required}
     */
     readonly numberOfCpuCoresRequired?: number;
 }
@@ -2426,13 +2426,13 @@ export interface MetricsEndpointProperty {
     /**
     * The interval, in seconds, at which container metrics scraped from the endpoint are published to Amazon CloudWatch. Valid values per the SageMaker API Reference are 10, 30, 60, 120, 180, 240 and 300; the service validates the value.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_inference_component#metric_publish_frequency_in_seconds CcInferenceComponent#metric_publish_frequency_in_seconds}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/sagemaker_inference_component#metric_publish_frequency_in_seconds CcInferenceComponent#metric_publish_frequency_in_seconds}
     */
     readonly metricPublishFrequencyInSeconds?: number;
     /**
     * The path to the Prometheus formatted metrics endpoint exposed by the container
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_inference_component#metrics_endpoint_path CcInferenceComponent#metrics_endpoint_path}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/sagemaker_inference_component#metrics_endpoint_path CcInferenceComponent#metrics_endpoint_path}
     */
     readonly metricsEndpointPath?: string;
 }
@@ -2540,7 +2540,7 @@ export class MetricsEndpointPropertyList extends cdktn.ComplexList {
 }
 export interface ContainerMetricsConfigProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_inference_component#metrics_endpoints CcInferenceComponent#metrics_endpoints}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/sagemaker_inference_component#metrics_endpoints CcInferenceComponent#metrics_endpoints}
     */
     readonly metricsEndpoints?: MetricsEndpointProperty[] | cdktn.IResolvable;
 }
@@ -2647,25 +2647,25 @@ export class DeployedImagePropertyOutputReference extends cdktn.ComplexObject {
 }
 export interface InferenceComponentContainerSpecificationProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_inference_component#artifact_url CcInferenceComponent#artifact_url}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/sagemaker_inference_component#artifact_url CcInferenceComponent#artifact_url}
     */
     readonly artifactUrl?: string;
     /**
     * The configuration for container metrics scraping
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_inference_component#container_metrics_config CcInferenceComponent#container_metrics_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/sagemaker_inference_component#container_metrics_config CcInferenceComponent#container_metrics_config}
     */
     readonly containerMetricsConfig?: ContainerMetricsConfigProperty;
     /**
     * Environment variables to specify on the container
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_inference_component#environment CcInferenceComponent#environment}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/sagemaker_inference_component#environment CcInferenceComponent#environment}
     */
     readonly environment?: { [key: string]: string };
     /**
     * The image to use for the container that will be materialized for the inference component
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_inference_component#image CcInferenceComponent#image}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/sagemaker_inference_component#image CcInferenceComponent#image}
     */
     readonly image?: string;
 }
@@ -2836,7 +2836,7 @@ export interface SpecificationDataCacheConfigProperty {
     /**
     * Whether the endpoint caches the model artifacts and container image on each instance it provisions for the inference component
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_inference_component#enable_caching CcInferenceComponent#enable_caching}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/sagemaker_inference_component#enable_caching CcInferenceComponent#enable_caching}
     */
     readonly enableCaching?: boolean | cdktn.IResolvable;
 }
@@ -2900,13 +2900,13 @@ export class SpecificationDataCacheConfigPropertyOutputReference extends cdktn.C
 }
 export interface InferenceComponentAvailabilityZoneBalanceProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_inference_component#enforcement_mode CcInferenceComponent#enforcement_mode}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/sagemaker_inference_component#enforcement_mode CcInferenceComponent#enforcement_mode}
     */
     readonly enforcementMode?: string;
     /**
     * The maximum allowed difference in the number of inference component copies between any two Availability Zones
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_inference_component#max_imbalance CcInferenceComponent#max_imbalance}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/sagemaker_inference_component#max_imbalance CcInferenceComponent#max_imbalance}
     */
     readonly maxImbalance?: number;
 }
@@ -2994,11 +2994,11 @@ export interface InferenceComponentSchedulingConfigProperty {
     /**
     * Configuration for balancing inference component copies across Availability Zones
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_inference_component#availability_zone_balance CcInferenceComponent#availability_zone_balance}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/sagemaker_inference_component#availability_zone_balance CcInferenceComponent#availability_zone_balance}
     */
     readonly availabilityZoneBalance?: InferenceComponentAvailabilityZoneBalanceProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_inference_component#placement_strategy CcInferenceComponent#placement_strategy}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/sagemaker_inference_component#placement_strategy CcInferenceComponent#placement_strategy}
     */
     readonly placementStrategy?: string;
 }
@@ -3084,11 +3084,11 @@ export class InferenceComponentSchedulingConfigPropertyOutputReference extends c
 }
 export interface InferenceComponentStartupParametersProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_inference_component#container_startup_health_check_timeout_in_seconds CcInferenceComponent#container_startup_health_check_timeout_in_seconds}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/sagemaker_inference_component#container_startup_health_check_timeout_in_seconds CcInferenceComponent#container_startup_health_check_timeout_in_seconds}
     */
     readonly containerStartupHealthCheckTimeoutInSeconds?: number;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_inference_component#model_data_download_timeout_in_seconds CcInferenceComponent#model_data_download_timeout_in_seconds}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/sagemaker_inference_component#model_data_download_timeout_in_seconds CcInferenceComponent#model_data_download_timeout_in_seconds}
     */
     readonly modelDataDownloadTimeoutInSeconds?: number;
 }
@@ -3176,37 +3176,37 @@ export interface InferenceComponentSpecificationProperty {
     /**
     * The name of the base inference component
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_inference_component#base_inference_component_name CcInferenceComponent#base_inference_component_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/sagemaker_inference_component#base_inference_component_name CcInferenceComponent#base_inference_component_name}
     */
     readonly baseInferenceComponentName?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_inference_component#compute_resource_requirements CcInferenceComponent#compute_resource_requirements}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/sagemaker_inference_component#compute_resource_requirements CcInferenceComponent#compute_resource_requirements}
     */
     readonly computeResourceRequirements?: InferenceComponentComputeResourceRequirementsProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_inference_component#container CcInferenceComponent#container}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/sagemaker_inference_component#container CcInferenceComponent#container}
     */
     readonly container?: InferenceComponentContainerSpecificationProperty;
     /**
     * Settings that affect how the inference component caches data
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_inference_component#data_cache_config CcInferenceComponent#data_cache_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/sagemaker_inference_component#data_cache_config CcInferenceComponent#data_cache_config}
     */
     readonly dataCacheConfig?: SpecificationDataCacheConfigProperty;
     /**
     * The name of the model to use with the inference component
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_inference_component#model_name CcInferenceComponent#model_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/sagemaker_inference_component#model_name CcInferenceComponent#model_name}
     */
     readonly modelName?: string;
     /**
     * The scheduling configuration that determines how inference component copies are placed across available instances
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_inference_component#scheduling_config CcInferenceComponent#scheduling_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/sagemaker_inference_component#scheduling_config CcInferenceComponent#scheduling_config}
     */
     readonly schedulingConfig?: InferenceComponentSchedulingConfigProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_inference_component#startup_parameters CcInferenceComponent#startup_parameters}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/sagemaker_inference_component#startup_parameters CcInferenceComponent#startup_parameters}
     */
     readonly startupParameters?: InferenceComponentStartupParametersProperty;
 }
@@ -3408,19 +3408,19 @@ export class InferenceComponentSpecificationPropertyOutputReference extends cdkt
 }
 export interface ComputeResourceRequirementsProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_inference_component#max_memory_required_in_mb CcInferenceComponent#max_memory_required_in_mb}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/sagemaker_inference_component#max_memory_required_in_mb CcInferenceComponent#max_memory_required_in_mb}
     */
     readonly maxMemoryRequiredInMb?: number;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_inference_component#min_memory_required_in_mb CcInferenceComponent#min_memory_required_in_mb}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/sagemaker_inference_component#min_memory_required_in_mb CcInferenceComponent#min_memory_required_in_mb}
     */
     readonly minMemoryRequiredInMb?: number;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_inference_component#number_of_accelerator_devices_required CcInferenceComponent#number_of_accelerator_devices_required}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/sagemaker_inference_component#number_of_accelerator_devices_required CcInferenceComponent#number_of_accelerator_devices_required}
     */
     readonly numberOfAcceleratorDevicesRequired?: number;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_inference_component#number_of_cpu_cores_required CcInferenceComponent#number_of_cpu_cores_required}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/sagemaker_inference_component#number_of_cpu_cores_required CcInferenceComponent#number_of_cpu_cores_required}
     */
     readonly numberOfCpuCoresRequired?: number;
 }
@@ -3552,13 +3552,13 @@ export interface MetricsEndpointsProperty {
     /**
     * The interval, in seconds, at which container metrics scraped from the endpoint are published to Amazon CloudWatch. Valid values per the SageMaker API Reference are 10, 30, 60, 120, 180, 240 and 300; the service validates the value.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_inference_component#metric_publish_frequency_in_seconds CcInferenceComponent#metric_publish_frequency_in_seconds}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/sagemaker_inference_component#metric_publish_frequency_in_seconds CcInferenceComponent#metric_publish_frequency_in_seconds}
     */
     readonly metricPublishFrequencyInSeconds?: number;
     /**
     * The path to the Prometheus formatted metrics endpoint exposed by the container
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_inference_component#metrics_endpoint_path CcInferenceComponent#metrics_endpoint_path}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/sagemaker_inference_component#metrics_endpoint_path CcInferenceComponent#metrics_endpoint_path}
     */
     readonly metricsEndpointPath?: string;
 }
@@ -3666,7 +3666,7 @@ export class MetricsEndpointsPropertyList extends cdktn.ComplexList {
 }
 export interface SpecificationsContainerContainerMetricsConfigProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_inference_component#metrics_endpoints CcInferenceComponent#metrics_endpoints}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/sagemaker_inference_component#metrics_endpoints CcInferenceComponent#metrics_endpoints}
     */
     readonly metricsEndpoints?: MetricsEndpointsProperty[] | cdktn.IResolvable;
 }
@@ -3730,25 +3730,25 @@ export class SpecificationsContainerContainerMetricsConfigPropertyOutputReferenc
 }
 export interface InferenceComponentContainerSpecificationForInstanceTypeProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_inference_component#artifact_url CcInferenceComponent#artifact_url}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/sagemaker_inference_component#artifact_url CcInferenceComponent#artifact_url}
     */
     readonly artifactUrl?: string;
     /**
     * The configuration for container metrics scraping
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_inference_component#container_metrics_config CcInferenceComponent#container_metrics_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/sagemaker_inference_component#container_metrics_config CcInferenceComponent#container_metrics_config}
     */
     readonly containerMetricsConfig?: SpecificationsContainerContainerMetricsConfigProperty;
     /**
     * Environment variables to specify on the container
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_inference_component#environment CcInferenceComponent#environment}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/sagemaker_inference_component#environment CcInferenceComponent#environment}
     */
     readonly environment?: { [key: string]: string };
     /**
     * The image to use for the container that will be materialized for the inference component
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_inference_component#image CcInferenceComponent#image}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/sagemaker_inference_component#image CcInferenceComponent#image}
     */
     readonly image?: string;
 }
@@ -3880,7 +3880,7 @@ export interface CurrentDataCacheConfigProperty {
     /**
     * Whether the endpoint caches the model artifacts and container image on each instance it provisions for the inference component
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_inference_component#enable_caching CcInferenceComponent#enable_caching}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/sagemaker_inference_component#enable_caching CcInferenceComponent#enable_caching}
     */
     readonly enableCaching?: boolean | cdktn.IResolvable;
 }
@@ -3946,7 +3946,7 @@ export interface SpecificationsDataCacheConfigProperty {
     /**
     * Whether the endpoint caches the model artifacts and container image on each instance it provisions for the inference component
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_inference_component#enable_caching CcInferenceComponent#enable_caching}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/sagemaker_inference_component#enable_caching CcInferenceComponent#enable_caching}
     */
     readonly enableCaching?: boolean | cdktn.IResolvable;
 }
@@ -4010,13 +4010,13 @@ export class SpecificationsDataCacheConfigPropertyOutputReference extends cdktn.
 }
 export interface AvailabilityZoneBalanceProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_inference_component#enforcement_mode CcInferenceComponent#enforcement_mode}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/sagemaker_inference_component#enforcement_mode CcInferenceComponent#enforcement_mode}
     */
     readonly enforcementMode?: string;
     /**
     * The maximum allowed difference in the number of inference component copies between any two Availability Zones
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_inference_component#max_imbalance CcInferenceComponent#max_imbalance}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/sagemaker_inference_component#max_imbalance CcInferenceComponent#max_imbalance}
     */
     readonly maxImbalance?: number;
 }
@@ -4104,11 +4104,11 @@ export interface SchedulingConfigProperty {
     /**
     * Configuration for balancing inference component copies across Availability Zones
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_inference_component#availability_zone_balance CcInferenceComponent#availability_zone_balance}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/sagemaker_inference_component#availability_zone_balance CcInferenceComponent#availability_zone_balance}
     */
     readonly availabilityZoneBalance?: AvailabilityZoneBalanceProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_inference_component#placement_strategy CcInferenceComponent#placement_strategy}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/sagemaker_inference_component#placement_strategy CcInferenceComponent#placement_strategy}
     */
     readonly placementStrategy?: string;
 }
@@ -4194,11 +4194,11 @@ export class SchedulingConfigPropertyOutputReference extends cdktn.ComplexObject
 }
 export interface StartupParametersProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_inference_component#container_startup_health_check_timeout_in_seconds CcInferenceComponent#container_startup_health_check_timeout_in_seconds}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/sagemaker_inference_component#container_startup_health_check_timeout_in_seconds CcInferenceComponent#container_startup_health_check_timeout_in_seconds}
     */
     readonly containerStartupHealthCheckTimeoutInSeconds?: number;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_inference_component#model_data_download_timeout_in_seconds CcInferenceComponent#model_data_download_timeout_in_seconds}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/sagemaker_inference_component#model_data_download_timeout_in_seconds CcInferenceComponent#model_data_download_timeout_in_seconds}
     */
     readonly modelDataDownloadTimeoutInSeconds?: number;
 }
@@ -4284,47 +4284,47 @@ export class StartupParametersPropertyOutputReference extends cdktn.ComplexObjec
 }
 export interface InferenceComponentSpecificationForInstanceTypeProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_inference_component#compute_resource_requirements CcInferenceComponent#compute_resource_requirements}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/sagemaker_inference_component#compute_resource_requirements CcInferenceComponent#compute_resource_requirements}
     */
     readonly computeResourceRequirements?: ComputeResourceRequirementsProperty;
     /**
     * Container specification for one Specifications entry. Distinct from InferenceComponentContainerSpecification: DescribeInferenceComponent returns no per-entry DeployedImage (VERIFIED in us-west-2), so DeployedImage is intentionally omitted here and this definition can never be aggregated into a plural READ response. The singular InferenceComponentContainerSpecification keeps DeployedImage - the service DOES return it there.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_inference_component#container CcInferenceComponent#container}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/sagemaker_inference_component#container CcInferenceComponent#container}
     */
     readonly container?: InferenceComponentContainerSpecificationForInstanceTypeProperty;
     /**
     * The data caching configuration actually in effect for this instance type, including a value the service chose rather than the template: SageMaker enables caching automatically on instance types with more than 232 GiB of local NVMe storage, whether or not DataCacheConfig was set. Returned by Describe and not settable; set DataCacheConfig instead.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_inference_component#current_data_cache_config CcInferenceComponent#current_data_cache_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/sagemaker_inference_component#current_data_cache_config CcInferenceComponent#current_data_cache_config}
     */
     readonly currentDataCacheConfig?: CurrentDataCacheConfigProperty;
     /**
     * Settings that affect how the inference component caches data
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_inference_component#data_cache_config CcInferenceComponent#data_cache_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/sagemaker_inference_component#data_cache_config CcInferenceComponent#data_cache_config}
     */
     readonly dataCacheConfig?: SpecificationsDataCacheConfigProperty;
     /**
     * An ML compute instance type
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_inference_component#instance_type CcInferenceComponent#instance_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/sagemaker_inference_component#instance_type CcInferenceComponent#instance_type}
     */
     readonly instanceType?: string;
     /**
     * The name of the model to use with the inference component
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_inference_component#model_name CcInferenceComponent#model_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/sagemaker_inference_component#model_name CcInferenceComponent#model_name}
     */
     readonly modelName?: string;
     /**
     * The scheduling configuration that determines how inference component copies are placed across available instances
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_inference_component#scheduling_config CcInferenceComponent#scheduling_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/sagemaker_inference_component#scheduling_config CcInferenceComponent#scheduling_config}
     */
     readonly schedulingConfig?: SchedulingConfigProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_inference_component#startup_parameters CcInferenceComponent#startup_parameters}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/sagemaker_inference_component#startup_parameters CcInferenceComponent#startup_parameters}
     */
     readonly startupParameters?: StartupParametersProperty;
 }
@@ -4566,13 +4566,13 @@ export interface TagProperty {
     /**
     * The key name of the tag. You can specify a value that is 1 to 127 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_inference_component#key CcInferenceComponent#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/sagemaker_inference_component#key CcInferenceComponent#key}
     */
     readonly key?: string;
     /**
     * The value for the tag. You can specify a value that is 1 to 255 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_inference_component#value CcInferenceComponent#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/sagemaker_inference_component#value CcInferenceComponent#value}
     */
     readonly value?: string;
 }

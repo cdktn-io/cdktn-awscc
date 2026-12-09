@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/elasticloadbalancingproxy_proxy
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/elasticloadbalancingproxy_proxy
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,79 +10,79 @@ export interface CcProxyProps extends cdktn.TerraformMetaArguments {
     /**
     * The configurable attributes of the proxy, as a list of key-value pairs. Attributes you omit are set to their service-assigned defaults, and removing one from your template resets it to its default. Some attributes can be set only at creation; changing one afterward fails and leaves the proxy unchanged. The AWS WAF setup is one such create-time choice: no web ACL is attached unless you set waf.web_acl_arn at creation to a web ACL you own.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/elasticloadbalancingproxy_proxy#attributes CcProxy#attributes}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/elasticloadbalancingproxy_proxy#attributes CcProxy#attributes}
     */
     readonly attributes?: CcProxy.AttributesProperty[] | cdktn.IResolvable;
     /**
     * The configuration archive for the proxy. This is a bundle of the files referenced by the configuration file.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/elasticloadbalancingproxy_proxy#configuration_archive CcProxy#configuration_archive}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/elasticloadbalancingproxy_proxy#configuration_archive CcProxy#configuration_archive}
     */
     readonly configurationArchive?: CcProxy.ConfigurationArchiveProperty;
     /**
     * The configuration file for the proxy.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/elasticloadbalancingproxy_proxy#configuration_file CcProxy#configuration_file}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/elasticloadbalancingproxy_proxy#configuration_file CcProxy#configuration_file}
     */
     readonly configurationFile?: CcProxy.ConfigurationFileProperty;
     /**
     * The ARN of a customer managed AWS KMS key used to encrypt the proxy's configuration. Omit it to use a key owned by the service.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/elasticloadbalancingproxy_proxy#customer_kms_key_arn CcProxy#customer_kms_key_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/elasticloadbalancingproxy_proxy#customer_kms_key_arn CcProxy#customer_kms_key_arn}
     */
     readonly customerKmsKeyArn?: string;
     /**
     * The IP addressing configuration of the proxy. This configuration cannot be changed after the proxy is created.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/elasticloadbalancingproxy_proxy#ip_addressing_configuration CcProxy#ip_addressing_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/elasticloadbalancingproxy_proxy#ip_addressing_configuration CcProxy#ip_addressing_configuration}
     */
     readonly ipAddressingConfiguration: CcProxy.IpAddressingConfigurationProperty;
     /**
     * The name of the proxy. The name must be unique within your account for the Region.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/elasticloadbalancingproxy_proxy#name CcProxy#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/elasticloadbalancingproxy_proxy#name CcProxy#name}
     */
     readonly name: string;
     /**
     * The version of the proxy software to run.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/elasticloadbalancingproxy_proxy#proxy_version CcProxy#proxy_version}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/elasticloadbalancingproxy_proxy#proxy_version CcProxy#proxy_version}
     */
     readonly proxyVersion: string;
     /**
     * The Amazon Resource Name (ARN) of the IAM role whose permissions the proxy uses when it calls AWS services. The role's trust policy must allow the ELB for Envoy service to assume the role.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/elasticloadbalancingproxy_proxy#role_arn CcProxy#role_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/elasticloadbalancingproxy_proxy#role_arn CcProxy#role_arn}
     */
     readonly roleArn: string;
     /**
     * The IDs of the security groups associated with the proxy.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/elasticloadbalancingproxy_proxy#security_groups CcProxy#security_groups}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/elasticloadbalancingproxy_proxy#security_groups CcProxy#security_groups}
     */
     readonly securityGroups: string[];
     /**
     * The IDs of the subnets the proxy is deployed into. All subnets must belong to the same VPC and must be in distinct Availability Zones.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/elasticloadbalancingproxy_proxy#subnets CcProxy#subnets}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/elasticloadbalancingproxy_proxy#subnets CcProxy#subnets}
     */
     readonly subnets: string[];
     /**
     * The tags assigned to the proxy.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/elasticloadbalancingproxy_proxy#tags CcProxy#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/elasticloadbalancingproxy_proxy#tags CcProxy#tags}
     */
     readonly tags?: CcProxy.TagsProperty[] | cdktn.IResolvable;
     /**
     * The type of the proxy.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/elasticloadbalancingproxy_proxy#type CcProxy#type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/elasticloadbalancingproxy_proxy#type CcProxy#type}
     */
     readonly type: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/elasticloadbalancingproxy_proxy awscc_elasticloadbalancingproxy_proxy}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/elasticloadbalancingproxy_proxy awscc_elasticloadbalancingproxy_proxy}
 */
 export class CcProxy extends cdktn.TerraformResource {
 
@@ -98,7 +98,7 @@ export class CcProxy extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcProxy resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcProxy to import
-    * @param importFromId The id of the existing CcProxy that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/elasticloadbalancingproxy_proxy#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcProxy that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/elasticloadbalancingproxy_proxy#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcProxy to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -117,7 +117,7 @@ export class CcProxy extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/elasticloadbalancingproxy_proxy awscc_elasticloadbalancingproxy_proxy} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/elasticloadbalancingproxy_proxy awscc_elasticloadbalancingproxy_proxy} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -128,7 +128,7 @@ export class CcProxy extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_elasticloadbalancingproxy_proxy',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.112.0'
+                providerVersion: '1.112.1'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -697,13 +697,13 @@ export interface AttributesProperty {
     /**
     * The name of the attribute.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/elasticloadbalancingproxy_proxy#key CcProxy#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/elasticloadbalancingproxy_proxy#key CcProxy#key}
     */
     readonly key?: string;
     /**
     * The value of the attribute.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/elasticloadbalancingproxy_proxy#value CcProxy#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/elasticloadbalancingproxy_proxy#value CcProxy#value}
     */
     readonly value?: string;
 }
@@ -877,7 +877,7 @@ export interface ConfigurationArchiveProperty {
     /**
     * The base64-encoded contents of the proxy configuration archive. The decoded contents must be a valid ZIP archive with at least one entry. The archive can be at most 10 MB (10,485,760 bytes), with at most 50 entries and at most 50 MB (52,428,800 bytes) of uncompressed content.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/elasticloadbalancingproxy_proxy#configuration_bytes CcProxy#configuration_bytes}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/elasticloadbalancingproxy_proxy#configuration_bytes CcProxy#configuration_bytes}
     */
     readonly configurationBytes?: string;
 }
@@ -943,7 +943,7 @@ export interface ConfigurationFileProperty {
     /**
     * The base64-encoded contents of the proxy configuration file. The decoded contents must be a valid Envoy bootstrap configuration for the requested proxy version, and can be at most 128 KB (131,072 bytes).
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/elasticloadbalancingproxy_proxy#configuration_bytes CcProxy#configuration_bytes}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/elasticloadbalancingproxy_proxy#configuration_bytes CcProxy#configuration_bytes}
     */
     readonly configurationBytes?: string;
 }
@@ -1057,13 +1057,13 @@ export interface IpAddressingConfigurationProperty {
     /**
     * The IPv4 addressability of the proxy.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/elasticloadbalancingproxy_proxy#ipv_4_addressability CcProxy#ipv_4_addressability}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/elasticloadbalancingproxy_proxy#ipv_4_addressability CcProxy#ipv_4_addressability}
     */
     readonly ipv4Addressability: string;
     /**
     * The IPv6 addressability of the proxy.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/elasticloadbalancingproxy_proxy#ipv_6_addressability CcProxy#ipv_6_addressability}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/elasticloadbalancingproxy_proxy#ipv_6_addressability CcProxy#ipv_6_addressability}
     */
     readonly ipv6Addressability: string;
 }
@@ -1145,13 +1145,13 @@ export interface TagsProperty {
     /**
     * The key of the tag.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/elasticloadbalancingproxy_proxy#key CcProxy#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/elasticloadbalancingproxy_proxy#key CcProxy#key}
     */
     readonly key?: string;
     /**
     * The value of the tag.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/elasticloadbalancingproxy_proxy#value CcProxy#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/elasticloadbalancingproxy_proxy#value CcProxy#value}
     */
     readonly value?: string;
 }

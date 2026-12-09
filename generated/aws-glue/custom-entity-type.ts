@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/glue_custom_entity_type
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/glue_custom_entity_type
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,31 +10,31 @@ export interface CcCustomEntityTypeProps extends cdktn.TerraformMetaArguments {
     /**
     * A list of context words.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/glue_custom_entity_type#context_words CcCustomEntityType#context_words}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/glue_custom_entity_type#context_words CcCustomEntityType#context_words}
     */
     readonly contextWords?: string[];
     /**
     * The name of the custom entity type.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/glue_custom_entity_type#name CcCustomEntityType#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/glue_custom_entity_type#name CcCustomEntityType#name}
     */
     readonly name?: string;
     /**
     * A regular expression string that is used for detecting sensitive data in a custom pattern.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/glue_custom_entity_type#regex_string CcCustomEntityType#regex_string}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/glue_custom_entity_type#regex_string CcCustomEntityType#regex_string}
     */
     readonly regexString?: string;
     /**
     * Tags to associate with the custom entity type.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/glue_custom_entity_type#tags CcCustomEntityType#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/glue_custom_entity_type#tags CcCustomEntityType#tags}
     */
     readonly tags?: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/glue_custom_entity_type awscc_glue_custom_entity_type}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/glue_custom_entity_type awscc_glue_custom_entity_type}
 */
 export class CcCustomEntityType extends cdktn.TerraformResource {
 
@@ -50,7 +50,7 @@ export class CcCustomEntityType extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcCustomEntityType resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcCustomEntityType to import
-    * @param importFromId The id of the existing CcCustomEntityType that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/glue_custom_entity_type#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcCustomEntityType that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/glue_custom_entity_type#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcCustomEntityType to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -69,7 +69,7 @@ export class CcCustomEntityType extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/glue_custom_entity_type awscc_glue_custom_entity_type} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/glue_custom_entity_type awscc_glue_custom_entity_type} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -80,7 +80,7 @@ export class CcCustomEntityType extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_glue_custom_entity_type',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.112.0'
+                providerVersion: '1.112.1'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,

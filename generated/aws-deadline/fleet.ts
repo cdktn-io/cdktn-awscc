@@ -1,54 +1,54 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/deadline_fleet
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/deadline_fleet
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
 import * as cfnRuntime from '../_from-cfn';
 export interface CcFleetProps extends cdktn.TerraformMetaArguments {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/deadline_fleet#configuration CcFleet#configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/deadline_fleet#configuration CcFleet#configuration}
     */
     readonly configuration: CcFleet.FleetConfigurationProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/deadline_fleet#description CcFleet#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/deadline_fleet#description CcFleet#description}
     */
     readonly description?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/deadline_fleet#display_name CcFleet#display_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/deadline_fleet#display_name CcFleet#display_name}
     */
     readonly displayName: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/deadline_fleet#farm_id CcFleet#farm_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/deadline_fleet#farm_id CcFleet#farm_id}
     */
     readonly farmId: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/deadline_fleet#host_configuration CcFleet#host_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/deadline_fleet#host_configuration CcFleet#host_configuration}
     */
     readonly hostConfiguration?: CcFleet.HostConfigurationProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/deadline_fleet#max_worker_count CcFleet#max_worker_count}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/deadline_fleet#max_worker_count CcFleet#max_worker_count}
     */
     readonly maxWorkerCount: number;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/deadline_fleet#min_worker_count CcFleet#min_worker_count}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/deadline_fleet#min_worker_count CcFleet#min_worker_count}
     */
     readonly minWorkerCount?: number;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/deadline_fleet#role_arn CcFleet#role_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/deadline_fleet#role_arn CcFleet#role_arn}
     */
     readonly roleArn: string;
     /**
     * An array of key-value pairs to apply to this resource.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/deadline_fleet#tags CcFleet#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/deadline_fleet#tags CcFleet#tags}
     */
     readonly tags?: CcFleet.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/deadline_fleet awscc_deadline_fleet}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/deadline_fleet awscc_deadline_fleet}
 */
 export class CcFleet extends cdktn.TerraformResource {
 
@@ -64,7 +64,7 @@ export class CcFleet extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcFleet resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcFleet to import
-    * @param importFromId The id of the existing CcFleet that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/deadline_fleet#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcFleet that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/deadline_fleet#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcFleet to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -101,7 +101,7 @@ export class CcFleet extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/deadline_fleet awscc_deadline_fleet} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/deadline_fleet awscc_deadline_fleet} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -112,7 +112,7 @@ export class CcFleet extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_deadline_fleet',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.112.0'
+                providerVersion: '1.112.1'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -1815,15 +1815,15 @@ export class CapabilitiesPropertyOutputReference extends cdktn.ComplexObject {
 }
 export interface CustomerManagedAutoScalingConfigurationProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/deadline_fleet#scale_out_workers_per_minute CcFleet#scale_out_workers_per_minute}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/deadline_fleet#scale_out_workers_per_minute CcFleet#scale_out_workers_per_minute}
     */
     readonly scaleOutWorkersPerMinute?: number;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/deadline_fleet#standby_worker_count CcFleet#standby_worker_count}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/deadline_fleet#standby_worker_count CcFleet#standby_worker_count}
     */
     readonly standbyWorkerCount?: number;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/deadline_fleet#worker_idle_duration_seconds CcFleet#worker_idle_duration_seconds}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/deadline_fleet#worker_idle_duration_seconds CcFleet#worker_idle_duration_seconds}
     */
     readonly workerIdleDurationSeconds?: number;
 }
@@ -1931,11 +1931,11 @@ export class CustomerManagedAutoScalingConfigurationPropertyOutputReference exte
 }
 export interface AcceleratorCountRangeProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/deadline_fleet#max CcFleet#max}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/deadline_fleet#max CcFleet#max}
     */
     readonly max?: number;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/deadline_fleet#min CcFleet#min}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/deadline_fleet#min CcFleet#min}
     */
     readonly min?: number;
 }
@@ -2021,11 +2021,11 @@ export class AcceleratorCountRangePropertyOutputReference extends cdktn.ComplexO
 }
 export interface AcceleratorTotalMemoryMiBRangeProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/deadline_fleet#max CcFleet#max}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/deadline_fleet#max CcFleet#max}
     */
     readonly max?: number;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/deadline_fleet#min CcFleet#min}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/deadline_fleet#min CcFleet#min}
     */
     readonly min?: number;
 }
@@ -2111,15 +2111,15 @@ export class AcceleratorTotalMemoryMiBRangePropertyOutputReference extends cdktn
 }
 export interface FleetAmountCapabilityProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/deadline_fleet#max CcFleet#max}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/deadline_fleet#max CcFleet#max}
     */
     readonly max?: number;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/deadline_fleet#min CcFleet#min}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/deadline_fleet#min CcFleet#min}
     */
     readonly min?: number;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/deadline_fleet#name CcFleet#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/deadline_fleet#name CcFleet#name}
     */
     readonly name?: string;
 }
@@ -2249,11 +2249,11 @@ export class FleetAmountCapabilityPropertyList extends cdktn.ComplexList {
 }
 export interface FleetAttributeCapabilityProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/deadline_fleet#name CcFleet#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/deadline_fleet#name CcFleet#name}
     */
     readonly name?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/deadline_fleet#values CcFleet#values}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/deadline_fleet#values CcFleet#values}
     */
     readonly values?: string[];
 }
@@ -2361,11 +2361,11 @@ export class FleetAttributeCapabilityPropertyList extends cdktn.ComplexList {
 }
 export interface MemoryMiBRangeProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/deadline_fleet#max CcFleet#max}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/deadline_fleet#max CcFleet#max}
     */
     readonly max?: number;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/deadline_fleet#min CcFleet#min}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/deadline_fleet#min CcFleet#min}
     */
     readonly min?: number;
 }
@@ -2451,11 +2451,11 @@ export class MemoryMiBRangePropertyOutputReference extends cdktn.ComplexObject {
 }
 export interface VCpuCountRangeProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/deadline_fleet#max CcFleet#max}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/deadline_fleet#max CcFleet#max}
     */
     readonly max?: number;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/deadline_fleet#min CcFleet#min}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/deadline_fleet#min CcFleet#min}
     */
     readonly min?: number;
 }
@@ -2541,39 +2541,39 @@ export class VCpuCountRangePropertyOutputReference extends cdktn.ComplexObject {
 }
 export interface CustomerManagedWorkerCapabilitiesProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/deadline_fleet#accelerator_count CcFleet#accelerator_count}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/deadline_fleet#accelerator_count CcFleet#accelerator_count}
     */
     readonly acceleratorCount?: AcceleratorCountRangeProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/deadline_fleet#accelerator_total_memory_mi_b CcFleet#accelerator_total_memory_mi_b}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/deadline_fleet#accelerator_total_memory_mi_b CcFleet#accelerator_total_memory_mi_b}
     */
     readonly acceleratorTotalMemoryMiB?: AcceleratorTotalMemoryMiBRangeProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/deadline_fleet#accelerator_types CcFleet#accelerator_types}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/deadline_fleet#accelerator_types CcFleet#accelerator_types}
     */
     readonly acceleratorTypes?: string[];
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/deadline_fleet#cpu_architecture_type CcFleet#cpu_architecture_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/deadline_fleet#cpu_architecture_type CcFleet#cpu_architecture_type}
     */
     readonly cpuArchitectureType?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/deadline_fleet#custom_amounts CcFleet#custom_amounts}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/deadline_fleet#custom_amounts CcFleet#custom_amounts}
     */
     readonly customAmounts?: FleetAmountCapabilityProperty[] | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/deadline_fleet#custom_attributes CcFleet#custom_attributes}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/deadline_fleet#custom_attributes CcFleet#custom_attributes}
     */
     readonly customAttributes?: FleetAttributeCapabilityProperty[] | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/deadline_fleet#memory_mi_b CcFleet#memory_mi_b}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/deadline_fleet#memory_mi_b CcFleet#memory_mi_b}
     */
     readonly memoryMiB?: MemoryMiBRangeProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/deadline_fleet#os_family CcFleet#os_family}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/deadline_fleet#os_family CcFleet#os_family}
     */
     readonly osFamily?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/deadline_fleet#v_cpu_count CcFleet#v_cpu_count}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/deadline_fleet#v_cpu_count CcFleet#v_cpu_count}
     */
     readonly vCpuCount?: VCpuCountRangeProperty;
 }
@@ -2813,23 +2813,23 @@ export class CustomerManagedWorkerCapabilitiesPropertyOutputReference extends cd
 }
 export interface CustomerManagedFleetConfigurationProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/deadline_fleet#auto_scaling_configuration CcFleet#auto_scaling_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/deadline_fleet#auto_scaling_configuration CcFleet#auto_scaling_configuration}
     */
     readonly autoScalingConfiguration?: CustomerManagedAutoScalingConfigurationProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/deadline_fleet#mode CcFleet#mode}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/deadline_fleet#mode CcFleet#mode}
     */
     readonly mode?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/deadline_fleet#storage_profile_id CcFleet#storage_profile_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/deadline_fleet#storage_profile_id CcFleet#storage_profile_id}
     */
     readonly storageProfileId?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/deadline_fleet#tag_propagation_mode CcFleet#tag_propagation_mode}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/deadline_fleet#tag_propagation_mode CcFleet#tag_propagation_mode}
     */
     readonly tagPropagationMode?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/deadline_fleet#worker_capabilities CcFleet#worker_capabilities}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/deadline_fleet#worker_capabilities CcFleet#worker_capabilities}
     */
     readonly workerCapabilities?: CustomerManagedWorkerCapabilitiesProperty;
 }
@@ -2981,15 +2981,15 @@ export class CustomerManagedFleetConfigurationPropertyOutputReference extends cd
 }
 export interface ServiceManagedEc2AutoScalingConfigurationProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/deadline_fleet#scale_out_workers_per_minute CcFleet#scale_out_workers_per_minute}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/deadline_fleet#scale_out_workers_per_minute CcFleet#scale_out_workers_per_minute}
     */
     readonly scaleOutWorkersPerMinute?: number;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/deadline_fleet#standby_worker_count CcFleet#standby_worker_count}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/deadline_fleet#standby_worker_count CcFleet#standby_worker_count}
     */
     readonly standbyWorkerCount?: number;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/deadline_fleet#worker_idle_duration_seconds CcFleet#worker_idle_duration_seconds}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/deadline_fleet#worker_idle_duration_seconds CcFleet#worker_idle_duration_seconds}
     */
     readonly workerIdleDurationSeconds?: number;
 }
@@ -3097,11 +3097,11 @@ export class ServiceManagedEc2AutoScalingConfigurationPropertyOutputReference ex
 }
 export interface CountProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/deadline_fleet#max CcFleet#max}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/deadline_fleet#max CcFleet#max}
     */
     readonly max?: number;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/deadline_fleet#min CcFleet#min}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/deadline_fleet#min CcFleet#min}
     */
     readonly min?: number;
 }
@@ -3187,11 +3187,11 @@ export class CountPropertyOutputReference extends cdktn.ComplexObject {
 }
 export interface AcceleratorSelectionProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/deadline_fleet#name CcFleet#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/deadline_fleet#name CcFleet#name}
     */
     readonly name?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/deadline_fleet#runtime CcFleet#runtime}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/deadline_fleet#runtime CcFleet#runtime}
     */
     readonly runtime?: string;
 }
@@ -3299,11 +3299,11 @@ export class AcceleratorSelectionPropertyList extends cdktn.ComplexList {
 }
 export interface AcceleratorCapabilitiesProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/deadline_fleet#count CcFleet#count}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/deadline_fleet#count CcFleet#count}
     */
     readonly count?: CountProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/deadline_fleet#selections CcFleet#selections}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/deadline_fleet#selections CcFleet#selections}
     */
     readonly selections?: AcceleratorSelectionProperty[] | cdktn.IResolvable;
 }
@@ -3389,15 +3389,15 @@ export class AcceleratorCapabilitiesPropertyOutputReference extends cdktn.Comple
 }
 export interface CustomAmountsProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/deadline_fleet#max CcFleet#max}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/deadline_fleet#max CcFleet#max}
     */
     readonly max?: number;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/deadline_fleet#min CcFleet#min}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/deadline_fleet#min CcFleet#min}
     */
     readonly min?: number;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/deadline_fleet#name CcFleet#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/deadline_fleet#name CcFleet#name}
     */
     readonly name?: string;
 }
@@ -3527,11 +3527,11 @@ export class CustomAmountsPropertyList extends cdktn.ComplexList {
 }
 export interface CustomAttributesProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/deadline_fleet#name CcFleet#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/deadline_fleet#name CcFleet#name}
     */
     readonly name?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/deadline_fleet#values CcFleet#values}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/deadline_fleet#values CcFleet#values}
     */
     readonly values?: string[];
 }
@@ -3639,11 +3639,11 @@ export class CustomAttributesPropertyList extends cdktn.ComplexList {
 }
 export interface MemoryMiBProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/deadline_fleet#max CcFleet#max}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/deadline_fleet#max CcFleet#max}
     */
     readonly max?: number;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/deadline_fleet#min CcFleet#min}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/deadline_fleet#min CcFleet#min}
     */
     readonly min?: number;
 }
@@ -3729,15 +3729,15 @@ export class MemoryMiBPropertyOutputReference extends cdktn.ComplexObject {
 }
 export interface Ec2EbsVolumeProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/deadline_fleet#iops CcFleet#iops}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/deadline_fleet#iops CcFleet#iops}
     */
     readonly iops?: number;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/deadline_fleet#size_gi_b CcFleet#size_gi_b}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/deadline_fleet#size_gi_b CcFleet#size_gi_b}
     */
     readonly sizeGiB?: number;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/deadline_fleet#throughput_mi_b CcFleet#throughput_mi_b}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/deadline_fleet#throughput_mi_b CcFleet#throughput_mi_b}
     */
     readonly throughputMiB?: number;
 }
@@ -3845,7 +3845,7 @@ export class Ec2EbsVolumePropertyOutputReference extends cdktn.ComplexObject {
 }
 export interface FleetSoftwareAddOnProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/deadline_fleet#name CcFleet#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/deadline_fleet#name CcFleet#name}
     */
     readonly name?: string;
 }
@@ -3931,11 +3931,11 @@ export class FleetSoftwareAddOnPropertyList extends cdktn.ComplexList {
 }
 export interface VCpuCountProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/deadline_fleet#max CcFleet#max}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/deadline_fleet#max CcFleet#max}
     */
     readonly max?: number;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/deadline_fleet#min CcFleet#min}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/deadline_fleet#min CcFleet#min}
     */
     readonly min?: number;
 }
@@ -4021,47 +4021,47 @@ export class VCpuCountPropertyOutputReference extends cdktn.ComplexObject {
 }
 export interface ServiceManagedEc2InstanceCapabilitiesProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/deadline_fleet#accelerator_capabilities CcFleet#accelerator_capabilities}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/deadline_fleet#accelerator_capabilities CcFleet#accelerator_capabilities}
     */
     readonly acceleratorCapabilities?: AcceleratorCapabilitiesProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/deadline_fleet#allowed_instance_types CcFleet#allowed_instance_types}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/deadline_fleet#allowed_instance_types CcFleet#allowed_instance_types}
     */
     readonly allowedInstanceTypes?: string[];
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/deadline_fleet#cpu_architecture_type CcFleet#cpu_architecture_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/deadline_fleet#cpu_architecture_type CcFleet#cpu_architecture_type}
     */
     readonly cpuArchitectureType?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/deadline_fleet#custom_amounts CcFleet#custom_amounts}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/deadline_fleet#custom_amounts CcFleet#custom_amounts}
     */
     readonly customAmounts?: CustomAmountsProperty[] | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/deadline_fleet#custom_attributes CcFleet#custom_attributes}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/deadline_fleet#custom_attributes CcFleet#custom_attributes}
     */
     readonly customAttributes?: CustomAttributesProperty[] | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/deadline_fleet#excluded_instance_types CcFleet#excluded_instance_types}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/deadline_fleet#excluded_instance_types CcFleet#excluded_instance_types}
     */
     readonly excludedInstanceTypes?: string[];
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/deadline_fleet#memory_mi_b CcFleet#memory_mi_b}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/deadline_fleet#memory_mi_b CcFleet#memory_mi_b}
     */
     readonly memoryMiB?: MemoryMiBProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/deadline_fleet#os_family CcFleet#os_family}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/deadline_fleet#os_family CcFleet#os_family}
     */
     readonly osFamily?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/deadline_fleet#root_ebs_volume CcFleet#root_ebs_volume}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/deadline_fleet#root_ebs_volume CcFleet#root_ebs_volume}
     */
     readonly rootEbsVolume?: Ec2EbsVolumeProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/deadline_fleet#software_add_ons CcFleet#software_add_ons}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/deadline_fleet#software_add_ons CcFleet#software_add_ons}
     */
     readonly softwareAddOns?: FleetSoftwareAddOnProperty[] | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/deadline_fleet#v_cpu_count CcFleet#v_cpu_count}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/deadline_fleet#v_cpu_count CcFleet#v_cpu_count}
     */
     readonly vCpuCount?: VCpuCountProperty;
 }
@@ -4345,7 +4345,7 @@ export class ServiceManagedEc2InstanceCapabilitiesPropertyOutputReference extend
 }
 export interface ServiceManagedEc2InstanceMarketOptionsProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/deadline_fleet#type CcFleet#type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/deadline_fleet#type CcFleet#type}
     */
     readonly type?: string;
 }
@@ -4409,23 +4409,23 @@ export class ServiceManagedEc2InstanceMarketOptionsPropertyOutputReference exten
 }
 export interface PersistentVolumeConfigurationProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/deadline_fleet#iops CcFleet#iops}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/deadline_fleet#iops CcFleet#iops}
     */
     readonly iops?: number;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/deadline_fleet#last_used_ttl_hours CcFleet#last_used_ttl_hours}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/deadline_fleet#last_used_ttl_hours CcFleet#last_used_ttl_hours}
     */
     readonly lastUsedTtlHours?: number;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/deadline_fleet#mount_path CcFleet#mount_path}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/deadline_fleet#mount_path CcFleet#mount_path}
     */
     readonly mountPath?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/deadline_fleet#size_gi_b CcFleet#size_gi_b}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/deadline_fleet#size_gi_b CcFleet#size_gi_b}
     */
     readonly sizeGiB?: number;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/deadline_fleet#throughput_mi_b CcFleet#throughput_mi_b}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/deadline_fleet#throughput_mi_b CcFleet#throughput_mi_b}
     */
     readonly throughputMiB?: number;
 }
@@ -4577,7 +4577,7 @@ export class PersistentVolumeConfigurationPropertyOutputReference extends cdktn.
 }
 export interface VpcConfigurationProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/deadline_fleet#resource_configuration_arns CcFleet#resource_configuration_arns}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/deadline_fleet#resource_configuration_arns CcFleet#resource_configuration_arns}
     */
     readonly resourceConfigurationArns?: string[];
 }
@@ -4641,27 +4641,27 @@ export class VpcConfigurationPropertyOutputReference extends cdktn.ComplexObject
 }
 export interface ServiceManagedEc2FleetConfigurationProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/deadline_fleet#auto_scaling_configuration CcFleet#auto_scaling_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/deadline_fleet#auto_scaling_configuration CcFleet#auto_scaling_configuration}
     */
     readonly autoScalingConfiguration?: ServiceManagedEc2AutoScalingConfigurationProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/deadline_fleet#instance_capabilities CcFleet#instance_capabilities}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/deadline_fleet#instance_capabilities CcFleet#instance_capabilities}
     */
     readonly instanceCapabilities?: ServiceManagedEc2InstanceCapabilitiesProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/deadline_fleet#instance_market_options CcFleet#instance_market_options}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/deadline_fleet#instance_market_options CcFleet#instance_market_options}
     */
     readonly instanceMarketOptions?: ServiceManagedEc2InstanceMarketOptionsProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/deadline_fleet#persistent_volume_configuration CcFleet#persistent_volume_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/deadline_fleet#persistent_volume_configuration CcFleet#persistent_volume_configuration}
     */
     readonly persistentVolumeConfiguration?: PersistentVolumeConfigurationProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/deadline_fleet#storage_profile_id CcFleet#storage_profile_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/deadline_fleet#storage_profile_id CcFleet#storage_profile_id}
     */
     readonly storageProfileId?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/deadline_fleet#vpc_configuration CcFleet#vpc_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/deadline_fleet#vpc_configuration CcFleet#vpc_configuration}
     */
     readonly vpcConfiguration?: VpcConfigurationProperty;
 }
@@ -4835,11 +4835,11 @@ export class ServiceManagedEc2FleetConfigurationPropertyOutputReference extends 
 }
 export interface FleetConfigurationProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/deadline_fleet#customer_managed CcFleet#customer_managed}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/deadline_fleet#customer_managed CcFleet#customer_managed}
     */
     readonly customerManaged?: CustomerManagedFleetConfigurationProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/deadline_fleet#service_managed_ec_2 CcFleet#service_managed_ec_2}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/deadline_fleet#service_managed_ec_2 CcFleet#service_managed_ec_2}
     */
     readonly serviceManagedEc2?: ServiceManagedEc2FleetConfigurationProperty;
 }
@@ -4925,11 +4925,11 @@ export class FleetConfigurationPropertyOutputReference extends cdktn.ComplexObje
 }
 export interface HostConfigurationProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/deadline_fleet#script_body CcFleet#script_body}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/deadline_fleet#script_body CcFleet#script_body}
     */
     readonly scriptBody?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/deadline_fleet#script_timeout_seconds CcFleet#script_timeout_seconds}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/deadline_fleet#script_timeout_seconds CcFleet#script_timeout_seconds}
     */
     readonly scriptTimeoutSeconds?: number;
 }
@@ -5017,13 +5017,13 @@ export interface TagProperty {
     /**
     * The key name of the tag. You can specify a value that is 1 to 127 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -. 
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/deadline_fleet#key CcFleet#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/deadline_fleet#key CcFleet#key}
     */
     readonly key?: string;
     /**
     * The value for the tag. You can specify a value that is 1 to 255 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -. 
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/deadline_fleet#value CcFleet#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/deadline_fleet#value CcFleet#value}
     */
     readonly value?: string;
 }

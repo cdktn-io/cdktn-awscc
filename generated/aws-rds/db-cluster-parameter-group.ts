@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/rds_db_cluster_parameter_group
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/rds_db_cluster_parameter_group
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -14,13 +14,13 @@ export interface CcDBClusterParameterGroupProps extends cdktn.TerraformMetaArgum
     *   
     *   This value is stored as a lowercase string.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/rds_db_cluster_parameter_group#db_cluster_parameter_group_name CcDBClusterParameterGroup#db_cluster_parameter_group_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/rds_db_cluster_parameter_group#db_cluster_parameter_group_name CcDBClusterParameterGroup#db_cluster_parameter_group_name}
     */
     readonly dbClusterParameterGroupName?: string;
     /**
     * The description for the DB cluster parameter group.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/rds_db_cluster_parameter_group#description CcDBClusterParameterGroup#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/rds_db_cluster_parameter_group#description CcDBClusterParameterGroup#description}
     */
     readonly description: string;
     /**
@@ -44,25 +44,25 @@ export interface CcDBClusterParameterGroupProps extends cdktn.TerraformMetaArgum
     *   +   ``mysql`` 
     *   +   ``postgres``
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/rds_db_cluster_parameter_group#family CcDBClusterParameterGroup#family}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/rds_db_cluster_parameter_group#family CcDBClusterParameterGroup#family}
     */
     readonly family: string;
     /**
     * Provides a list of parameters for the DB cluster parameter group.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/rds_db_cluster_parameter_group#parameters CcDBClusterParameterGroup#parameters}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/rds_db_cluster_parameter_group#parameters CcDBClusterParameterGroup#parameters}
     */
     readonly parameters: string;
     /**
     * Tags to assign to the DB cluster parameter group.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/rds_db_cluster_parameter_group#tags CcDBClusterParameterGroup#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/rds_db_cluster_parameter_group#tags CcDBClusterParameterGroup#tags}
     */
     readonly tags?: CcDBClusterParameterGroup.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/rds_db_cluster_parameter_group awscc_rds_db_cluster_parameter_group}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/rds_db_cluster_parameter_group awscc_rds_db_cluster_parameter_group}
 */
 export class CcDBClusterParameterGroup extends cdktn.TerraformResource {
 
@@ -78,7 +78,7 @@ export class CcDBClusterParameterGroup extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcDBClusterParameterGroup resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcDBClusterParameterGroup to import
-    * @param importFromId The id of the existing CcDBClusterParameterGroup that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/rds_db_cluster_parameter_group#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcDBClusterParameterGroup that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/rds_db_cluster_parameter_group#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcDBClusterParameterGroup to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -98,7 +98,7 @@ export class CcDBClusterParameterGroup extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/rds_db_cluster_parameter_group awscc_rds_db_cluster_parameter_group} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/rds_db_cluster_parameter_group awscc_rds_db_cluster_parameter_group} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -109,7 +109,7 @@ export class CcDBClusterParameterGroup extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_rds_db_cluster_parameter_group',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.112.0'
+                providerVersion: '1.112.1'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -309,13 +309,13 @@ export interface TagProperty {
     /**
     * A key is the required name of the tag. The string value can be from 1 to 128 Unicode characters in length and can't be prefixed with ``aws:`` or ``rds:``. The string can only contain only the set of Unicode letters, digits, white-space, '_', '.', ':', '/', '=', '+', '-', '@' (Java regex: "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$").
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/rds_db_cluster_parameter_group#key CcDBClusterParameterGroup#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/rds_db_cluster_parameter_group#key CcDBClusterParameterGroup#key}
     */
     readonly key?: string;
     /**
     * A value is the optional value of the tag. The string value can be from 1 to 256 Unicode characters in length and can't be prefixed with ``aws:`` or ``rds:``. The string can only contain only the set of Unicode letters, digits, white-space, '_', '.', ':', '/', '=', '+', '-', '@' (Java regex: "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$").
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/rds_db_cluster_parameter_group#value CcDBClusterParameterGroup#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/rds_db_cluster_parameter_group#value CcDBClusterParameterGroup#value}
     */
     readonly value?: string;
 }

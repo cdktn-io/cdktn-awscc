@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/route53_record_set_protection
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/route53_record_set_protection
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,31 +10,31 @@ export interface CcRecordSetProtectionProps extends cdktn.TerraformMetaArguments
     /**
     * A comment that describes the protection.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/route53_record_set_protection#comment CcRecordSetProtection#comment}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/route53_record_set_protection#comment CcRecordSetProtection#comment}
     */
     readonly comment?: string;
     /**
     * The ID of the hosted zone that contains the record set to protect.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/route53_record_set_protection#hosted_zone_id CcRecordSetProtection#hosted_zone_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/route53_record_set_protection#hosted_zone_id CcRecordSetProtection#hosted_zone_id}
     */
     readonly hostedZoneId: string;
     /**
     * The name of the record set to protect.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/route53_record_set_protection#record_name CcRecordSetProtection#record_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/route53_record_set_protection#record_name CcRecordSetProtection#record_name}
     */
     readonly recordName: string;
     /**
     * The DNS record type of the record set to protect.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/route53_record_set_protection#record_type CcRecordSetProtection#record_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/route53_record_set_protection#record_type CcRecordSetProtection#record_type}
     */
     readonly recordType: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/route53_record_set_protection awscc_route53_record_set_protection}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/route53_record_set_protection awscc_route53_record_set_protection}
 */
 export class CcRecordSetProtection extends cdktn.TerraformResource {
 
@@ -50,7 +50,7 @@ export class CcRecordSetProtection extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcRecordSetProtection resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcRecordSetProtection to import
-    * @param importFromId The id of the existing CcRecordSetProtection that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/route53_record_set_protection#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcRecordSetProtection that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/route53_record_set_protection#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcRecordSetProtection to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -69,7 +69,7 @@ export class CcRecordSetProtection extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/route53_record_set_protection awscc_route53_record_set_protection} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/route53_record_set_protection awscc_route53_record_set_protection} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -80,7 +80,7 @@ export class CcRecordSetProtection extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_route53_record_set_protection',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.112.0'
+                providerVersion: '1.112.1'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,

@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_client_vpn_endpoint
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ec2_client_vpn_endpoint
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,144 +10,144 @@ export interface CcClientVpnEndpointProps extends cdktn.TerraformMetaArguments {
     /**
     * Information about the authentication method to be used to authenticate clients.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_client_vpn_endpoint#authentication_options CcClientVpnEndpoint#authentication_options}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ec2_client_vpn_endpoint#authentication_options CcClientVpnEndpoint#authentication_options}
     */
     readonly authenticationOptions: CcClientVpnEndpoint.ClientAuthenticationRequestProperty[] | cdktn.IResolvable;
     /**
     * The Cedar authorization policy to associate with the Client VPN endpoint.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_client_vpn_endpoint#authorization_policy CcClientVpnEndpoint#authorization_policy}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ec2_client_vpn_endpoint#authorization_policy CcClientVpnEndpoint#authorization_policy}
     */
     readonly authorizationPolicy?: CcClientVpnEndpoint.AuthorizationPolicyProperty;
     /**
     * The IPv4 address range, in CIDR notation, from which to assign client IP addresses. The address range cannot overlap with the local CIDR of the VPC in which the associated subnet is located, or the routes that you add manually. The address range cannot be changed after the Client VPN endpoint has been created. Client CIDR range must have a size of at least /22 and must not be greater than /12.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_client_vpn_endpoint#client_cidr_block CcClientVpnEndpoint#client_cidr_block}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ec2_client_vpn_endpoint#client_cidr_block CcClientVpnEndpoint#client_cidr_block}
     */
     readonly clientCidrBlock?: string;
     /**
     * The options for managing connection authorization for new client connections.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_client_vpn_endpoint#client_connect_options CcClientVpnEndpoint#client_connect_options}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ec2_client_vpn_endpoint#client_connect_options CcClientVpnEndpoint#client_connect_options}
     */
     readonly clientConnectOptions?: CcClientVpnEndpoint.ClientConnectOptionsProperty;
     /**
     * Options for enabling a customizable text banner that will be displayed on AWS provided clients when a VPN session is established.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_client_vpn_endpoint#client_login_banner_options CcClientVpnEndpoint#client_login_banner_options}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ec2_client_vpn_endpoint#client_login_banner_options CcClientVpnEndpoint#client_login_banner_options}
     */
     readonly clientLoginBannerOptions?: CcClientVpnEndpoint.ClientLoginBannerOptionsProperty;
     /**
     * Client route enforcement is a feature of the Client VPN service that helps enforce administrator defined routes on devices connected through the VPN. This feature helps improve your security posture by ensuring that network traffic originating from a connected client is not inadvertently sent outside the VPN tunnel.
     * Client route enforcement works by monitoring the route table of a connected device for routing policy changes to the VPN connection. If the feature detects any VPN routing policy modifications, it will automatically force an update to the route table, reverting it back to the expected route configurations.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_client_vpn_endpoint#client_route_enforcement_options CcClientVpnEndpoint#client_route_enforcement_options}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ec2_client_vpn_endpoint#client_route_enforcement_options CcClientVpnEndpoint#client_route_enforcement_options}
     */
     readonly clientRouteEnforcementOptions?: CcClientVpnEndpoint.ClientRouteEnforcementOptionsProperty;
     /**
     * Information about the client connection logging options. If you enable client connection logging, data about client connections is sent to a Cloudwatch Logs log stream. The following information is logged: client connection requests, client connection results (successful and unsuccessful), reasons for unsuccessful client connection requests, client connection termination time.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_client_vpn_endpoint#connection_log_options CcClientVpnEndpoint#connection_log_options}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ec2_client_vpn_endpoint#connection_log_options CcClientVpnEndpoint#connection_log_options}
     */
     readonly connectionLogOptions: CcClientVpnEndpoint.ConnectionLogOptionsProperty;
     /**
     * A brief description of the Client VPN endpoint.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_client_vpn_endpoint#description CcClientVpnEndpoint#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ec2_client_vpn_endpoint#description CcClientVpnEndpoint#description}
     */
     readonly description?: string;
     /**
     * The device-posture trust providers to associate with the Client VPN endpoint.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_client_vpn_endpoint#device_posture_options CcClientVpnEndpoint#device_posture_options}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ec2_client_vpn_endpoint#device_posture_options CcClientVpnEndpoint#device_posture_options}
     */
     readonly devicePostureOptions?: CcClientVpnEndpoint.DevicePostureOptionsProperty;
     /**
     * Indicates whether the client VPN session is disconnected after the maximum sessionTimeoutHours is reached. If true, users are prompted to reconnect client VPN. If false, client VPN attempts to reconnect automatically.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_client_vpn_endpoint#disconnect_on_session_timeout CcClientVpnEndpoint#disconnect_on_session_timeout}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ec2_client_vpn_endpoint#disconnect_on_session_timeout CcClientVpnEndpoint#disconnect_on_session_timeout}
     */
     readonly disconnectOnSessionTimeout?: boolean | cdktn.IResolvable;
     /**
     * Information about the DNS servers to be used for DNS resolution. A Client VPN endpoint can have up to two DNS servers. If no DNS server is specified, the DNS address configured on the device is used for the DNS server.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_client_vpn_endpoint#dns_servers CcClientVpnEndpoint#dns_servers}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ec2_client_vpn_endpoint#dns_servers CcClientVpnEndpoint#dns_servers}
     */
     readonly dnsServers?: string[];
     /**
     * The IP address type of the Client VPN endpoint.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_client_vpn_endpoint#endpoint_ip_address_type CcClientVpnEndpoint#endpoint_ip_address_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ec2_client_vpn_endpoint#endpoint_ip_address_type CcClientVpnEndpoint#endpoint_ip_address_type}
     */
     readonly endpointIpAddressType?: string;
     /**
     * The IDs of one or more security groups to apply to the target network. You must also specify the ID of the VPC that contains the security groups.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_client_vpn_endpoint#security_group_ids CcClientVpnEndpoint#security_group_ids}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ec2_client_vpn_endpoint#security_group_ids CcClientVpnEndpoint#security_group_ids}
     */
     readonly securityGroupIds?: string[];
     /**
     * Specify whether to enable the self-service portal for the Client VPN endpoint
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_client_vpn_endpoint#self_service_portal CcClientVpnEndpoint#self_service_portal}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ec2_client_vpn_endpoint#self_service_portal CcClientVpnEndpoint#self_service_portal}
     */
     readonly selfServicePortal?: string;
     /**
     * The ARN of the server certificate. For more information, see the AWS Certificate Manager User Guide.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_client_vpn_endpoint#server_certificate_arn CcClientVpnEndpoint#server_certificate_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ec2_client_vpn_endpoint#server_certificate_arn CcClientVpnEndpoint#server_certificate_arn}
     */
     readonly serverCertificateArn: string;
     /**
     * The maximum VPN session duration time in hours.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_client_vpn_endpoint#session_timeout_hours CcClientVpnEndpoint#session_timeout_hours}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ec2_client_vpn_endpoint#session_timeout_hours CcClientVpnEndpoint#session_timeout_hours}
     */
     readonly sessionTimeoutHours?: number;
     /**
     * Indicates whether split-tunnel is enabled on the AWS Client VPN endpoint.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_client_vpn_endpoint#split_tunnel CcClientVpnEndpoint#split_tunnel}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ec2_client_vpn_endpoint#split_tunnel CcClientVpnEndpoint#split_tunnel}
     */
     readonly splitTunnel?: boolean | cdktn.IResolvable;
     /**
     * The tags to apply to the Client VPN endpoint during creation.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_client_vpn_endpoint#tag_specifications CcClientVpnEndpoint#tag_specifications}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ec2_client_vpn_endpoint#tag_specifications CcClientVpnEndpoint#tag_specifications}
     */
     readonly tagSpecifications?: CcClientVpnEndpoint.TagSpecificationProperty[] | cdktn.IResolvable;
     /**
     * The IP address type of the Client VPN endpoint.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_client_vpn_endpoint#traffic_ip_address_type CcClientVpnEndpoint#traffic_ip_address_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ec2_client_vpn_endpoint#traffic_ip_address_type CcClientVpnEndpoint#traffic_ip_address_type}
     */
     readonly trafficIpAddressType?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_client_vpn_endpoint#transit_gateway_configuration CcClientVpnEndpoint#transit_gateway_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ec2_client_vpn_endpoint#transit_gateway_configuration CcClientVpnEndpoint#transit_gateway_configuration}
     */
     readonly transitGatewayConfiguration?: CcClientVpnEndpoint.TransitGatewayConfigurationProperty;
     /**
     * The transport protocol to be used by the VPN session.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_client_vpn_endpoint#transport_protocol CcClientVpnEndpoint#transport_protocol}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ec2_client_vpn_endpoint#transport_protocol CcClientVpnEndpoint#transport_protocol}
     */
     readonly transportProtocol?: string;
     /**
     * The ID of the VPC to associate with the Client VPN endpoint. If no security group IDs are specified in the request, the default security group for the VPC is applied.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_client_vpn_endpoint#vpc_id CcClientVpnEndpoint#vpc_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ec2_client_vpn_endpoint#vpc_id CcClientVpnEndpoint#vpc_id}
     */
     readonly vpcId?: string;
     /**
     * The port number to assign to the Client VPN endpoint for TCP and UDP traffic.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_client_vpn_endpoint#vpn_port CcClientVpnEndpoint#vpn_port}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ec2_client_vpn_endpoint#vpn_port CcClientVpnEndpoint#vpn_port}
     */
     readonly vpnPort?: number;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_client_vpn_endpoint awscc_ec2_client_vpn_endpoint}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ec2_client_vpn_endpoint awscc_ec2_client_vpn_endpoint}
 */
 export class CcClientVpnEndpoint extends cdktn.TerraformResource {
 
@@ -163,7 +163,7 @@ export class CcClientVpnEndpoint extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcClientVpnEndpoint resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcClientVpnEndpoint to import
-    * @param importFromId The id of the existing CcClientVpnEndpoint that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_client_vpn_endpoint#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcClientVpnEndpoint that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ec2_client_vpn_endpoint#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcClientVpnEndpoint to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -196,7 +196,7 @@ export class CcClientVpnEndpoint extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_client_vpn_endpoint awscc_ec2_client_vpn_endpoint} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ec2_client_vpn_endpoint awscc_ec2_client_vpn_endpoint} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -207,7 +207,7 @@ export class CcClientVpnEndpoint extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_ec2_client_vpn_endpoint',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.112.0'
+                providerVersion: '1.112.1'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -1351,7 +1351,7 @@ export function ccClientVpnEndpointTransitGatewayConfigurationPropertyToHclTerra
 export namespace CcClientVpnEndpoint {
 export interface DirectoryServiceAuthenticationRequestProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_client_vpn_endpoint#directory_id CcClientVpnEndpoint#directory_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ec2_client_vpn_endpoint#directory_id CcClientVpnEndpoint#directory_id}
     */
     readonly directoryId?: string;
 }
@@ -1415,11 +1415,11 @@ export class DirectoryServiceAuthenticationRequestPropertyOutputReference extend
 }
 export interface FederatedAuthenticationRequestProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_client_vpn_endpoint#saml_provider_arn CcClientVpnEndpoint#saml_provider_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ec2_client_vpn_endpoint#saml_provider_arn CcClientVpnEndpoint#saml_provider_arn}
     */
     readonly samlProviderArn?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_client_vpn_endpoint#self_service_saml_provider_arn CcClientVpnEndpoint#self_service_saml_provider_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ec2_client_vpn_endpoint#self_service_saml_provider_arn CcClientVpnEndpoint#self_service_saml_provider_arn}
     */
     readonly selfServiceSamlProviderArn?: string;
 }
@@ -1505,7 +1505,7 @@ export class FederatedAuthenticationRequestPropertyOutputReference extends cdktn
 }
 export interface CertificateAuthenticationRequestProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_client_vpn_endpoint#client_root_certificate_chain_arn CcClientVpnEndpoint#client_root_certificate_chain_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ec2_client_vpn_endpoint#client_root_certificate_chain_arn CcClientVpnEndpoint#client_root_certificate_chain_arn}
     */
     readonly clientRootCertificateChainArn?: string;
 }
@@ -1569,19 +1569,19 @@ export class CertificateAuthenticationRequestPropertyOutputReference extends cdk
 }
 export interface ClientAuthenticationRequestProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_client_vpn_endpoint#active_directory CcClientVpnEndpoint#active_directory}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ec2_client_vpn_endpoint#active_directory CcClientVpnEndpoint#active_directory}
     */
     readonly activeDirectory?: DirectoryServiceAuthenticationRequestProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_client_vpn_endpoint#federated_authentication CcClientVpnEndpoint#federated_authentication}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ec2_client_vpn_endpoint#federated_authentication CcClientVpnEndpoint#federated_authentication}
     */
     readonly federatedAuthentication?: FederatedAuthenticationRequestProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_client_vpn_endpoint#mutual_authentication CcClientVpnEndpoint#mutual_authentication}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ec2_client_vpn_endpoint#mutual_authentication CcClientVpnEndpoint#mutual_authentication}
     */
     readonly mutualAuthentication?: CertificateAuthenticationRequestProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_client_vpn_endpoint#type CcClientVpnEndpoint#type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ec2_client_vpn_endpoint#type CcClientVpnEndpoint#type}
     */
     readonly type: string;
 }
@@ -1732,19 +1732,19 @@ export interface AuthorizationPolicyProperty {
     /**
     * A brief description of the authorization policy.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_client_vpn_endpoint#description CcClientVpnEndpoint#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ec2_client_vpn_endpoint#description CcClientVpnEndpoint#description}
     */
     readonly description?: string;
     /**
     * The Cedar policy document.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_client_vpn_endpoint#policy_document CcClientVpnEndpoint#policy_document}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ec2_client_vpn_endpoint#policy_document CcClientVpnEndpoint#policy_document}
     */
     readonly policyDocument?: string;
     /**
     * Whether the authorization policy runs in shadow (observe-only) mode.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_client_vpn_endpoint#shadow_mode CcClientVpnEndpoint#shadow_mode}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ec2_client_vpn_endpoint#shadow_mode CcClientVpnEndpoint#shadow_mode}
     */
     readonly shadowMode?: string;
 }
@@ -1852,11 +1852,11 @@ export class AuthorizationPolicyPropertyOutputReference extends cdktn.ComplexObj
 }
 export interface ClientConnectOptionsProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_client_vpn_endpoint#enabled CcClientVpnEndpoint#enabled}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ec2_client_vpn_endpoint#enabled CcClientVpnEndpoint#enabled}
     */
     readonly enabled?: boolean | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_client_vpn_endpoint#lambda_function_arn CcClientVpnEndpoint#lambda_function_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ec2_client_vpn_endpoint#lambda_function_arn CcClientVpnEndpoint#lambda_function_arn}
     */
     readonly lambdaFunctionArn?: string;
 }
@@ -1942,11 +1942,11 @@ export class ClientConnectOptionsPropertyOutputReference extends cdktn.ComplexOb
 }
 export interface ClientLoginBannerOptionsProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_client_vpn_endpoint#banner_text CcClientVpnEndpoint#banner_text}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ec2_client_vpn_endpoint#banner_text CcClientVpnEndpoint#banner_text}
     */
     readonly bannerText?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_client_vpn_endpoint#enabled CcClientVpnEndpoint#enabled}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ec2_client_vpn_endpoint#enabled CcClientVpnEndpoint#enabled}
     */
     readonly enabled?: boolean | cdktn.IResolvable;
 }
@@ -2032,7 +2032,7 @@ export class ClientLoginBannerOptionsPropertyOutputReference extends cdktn.Compl
 }
 export interface ClientRouteEnforcementOptionsProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_client_vpn_endpoint#enforced CcClientVpnEndpoint#enforced}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ec2_client_vpn_endpoint#enforced CcClientVpnEndpoint#enforced}
     */
     readonly enforced?: boolean | cdktn.IResolvable;
 }
@@ -2096,21 +2096,21 @@ export class ClientRouteEnforcementOptionsPropertyOutputReference extends cdktn.
 }
 export interface ConnectionLogOptionsProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_client_vpn_endpoint#cloudwatch_log_group CcClientVpnEndpoint#cloudwatch_log_group}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ec2_client_vpn_endpoint#cloudwatch_log_group CcClientVpnEndpoint#cloudwatch_log_group}
     */
     readonly cloudwatchLogGroup?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_client_vpn_endpoint#cloudwatch_log_stream CcClientVpnEndpoint#cloudwatch_log_stream}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ec2_client_vpn_endpoint#cloudwatch_log_stream CcClientVpnEndpoint#cloudwatch_log_stream}
     */
     readonly cloudwatchLogStream?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_client_vpn_endpoint#enabled CcClientVpnEndpoint#enabled}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ec2_client_vpn_endpoint#enabled CcClientVpnEndpoint#enabled}
     */
     readonly enabled: boolean | cdktn.IResolvable;
     /**
     * Indicates whether authorization-policy evaluation context is included in the connection logs.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_client_vpn_endpoint#include_authorization_policy_context CcClientVpnEndpoint#include_authorization_policy_context}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ec2_client_vpn_endpoint#include_authorization_policy_context CcClientVpnEndpoint#include_authorization_policy_context}
     */
     readonly includeAuthorizationPolicyContext?: boolean | cdktn.IResolvable;
 }
@@ -2239,19 +2239,19 @@ export interface DevicePostureTrustProviderProperty {
     /**
     * The URL of the public signing key. Conditionally required by the provider type and enforced server-side (crowdstrike/jumpcloud require it, jamf rejects it).
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_client_vpn_endpoint#public_signing_key_url CcClientVpnEndpoint#public_signing_key_url}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ec2_client_vpn_endpoint#public_signing_key_url CcClientVpnEndpoint#public_signing_key_url}
     */
     readonly publicSigningKeyUrl?: string;
     /**
     * The tenant identifier registered with the trust provider.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_client_vpn_endpoint#tenant_id CcClientVpnEndpoint#tenant_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ec2_client_vpn_endpoint#tenant_id CcClientVpnEndpoint#tenant_id}
     */
     readonly tenantId?: string;
     /**
     * The device-posture trust provider type.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_client_vpn_endpoint#trust_provider_type CcClientVpnEndpoint#trust_provider_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ec2_client_vpn_endpoint#trust_provider_type CcClientVpnEndpoint#trust_provider_type}
     */
     readonly trustProviderType?: string;
 }
@@ -2383,13 +2383,13 @@ export interface DevicePostureOptionsProperty {
     /**
     * Whether device posture is enabled for the Client VPN endpoint.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_client_vpn_endpoint#enabled CcClientVpnEndpoint#enabled}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ec2_client_vpn_endpoint#enabled CcClientVpnEndpoint#enabled}
     */
     readonly enabled?: boolean | cdktn.IResolvable;
     /**
     * The device-posture trust providers.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_client_vpn_endpoint#trust_providers CcClientVpnEndpoint#trust_providers}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ec2_client_vpn_endpoint#trust_providers CcClientVpnEndpoint#trust_providers}
     */
     readonly trustProviders?: DevicePostureTrustProviderProperty[] | cdktn.IResolvable;
 }
@@ -2475,11 +2475,11 @@ export class DevicePostureOptionsPropertyOutputReference extends cdktn.ComplexOb
 }
 export interface TagProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_client_vpn_endpoint#key CcClientVpnEndpoint#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ec2_client_vpn_endpoint#key CcClientVpnEndpoint#key}
     */
     readonly key?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_client_vpn_endpoint#value CcClientVpnEndpoint#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ec2_client_vpn_endpoint#value CcClientVpnEndpoint#value}
     */
     readonly value?: string;
 }
@@ -2587,11 +2587,11 @@ export class TagPropertyList extends cdktn.ComplexList {
 }
 export interface TagSpecificationProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_client_vpn_endpoint#resource_type CcClientVpnEndpoint#resource_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ec2_client_vpn_endpoint#resource_type CcClientVpnEndpoint#resource_type}
     */
     readonly resourceType?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_client_vpn_endpoint#tags CcClientVpnEndpoint#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ec2_client_vpn_endpoint#tags CcClientVpnEndpoint#tags}
     */
     readonly tags?: TagProperty[] | cdktn.IResolvable;
 }
@@ -2699,15 +2699,15 @@ export class TagSpecificationPropertyList extends cdktn.ComplexList {
 }
 export interface TransitGatewayConfigurationProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_client_vpn_endpoint#availability_zone_ids CcClientVpnEndpoint#availability_zone_ids}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ec2_client_vpn_endpoint#availability_zone_ids CcClientVpnEndpoint#availability_zone_ids}
     */
     readonly availabilityZoneIds?: string[];
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_client_vpn_endpoint#availability_zones CcClientVpnEndpoint#availability_zones}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ec2_client_vpn_endpoint#availability_zones CcClientVpnEndpoint#availability_zones}
     */
     readonly availabilityZones?: string[];
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_client_vpn_endpoint#transit_gateway_id CcClientVpnEndpoint#transit_gateway_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ec2_client_vpn_endpoint#transit_gateway_id CcClientVpnEndpoint#transit_gateway_id}
     */
     readonly transitGatewayId?: string;
 }

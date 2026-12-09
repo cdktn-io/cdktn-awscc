@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/rds_deployment
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/rds_deployment
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,79 +10,79 @@ export interface CcDeploymentProps extends cdktn.TerraformMetaArguments {
     /**
     * The name of the Blue/Green Deployment.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/rds_deployment#blue_green_deployment_name CcDeployment#blue_green_deployment_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/rds_deployment#blue_green_deployment_name CcDeployment#blue_green_deployment_name}
     */
     readonly blueGreenDeploymentName: string;
     /**
     * The ARN of the source production database.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/rds_deployment#source CcDeployment#source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/rds_deployment#source CcDeployment#source}
     */
     readonly source: string;
     /**
     * The tags assigned to the Blue/Green Deployment.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/rds_deployment#tags CcDeployment#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/rds_deployment#tags CcDeployment#tags}
     */
     readonly tags?: CcDeployment.TagProperty[] | cdktn.IResolvable;
     /**
     * The allocated storage size in GiB for the target DB instance.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/rds_deployment#target_allocated_storage CcDeployment#target_allocated_storage}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/rds_deployment#target_allocated_storage CcDeployment#target_allocated_storage}
     */
     readonly targetAllocatedStorage?: number;
     /**
     * The DB cluster parameter group for the target Aurora DB cluster.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/rds_deployment#target_db_cluster_parameter_group_name CcDeployment#target_db_cluster_parameter_group_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/rds_deployment#target_db_cluster_parameter_group_name CcDeployment#target_db_cluster_parameter_group_name}
     */
     readonly targetDbClusterParameterGroupName?: string;
     /**
     * The DB instance class for target RDS DB instances.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/rds_deployment#target_db_instance_class CcDeployment#target_db_instance_class}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/rds_deployment#target_db_instance_class CcDeployment#target_db_instance_class}
     */
     readonly targetDbInstanceClass?: string;
     /**
     * The DB parameter group for the target DB instance.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/rds_deployment#target_db_parameter_group_name CcDeployment#target_db_parameter_group_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/rds_deployment#target_db_parameter_group_name CcDeployment#target_db_parameter_group_name}
     */
     readonly targetDbParameterGroupName?: string;
     /**
     * The DB engine version for the target database.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/rds_deployment#target_engine_version CcDeployment#target_engine_version}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/rds_deployment#target_engine_version CcDeployment#target_engine_version}
     */
     readonly targetEngineVersion?: string;
     /**
     * The Provisioned IOPS value for the target DB instance.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/rds_deployment#target_iops CcDeployment#target_iops}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/rds_deployment#target_iops CcDeployment#target_iops}
     */
     readonly targetIops?: number;
     /**
     * The storage throughput value for the target DB instance.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/rds_deployment#target_storage_throughput CcDeployment#target_storage_throughput}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/rds_deployment#target_storage_throughput CcDeployment#target_storage_throughput}
     */
     readonly targetStorageThroughput?: number;
     /**
     * The storage type for the target DB instance.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/rds_deployment#target_storage_type CcDeployment#target_storage_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/rds_deployment#target_storage_type CcDeployment#target_storage_type}
     */
     readonly targetStorageType?: string;
     /**
     * Whether to upgrade the storage file system configuration on the target database.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/rds_deployment#upgrade_target_storage_config CcDeployment#upgrade_target_storage_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/rds_deployment#upgrade_target_storage_config CcDeployment#upgrade_target_storage_config}
     */
     readonly upgradeTargetStorageConfig?: boolean | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/rds_deployment awscc_rds_deployment}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/rds_deployment awscc_rds_deployment}
 */
 export class CcDeployment extends cdktn.TerraformResource {
 
@@ -98,7 +98,7 @@ export class CcDeployment extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcDeployment resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcDeployment to import
-    * @param importFromId The id of the existing CcDeployment that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/rds_deployment#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcDeployment that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/rds_deployment#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcDeployment to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -118,7 +118,7 @@ export class CcDeployment extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/rds_deployment awscc_rds_deployment} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/rds_deployment awscc_rds_deployment} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -129,7 +129,7 @@ export class CcDeployment extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_rds_deployment',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.112.0'
+                providerVersion: '1.112.1'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -643,13 +643,13 @@ export interface TagProperty {
     /**
     * The key name of the tag.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/rds_deployment#key CcDeployment#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/rds_deployment#key CcDeployment#key}
     */
     readonly key?: string;
     /**
     * The value of the tag.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/rds_deployment#value CcDeployment#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/rds_deployment#value CcDeployment#value}
     */
     readonly value?: string;
 }

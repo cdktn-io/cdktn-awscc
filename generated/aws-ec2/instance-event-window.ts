@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_instance_event_window
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ec2_instance_event_window
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,31 +10,31 @@ export interface CcInstanceEventWindowProps extends cdktn.TerraformMetaArguments
     /**
     * The cron expression defined for the event window. Exactly one of TimeRanges or CronExpression must be specified.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_instance_event_window#cron_expression CcInstanceEventWindow#cron_expression}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ec2_instance_event_window#cron_expression CcInstanceEventWindow#cron_expression}
     */
     readonly cronExpression?: string;
     /**
     * The name of the event window.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_instance_event_window#name CcInstanceEventWindow#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ec2_instance_event_window#name CcInstanceEventWindow#name}
     */
     readonly name?: string;
     /**
     * The tags applied to the event window.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_instance_event_window#tags CcInstanceEventWindow#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ec2_instance_event_window#tags CcInstanceEventWindow#tags}
     */
     readonly tags?: CcInstanceEventWindow.TagProperty[] | cdktn.IResolvable;
     /**
     * The time ranges of the event window. Exactly one of TimeRanges or CronExpression must be specified.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_instance_event_window#time_ranges CcInstanceEventWindow#time_ranges}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ec2_instance_event_window#time_ranges CcInstanceEventWindow#time_ranges}
     */
     readonly timeRanges?: CcInstanceEventWindow.TimeRangeProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_instance_event_window awscc_ec2_instance_event_window}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ec2_instance_event_window awscc_ec2_instance_event_window}
 */
 export class CcInstanceEventWindow extends cdktn.TerraformResource {
 
@@ -50,7 +50,7 @@ export class CcInstanceEventWindow extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcInstanceEventWindow resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcInstanceEventWindow to import
-    * @param importFromId The id of the existing CcInstanceEventWindow that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_instance_event_window#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcInstanceEventWindow that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ec2_instance_event_window#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcInstanceEventWindow to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -71,7 +71,7 @@ export class CcInstanceEventWindow extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_instance_event_window awscc_ec2_instance_event_window} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ec2_instance_event_window awscc_ec2_instance_event_window} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -82,7 +82,7 @@ export class CcInstanceEventWindow extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_ec2_instance_event_window',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.112.0'
+                providerVersion: '1.112.1'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -333,13 +333,13 @@ export interface TagProperty {
     /**
     * The key of the tag.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_instance_event_window#key CcInstanceEventWindow#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ec2_instance_event_window#key CcInstanceEventWindow#key}
     */
     readonly key?: string;
     /**
     * The value of the tag.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_instance_event_window#value CcInstanceEventWindow#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ec2_instance_event_window#value CcInstanceEventWindow#value}
     */
     readonly value?: string;
 }
@@ -449,25 +449,25 @@ export interface TimeRangeProperty {
     /**
     * The hour when the time range ends.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_instance_event_window#end_hour CcInstanceEventWindow#end_hour}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ec2_instance_event_window#end_hour CcInstanceEventWindow#end_hour}
     */
     readonly endHour?: number;
     /**
     * The day on which the time range ends.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_instance_event_window#end_week_day CcInstanceEventWindow#end_week_day}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ec2_instance_event_window#end_week_day CcInstanceEventWindow#end_week_day}
     */
     readonly endWeekDay?: string;
     /**
     * The hour when the time range begins.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_instance_event_window#start_hour CcInstanceEventWindow#start_hour}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ec2_instance_event_window#start_hour CcInstanceEventWindow#start_hour}
     */
     readonly startHour?: number;
     /**
     * The day on which the time range begins.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_instance_event_window#start_week_day CcInstanceEventWindow#start_week_day}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ec2_instance_event_window#start_week_day CcInstanceEventWindow#start_week_day}
     */
     readonly startWeekDay?: string;
 }

@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/appconfig_experiment_run
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/appconfig_experiment_run
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,43 +10,43 @@ export interface CcExperimentRunProps extends cdktn.TerraformMetaArguments {
     /**
     * The application name or ID used to create the experiment run.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/appconfig_experiment_run#application_identifier CcExperimentRun#application_identifier}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/appconfig_experiment_run#application_identifier CcExperimentRun#application_identifier}
     */
     readonly applicationIdentifier: string;
     /**
     * Description of the experiment run.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/appconfig_experiment_run#description CcExperimentRun#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/appconfig_experiment_run#description CcExperimentRun#description}
     */
     readonly description?: string;
     /**
     * The experiment definition name or ID used to create the experiment run.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/appconfig_experiment_run#experiment_definition_identifier CcExperimentRun#experiment_definition_identifier}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/appconfig_experiment_run#experiment_definition_identifier CcExperimentRun#experiment_definition_identifier}
     */
     readonly experimentDefinitionIdentifier: string;
     /**
     * Percentage of traffic exposed to the experiment (0-100).
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/appconfig_experiment_run#exposure_percentage CcExperimentRun#exposure_percentage}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/appconfig_experiment_run#exposure_percentage CcExperimentRun#exposure_percentage}
     */
     readonly exposurePercentage: number;
     /**
     * Tags to associate with the experiment run.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/appconfig_experiment_run#tags CcExperimentRun#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/appconfig_experiment_run#tags CcExperimentRun#tags}
     */
     readonly tags?: CcExperimentRun.TagProperty[] | cdktn.IResolvable;
     /**
     * Treatment overrides for specific entities.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/appconfig_experiment_run#treatment_overrides CcExperimentRun#treatment_overrides}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/appconfig_experiment_run#treatment_overrides CcExperimentRun#treatment_overrides}
     */
     readonly treatmentOverrides?: CcExperimentRun.TreatmentOverridesProperty;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/appconfig_experiment_run awscc_appconfig_experiment_run}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/appconfig_experiment_run awscc_appconfig_experiment_run}
 */
 export class CcExperimentRun extends cdktn.TerraformResource {
 
@@ -62,7 +62,7 @@ export class CcExperimentRun extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcExperimentRun resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcExperimentRun to import
-    * @param importFromId The id of the existing CcExperimentRun that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/appconfig_experiment_run#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcExperimentRun that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/appconfig_experiment_run#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcExperimentRun to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -83,7 +83,7 @@ export class CcExperimentRun extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/appconfig_experiment_run awscc_appconfig_experiment_run} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/appconfig_experiment_run awscc_appconfig_experiment_run} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -94,7 +94,7 @@ export class CcExperimentRun extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_appconfig_experiment_run',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.112.0'
+                providerVersion: '1.112.1'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -378,13 +378,13 @@ export interface TagProperty {
     /**
     * The tag key.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/appconfig_experiment_run#key CcExperimentRun#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/appconfig_experiment_run#key CcExperimentRun#key}
     */
     readonly key?: string;
     /**
     * The tag value.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/appconfig_experiment_run#value CcExperimentRun#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/appconfig_experiment_run#value CcExperimentRun#value}
     */
     readonly value?: string;
 }
@@ -494,7 +494,7 @@ export interface TreatmentOverridesProperty {
     /**
     * Map of entity ID to treatment key (t1, t2, ..., or c for control).
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/appconfig_experiment_run#inline CcExperimentRun#inline}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/appconfig_experiment_run#inline CcExperimentRun#inline}
     */
     readonly inline?: { [key: string]: string };
 }

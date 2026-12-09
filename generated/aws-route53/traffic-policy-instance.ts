@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/route53_traffic_policy_instance
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/route53_traffic_policy_instance
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,37 +10,37 @@ export interface CcTrafficPolicyInstanceProps extends cdktn.TerraformMetaArgumen
     /**
     * The ID of the hosted zone that Amazon Route 53 creates the resource record sets in. The bare ID as Route 53 returns it, without a /hostedzone/ prefix.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/route53_traffic_policy_instance#hosted_zone_id CcTrafficPolicyInstance#hosted_zone_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/route53_traffic_policy_instance#hosted_zone_id CcTrafficPolicyInstance#hosted_zone_id}
     */
     readonly hostedZoneId: string;
     /**
     * The domain name, or subdomain name, for which Amazon Route 53 answers DNS queries by using the resource record sets it creates for this traffic policy instance. Must be lower-case and end with a trailing dot, which is the form Route 53 returns: Route 53 normalizes DNS names, so admitting another form would neither round-trip through Read nor guarantee that a change to this property changes the resource's identity.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/route53_traffic_policy_instance#name CcTrafficPolicyInstance#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/route53_traffic_policy_instance#name CcTrafficPolicyInstance#name}
     */
     readonly name: string;
     /**
     * The ID of the traffic policy that Amazon Route 53 uses to create resource record sets in the specified hosted zone. Lower-case, as Route 53 returns it.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/route53_traffic_policy_instance#traffic_policy_id CcTrafficPolicyInstance#traffic_policy_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/route53_traffic_policy_instance#traffic_policy_id CcTrafficPolicyInstance#traffic_policy_id}
     */
     readonly trafficPolicyId: string;
     /**
     * The version of the traffic policy that Amazon Route 53 uses to create resource record sets in the specified hosted zone.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/route53_traffic_policy_instance#traffic_policy_version CcTrafficPolicyInstance#traffic_policy_version}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/route53_traffic_policy_instance#traffic_policy_version CcTrafficPolicyInstance#traffic_policy_version}
     */
     readonly trafficPolicyVersion: number;
     /**
     * The TTL that Amazon Route 53 assigns to all of the resource record sets that it creates in the specified hosted zone.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/route53_traffic_policy_instance#ttl CcTrafficPolicyInstance#ttl}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/route53_traffic_policy_instance#ttl CcTrafficPolicyInstance#ttl}
     */
     readonly ttl: number;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/route53_traffic_policy_instance awscc_route53_traffic_policy_instance}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/route53_traffic_policy_instance awscc_route53_traffic_policy_instance}
 */
 export class CcTrafficPolicyInstance extends cdktn.TerraformResource {
 
@@ -56,7 +56,7 @@ export class CcTrafficPolicyInstance extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcTrafficPolicyInstance resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcTrafficPolicyInstance to import
-    * @param importFromId The id of the existing CcTrafficPolicyInstance that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/route53_traffic_policy_instance#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcTrafficPolicyInstance that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/route53_traffic_policy_instance#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcTrafficPolicyInstance to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -75,7 +75,7 @@ export class CcTrafficPolicyInstance extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/route53_traffic_policy_instance awscc_route53_traffic_policy_instance} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/route53_traffic_policy_instance awscc_route53_traffic_policy_instance} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -86,7 +86,7 @@ export class CcTrafficPolicyInstance extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_route53_traffic_policy_instance',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.112.0'
+                providerVersion: '1.112.1'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,

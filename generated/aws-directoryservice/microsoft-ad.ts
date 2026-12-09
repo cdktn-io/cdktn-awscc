@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/directoryservice_microsoft_ad
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/directoryservice_microsoft_ad
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,49 +10,49 @@ export interface CcMicrosoftADProps extends cdktn.TerraformMetaArguments {
     /**
     * Specifies an alias for a directory and assigns the alias to the directory. The alias is used to construct the access URL for the directory, such as http://<alias>.awsapps.com. By default, AWS CloudFormation does not create an alias.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/directoryservice_microsoft_ad#create_alias CcMicrosoftAD#create_alias}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/directoryservice_microsoft_ad#create_alias CcMicrosoftAD#create_alias}
     */
     readonly createAlias?: boolean | cdktn.IResolvable;
     /**
     * AWS Managed Microsoft AD is available in two editions: Standard and Enterprise.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/directoryservice_microsoft_ad#edition CcMicrosoftAD#edition}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/directoryservice_microsoft_ad#edition CcMicrosoftAD#edition}
     */
     readonly edition?: string;
     /**
     * Whether to enable single sign-on for a Microsoft Active Directory in AWS. Single sign-on allows users in your directory to access certain AWS services from a computer joined to the directory without having to enter their credentials separately. If you don't specify a value, AWS CloudFormation disables single sign-on by default.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/directoryservice_microsoft_ad#enable_sso CcMicrosoftAD#enable_sso}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/directoryservice_microsoft_ad#enable_sso CcMicrosoftAD#enable_sso}
     */
     readonly enableSso?: boolean | cdktn.IResolvable;
     /**
     * The fully qualified domain name for the AWS Managed Microsoft AD directory, such as corp.example.com. This name will resolve inside your VPC only. It does not need to be publicly resolvable.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/directoryservice_microsoft_ad#name CcMicrosoftAD#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/directoryservice_microsoft_ad#name CcMicrosoftAD#name}
     */
     readonly name: string;
     /**
     * The password for the default administrative user named Admin. If you need to change the password for the administrator account, see the ResetUserPassword API call in the AWS Directory Service API Reference.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/directoryservice_microsoft_ad#password CcMicrosoftAD#password}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/directoryservice_microsoft_ad#password CcMicrosoftAD#password}
     */
     readonly password?: string;
     /**
     * The NetBIOS name for your domain, such as CORP. If you don't specify a NetBIOS name, it will default to the first part of your directory DNS. For example, CORP for the directory DNS corp.example.com. 
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/directoryservice_microsoft_ad#short_name CcMicrosoftAD#short_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/directoryservice_microsoft_ad#short_name CcMicrosoftAD#short_name}
     */
     readonly shortName?: string;
     /**
     * Specifies the VPC settings of the Microsoft AD directory server in AWS.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/directoryservice_microsoft_ad#vpc_settings CcMicrosoftAD#vpc_settings}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/directoryservice_microsoft_ad#vpc_settings CcMicrosoftAD#vpc_settings}
     */
     readonly vpcSettings: CcMicrosoftAD.VpcSettingsProperty;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/directoryservice_microsoft_ad awscc_directoryservice_microsoft_ad}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/directoryservice_microsoft_ad awscc_directoryservice_microsoft_ad}
 */
 export class CcMicrosoftAD extends cdktn.TerraformResource {
 
@@ -68,7 +68,7 @@ export class CcMicrosoftAD extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcMicrosoftAD resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcMicrosoftAD to import
-    * @param importFromId The id of the existing CcMicrosoftAD that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/directoryservice_microsoft_ad#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcMicrosoftAD that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/directoryservice_microsoft_ad#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcMicrosoftAD to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -88,7 +88,7 @@ export class CcMicrosoftAD extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/directoryservice_microsoft_ad awscc_directoryservice_microsoft_ad} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/directoryservice_microsoft_ad awscc_directoryservice_microsoft_ad} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -99,7 +99,7 @@ export class CcMicrosoftAD extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_directoryservice_microsoft_ad',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.112.0'
+                providerVersion: '1.112.1'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -365,13 +365,13 @@ export interface VpcSettingsProperty {
     /**
     * The identifiers of the subnets for the directory servers. The two subnets must be in different Availability Zones. AWS Directory Service specifies a directory server and a DNS server in each of these subnets.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/directoryservice_microsoft_ad#subnet_ids CcMicrosoftAD#subnet_ids}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/directoryservice_microsoft_ad#subnet_ids CcMicrosoftAD#subnet_ids}
     */
     readonly subnetIds: string[];
     /**
     * The identifier of the VPC in which to create the directory.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/directoryservice_microsoft_ad#vpc_id CcMicrosoftAD#vpc_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/directoryservice_microsoft_ad#vpc_id CcMicrosoftAD#vpc_id}
     */
     readonly vpcId: string;
 }

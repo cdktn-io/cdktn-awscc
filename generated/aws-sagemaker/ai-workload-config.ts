@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_ai_workload_config
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/sagemaker_ai_workload_config
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,31 +10,31 @@ export interface CcAIWorkloadConfigProps extends cdktn.TerraformMetaArguments {
     /**
     * The name of the AI workload configuration. The name must be unique within your AWS account in the current AWS Region. Only lowercase letters and digits are accepted: DeleteAIWorkloadConfig lowercases the name before looking it up, so a name containing an uppercase letter produces a configuration that can be created and read but never deleted.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_ai_workload_config#ai_workload_config_name CcAIWorkloadConfig#ai_workload_config_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/sagemaker_ai_workload_config#ai_workload_config_name CcAIWorkloadConfig#ai_workload_config_name}
     */
     readonly aiWorkloadConfigName: string;
     /**
     * The benchmark tool configuration and workload specification.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_ai_workload_config#ai_workload_configs CcAIWorkloadConfig#ai_workload_configs}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/sagemaker_ai_workload_config#ai_workload_configs CcAIWorkloadConfig#ai_workload_configs}
     */
     readonly aiWorkloadConfigs?: CcAIWorkloadConfig.AIWorkloadConfigsProperty;
     /**
     * The dataset configuration for the workload. Specify input data channels with their data sources for benchmark workloads.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_ai_workload_config#dataset_config CcAIWorkloadConfig#dataset_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/sagemaker_ai_workload_config#dataset_config CcAIWorkloadConfig#dataset_config}
     */
     readonly datasetConfig?: CcAIWorkloadConfig.AIDatasetConfigProperty;
     /**
     * The metadata that you apply to the AI workload configuration to help you categorize and organize it.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_ai_workload_config#tags CcAIWorkloadConfig#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/sagemaker_ai_workload_config#tags CcAIWorkloadConfig#tags}
     */
     readonly tags?: CcAIWorkloadConfig.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_ai_workload_config awscc_sagemaker_ai_workload_config}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/sagemaker_ai_workload_config awscc_sagemaker_ai_workload_config}
 */
 export class CcAIWorkloadConfig extends cdktn.TerraformResource {
 
@@ -50,7 +50,7 @@ export class CcAIWorkloadConfig extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcAIWorkloadConfig resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcAIWorkloadConfig to import
-    * @param importFromId The id of the existing CcAIWorkloadConfig that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_ai_workload_config#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcAIWorkloadConfig that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/sagemaker_ai_workload_config#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcAIWorkloadConfig to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -76,7 +76,7 @@ export class CcAIWorkloadConfig extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_ai_workload_config awscc_sagemaker_ai_workload_config} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/sagemaker_ai_workload_config awscc_sagemaker_ai_workload_config} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -87,7 +87,7 @@ export class CcAIWorkloadConfig extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_sagemaker_ai_workload_config',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.112.0'
+                providerVersion: '1.112.1'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -466,7 +466,7 @@ export interface WorkloadSpecProperty {
     /**
     * An inline YAML or JSON string that defines benchmark parameters. The service validates the document against its own benchmark schema: it must declare a benchmark object whose type member matches the pattern ^(aiperf)$.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_ai_workload_config#inline CcAIWorkloadConfig#inline}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/sagemaker_ai_workload_config#inline CcAIWorkloadConfig#inline}
     */
     readonly inline?: string;
 }
@@ -532,7 +532,7 @@ export interface AIWorkloadConfigsProperty {
     /**
     * The workload specification that defines benchmark parameters.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_ai_workload_config#workload_spec CcAIWorkloadConfig#workload_spec}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/sagemaker_ai_workload_config#workload_spec CcAIWorkloadConfig#workload_spec}
     */
     readonly workloadSpec?: WorkloadSpecProperty;
 }
@@ -598,7 +598,7 @@ export interface AIWorkloadS3DataSourceProperty {
     /**
     * The Amazon S3 URI of the data.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_ai_workload_config#s3_uri CcAIWorkloadConfig#s3_uri}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/sagemaker_ai_workload_config#s3_uri CcAIWorkloadConfig#s3_uri}
     */
     readonly s3Uri?: string;
 }
@@ -664,7 +664,7 @@ export interface AIWorkloadDataSourceProperty {
     /**
     * The Amazon S3 data source configuration.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_ai_workload_config#s3_data_source CcAIWorkloadConfig#s3_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/sagemaker_ai_workload_config#s3_data_source CcAIWorkloadConfig#s3_data_source}
     */
     readonly s3DataSource?: AIWorkloadS3DataSourceProperty;
 }
@@ -730,13 +730,13 @@ export interface AIWorkloadInputDataConfigProperty {
     /**
     * The logical name for the data channel.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_ai_workload_config#channel_name CcAIWorkloadConfig#channel_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/sagemaker_ai_workload_config#channel_name CcAIWorkloadConfig#channel_name}
     */
     readonly channelName?: string;
     /**
     * The data source for this channel.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_ai_workload_config#data_source CcAIWorkloadConfig#data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/sagemaker_ai_workload_config#data_source CcAIWorkloadConfig#data_source}
     */
     readonly dataSource?: AIWorkloadDataSourceProperty;
 }
@@ -846,7 +846,7 @@ export interface AIDatasetConfigProperty {
     /**
     * An array of input data channel configurations for the workload.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_ai_workload_config#input_data_config CcAIWorkloadConfig#input_data_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/sagemaker_ai_workload_config#input_data_config CcAIWorkloadConfig#input_data_config}
     */
     readonly inputDataConfig?: AIWorkloadInputDataConfigProperty[] | cdktn.IResolvable;
 }
@@ -912,13 +912,13 @@ export interface TagProperty {
     /**
     * The tag key. Tag keys must be unique per resource.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_ai_workload_config#key CcAIWorkloadConfig#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/sagemaker_ai_workload_config#key CcAIWorkloadConfig#key}
     */
     readonly key?: string;
     /**
     * The tag value.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_ai_workload_config#value CcAIWorkloadConfig#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/sagemaker_ai_workload_config#value CcAIWorkloadConfig#value}
     */
     readonly value?: string;
 }

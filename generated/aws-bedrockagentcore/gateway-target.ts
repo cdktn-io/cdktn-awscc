@@ -1,44 +1,44 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_target
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/bedrockagentcore_gateway_target
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
 import * as cfnRuntime from '../_from-cfn';
 export interface CcGatewayTargetProps extends cdktn.TerraformMetaArguments {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_target#credential_provider_configurations CcGatewayTarget#credential_provider_configurations}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/bedrockagentcore_gateway_target#credential_provider_configurations CcGatewayTarget#credential_provider_configurations}
     */
     readonly credentialProviderConfigurations?: CcGatewayTarget.CredentialProviderConfigurationProperty[] | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_target#description CcGatewayTarget#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/bedrockagentcore_gateway_target#description CcGatewayTarget#description}
     */
     readonly description?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_target#gateway_identifier CcGatewayTarget#gateway_identifier}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/bedrockagentcore_gateway_target#gateway_identifier CcGatewayTarget#gateway_identifier}
     */
     readonly gatewayIdentifier?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_target#metadata_configuration CcGatewayTarget#metadata_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/bedrockagentcore_gateway_target#metadata_configuration CcGatewayTarget#metadata_configuration}
     */
     readonly metadataConfiguration?: CcGatewayTarget.MetadataConfigurationProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_target#name CcGatewayTarget#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/bedrockagentcore_gateway_target#name CcGatewayTarget#name}
     */
     readonly name?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_target#private_endpoint CcGatewayTarget#private_endpoint}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/bedrockagentcore_gateway_target#private_endpoint CcGatewayTarget#private_endpoint}
     */
     readonly privateEndpoint?: CcGatewayTarget.PrivateEndpointProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_target#target_configuration CcGatewayTarget#target_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/bedrockagentcore_gateway_target#target_configuration CcGatewayTarget#target_configuration}
     */
     readonly targetConfiguration: CcGatewayTarget.TargetConfigurationProperty;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_target awscc_bedrockagentcore_gateway_target}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/bedrockagentcore_gateway_target awscc_bedrockagentcore_gateway_target}
 */
 export class CcGatewayTarget extends cdktn.TerraformResource {
 
@@ -54,7 +54,7 @@ export class CcGatewayTarget extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcGatewayTarget resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcGatewayTarget to import
-    * @param importFromId The id of the existing CcGatewayTarget that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_target#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcGatewayTarget that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/bedrockagentcore_gateway_target#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcGatewayTarget to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -111,7 +111,7 @@ export class CcGatewayTarget extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_target awscc_bedrockagentcore_gateway_target} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/bedrockagentcore_gateway_target awscc_bedrockagentcore_gateway_target} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -122,7 +122,7 @@ export class CcGatewayTarget extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_bedrockagentcore_gateway_target',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.112.0'
+                providerVersion: '1.112.1'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -2542,19 +2542,19 @@ export class AuthorizationDataPropertyOutputReference extends cdktn.ComplexObjec
 }
 export interface ApiKeyCredentialProviderProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_target#credential_location CcGatewayTarget#credential_location}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/bedrockagentcore_gateway_target#credential_location CcGatewayTarget#credential_location}
     */
     readonly credentialLocation?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_target#credential_parameter_name CcGatewayTarget#credential_parameter_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/bedrockagentcore_gateway_target#credential_parameter_name CcGatewayTarget#credential_parameter_name}
     */
     readonly credentialParameterName?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_target#credential_prefix CcGatewayTarget#credential_prefix}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/bedrockagentcore_gateway_target#credential_prefix CcGatewayTarget#credential_prefix}
     */
     readonly credentialPrefix?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_target#provider_arn CcGatewayTarget#provider_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/bedrockagentcore_gateway_target#provider_arn CcGatewayTarget#provider_arn}
     */
     readonly providerArn?: string;
 }
@@ -2684,11 +2684,11 @@ export class ApiKeyCredentialProviderPropertyOutputReference extends cdktn.Compl
 }
 export interface IamCredentialProviderProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_target#region CcGatewayTarget#region}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/bedrockagentcore_gateway_target#region CcGatewayTarget#region}
     */
     readonly region?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_target#service CcGatewayTarget#service}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/bedrockagentcore_gateway_target#service CcGatewayTarget#service}
     */
     readonly service?: string;
 }
@@ -2774,23 +2774,23 @@ export class IamCredentialProviderPropertyOutputReference extends cdktn.ComplexO
 }
 export interface OAuthCredentialProviderProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_target#custom_parameters CcGatewayTarget#custom_parameters}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/bedrockagentcore_gateway_target#custom_parameters CcGatewayTarget#custom_parameters}
     */
     readonly customParameters?: { [key: string]: string };
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_target#default_return_url CcGatewayTarget#default_return_url}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/bedrockagentcore_gateway_target#default_return_url CcGatewayTarget#default_return_url}
     */
     readonly defaultReturnUrl?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_target#grant_type CcGatewayTarget#grant_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/bedrockagentcore_gateway_target#grant_type CcGatewayTarget#grant_type}
     */
     readonly grantType?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_target#provider_arn CcGatewayTarget#provider_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/bedrockagentcore_gateway_target#provider_arn CcGatewayTarget#provider_arn}
     */
     readonly providerArn?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_target#scopes CcGatewayTarget#scopes}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/bedrockagentcore_gateway_target#scopes CcGatewayTarget#scopes}
     */
     readonly scopes?: string[];
 }
@@ -2942,15 +2942,15 @@ export class OAuthCredentialProviderPropertyOutputReference extends cdktn.Comple
 }
 export interface CredentialProviderProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_target#api_key_credential_provider CcGatewayTarget#api_key_credential_provider}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/bedrockagentcore_gateway_target#api_key_credential_provider CcGatewayTarget#api_key_credential_provider}
     */
     readonly apiKeyCredentialProvider?: ApiKeyCredentialProviderProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_target#iam_credential_provider CcGatewayTarget#iam_credential_provider}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/bedrockagentcore_gateway_target#iam_credential_provider CcGatewayTarget#iam_credential_provider}
     */
     readonly iamCredentialProvider?: IamCredentialProviderProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_target#oauth_credential_provider CcGatewayTarget#oauth_credential_provider}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/bedrockagentcore_gateway_target#oauth_credential_provider CcGatewayTarget#oauth_credential_provider}
     */
     readonly oauthCredentialProvider?: OAuthCredentialProviderProperty;
 }
@@ -3058,11 +3058,11 @@ export class CredentialProviderPropertyOutputReference extends cdktn.ComplexObje
 }
 export interface CredentialProviderConfigurationProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_target#credential_provider CcGatewayTarget#credential_provider}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/bedrockagentcore_gateway_target#credential_provider CcGatewayTarget#credential_provider}
     */
     readonly credentialProvider?: CredentialProviderProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_target#credential_provider_type CcGatewayTarget#credential_provider_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/bedrockagentcore_gateway_target#credential_provider_type CcGatewayTarget#credential_provider_type}
     */
     readonly credentialProviderType?: string;
 }
@@ -3170,15 +3170,15 @@ export class CredentialProviderConfigurationPropertyList extends cdktn.ComplexLi
 }
 export interface MetadataConfigurationProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_target#allowed_query_parameters CcGatewayTarget#allowed_query_parameters}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/bedrockagentcore_gateway_target#allowed_query_parameters CcGatewayTarget#allowed_query_parameters}
     */
     readonly allowedQueryParameters?: string[];
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_target#allowed_request_headers CcGatewayTarget#allowed_request_headers}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/bedrockagentcore_gateway_target#allowed_request_headers CcGatewayTarget#allowed_request_headers}
     */
     readonly allowedRequestHeaders?: string[];
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_target#allowed_response_headers CcGatewayTarget#allowed_response_headers}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/bedrockagentcore_gateway_target#allowed_response_headers CcGatewayTarget#allowed_response_headers}
     */
     readonly allowedResponseHeaders?: string[];
 }
@@ -3286,29 +3286,29 @@ export class MetadataConfigurationPropertyOutputReference extends cdktn.ComplexO
 }
 export interface ManagedVpcResourceProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_target#endpoint_ip_address_type CcGatewayTarget#endpoint_ip_address_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/bedrockagentcore_gateway_target#endpoint_ip_address_type CcGatewayTarget#endpoint_ip_address_type}
     */
     readonly endpointIpAddressType?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_target#routing_domain CcGatewayTarget#routing_domain}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/bedrockagentcore_gateway_target#routing_domain CcGatewayTarget#routing_domain}
     */
     readonly routingDomain?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_target#security_group_ids CcGatewayTarget#security_group_ids}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/bedrockagentcore_gateway_target#security_group_ids CcGatewayTarget#security_group_ids}
     */
     readonly securityGroupIds?: string[];
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_target#subnet_ids CcGatewayTarget#subnet_ids}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/bedrockagentcore_gateway_target#subnet_ids CcGatewayTarget#subnet_ids}
     */
     readonly subnetIds?: string[];
     /**
     * Tags applied to the AWS-managed VPC Lattice resource gateway when it is created on your behalf (tag-on-create). Useful for cost allocation. These tags are forwarded to VPC Lattice and are not stored on the gateway target itself.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_target#tags CcGatewayTarget#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/bedrockagentcore_gateway_target#tags CcGatewayTarget#tags}
     */
     readonly tags?: { [key: string]: string };
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_target#vpc_identifier CcGatewayTarget#vpc_identifier}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/bedrockagentcore_gateway_target#vpc_identifier CcGatewayTarget#vpc_identifier}
     */
     readonly vpcIdentifier?: string;
 }
@@ -3482,7 +3482,7 @@ export class ManagedVpcResourcePropertyOutputReference extends cdktn.ComplexObje
 }
 export interface SelfManagedLatticeResourceProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_target#resource_configuration_identifier CcGatewayTarget#resource_configuration_identifier}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/bedrockagentcore_gateway_target#resource_configuration_identifier CcGatewayTarget#resource_configuration_identifier}
     */
     readonly resourceConfigurationIdentifier?: string;
 }
@@ -3546,11 +3546,11 @@ export class SelfManagedLatticeResourcePropertyOutputReference extends cdktn.Com
 }
 export interface PrivateEndpointProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_target#managed_vpc_resource CcGatewayTarget#managed_vpc_resource}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/bedrockagentcore_gateway_target#managed_vpc_resource CcGatewayTarget#managed_vpc_resource}
     */
     readonly managedVpcResource?: ManagedVpcResourceProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_target#self_managed_lattice_resource CcGatewayTarget#self_managed_lattice_resource}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/bedrockagentcore_gateway_target#self_managed_lattice_resource CcGatewayTarget#self_managed_lattice_resource}
     */
     readonly selfManagedLatticeResource?: SelfManagedLatticeResourceProperty;
 }
@@ -3700,11 +3700,11 @@ export class PrivateEndpointManagedResourcesPropertyList extends cdktn.ComplexLi
 }
 export interface S3ConfigurationProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_target#bucket_owner_account_id CcGatewayTarget#bucket_owner_account_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/bedrockagentcore_gateway_target#bucket_owner_account_id CcGatewayTarget#bucket_owner_account_id}
     */
     readonly bucketOwnerAccountId?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_target#uri CcGatewayTarget#uri}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/bedrockagentcore_gateway_target#uri CcGatewayTarget#uri}
     */
     readonly uri?: string;
 }
@@ -3790,11 +3790,11 @@ export class S3ConfigurationPropertyOutputReference extends cdktn.ComplexObject 
 }
 export interface ApiSchemaConfigurationProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_target#inline_payload CcGatewayTarget#inline_payload}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/bedrockagentcore_gateway_target#inline_payload CcGatewayTarget#inline_payload}
     */
     readonly inlinePayload?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_target#s3 CcGatewayTarget#s3}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/bedrockagentcore_gateway_target#s3 CcGatewayTarget#s3}
     */
     readonly s3?: S3ConfigurationProperty;
 }
@@ -3880,7 +3880,7 @@ export class ApiSchemaConfigurationPropertyOutputReference extends cdktn.Complex
 }
 export interface HttpApiSchemaConfigurationProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_target#source CcGatewayTarget#source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/bedrockagentcore_gateway_target#source CcGatewayTarget#source}
     */
     readonly source?: ApiSchemaConfigurationProperty;
 }
@@ -3944,15 +3944,15 @@ export class HttpApiSchemaConfigurationPropertyOutputReference extends cdktn.Com
 }
 export interface RuntimeTargetConfigurationProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_target#arn CcGatewayTarget#arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/bedrockagentcore_gateway_target#arn CcGatewayTarget#arn}
     */
     readonly arn?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_target#qualifier CcGatewayTarget#qualifier}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/bedrockagentcore_gateway_target#qualifier CcGatewayTarget#qualifier}
     */
     readonly qualifier?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_target#schema CcGatewayTarget#schema}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/bedrockagentcore_gateway_target#schema CcGatewayTarget#schema}
     */
     readonly schema?: HttpApiSchemaConfigurationProperty;
 }
@@ -4060,7 +4060,7 @@ export class RuntimeTargetConfigurationPropertyOutputReference extends cdktn.Com
 }
 export interface HttpConnectorSourceProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_target#connector_id CcGatewayTarget#connector_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/bedrockagentcore_gateway_target#connector_id CcGatewayTarget#connector_id}
     */
     readonly connectorId?: string;
 }
@@ -4124,11 +4124,11 @@ export class HttpConnectorSourcePropertyOutputReference extends cdktn.ComplexObj
 }
 export interface HttpConnectorTargetConfigurationProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_target#parameters CcGatewayTarget#parameters}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/bedrockagentcore_gateway_target#parameters CcGatewayTarget#parameters}
     */
     readonly parameters?: { [key: string]: string };
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_target#source CcGatewayTarget#source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/bedrockagentcore_gateway_target#source CcGatewayTarget#source}
     */
     readonly source?: HttpConnectorSourceProperty;
 }
@@ -4214,11 +4214,11 @@ export class HttpConnectorTargetConfigurationPropertyOutputReference extends cdk
 }
 export interface TargetConfigurationHttpPassthroughSchemaSourceS3Property {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_target#bucket_owner_account_id CcGatewayTarget#bucket_owner_account_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/bedrockagentcore_gateway_target#bucket_owner_account_id CcGatewayTarget#bucket_owner_account_id}
     */
     readonly bucketOwnerAccountId?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_target#uri CcGatewayTarget#uri}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/bedrockagentcore_gateway_target#uri CcGatewayTarget#uri}
     */
     readonly uri?: string;
 }
@@ -4304,11 +4304,11 @@ export class TargetConfigurationHttpPassthroughSchemaSourceS3PropertyOutputRefer
 }
 export interface SourceProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_target#inline_payload CcGatewayTarget#inline_payload}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/bedrockagentcore_gateway_target#inline_payload CcGatewayTarget#inline_payload}
     */
     readonly inlinePayload?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_target#s3 CcGatewayTarget#s3}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/bedrockagentcore_gateway_target#s3 CcGatewayTarget#s3}
     */
     readonly s3?: TargetConfigurationHttpPassthroughSchemaSourceS3Property;
 }
@@ -4394,7 +4394,7 @@ export class SourcePropertyOutputReference extends cdktn.ComplexObject {
 }
 export interface SchemaProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_target#source CcGatewayTarget#source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/bedrockagentcore_gateway_target#source CcGatewayTarget#source}
     */
     readonly source?: SourceProperty;
 }
@@ -4458,11 +4458,11 @@ export class SchemaPropertyOutputReference extends cdktn.ComplexObject {
 }
 export interface StickinessConfigurationProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_target#identifier CcGatewayTarget#identifier}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/bedrockagentcore_gateway_target#identifier CcGatewayTarget#identifier}
     */
     readonly identifier?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_target#timeout CcGatewayTarget#timeout}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/bedrockagentcore_gateway_target#timeout CcGatewayTarget#timeout}
     */
     readonly timeout?: number;
 }
@@ -4548,19 +4548,19 @@ export class StickinessConfigurationPropertyOutputReference extends cdktn.Comple
 }
 export interface PassthroughTargetConfigurationProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_target#endpoint CcGatewayTarget#endpoint}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/bedrockagentcore_gateway_target#endpoint CcGatewayTarget#endpoint}
     */
     readonly endpoint?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_target#protocol_type CcGatewayTarget#protocol_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/bedrockagentcore_gateway_target#protocol_type CcGatewayTarget#protocol_type}
     */
     readonly protocolType?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_target#schema CcGatewayTarget#schema}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/bedrockagentcore_gateway_target#schema CcGatewayTarget#schema}
     */
     readonly schema?: SchemaProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_target#stickiness_configuration CcGatewayTarget#stickiness_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/bedrockagentcore_gateway_target#stickiness_configuration CcGatewayTarget#stickiness_configuration}
     */
     readonly stickinessConfiguration?: StickinessConfigurationProperty;
 }
@@ -4690,15 +4690,15 @@ export class PassthroughTargetConfigurationPropertyOutputReference extends cdktn
 }
 export interface HttpTargetConfigurationProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_target#agentcore_runtime CcGatewayTarget#agentcore_runtime}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/bedrockagentcore_gateway_target#agentcore_runtime CcGatewayTarget#agentcore_runtime}
     */
     readonly agentcoreRuntime?: RuntimeTargetConfigurationProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_target#connector CcGatewayTarget#connector}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/bedrockagentcore_gateway_target#connector CcGatewayTarget#connector}
     */
     readonly connector?: HttpConnectorTargetConfigurationProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_target#passthrough CcGatewayTarget#passthrough}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/bedrockagentcore_gateway_target#passthrough CcGatewayTarget#passthrough}
     */
     readonly passthrough?: PassthroughTargetConfigurationProperty;
 }
@@ -4806,7 +4806,7 @@ export class HttpTargetConfigurationPropertyOutputReference extends cdktn.Comple
 }
 export interface InferenceConnectorSourceProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_target#connector_id CcGatewayTarget#connector_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/bedrockagentcore_gateway_target#connector_id CcGatewayTarget#connector_id}
     */
     readonly connectorId?: string;
 }
@@ -4870,7 +4870,7 @@ export class InferenceConnectorSourcePropertyOutputReference extends cdktn.Compl
 }
 export interface InferenceConnectorTargetConfigurationProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_target#source CcGatewayTarget#source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/bedrockagentcore_gateway_target#source CcGatewayTarget#source}
     */
     readonly source?: InferenceConnectorSourceProperty;
 }
@@ -4934,11 +4934,11 @@ export class InferenceConnectorTargetConfigurationPropertyOutputReference extend
 }
 export interface ProviderPrefixProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_target#separator CcGatewayTarget#separator}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/bedrockagentcore_gateway_target#separator CcGatewayTarget#separator}
     */
     readonly separator?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_target#strip CcGatewayTarget#strip}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/bedrockagentcore_gateway_target#strip CcGatewayTarget#strip}
     */
     readonly strip?: boolean | cdktn.IResolvable;
 }
@@ -5024,7 +5024,7 @@ export class ProviderPrefixPropertyOutputReference extends cdktn.ComplexObject {
 }
 export interface ModelMappingProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_target#provider_prefix CcGatewayTarget#provider_prefix}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/bedrockagentcore_gateway_target#provider_prefix CcGatewayTarget#provider_prefix}
     */
     readonly providerPrefix?: ProviderPrefixProperty;
 }
@@ -5088,7 +5088,7 @@ export class ModelMappingPropertyOutputReference extends cdktn.ComplexObject {
 }
 export interface ModelEntryProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_target#model CcGatewayTarget#model}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/bedrockagentcore_gateway_target#model CcGatewayTarget#model}
     */
     readonly model?: string;
 }
@@ -5174,15 +5174,15 @@ export class ModelEntryPropertyList extends cdktn.ComplexList {
 }
 export interface InferenceOperationConfigurationProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_target#models CcGatewayTarget#models}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/bedrockagentcore_gateway_target#models CcGatewayTarget#models}
     */
     readonly models?: ModelEntryProperty[] | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_target#path CcGatewayTarget#path}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/bedrockagentcore_gateway_target#path CcGatewayTarget#path}
     */
     readonly path?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_target#provider_path CcGatewayTarget#provider_path}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/bedrockagentcore_gateway_target#provider_path CcGatewayTarget#provider_path}
     */
     readonly providerPath?: string;
 }
@@ -5312,15 +5312,15 @@ export class InferenceOperationConfigurationPropertyList extends cdktn.ComplexLi
 }
 export interface InferenceProviderTargetConfigurationProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_target#endpoint CcGatewayTarget#endpoint}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/bedrockagentcore_gateway_target#endpoint CcGatewayTarget#endpoint}
     */
     readonly endpoint?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_target#model_mapping CcGatewayTarget#model_mapping}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/bedrockagentcore_gateway_target#model_mapping CcGatewayTarget#model_mapping}
     */
     readonly modelMapping?: ModelMappingProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_target#operations CcGatewayTarget#operations}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/bedrockagentcore_gateway_target#operations CcGatewayTarget#operations}
     */
     readonly operations?: InferenceOperationConfigurationProperty[] | cdktn.IResolvable;
 }
@@ -5428,11 +5428,11 @@ export class InferenceProviderTargetConfigurationPropertyOutputReference extends
 }
 export interface InferenceTargetConfigurationProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_target#connector CcGatewayTarget#connector}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/bedrockagentcore_gateway_target#connector CcGatewayTarget#connector}
     */
     readonly connector?: InferenceConnectorTargetConfigurationProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_target#provider CcGatewayTarget#provider}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/bedrockagentcore_gateway_target#provider CcGatewayTarget#provider}
     */
     readonly provider?: InferenceProviderTargetConfigurationProperty;
 }
@@ -5518,11 +5518,11 @@ export class InferenceTargetConfigurationPropertyOutputReference extends cdktn.C
 }
 export interface ApiGatewayToolFilterProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_target#filter_path CcGatewayTarget#filter_path}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/bedrockagentcore_gateway_target#filter_path CcGatewayTarget#filter_path}
     */
     readonly filterPath?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_target#methods CcGatewayTarget#methods}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/bedrockagentcore_gateway_target#methods CcGatewayTarget#methods}
     */
     readonly methods?: string[];
 }
@@ -5630,19 +5630,19 @@ export class ApiGatewayToolFilterPropertyList extends cdktn.ComplexList {
 }
 export interface ApiGatewayToolOverrideProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_target#description CcGatewayTarget#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/bedrockagentcore_gateway_target#description CcGatewayTarget#description}
     */
     readonly description?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_target#method CcGatewayTarget#method}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/bedrockagentcore_gateway_target#method CcGatewayTarget#method}
     */
     readonly method?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_target#name CcGatewayTarget#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/bedrockagentcore_gateway_target#name CcGatewayTarget#name}
     */
     readonly name?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_target#path CcGatewayTarget#path}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/bedrockagentcore_gateway_target#path CcGatewayTarget#path}
     */
     readonly path?: string;
 }
@@ -5794,11 +5794,11 @@ export class ApiGatewayToolOverridePropertyList extends cdktn.ComplexList {
 }
 export interface ApiGatewayToolConfigurationProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_target#tool_filters CcGatewayTarget#tool_filters}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/bedrockagentcore_gateway_target#tool_filters CcGatewayTarget#tool_filters}
     */
     readonly toolFilters?: ApiGatewayToolFilterProperty[] | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_target#tool_overrides CcGatewayTarget#tool_overrides}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/bedrockagentcore_gateway_target#tool_overrides CcGatewayTarget#tool_overrides}
     */
     readonly toolOverrides?: ApiGatewayToolOverrideProperty[] | cdktn.IResolvable;
 }
@@ -5884,15 +5884,15 @@ export class ApiGatewayToolConfigurationPropertyOutputReference extends cdktn.Co
 }
 export interface ApiGatewayTargetConfigurationProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_target#api_gateway_tool_configuration CcGatewayTarget#api_gateway_tool_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/bedrockagentcore_gateway_target#api_gateway_tool_configuration CcGatewayTarget#api_gateway_tool_configuration}
     */
     readonly apiGatewayToolConfiguration?: ApiGatewayToolConfigurationProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_target#rest_api_id CcGatewayTarget#rest_api_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/bedrockagentcore_gateway_target#rest_api_id CcGatewayTarget#rest_api_id}
     */
     readonly restApiId?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_target#stage CcGatewayTarget#stage}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/bedrockagentcore_gateway_target#stage CcGatewayTarget#stage}
     */
     readonly stage?: string;
 }
@@ -6000,15 +6000,15 @@ export class ApiGatewayTargetConfigurationPropertyOutputReference extends cdktn.
 }
 export interface ConnectorParameterOverrideProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_target#description CcGatewayTarget#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/bedrockagentcore_gateway_target#description CcGatewayTarget#description}
     */
     readonly description?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_target#path CcGatewayTarget#path}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/bedrockagentcore_gateway_target#path CcGatewayTarget#path}
     */
     readonly path?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_target#visible CcGatewayTarget#visible}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/bedrockagentcore_gateway_target#visible CcGatewayTarget#visible}
     */
     readonly visible?: boolean | cdktn.IResolvable;
 }
@@ -6138,19 +6138,19 @@ export class ConnectorParameterOverridePropertyList extends cdktn.ComplexList {
 }
 export interface ConnectorConfigurationProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_target#description CcGatewayTarget#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/bedrockagentcore_gateway_target#description CcGatewayTarget#description}
     */
     readonly description?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_target#name CcGatewayTarget#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/bedrockagentcore_gateway_target#name CcGatewayTarget#name}
     */
     readonly name?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_target#parameter_overrides CcGatewayTarget#parameter_overrides}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/bedrockagentcore_gateway_target#parameter_overrides CcGatewayTarget#parameter_overrides}
     */
     readonly parameterOverrides?: ConnectorParameterOverrideProperty[] | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_target#parameter_values CcGatewayTarget#parameter_values}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/bedrockagentcore_gateway_target#parameter_values CcGatewayTarget#parameter_values}
     */
     readonly parameterValues?: string;
 }
@@ -6302,7 +6302,7 @@ export class ConnectorConfigurationPropertyList extends cdktn.ComplexList {
 }
 export interface ConnectorSourceProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_target#connector_id CcGatewayTarget#connector_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/bedrockagentcore_gateway_target#connector_id CcGatewayTarget#connector_id}
     */
     readonly connectorId?: string;
 }
@@ -6366,15 +6366,15 @@ export class ConnectorSourcePropertyOutputReference extends cdktn.ComplexObject 
 }
 export interface ConnectorTargetConfigurationProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_target#configurations CcGatewayTarget#configurations}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/bedrockagentcore_gateway_target#configurations CcGatewayTarget#configurations}
     */
     readonly configurations?: ConnectorConfigurationProperty[] | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_target#enabled CcGatewayTarget#enabled}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/bedrockagentcore_gateway_target#enabled CcGatewayTarget#enabled}
     */
     readonly enabled?: string[];
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_target#source CcGatewayTarget#source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/bedrockagentcore_gateway_target#source CcGatewayTarget#source}
     */
     readonly source?: ConnectorSourceProperty;
 }
@@ -6482,23 +6482,23 @@ export class ConnectorTargetConfigurationPropertyOutputReference extends cdktn.C
 }
 export interface ToolDefinitionProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_target#description CcGatewayTarget#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/bedrockagentcore_gateway_target#description CcGatewayTarget#description}
     */
     readonly description?: string;
     /**
     * A JSON document: the CloudFormation definition SchemaDefinition is recursive and has no nested attribute form. Its keys are CloudFormation property names.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_target#input_schema CcGatewayTarget#input_schema}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/bedrockagentcore_gateway_target#input_schema CcGatewayTarget#input_schema}
     */
     readonly inputSchema?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_target#name CcGatewayTarget#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/bedrockagentcore_gateway_target#name CcGatewayTarget#name}
     */
     readonly name?: string;
     /**
     * A JSON document: the CloudFormation definition SchemaDefinition is recursive and has no nested attribute form. Its keys are CloudFormation property names.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_target#output_schema CcGatewayTarget#output_schema}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/bedrockagentcore_gateway_target#output_schema CcGatewayTarget#output_schema}
     */
     readonly outputSchema?: string;
 }
@@ -6650,11 +6650,11 @@ export class ToolDefinitionPropertyList extends cdktn.ComplexList {
 }
 export interface TargetConfigurationMcpLambdaToolSchemaS3Property {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_target#bucket_owner_account_id CcGatewayTarget#bucket_owner_account_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/bedrockagentcore_gateway_target#bucket_owner_account_id CcGatewayTarget#bucket_owner_account_id}
     */
     readonly bucketOwnerAccountId?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_target#uri CcGatewayTarget#uri}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/bedrockagentcore_gateway_target#uri CcGatewayTarget#uri}
     */
     readonly uri?: string;
 }
@@ -6740,11 +6740,11 @@ export class TargetConfigurationMcpLambdaToolSchemaS3PropertyOutputReference ext
 }
 export interface ToolSchemaProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_target#inline_payload CcGatewayTarget#inline_payload}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/bedrockagentcore_gateway_target#inline_payload CcGatewayTarget#inline_payload}
     */
     readonly inlinePayload?: ToolDefinitionProperty[] | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_target#s3 CcGatewayTarget#s3}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/bedrockagentcore_gateway_target#s3 CcGatewayTarget#s3}
     */
     readonly s3?: TargetConfigurationMcpLambdaToolSchemaS3Property;
 }
@@ -6830,11 +6830,11 @@ export class ToolSchemaPropertyOutputReference extends cdktn.ComplexObject {
 }
 export interface McpLambdaTargetConfigurationProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_target#lambda_arn CcGatewayTarget#lambda_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/bedrockagentcore_gateway_target#lambda_arn CcGatewayTarget#lambda_arn}
     */
     readonly lambdaArn?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_target#tool_schema CcGatewayTarget#tool_schema}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/bedrockagentcore_gateway_target#tool_schema CcGatewayTarget#tool_schema}
     */
     readonly toolSchema?: ToolSchemaProperty;
 }
@@ -6920,11 +6920,11 @@ export class McpLambdaTargetConfigurationPropertyOutputReference extends cdktn.C
 }
 export interface TargetConfigurationMcpMcpServerMcpToolSchemaS3Property {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_target#bucket_owner_account_id CcGatewayTarget#bucket_owner_account_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/bedrockagentcore_gateway_target#bucket_owner_account_id CcGatewayTarget#bucket_owner_account_id}
     */
     readonly bucketOwnerAccountId?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_target#uri CcGatewayTarget#uri}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/bedrockagentcore_gateway_target#uri CcGatewayTarget#uri}
     */
     readonly uri?: string;
 }
@@ -7010,11 +7010,11 @@ export class TargetConfigurationMcpMcpServerMcpToolSchemaS3PropertyOutputReferen
 }
 export interface McpToolSchemaConfigurationProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_target#inline_payload CcGatewayTarget#inline_payload}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/bedrockagentcore_gateway_target#inline_payload CcGatewayTarget#inline_payload}
     */
     readonly inlinePayload?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_target#s3 CcGatewayTarget#s3}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/bedrockagentcore_gateway_target#s3 CcGatewayTarget#s3}
     */
     readonly s3?: TargetConfigurationMcpMcpServerMcpToolSchemaS3Property;
 }
@@ -7100,19 +7100,19 @@ export class McpToolSchemaConfigurationPropertyOutputReference extends cdktn.Com
 }
 export interface McpServerTargetConfigurationProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_target#endpoint CcGatewayTarget#endpoint}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/bedrockagentcore_gateway_target#endpoint CcGatewayTarget#endpoint}
     */
     readonly endpoint?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_target#listing_mode CcGatewayTarget#listing_mode}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/bedrockagentcore_gateway_target#listing_mode CcGatewayTarget#listing_mode}
     */
     readonly listingMode?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_target#mcp_tool_schema CcGatewayTarget#mcp_tool_schema}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/bedrockagentcore_gateway_target#mcp_tool_schema CcGatewayTarget#mcp_tool_schema}
     */
     readonly mcpToolSchema?: McpToolSchemaConfigurationProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_target#resource_priority CcGatewayTarget#resource_priority}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/bedrockagentcore_gateway_target#resource_priority CcGatewayTarget#resource_priority}
     */
     readonly resourcePriority?: number;
 }
@@ -7242,11 +7242,11 @@ export class McpServerTargetConfigurationPropertyOutputReference extends cdktn.C
 }
 export interface TargetConfigurationMcpOpenApiSchemaS3Property {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_target#bucket_owner_account_id CcGatewayTarget#bucket_owner_account_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/bedrockagentcore_gateway_target#bucket_owner_account_id CcGatewayTarget#bucket_owner_account_id}
     */
     readonly bucketOwnerAccountId?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_target#uri CcGatewayTarget#uri}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/bedrockagentcore_gateway_target#uri CcGatewayTarget#uri}
     */
     readonly uri?: string;
 }
@@ -7332,11 +7332,11 @@ export class TargetConfigurationMcpOpenApiSchemaS3PropertyOutputReference extend
 }
 export interface OpenApiSchemaProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_target#inline_payload CcGatewayTarget#inline_payload}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/bedrockagentcore_gateway_target#inline_payload CcGatewayTarget#inline_payload}
     */
     readonly inlinePayload?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_target#s3 CcGatewayTarget#s3}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/bedrockagentcore_gateway_target#s3 CcGatewayTarget#s3}
     */
     readonly s3?: TargetConfigurationMcpOpenApiSchemaS3Property;
 }
@@ -7422,11 +7422,11 @@ export class OpenApiSchemaPropertyOutputReference extends cdktn.ComplexObject {
 }
 export interface TargetConfigurationMcpSmithyModelS3Property {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_target#bucket_owner_account_id CcGatewayTarget#bucket_owner_account_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/bedrockagentcore_gateway_target#bucket_owner_account_id CcGatewayTarget#bucket_owner_account_id}
     */
     readonly bucketOwnerAccountId?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_target#uri CcGatewayTarget#uri}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/bedrockagentcore_gateway_target#uri CcGatewayTarget#uri}
     */
     readonly uri?: string;
 }
@@ -7512,11 +7512,11 @@ export class TargetConfigurationMcpSmithyModelS3PropertyOutputReference extends 
 }
 export interface SmithyModelProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_target#inline_payload CcGatewayTarget#inline_payload}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/bedrockagentcore_gateway_target#inline_payload CcGatewayTarget#inline_payload}
     */
     readonly inlinePayload?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_target#s3 CcGatewayTarget#s3}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/bedrockagentcore_gateway_target#s3 CcGatewayTarget#s3}
     */
     readonly s3?: TargetConfigurationMcpSmithyModelS3Property;
 }
@@ -7602,27 +7602,27 @@ export class SmithyModelPropertyOutputReference extends cdktn.ComplexObject {
 }
 export interface McpTargetConfigurationProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_target#api_gateway CcGatewayTarget#api_gateway}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/bedrockagentcore_gateway_target#api_gateway CcGatewayTarget#api_gateway}
     */
     readonly apiGateway?: ApiGatewayTargetConfigurationProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_target#connector CcGatewayTarget#connector}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/bedrockagentcore_gateway_target#connector CcGatewayTarget#connector}
     */
     readonly connector?: ConnectorTargetConfigurationProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_target#lambda CcGatewayTarget#lambda}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/bedrockagentcore_gateway_target#lambda CcGatewayTarget#lambda}
     */
     readonly lambda?: McpLambdaTargetConfigurationProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_target#mcp_server CcGatewayTarget#mcp_server}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/bedrockagentcore_gateway_target#mcp_server CcGatewayTarget#mcp_server}
     */
     readonly mcpServer?: McpServerTargetConfigurationProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_target#open_api_schema CcGatewayTarget#open_api_schema}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/bedrockagentcore_gateway_target#open_api_schema CcGatewayTarget#open_api_schema}
     */
     readonly openApiSchema?: OpenApiSchemaProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_target#smithy_model CcGatewayTarget#smithy_model}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/bedrockagentcore_gateway_target#smithy_model CcGatewayTarget#smithy_model}
     */
     readonly smithyModel?: SmithyModelProperty;
 }
@@ -7796,15 +7796,15 @@ export class McpTargetConfigurationPropertyOutputReference extends cdktn.Complex
 }
 export interface TargetConfigurationProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_target#http CcGatewayTarget#http}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/bedrockagentcore_gateway_target#http CcGatewayTarget#http}
     */
     readonly http?: HttpTargetConfigurationProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_target#inference CcGatewayTarget#inference}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/bedrockagentcore_gateway_target#inference CcGatewayTarget#inference}
     */
     readonly inference?: InferenceTargetConfigurationProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_target#mcp CcGatewayTarget#mcp}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/bedrockagentcore_gateway_target#mcp CcGatewayTarget#mcp}
     */
     readonly mcp?: McpTargetConfigurationProperty;
 }

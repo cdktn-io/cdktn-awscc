@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudextensions_profile
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cloudextensions_profile
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,31 +10,31 @@ export interface CcProfileProps extends cdktn.TerraformMetaArguments {
     /**
     * A human-readable description of the profile's purpose or target environment.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudextensions_profile#description CcProfile#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cloudextensions_profile#description CcProfile#description}
     */
     readonly description?: string;
     /**
     * Defaults for the entries in this profile. An entry inherits each default it does not set.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudextensions_profile#extension_defaults CcProfile#extension_defaults}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cloudextensions_profile#extension_defaults CcProfile#extension_defaults}
     */
     readonly extensionDefaults?: CcProfile.ExtensionDefaultsProperty;
     /**
     * The profile name, unique in the account and Region.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudextensions_profile#name CcProfile#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cloudextensions_profile#name CcProfile#name}
     */
     readonly name: string;
     /**
     * Tags to assign to the profile.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudextensions_profile#tags CcProfile#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cloudextensions_profile#tags CcProfile#tags}
     */
     readonly tags?: CcProfile.TagsProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudextensions_profile awscc_cloudextensions_profile}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cloudextensions_profile awscc_cloudextensions_profile}
 */
 export class CcProfile extends cdktn.TerraformResource {
 
@@ -50,7 +50,7 @@ export class CcProfile extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcProfile resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcProfile to import
-    * @param importFromId The id of the existing CcProfile that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudextensions_profile#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcProfile that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cloudextensions_profile#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcProfile to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -69,7 +69,7 @@ export class CcProfile extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudextensions_profile awscc_cloudextensions_profile} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cloudextensions_profile awscc_cloudextensions_profile} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -80,7 +80,7 @@ export class CcProfile extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_cloudextensions_profile',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.112.0'
+                providerVersion: '1.112.1'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -485,13 +485,13 @@ export interface SecretKeyProperty {
     /**
     * The secret key value supplied inline.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudextensions_profile#literal CcProfile#literal}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cloudextensions_profile#literal CcProfile#literal}
     */
     readonly literal?: string;
     /**
     * The ARN of a Secrets Manager secret holding the secret key.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudextensions_profile#reference CcProfile#reference}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cloudextensions_profile#reference CcProfile#reference}
     */
     readonly reference?: string;
 }
@@ -579,7 +579,7 @@ export interface ExtensionKeyProperty {
     /**
     * The secret key, supplied inline or by reference to a Secrets Manager secret. Omit it to have the service generate one.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudextensions_profile#secret_key CcProfile#secret_key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cloudextensions_profile#secret_key CcProfile#secret_key}
     */
     readonly secretKey?: SecretKeyProperty;
 }
@@ -650,19 +650,19 @@ export interface AuthenticationProperty {
     /**
     * Clients sign their requests with SigV4 using a key the service issues for the interface.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudextensions_profile#extension_key CcProfile#extension_key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cloudextensions_profile#extension_key CcProfile#extension_key}
     */
     readonly extensionKey?: ExtensionKeyProperty;
     /**
     * Whether clients may interact with the extension interface without authenticating.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudextensions_profile#none CcProfile#none}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cloudextensions_profile#none CcProfile#none}
     */
     readonly none?: boolean | cdktn.IResolvable;
     /**
     * Clients sign their requests with SigV4 using the AWS credentials the runtime holds.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudextensions_profile#runtime_credentials CcProfile#runtime_credentials}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cloudextensions_profile#runtime_credentials CcProfile#runtime_credentials}
     */
     readonly runtimeCredentials?: string;
 }
@@ -772,7 +772,7 @@ export interface HttpProperty {
     /**
     * How clients authenticate to HTTP interfaces. When omitted, clients sign with the runtime's AWS credentials (RuntimeCredentials).
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudextensions_profile#authentication CcProfile#authentication}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cloudextensions_profile#authentication CcProfile#authentication}
     */
     readonly authentication?: AuthenticationProperty;
 }
@@ -838,7 +838,7 @@ export interface InterfaceDefaultsProperty {
     /**
     * Defaults for HTTP interfaces.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudextensions_profile#http CcProfile#http}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cloudextensions_profile#http CcProfile#http}
     */
     readonly http?: HttpProperty;
 }
@@ -904,13 +904,13 @@ export interface ExtensionDefaultsProperty {
     /**
     * The IAM role an extension assumes when calling AWS services.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudextensions_profile#execution_role CcProfile#execution_role}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cloudextensions_profile#execution_role CcProfile#execution_role}
     */
     readonly executionRole?: string;
     /**
     * Defaults for the interfaces of the profile's entries, by interface type.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudextensions_profile#interface_defaults CcProfile#interface_defaults}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cloudextensions_profile#interface_defaults CcProfile#interface_defaults}
     */
     readonly interfaceDefaults?: InterfaceDefaultsProperty;
 }
@@ -998,13 +998,13 @@ export interface TagsProperty {
     /**
     * The key of the tag.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudextensions_profile#key CcProfile#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cloudextensions_profile#key CcProfile#key}
     */
     readonly key?: string;
     /**
     * The value of the tag.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudextensions_profile#value CcProfile#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cloudextensions_profile#value CcProfile#value}
     */
     readonly value?: string;
 }

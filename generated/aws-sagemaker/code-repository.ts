@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_code_repository
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/sagemaker_code_repository
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,25 +10,25 @@ export interface CcCodeRepositoryProps extends cdktn.TerraformMetaArguments {
     /**
     * The name of the Git repository.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_code_repository#code_repository_name CcCodeRepository#code_repository_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/sagemaker_code_repository#code_repository_name CcCodeRepository#code_repository_name}
     */
     readonly codeRepositoryName?: string;
     /**
     * Configuration details for the Git repository, including the URL where it is located and the ARN of the AWS Secrets Manager secret that contains the credentials used to access the repository.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_code_repository#git_config CcCodeRepository#git_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/sagemaker_code_repository#git_config CcCodeRepository#git_config}
     */
     readonly gitConfig: CcCodeRepository.GitConfigProperty;
     /**
     * An array of key-value pairs.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_code_repository#tags CcCodeRepository#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/sagemaker_code_repository#tags CcCodeRepository#tags}
     */
     readonly tags?: CcCodeRepository.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_code_repository awscc_sagemaker_code_repository}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/sagemaker_code_repository awscc_sagemaker_code_repository}
 */
 export class CcCodeRepository extends cdktn.TerraformResource {
 
@@ -44,7 +44,7 @@ export class CcCodeRepository extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcCodeRepository resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcCodeRepository to import
-    * @param importFromId The id of the existing CcCodeRepository that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_code_repository#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcCodeRepository that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/sagemaker_code_repository#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcCodeRepository to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -65,7 +65,7 @@ export class CcCodeRepository extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_code_repository awscc_sagemaker_code_repository} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/sagemaker_code_repository awscc_sagemaker_code_repository} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -76,7 +76,7 @@ export class CcCodeRepository extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_sagemaker_code_repository',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.112.0'
+                providerVersion: '1.112.1'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -283,19 +283,19 @@ export interface GitConfigProperty {
     /**
     * The default branch for the Git repository.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_code_repository#branch CcCodeRepository#branch}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/sagemaker_code_repository#branch CcCodeRepository#branch}
     */
     readonly branch?: string;
     /**
     * The URL where the Git repository is located.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_code_repository#repository_url CcCodeRepository#repository_url}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/sagemaker_code_repository#repository_url CcCodeRepository#repository_url}
     */
     readonly repositoryUrl: string;
     /**
     * The Amazon Resource Name (ARN) of the AWS Secrets Manager secret that contains the credentials used to access the git repository.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_code_repository#secret_arn CcCodeRepository#secret_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/sagemaker_code_repository#secret_arn CcCodeRepository#secret_arn}
     */
     readonly secretArn?: string;
 }
@@ -402,13 +402,13 @@ export interface TagProperty {
     /**
     * The key of the tag.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_code_repository#key CcCodeRepository#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/sagemaker_code_repository#key CcCodeRepository#key}
     */
     readonly key?: string;
     /**
     * The value of the tag.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_code_repository#value CcCodeRepository#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/sagemaker_code_repository#value CcCodeRepository#value}
     */
     readonly value?: string;
 }

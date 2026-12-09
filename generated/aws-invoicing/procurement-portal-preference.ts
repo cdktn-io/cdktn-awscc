@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/invoicing_procurement_portal_preference
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/invoicing_procurement_portal_preference
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,91 +10,91 @@ export interface CcProcurementPortalPreferenceProps extends cdktn.TerraformMetaA
     /**
     * The domain identifier for the buyer in the procurement portal.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/invoicing_procurement_portal_preference#buyer_domain CcProcurementPortalPreference#buyer_domain}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/invoicing_procurement_portal_preference#buyer_domain CcProcurementPortalPreference#buyer_domain}
     */
     readonly buyerDomain: string;
     /**
     * The unique identifier for the buyer in the procurement portal.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/invoicing_procurement_portal_preference#buyer_identifier CcProcurementPortalPreference#buyer_identifier}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/invoicing_procurement_portal_preference#buyer_identifier CcProcurementPortalPreference#buyer_identifier}
     */
     readonly buyerIdentifier: string;
     /**
     * List of contact information for portal administrators and technical contacts.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/invoicing_procurement_portal_preference#contacts CcProcurementPortalPreference#contacts}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/invoicing_procurement_portal_preference#contacts CcProcurementPortalPreference#contacts}
     */
     readonly contacts: CcProcurementPortalPreference.ContactProperty[] | cdktn.IResolvable;
     /**
     * Indicates whether e-invoice delivery is enabled for this procurement portal preference.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/invoicing_procurement_portal_preference#einvoice_delivery_enabled CcProcurementPortalPreference#einvoice_delivery_enabled}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/invoicing_procurement_portal_preference#einvoice_delivery_enabled CcProcurementPortalPreference#einvoice_delivery_enabled}
     */
     readonly einvoiceDeliveryEnabled: boolean | cdktn.IResolvable;
     /**
     * Specifies the preferences for e-invoice delivery.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/invoicing_procurement_portal_preference#einvoice_delivery_preference CcProcurementPortalPreference#einvoice_delivery_preference}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/invoicing_procurement_portal_preference#einvoice_delivery_preference CcProcurementPortalPreference#einvoice_delivery_preference}
     */
     readonly einvoiceDeliveryPreference?: CcProcurementPortalPreference.EinvoiceDeliveryPreferenceProperty;
     /**
     * The endpoint URL where e-invoices are delivered to the procurement portal.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/invoicing_procurement_portal_preference#procurement_portal_instance_endpoint CcProcurementPortalPreference#procurement_portal_instance_endpoint}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/invoicing_procurement_portal_preference#procurement_portal_instance_endpoint CcProcurementPortalPreference#procurement_portal_instance_endpoint}
     */
     readonly procurementPortalInstanceEndpoint?: string;
     /**
     * The name of the procurement portal.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/invoicing_procurement_portal_preference#procurement_portal_name CcProcurementPortalPreference#procurement_portal_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/invoicing_procurement_portal_preference#procurement_portal_name CcProcurementPortalPreference#procurement_portal_name}
     */
     readonly procurementPortalName: string;
     /**
     * The shared secret or authentication credential used for secure communication with the procurement portal.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/invoicing_procurement_portal_preference#procurement_portal_shared_secret CcProcurementPortalPreference#procurement_portal_shared_secret}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/invoicing_procurement_portal_preference#procurement_portal_shared_secret CcProcurementPortalPreference#procurement_portal_shared_secret}
     */
     readonly procurementPortalSharedSecret?: string;
     /**
     * Indicates whether purchase order retrieval is enabled for this procurement portal preference.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/invoicing_procurement_portal_preference#purchase_order_retrieval_enabled CcProcurementPortalPreference#purchase_order_retrieval_enabled}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/invoicing_procurement_portal_preference#purchase_order_retrieval_enabled CcProcurementPortalPreference#purchase_order_retrieval_enabled}
     */
     readonly purchaseOrderRetrievalEnabled: boolean | cdktn.IResolvable;
     /**
     * Specifies criteria for selecting which invoices should be processed.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/invoicing_procurement_portal_preference#selector CcProcurementPortalPreference#selector}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/invoicing_procurement_portal_preference#selector CcProcurementPortalPreference#selector}
     */
     readonly selector?: CcProcurementPortalPreference.ProcurementPortalPreferenceSelectorProperty;
     /**
     * The domain identifier for the supplier in the procurement portal.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/invoicing_procurement_portal_preference#supplier_domain CcProcurementPortalPreference#supplier_domain}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/invoicing_procurement_portal_preference#supplier_domain CcProcurementPortalPreference#supplier_domain}
     */
     readonly supplierDomain: string;
     /**
     * The unique identifier for the supplier in the procurement portal.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/invoicing_procurement_portal_preference#supplier_identifier CcProcurementPortalPreference#supplier_identifier}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/invoicing_procurement_portal_preference#supplier_identifier CcProcurementPortalPreference#supplier_identifier}
     */
     readonly supplierIdentifier: string;
     /**
     * The tags associated with this procurement portal preference.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/invoicing_procurement_portal_preference#tags CcProcurementPortalPreference#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/invoicing_procurement_portal_preference#tags CcProcurementPortalPreference#tags}
     */
     readonly tags?: CcProcurementPortalPreference.TagProperty[] | cdktn.IResolvable;
     /**
     * Configuration settings for the test environment of the procurement portal.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/invoicing_procurement_portal_preference#test_env_preference CcProcurementPortalPreference#test_env_preference}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/invoicing_procurement_portal_preference#test_env_preference CcProcurementPortalPreference#test_env_preference}
     */
     readonly testEnvPreference?: CcProcurementPortalPreference.TestEnvPreferenceProperty;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/invoicing_procurement_portal_preference awscc_invoicing_procurement_portal_preference}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/invoicing_procurement_portal_preference awscc_invoicing_procurement_portal_preference}
 */
 export class CcProcurementPortalPreference extends cdktn.TerraformResource {
 
@@ -110,7 +110,7 @@ export class CcProcurementPortalPreference extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcProcurementPortalPreference resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcProcurementPortalPreference to import
-    * @param importFromId The id of the existing CcProcurementPortalPreference that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/invoicing_procurement_portal_preference#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcProcurementPortalPreference that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/invoicing_procurement_portal_preference#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcProcurementPortalPreference to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -135,7 +135,7 @@ export class CcProcurementPortalPreference extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/invoicing_procurement_portal_preference awscc_invoicing_procurement_portal_preference} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/invoicing_procurement_portal_preference awscc_invoicing_procurement_portal_preference} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -146,7 +146,7 @@ export class CcProcurementPortalPreference extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_invoicing_procurement_portal_preference',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.112.0'
+                providerVersion: '1.112.1'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -821,13 +821,13 @@ export interface ContactProperty {
     /**
     * The email address of the contact person or role.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/invoicing_procurement_portal_preference#email CcProcurementPortalPreference#email}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/invoicing_procurement_portal_preference#email CcProcurementPortalPreference#email}
     */
     readonly email?: string;
     /**
     * The name of the contact person or role.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/invoicing_procurement_portal_preference#name CcProcurementPortalPreference#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/invoicing_procurement_portal_preference#name CcProcurementPortalPreference#name}
     */
     readonly name?: string;
 }
@@ -937,13 +937,13 @@ export interface PurchaseOrderDataSourceProperty {
     /**
     * The type of e-invoice document that requires purchase order data.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/invoicing_procurement_portal_preference#einvoice_delivery_document_type CcProcurementPortalPreference#einvoice_delivery_document_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/invoicing_procurement_portal_preference#einvoice_delivery_document_type CcProcurementPortalPreference#einvoice_delivery_document_type}
     */
     readonly einvoiceDeliveryDocumentType?: string;
     /**
     * The type of source for purchase order data.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/invoicing_procurement_portal_preference#purchase_order_data_source_type CcProcurementPortalPreference#purchase_order_data_source_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/invoicing_procurement_portal_preference#purchase_order_data_source_type CcProcurementPortalPreference#purchase_order_data_source_type}
     */
     readonly purchaseOrderDataSourceType?: string;
 }
@@ -1053,37 +1053,37 @@ export interface EinvoiceDeliveryPreferenceProperty {
     /**
     * The method to use for testing the connection to the procurement portal.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/invoicing_procurement_portal_preference#connection_testing_method CcProcurementPortalPreference#connection_testing_method}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/invoicing_procurement_portal_preference#connection_testing_method CcProcurementPortalPreference#connection_testing_method}
     */
     readonly connectionTestingMethod?: string;
     /**
     * The ISO 8601 date-time when e-invoice delivery should be activated.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/invoicing_procurement_portal_preference#einvoice_delivery_activation_date CcProcurementPortalPreference#einvoice_delivery_activation_date}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/invoicing_procurement_portal_preference#einvoice_delivery_activation_date CcProcurementPortalPreference#einvoice_delivery_activation_date}
     */
     readonly einvoiceDeliveryActivationDate?: string;
     /**
     * The types of attachments to include with the e-invoice delivery.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/invoicing_procurement_portal_preference#einvoice_delivery_attachment_types CcProcurementPortalPreference#einvoice_delivery_attachment_types}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/invoicing_procurement_portal_preference#einvoice_delivery_attachment_types CcProcurementPortalPreference#einvoice_delivery_attachment_types}
     */
     readonly einvoiceDeliveryAttachmentTypes?: string[];
     /**
     * The types of e-invoice documents to be delivered.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/invoicing_procurement_portal_preference#einvoice_delivery_document_types CcProcurementPortalPreference#einvoice_delivery_document_types}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/invoicing_procurement_portal_preference#einvoice_delivery_document_types CcProcurementPortalPreference#einvoice_delivery_document_types}
     */
     readonly einvoiceDeliveryDocumentTypes?: string[];
     /**
     * The communication protocol to use for e-invoice delivery.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/invoicing_procurement_portal_preference#protocol CcProcurementPortalPreference#protocol}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/invoicing_procurement_portal_preference#protocol CcProcurementPortalPreference#protocol}
     */
     readonly protocol?: string;
     /**
     * The sources of purchase order data.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/invoicing_procurement_portal_preference#purchase_order_data_sources CcProcurementPortalPreference#purchase_order_data_sources}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/invoicing_procurement_portal_preference#purchase_order_data_sources CcProcurementPortalPreference#purchase_order_data_sources}
     */
     readonly purchaseOrderDataSources?: PurchaseOrderDataSourceProperty[] | cdktn.IResolvable;
 }
@@ -1259,7 +1259,7 @@ export interface ProcurementPortalPreferenceSelectorProperty {
     /**
     * The Amazon Resource Name (ARN) of invoice unit identifiers to which this preference applies.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/invoicing_procurement_portal_preference#invoice_unit_arns CcProcurementPortalPreference#invoice_unit_arns}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/invoicing_procurement_portal_preference#invoice_unit_arns CcProcurementPortalPreference#invoice_unit_arns}
     */
     readonly invoiceUnitArns?: string[];
 }
@@ -1325,13 +1325,13 @@ export interface TagProperty {
     /**
     * The tag key.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/invoicing_procurement_portal_preference#key CcProcurementPortalPreference#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/invoicing_procurement_portal_preference#key CcProcurementPortalPreference#key}
     */
     readonly key?: string;
     /**
     * The tag value.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/invoicing_procurement_portal_preference#value CcProcurementPortalPreference#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/invoicing_procurement_portal_preference#value CcProcurementPortalPreference#value}
     */
     readonly value?: string;
 }
@@ -1441,37 +1441,37 @@ export interface TestEnvPreferenceProperty {
     /**
     * The domain identifier for the buyer in the test environment.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/invoicing_procurement_portal_preference#buyer_domain CcProcurementPortalPreference#buyer_domain}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/invoicing_procurement_portal_preference#buyer_domain CcProcurementPortalPreference#buyer_domain}
     */
     readonly buyerDomain?: string;
     /**
     * The unique identifier for the buyer in the test environment.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/invoicing_procurement_portal_preference#buyer_identifier CcProcurementPortalPreference#buyer_identifier}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/invoicing_procurement_portal_preference#buyer_identifier CcProcurementPortalPreference#buyer_identifier}
     */
     readonly buyerIdentifier?: string;
     /**
     * The endpoint URL for e-invoice delivery in the test environment.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/invoicing_procurement_portal_preference#procurement_portal_instance_endpoint CcProcurementPortalPreference#procurement_portal_instance_endpoint}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/invoicing_procurement_portal_preference#procurement_portal_instance_endpoint CcProcurementPortalPreference#procurement_portal_instance_endpoint}
     */
     readonly procurementPortalInstanceEndpoint?: string;
     /**
     * The shared secret for secure communication in the test environment.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/invoicing_procurement_portal_preference#procurement_portal_shared_secret CcProcurementPortalPreference#procurement_portal_shared_secret}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/invoicing_procurement_portal_preference#procurement_portal_shared_secret CcProcurementPortalPreference#procurement_portal_shared_secret}
     */
     readonly procurementPortalSharedSecret?: string;
     /**
     * The domain identifier for the supplier in the test environment.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/invoicing_procurement_portal_preference#supplier_domain CcProcurementPortalPreference#supplier_domain}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/invoicing_procurement_portal_preference#supplier_domain CcProcurementPortalPreference#supplier_domain}
     */
     readonly supplierDomain?: string;
     /**
     * The unique identifier for the supplier in the test environment.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/invoicing_procurement_portal_preference#supplier_identifier CcProcurementPortalPreference#supplier_identifier}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/invoicing_procurement_portal_preference#supplier_identifier CcProcurementPortalPreference#supplier_identifier}
     */
     readonly supplierIdentifier?: string;
 }

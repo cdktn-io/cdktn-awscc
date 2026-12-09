@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkflowmonitor_performance_monitor
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/networkflowmonitor_performance_monitor
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,31 +10,31 @@ export interface CcPerformanceMonitorProps extends cdktn.TerraformMetaArguments 
     /**
     * The name of the performance monitor.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkflowmonitor_performance_monitor#monitor_name CcPerformanceMonitor#monitor_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/networkflowmonitor_performance_monitor#monitor_name CcPerformanceMonitor#monitor_name}
     */
     readonly monitorName: string;
     /**
     * The Amazon Resource Name (ARN) of the scope for the performance monitor.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkflowmonitor_performance_monitor#scope_arn CcPerformanceMonitor#scope_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/networkflowmonitor_performance_monitor#scope_arn CcPerformanceMonitor#scope_arn}
     */
     readonly scopeArn?: string;
     /**
     * The tags for the performance monitor.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkflowmonitor_performance_monitor#tags CcPerformanceMonitor#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/networkflowmonitor_performance_monitor#tags CcPerformanceMonitor#tags}
     */
     readonly tags?: CcPerformanceMonitor.TagProperty[] | cdktn.IResolvable;
     /**
     * The targets that are monitored by the performance monitor.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkflowmonitor_performance_monitor#targets CcPerformanceMonitor#targets}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/networkflowmonitor_performance_monitor#targets CcPerformanceMonitor#targets}
     */
     readonly targets: CcPerformanceMonitor.PerformanceMonitorTargetProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkflowmonitor_performance_monitor awscc_networkflowmonitor_performance_monitor}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/networkflowmonitor_performance_monitor awscc_networkflowmonitor_performance_monitor}
 */
 export class CcPerformanceMonitor extends cdktn.TerraformResource {
 
@@ -50,7 +50,7 @@ export class CcPerformanceMonitor extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcPerformanceMonitor resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcPerformanceMonitor to import
-    * @param importFromId The id of the existing CcPerformanceMonitor that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkflowmonitor_performance_monitor#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcPerformanceMonitor that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/networkflowmonitor_performance_monitor#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcPerformanceMonitor to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -71,7 +71,7 @@ export class CcPerformanceMonitor extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkflowmonitor_performance_monitor awscc_networkflowmonitor_performance_monitor} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/networkflowmonitor_performance_monitor awscc_networkflowmonitor_performance_monitor} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -82,7 +82,7 @@ export class CcPerformanceMonitor extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_networkflowmonitor_performance_monitor',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.112.0'
+                providerVersion: '1.112.1'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -321,11 +321,11 @@ export function ccPerformanceMonitorPerformanceMonitorTargetPropertyToHclTerrafo
 export namespace CcPerformanceMonitor {
 export interface TagProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkflowmonitor_performance_monitor#key CcPerformanceMonitor#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/networkflowmonitor_performance_monitor#key CcPerformanceMonitor#key}
     */
     readonly key?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkflowmonitor_performance_monitor#value CcPerformanceMonitor#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/networkflowmonitor_performance_monitor#value CcPerformanceMonitor#value}
     */
     readonly value?: string;
 }
@@ -435,13 +435,13 @@ export interface PerformanceMonitorTargetProperty {
     /**
     * The identifier of the target.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkflowmonitor_performance_monitor#identifier CcPerformanceMonitor#identifier}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/networkflowmonitor_performance_monitor#identifier CcPerformanceMonitor#identifier}
     */
     readonly identifier: string;
     /**
     * The type of the target.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkflowmonitor_performance_monitor#type CcPerformanceMonitor#type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/networkflowmonitor_performance_monitor#type CcPerformanceMonitor#type}
     */
     readonly type: string;
 }

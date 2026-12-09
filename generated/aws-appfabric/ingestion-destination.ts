@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/appfabric_ingestion_destination
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/appfabric_ingestion_destination
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,37 +10,37 @@ export interface CcIngestionDestinationProps extends cdktn.TerraformMetaArgument
     /**
     * The Amazon Resource Name (ARN) of the app bundle.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/appfabric_ingestion_destination#app_bundle_arn CcIngestionDestination#app_bundle_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/appfabric_ingestion_destination#app_bundle_arn CcIngestionDestination#app_bundle_arn}
     */
     readonly appBundleArn: string;
     /**
     * Contains information about the destination of ingested data.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/appfabric_ingestion_destination#destination_configuration CcIngestionDestination#destination_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/appfabric_ingestion_destination#destination_configuration CcIngestionDestination#destination_configuration}
     */
     readonly destinationConfiguration: CcIngestionDestination.DestinationConfigurationProperty;
     /**
     * The Amazon Resource Name (ARN) of the ingestion.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/appfabric_ingestion_destination#ingestion_arn CcIngestionDestination#ingestion_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/appfabric_ingestion_destination#ingestion_arn CcIngestionDestination#ingestion_arn}
     */
     readonly ingestionArn: string;
     /**
     * Contains information about how ingested data is processed.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/appfabric_ingestion_destination#processing_configuration CcIngestionDestination#processing_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/appfabric_ingestion_destination#processing_configuration CcIngestionDestination#processing_configuration}
     */
     readonly processingConfiguration: CcIngestionDestination.ProcessingConfigurationProperty;
     /**
     * A map of the key-value pairs of the tag or tags to assign to the resource.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/appfabric_ingestion_destination#tags CcIngestionDestination#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/appfabric_ingestion_destination#tags CcIngestionDestination#tags}
     */
     readonly tags?: CcIngestionDestination.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/appfabric_ingestion_destination awscc_appfabric_ingestion_destination}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/appfabric_ingestion_destination awscc_appfabric_ingestion_destination}
 */
 export class CcIngestionDestination extends cdktn.TerraformResource {
 
@@ -56,7 +56,7 @@ export class CcIngestionDestination extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcIngestionDestination resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcIngestionDestination to import
-    * @param importFromId The id of the existing CcIngestionDestination that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/appfabric_ingestion_destination#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcIngestionDestination that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/appfabric_ingestion_destination#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcIngestionDestination to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -83,7 +83,7 @@ export class CcIngestionDestination extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/appfabric_ingestion_destination awscc_appfabric_ingestion_destination} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/appfabric_ingestion_destination awscc_appfabric_ingestion_destination} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -94,7 +94,7 @@ export class CcIngestionDestination extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_appfabric_ingestion_destination',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.112.0'
+                providerVersion: '1.112.1'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -542,7 +542,7 @@ export interface FirehoseStreamProperty {
     /**
     * The name of the Amazon Kinesis Data Firehose delivery stream.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/appfabric_ingestion_destination#stream_name CcIngestionDestination#stream_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/appfabric_ingestion_destination#stream_name CcIngestionDestination#stream_name}
     */
     readonly streamName?: string;
 }
@@ -608,13 +608,13 @@ export interface S3BucketProperty {
     /**
     * The name of the Amazon S3 bucket.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/appfabric_ingestion_destination#bucket_name CcIngestionDestination#bucket_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/appfabric_ingestion_destination#bucket_name CcIngestionDestination#bucket_name}
     */
     readonly bucketName?: string;
     /**
     * The object key to use.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/appfabric_ingestion_destination#prefix CcIngestionDestination#prefix}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/appfabric_ingestion_destination#prefix CcIngestionDestination#prefix}
     */
     readonly prefix?: string;
 }
@@ -702,13 +702,13 @@ export interface DestinationProperty {
     /**
     * Contains information about an Amazon Kinesis Data Firehose delivery stream.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/appfabric_ingestion_destination#firehose_stream CcIngestionDestination#firehose_stream}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/appfabric_ingestion_destination#firehose_stream CcIngestionDestination#firehose_stream}
     */
     readonly firehoseStream?: FirehoseStreamProperty;
     /**
     * Contains information about an Amazon S3 bucket.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/appfabric_ingestion_destination#s3_bucket CcIngestionDestination#s3_bucket}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/appfabric_ingestion_destination#s3_bucket CcIngestionDestination#s3_bucket}
     */
     readonly s3Bucket?: S3BucketProperty;
 }
@@ -796,7 +796,7 @@ export interface AuditLogDestinationConfigurationProperty {
     /**
     * Contains information about an audit log destination.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/appfabric_ingestion_destination#destination CcIngestionDestination#destination}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/appfabric_ingestion_destination#destination CcIngestionDestination#destination}
     */
     readonly destination: DestinationProperty;
 }
@@ -859,7 +859,7 @@ export interface DestinationConfigurationProperty {
     /**
     * Contains information about an audit log destination configuration.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/appfabric_ingestion_destination#audit_log CcIngestionDestination#audit_log}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/appfabric_ingestion_destination#audit_log CcIngestionDestination#audit_log}
     */
     readonly auditLog: AuditLogDestinationConfigurationProperty;
 }
@@ -922,13 +922,13 @@ export interface AuditLogProcessingConfigurationProperty {
     /**
     * The format in which the audit logs need to be formatted.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/appfabric_ingestion_destination#format CcIngestionDestination#format}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/appfabric_ingestion_destination#format CcIngestionDestination#format}
     */
     readonly format: string;
     /**
     * The event schema in which the audit logs need to be formatted.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/appfabric_ingestion_destination#schema CcIngestionDestination#schema}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/appfabric_ingestion_destination#schema CcIngestionDestination#schema}
     */
     readonly schema: string;
 }
@@ -1010,7 +1010,7 @@ export interface ProcessingConfigurationProperty {
     /**
     * Contains information about an audit log processing configuration.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/appfabric_ingestion_destination#audit_log CcIngestionDestination#audit_log}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/appfabric_ingestion_destination#audit_log CcIngestionDestination#audit_log}
     */
     readonly auditLog: AuditLogProcessingConfigurationProperty;
 }
@@ -1073,13 +1073,13 @@ export interface TagProperty {
     /**
     * Tag key.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/appfabric_ingestion_destination#key CcIngestionDestination#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/appfabric_ingestion_destination#key CcIngestionDestination#key}
     */
     readonly key?: string;
     /**
     * Tag value.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/appfabric_ingestion_destination#value CcIngestionDestination#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/appfabric_ingestion_destination#value CcIngestionDestination#value}
     */
     readonly value?: string;
 }

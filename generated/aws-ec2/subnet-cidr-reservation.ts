@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_subnet_cidr_reservation
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ec2_subnet_cidr_reservation
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,37 +10,37 @@ export interface CcSubnetCidrReservationProps extends cdktn.TerraformMetaArgumen
     /**
     * The IPv4 or IPv6 CIDR range to reserve. Must lie inside the subnet's CIDR block and must not overlap an existing reservation. Supply an IPv6 range exactly as the service returns it: Amazon EC2 stores an IPv6 CIDR in RFC 5952 compressed form, and a noncanonical spelling of the same range is reported as drift because this property is create-only and read back.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_subnet_cidr_reservation#cidr CcSubnetCidrReservation#cidr}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ec2_subnet_cidr_reservation#cidr CcSubnetCidrReservation#cidr}
     */
     readonly cidr: string;
     /**
     * The description of the subnet CIDR reservation.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_subnet_cidr_reservation#description CcSubnetCidrReservation#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ec2_subnet_cidr_reservation#description CcSubnetCidrReservation#description}
     */
     readonly description?: string;
     /**
     * The type of reservation. A prefix reservation is used for an IPv6 prefix delegated to a network interface; an explicit reservation is used for a range that Amazon EC2 must not assign automatically.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_subnet_cidr_reservation#reservation_type CcSubnetCidrReservation#reservation_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ec2_subnet_cidr_reservation#reservation_type CcSubnetCidrReservation#reservation_type}
     */
     readonly reservationType: string;
     /**
     * The identifier of the subnet the CIDR range is reserved in.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_subnet_cidr_reservation#subnet_id CcSubnetCidrReservation#subnet_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ec2_subnet_cidr_reservation#subnet_id CcSubnetCidrReservation#subnet_id}
     */
     readonly subnetId: string;
     /**
     * The tags assigned to the subnet CIDR reservation.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_subnet_cidr_reservation#tags CcSubnetCidrReservation#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ec2_subnet_cidr_reservation#tags CcSubnetCidrReservation#tags}
     */
     readonly tags?: CcSubnetCidrReservation.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_subnet_cidr_reservation awscc_ec2_subnet_cidr_reservation}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ec2_subnet_cidr_reservation awscc_ec2_subnet_cidr_reservation}
 */
 export class CcSubnetCidrReservation extends cdktn.TerraformResource {
 
@@ -56,7 +56,7 @@ export class CcSubnetCidrReservation extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcSubnetCidrReservation resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcSubnetCidrReservation to import
-    * @param importFromId The id of the existing CcSubnetCidrReservation that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_subnet_cidr_reservation#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcSubnetCidrReservation that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ec2_subnet_cidr_reservation#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcSubnetCidrReservation to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -76,7 +76,7 @@ export class CcSubnetCidrReservation extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_subnet_cidr_reservation awscc_ec2_subnet_cidr_reservation} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ec2_subnet_cidr_reservation awscc_ec2_subnet_cidr_reservation} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -87,7 +87,7 @@ export class CcSubnetCidrReservation extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_ec2_subnet_cidr_reservation',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.112.0'
+                providerVersion: '1.112.1'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -302,13 +302,13 @@ export interface TagProperty {
     /**
     * The key of the tag. Amazon EC2 reserves keys beginning with 'aws:' for internal use and rejects them for this resource. Amazon EC2 accepts a maximum of 128 Unicode characters.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_subnet_cidr_reservation#key CcSubnetCidrReservation#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ec2_subnet_cidr_reservation#key CcSubnetCidrReservation#key}
     */
     readonly key?: string;
     /**
     * The value of the tag. Amazon EC2 accepts a maximum of 256 Unicode characters.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_subnet_cidr_reservation#value CcSubnetCidrReservation#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ec2_subnet_cidr_reservation#value CcSubnetCidrReservation#value}
     */
     readonly value?: string;
 }

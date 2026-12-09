@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkmonitor_monitor
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/networkmonitor_monitor
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,25 +10,25 @@ export interface CcMonitorProps extends cdktn.TerraformMetaArguments {
     /**
     * The time, in seconds, that metrics are aggregated and sent to Amazon CloudWatch. Valid values are either 30 or 60.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkmonitor_monitor#aggregation_period CcMonitor#aggregation_period}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/networkmonitor_monitor#aggregation_period CcMonitor#aggregation_period}
     */
     readonly aggregationPeriod?: number;
     /**
     * The name identifying the monitor. It can contain only letters, underscores (_), or dashes (-), and can be up to 200 characters.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkmonitor_monitor#monitor_name CcMonitor#monitor_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/networkmonitor_monitor#monitor_name CcMonitor#monitor_name}
     */
     readonly monitorName: string;
     /**
     * The tags for the monitor.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkmonitor_monitor#tags CcMonitor#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/networkmonitor_monitor#tags CcMonitor#tags}
     */
     readonly tags?: CcMonitor.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkmonitor_monitor awscc_networkmonitor_monitor}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/networkmonitor_monitor awscc_networkmonitor_monitor}
 */
 export class CcMonitor extends cdktn.TerraformResource {
 
@@ -44,7 +44,7 @@ export class CcMonitor extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcMonitor resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcMonitor to import
-    * @param importFromId The id of the existing CcMonitor that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkmonitor_monitor#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcMonitor that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/networkmonitor_monitor#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcMonitor to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -64,7 +64,7 @@ export class CcMonitor extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkmonitor_monitor awscc_networkmonitor_monitor} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/networkmonitor_monitor awscc_networkmonitor_monitor} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -75,7 +75,7 @@ export class CcMonitor extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_networkmonitor_monitor',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.112.0'
+                providerVersion: '1.112.1'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -251,11 +251,11 @@ export function ccMonitorTagPropertyToHclTerraform(struct?: CcMonitor.TagPropert
 export namespace CcMonitor {
 export interface TagProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkmonitor_monitor#key CcMonitor#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/networkmonitor_monitor#key CcMonitor#key}
     */
     readonly key?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkmonitor_monitor#value CcMonitor#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/networkmonitor_monitor#value CcMonitor#value}
     */
     readonly value?: string;
 }

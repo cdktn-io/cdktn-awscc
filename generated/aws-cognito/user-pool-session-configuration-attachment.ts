@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cognito_user_pool_session_configuration_attachment
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cognito_user_pool_session_configuration_attachment
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,25 +10,25 @@ export interface CcUserPoolSessionConfigurationAttachmentProps extends cdktn.Ter
     /**
     * Token session settings that apply to every app client in the user pool.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cognito_user_pool_session_configuration_attachment#token_session CcUserPoolSessionConfigurationAttachment#token_session}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cognito_user_pool_session_configuration_attachment#token_session CcUserPoolSessionConfigurationAttachment#token_session}
     */
     readonly tokenSession: CcUserPoolSessionConfigurationAttachment.TokenSessionProperty;
     /**
     * The ID of the user pool.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cognito_user_pool_session_configuration_attachment#user_pool_id CcUserPoolSessionConfigurationAttachment#user_pool_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cognito_user_pool_session_configuration_attachment#user_pool_id CcUserPoolSessionConfigurationAttachment#user_pool_id}
     */
     readonly userPoolId: string;
     /**
     * Whether server-side user session tracking is enabled for the user pool. Requires the ESSENTIALS or PLUS feature plan.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cognito_user_pool_session_configuration_attachment#user_session_tracking CcUserPoolSessionConfigurationAttachment#user_session_tracking}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cognito_user_pool_session_configuration_attachment#user_session_tracking CcUserPoolSessionConfigurationAttachment#user_session_tracking}
     */
     readonly userSessionTracking: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cognito_user_pool_session_configuration_attachment awscc_cognito_user_pool_session_configuration_attachment}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cognito_user_pool_session_configuration_attachment awscc_cognito_user_pool_session_configuration_attachment}
 */
 export class CcUserPoolSessionConfigurationAttachment extends cdktn.TerraformResource {
 
@@ -44,7 +44,7 @@ export class CcUserPoolSessionConfigurationAttachment extends cdktn.TerraformRes
     * Generates CDKTN code for importing a CcUserPoolSessionConfigurationAttachment resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcUserPoolSessionConfigurationAttachment to import
-    * @param importFromId The id of the existing CcUserPoolSessionConfigurationAttachment that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cognito_user_pool_session_configuration_attachment#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcUserPoolSessionConfigurationAttachment that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cognito_user_pool_session_configuration_attachment#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcUserPoolSessionConfigurationAttachment to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -64,7 +64,7 @@ export class CcUserPoolSessionConfigurationAttachment extends cdktn.TerraformRes
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cognito_user_pool_session_configuration_attachment awscc_cognito_user_pool_session_configuration_attachment} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cognito_user_pool_session_configuration_attachment awscc_cognito_user_pool_session_configuration_attachment} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -75,7 +75,7 @@ export class CcUserPoolSessionConfigurationAttachment extends cdktn.TerraformRes
             terraformResourceType: 'awscc_cognito_user_pool_session_configuration_attachment',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.112.0'
+                providerVersion: '1.112.1'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -220,7 +220,7 @@ export interface TokenSessionProperty {
     /**
     * The maximum number of concurrent token sessions per user across all app clients. When a new session would exceed this number, the least recently used session ends.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cognito_user_pool_session_configuration_attachment#max_per_user CcUserPoolSessionConfigurationAttachment#max_per_user}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cognito_user_pool_session_configuration_attachment#max_per_user CcUserPoolSessionConfigurationAttachment#max_per_user}
     */
     readonly maxPerUser: number;
 }

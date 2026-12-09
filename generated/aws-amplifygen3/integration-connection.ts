@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/amplifygen3_integration_connection
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/amplifygen3_integration_connection
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,19 +10,19 @@ export interface CcIntegrationConnectionProps extends cdktn.TerraformMetaArgumen
     /**
     * The ARN of the environment to connect the integration configuration to.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/amplifygen3_integration_connection#environment_arn CcIntegrationConnection#environment_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/amplifygen3_integration_connection#environment_arn CcIntegrationConnection#environment_arn}
     */
     readonly environmentArn: string;
     /**
     * The ARN of the integration configuration to connect.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/amplifygen3_integration_connection#integration_arn CcIntegrationConnection#integration_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/amplifygen3_integration_connection#integration_arn CcIntegrationConnection#integration_arn}
     */
     readonly integrationArn: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/amplifygen3_integration_connection awscc_amplifygen3_integration_connection}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/amplifygen3_integration_connection awscc_amplifygen3_integration_connection}
 */
 export class CcIntegrationConnection extends cdktn.TerraformResource {
 
@@ -38,7 +38,7 @@ export class CcIntegrationConnection extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcIntegrationConnection resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcIntegrationConnection to import
-    * @param importFromId The id of the existing CcIntegrationConnection that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/amplifygen3_integration_connection#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcIntegrationConnection that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/amplifygen3_integration_connection#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcIntegrationConnection to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -57,7 +57,7 @@ export class CcIntegrationConnection extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/amplifygen3_integration_connection awscc_amplifygen3_integration_connection} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/amplifygen3_integration_connection awscc_amplifygen3_integration_connection} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -68,7 +68,7 @@ export class CcIntegrationConnection extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_amplifygen3_integration_connection',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.112.0'
+                providerVersion: '1.112.1'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,

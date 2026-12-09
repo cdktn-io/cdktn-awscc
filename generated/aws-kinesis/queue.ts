@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/kinesis_queue
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/kinesis_queue
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,31 +10,31 @@ export interface CcQueueProps extends cdktn.TerraformMetaArguments {
     /**
     * Mutable attributes that control queue consumption behavior.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/kinesis_queue#queue_attributes CcQueue#queue_attributes}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/kinesis_queue#queue_attributes CcQueue#queue_attributes}
     */
     readonly queueAttributes?: CcQueue.QueueAttributesProperty;
     /**
     * The name of the queue. The name's uniqueness is scoped per AWS account and region.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/kinesis_queue#queue_name CcQueue#queue_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/kinesis_queue#queue_name CcQueue#queue_name}
     */
     readonly queueName: string;
     /**
     * List of stream configurations associated with the queue. v1 supports a single element; the list shape allows future extensibility to fan in from multiple streams.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/kinesis_queue#stream_configuration_list CcQueue#stream_configuration_list}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/kinesis_queue#stream_configuration_list CcQueue#stream_configuration_list}
     */
     readonly streamConfigurationList: CcQueue.StreamConfigurationListProperty[] | cdktn.IResolvable;
     /**
     * An arbitrary set of tags (key-value pairs) to associate with the Kinesis queue.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/kinesis_queue#tags CcQueue#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/kinesis_queue#tags CcQueue#tags}
     */
     readonly tags?: CcQueue.TagsProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/kinesis_queue awscc_kinesis_queue}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/kinesis_queue awscc_kinesis_queue}
 */
 export class CcQueue extends cdktn.TerraformResource {
 
@@ -50,7 +50,7 @@ export class CcQueue extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcQueue resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcQueue to import
-    * @param importFromId The id of the existing CcQueue that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/kinesis_queue#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcQueue that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/kinesis_queue#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcQueue to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -69,7 +69,7 @@ export class CcQueue extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/kinesis_queue awscc_kinesis_queue} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/kinesis_queue awscc_kinesis_queue} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -80,7 +80,7 @@ export class CcQueue extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_kinesis_queue',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.112.0'
+                providerVersion: '1.112.1'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -422,13 +422,13 @@ export interface DeadLetterConfigurationProperty {
     /**
     * The maximum number of times a record can be received before it is moved to the dead-letter target. Required when TargetType is BUILT_IN.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/kinesis_queue#max_receive_count CcQueue#max_receive_count}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/kinesis_queue#max_receive_count CcQueue#max_receive_count}
     */
     readonly maxReceiveCount?: number;
     /**
     * The dead-letter target type. BUILT_IN uses a service-managed dead-letter target; NONE disables dead-lettering.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/kinesis_queue#target_type CcQueue#target_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/kinesis_queue#target_type CcQueue#target_type}
     */
     readonly targetType?: string;
 }
@@ -516,13 +516,13 @@ export interface QueueAttributesProperty {
     /**
     * The dead-letter configuration applied to records that exceed the maximum receive count.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/kinesis_queue#dead_letter_configuration CcQueue#dead_letter_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/kinesis_queue#dead_letter_configuration CcQueue#dead_letter_configuration}
     */
     readonly deadLetterConfiguration?: DeadLetterConfigurationProperty;
     /**
     * The duration, in seconds, that a received record is hidden from subsequent receive calls after being handed out to a consumer. Defaults to 30 seconds.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/kinesis_queue#visibility_timeout_seconds CcQueue#visibility_timeout_seconds}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/kinesis_queue#visibility_timeout_seconds CcQueue#visibility_timeout_seconds}
     */
     readonly visibilityTimeoutSeconds?: number;
 }
@@ -610,13 +610,13 @@ export interface StartingPositionProperty {
     /**
     * The timestamp to start reading from. Required when Type is AT_TIMESTAMP; the timestamp must not be in the future.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/kinesis_queue#timestamp CcQueue#timestamp}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/kinesis_queue#timestamp CcQueue#timestamp}
     */
     readonly timestamp?: string;
     /**
     * The starting position type.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/kinesis_queue#type CcQueue#type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/kinesis_queue#type CcQueue#type}
     */
     readonly type?: string;
 }
@@ -704,13 +704,13 @@ export interface StreamConfigurationListProperty {
     /**
     * The position in the stream from which the queue starts reading records.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/kinesis_queue#starting_position CcQueue#starting_position}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/kinesis_queue#starting_position CcQueue#starting_position}
     */
     readonly startingPosition?: StartingPositionProperty;
     /**
     * The Amazon resource name (ARN) of the Kinesis data stream that the queue reads from.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/kinesis_queue#stream_arn CcQueue#stream_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/kinesis_queue#stream_arn CcQueue#stream_arn}
     */
     readonly streamArn: string;
 }
@@ -817,13 +817,13 @@ export interface TagsProperty {
     /**
     * The key name of the tag. You can specify a value that is 1 to 128 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/kinesis_queue#key CcQueue#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/kinesis_queue#key CcQueue#key}
     */
     readonly key?: string;
     /**
     * The value for the tag. You can specify a value that is 0 to 255 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/kinesis_queue#value CcQueue#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/kinesis_queue#value CcQueue#value}
     */
     readonly value?: string;
 }

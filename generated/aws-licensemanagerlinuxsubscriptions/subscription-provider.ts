@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/licensemanagerlinuxsubscriptions_subscription_provider
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/licensemanagerlinuxsubscriptions_subscription_provider
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,25 +10,25 @@ export interface CcSubscriptionProviderProps extends cdktn.TerraformMetaArgument
     /**
     * The Amazon Resource Name (ARN) of the Secrets Manager secret that contains the access token for the third-party Linux subscription provider.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/licensemanagerlinuxsubscriptions_subscription_provider#secret_arn CcSubscriptionProvider#secret_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/licensemanagerlinuxsubscriptions_subscription_provider#secret_arn CcSubscriptionProvider#secret_arn}
     */
     readonly secretArn: string;
     /**
     * The Linux subscription provider that the registration is for.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/licensemanagerlinuxsubscriptions_subscription_provider#subscription_provider_source CcSubscriptionProvider#subscription_provider_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/licensemanagerlinuxsubscriptions_subscription_provider#subscription_provider_source CcSubscriptionProvider#subscription_provider_source}
     */
     readonly subscriptionProviderSource: string;
     /**
     * The metadata tags assigned to the registered subscription provider.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/licensemanagerlinuxsubscriptions_subscription_provider#tags CcSubscriptionProvider#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/licensemanagerlinuxsubscriptions_subscription_provider#tags CcSubscriptionProvider#tags}
     */
     readonly tags?: CcSubscriptionProvider.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/licensemanagerlinuxsubscriptions_subscription_provider awscc_licensemanagerlinuxsubscriptions_subscription_provider}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/licensemanagerlinuxsubscriptions_subscription_provider awscc_licensemanagerlinuxsubscriptions_subscription_provider}
 */
 export class CcSubscriptionProvider extends cdktn.TerraformResource {
 
@@ -44,7 +44,7 @@ export class CcSubscriptionProvider extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcSubscriptionProvider resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcSubscriptionProvider to import
-    * @param importFromId The id of the existing CcSubscriptionProvider that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/licensemanagerlinuxsubscriptions_subscription_provider#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcSubscriptionProvider that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/licensemanagerlinuxsubscriptions_subscription_provider#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcSubscriptionProvider to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -64,7 +64,7 @@ export class CcSubscriptionProvider extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/licensemanagerlinuxsubscriptions_subscription_provider awscc_licensemanagerlinuxsubscriptions_subscription_provider} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/licensemanagerlinuxsubscriptions_subscription_provider awscc_licensemanagerlinuxsubscriptions_subscription_provider} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -75,7 +75,7 @@ export class CcSubscriptionProvider extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_licensemanagerlinuxsubscriptions_subscription_provider',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.112.0'
+                providerVersion: '1.112.1'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -250,13 +250,13 @@ export interface TagProperty {
     /**
     * The key name of the tag. You can specify a value that is 1 to 128 Unicode characters in length.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/licensemanagerlinuxsubscriptions_subscription_provider#key CcSubscriptionProvider#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/licensemanagerlinuxsubscriptions_subscription_provider#key CcSubscriptionProvider#key}
     */
     readonly key?: string;
     /**
     * The value for the tag. You can specify a value that is 0 to 256 Unicode characters in length.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/licensemanagerlinuxsubscriptions_subscription_provider#value CcSubscriptionProvider#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/licensemanagerlinuxsubscriptions_subscription_provider#value CcSubscriptionProvider#value}
     */
     readonly value?: string;
 }

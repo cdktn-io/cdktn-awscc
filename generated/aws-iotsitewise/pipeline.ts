@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iotsitewise_pipeline
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/iotsitewise_pipeline
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,43 +10,43 @@ export interface CcPipelineProps extends cdktn.TerraformMetaArguments {
     /**
     * The list of compute nodes that form the pipeline DAG.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iotsitewise_pipeline#computations CcPipeline#computations}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/iotsitewise_pipeline#computations CcPipeline#computations}
     */
     readonly computations: CcPipeline.ComputeNodeProperty[] | cdktn.IResolvable;
     /**
     * A description of the pipeline.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iotsitewise_pipeline#description CcPipeline#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/iotsitewise_pipeline#description CcPipeline#description}
     */
     readonly description?: string;
     /**
     * Environment variables shared across all compute nodes in the pipeline.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iotsitewise_pipeline#environment_variables CcPipeline#environment_variables}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/iotsitewise_pipeline#environment_variables CcPipeline#environment_variables}
     */
     readonly environmentVariables?: { [key: string]: string };
     /**
     * The name of the pipeline. Must be unique within the workspace.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iotsitewise_pipeline#pipeline_name CcPipeline#pipeline_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/iotsitewise_pipeline#pipeline_name CcPipeline#pipeline_name}
     */
     readonly pipelineName: string;
     /**
     * An array of key-value pairs to apply to this resource.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iotsitewise_pipeline#tags CcPipeline#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/iotsitewise_pipeline#tags CcPipeline#tags}
     */
     readonly tags?: CcPipeline.TagProperty[] | cdktn.IResolvable;
     /**
     * The name of the workspace.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iotsitewise_pipeline#workspace_name CcPipeline#workspace_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/iotsitewise_pipeline#workspace_name CcPipeline#workspace_name}
     */
     readonly workspaceName: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iotsitewise_pipeline awscc_iotsitewise_pipeline}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/iotsitewise_pipeline awscc_iotsitewise_pipeline}
 */
 export class CcPipeline extends cdktn.TerraformResource {
 
@@ -62,7 +62,7 @@ export class CcPipeline extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcPipeline resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcPipeline to import
-    * @param importFromId The id of the existing CcPipeline that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iotsitewise_pipeline#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcPipeline that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/iotsitewise_pipeline#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcPipeline to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -83,7 +83,7 @@ export class CcPipeline extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iotsitewise_pipeline awscc_iotsitewise_pipeline} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/iotsitewise_pipeline awscc_iotsitewise_pipeline} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -94,7 +94,7 @@ export class CcPipeline extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_iotsitewise_pipeline',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.112.0'
+                providerVersion: '1.112.1'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -379,25 +379,25 @@ export interface ComputeNodeProperty {
     /**
     * The unique name for this compute node within the pipeline.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iotsitewise_pipeline#compute_node_name CcPipeline#compute_node_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/iotsitewise_pipeline#compute_node_name CcPipeline#compute_node_name}
     */
     readonly computeNodeName: string;
     /**
     * A list of compute node names that must complete successfully before this node can start.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iotsitewise_pipeline#depends_on CcPipeline#depends_on}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/iotsitewise_pipeline#depends_on CcPipeline#depends_on}
     */
     readonly dependsOn?: string[];
     /**
     * A map of environment variable key-value pairs.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iotsitewise_pipeline#environment_variables CcPipeline#environment_variables}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/iotsitewise_pipeline#environment_variables CcPipeline#environment_variables}
     */
     readonly environmentVariables?: { [key: string]: string };
     /**
     * The name of the task to execute for this compute node.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iotsitewise_pipeline#task_name CcPipeline#task_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/iotsitewise_pipeline#task_name CcPipeline#task_name}
     */
     readonly taskName: string;
 }
@@ -545,13 +545,13 @@ export interface TagProperty {
     /**
     * The key name of the tag.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iotsitewise_pipeline#key CcPipeline#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/iotsitewise_pipeline#key CcPipeline#key}
     */
     readonly key?: string;
     /**
     * The value for the tag.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iotsitewise_pipeline#value CcPipeline#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/iotsitewise_pipeline#value CcPipeline#value}
     */
     readonly value?: string;
 }

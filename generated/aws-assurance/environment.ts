@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/assurance_environment
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/assurance_environment
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,67 +10,67 @@ export interface CcEnvironmentProps extends cdktn.TerraformMetaArguments {
     /**
     * Human-readable description of the environment.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/assurance_environment#description CcEnvironment#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/assurance_environment#description CcEnvironment#description}
     */
     readonly description?: string;
     /**
     * Domain prefix for the environment portal URL. Must start with a lowercase letter, contain only lowercase letters, digits, and hyphens, and end with a lowercase letter or digit.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/assurance_environment#domain_prefix CcEnvironment#domain_prefix}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/assurance_environment#domain_prefix CcEnvironment#domain_prefix}
     */
     readonly domainPrefix?: string;
     /**
     * The name of the environment. Constrained to alphanumeric characters, dots, underscores, and hyphens.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/assurance_environment#environment_name CcEnvironment#environment_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/assurance_environment#environment_name CcEnvironment#environment_name}
     */
     readonly environmentName: string;
     /**
     * The set of AWS accounts the environment evaluates. ORGANIZATION evaluates the member accounts of the caller's AWS Organization and is created in the organization's management account; SINGLE_ACCOUNT evaluates only the caller's account. Defaults to SINGLE_ACCOUNT.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/assurance_environment#environment_scope CcEnvironment#environment_scope}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/assurance_environment#environment_scope CcEnvironment#environment_scope}
     */
     readonly environmentScope?: string;
     /**
     * Identity store configuration for the environment. AWS Assurance creates and manages the IAM Identity Center application on the customer's behalf.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/assurance_environment#identity_store CcEnvironment#identity_store}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/assurance_environment#identity_store CcEnvironment#identity_store}
     */
     readonly identityStore?: CcEnvironment.IdentityStoreProperty;
     /**
     * ARN of a customer-managed KMS key for evidence encryption.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/assurance_environment#kms_key_arn CcEnvironment#kms_key_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/assurance_environment#kms_key_arn CcEnvironment#kms_key_arn}
     */
     readonly kmsKeyArn?: string;
     /**
     * ARN of the IAM operator role used by AWS Assurance.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/assurance_environment#operator_role CcEnvironment#operator_role}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/assurance_environment#operator_role CcEnvironment#operator_role}
     */
     readonly operatorRole?: string;
     /**
     * Organizational units that narrow an organization environment's scope. Omit to evaluate the entire organization.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/assurance_environment#organizational_unit_ids CcEnvironment#organizational_unit_ids}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/assurance_environment#organizational_unit_ids CcEnvironment#organizational_unit_ids}
     */
     readonly organizationalUnitIds?: string[];
     /**
     * List of AWS regions in scope for evaluation.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/assurance_environment#regions CcEnvironment#regions}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/assurance_environment#regions CcEnvironment#regions}
     */
     readonly regions?: string[];
     /**
     * The tags associated with the environment.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/assurance_environment#tags CcEnvironment#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/assurance_environment#tags CcEnvironment#tags}
     */
     readonly tags?: CcEnvironment.TagsProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/assurance_environment awscc_assurance_environment}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/assurance_environment awscc_assurance_environment}
 */
 export class CcEnvironment extends cdktn.TerraformResource {
 
@@ -86,7 +86,7 @@ export class CcEnvironment extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcEnvironment resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcEnvironment to import
-    * @param importFromId The id of the existing CcEnvironment that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/assurance_environment#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcEnvironment that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/assurance_environment#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcEnvironment to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -105,7 +105,7 @@ export class CcEnvironment extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/assurance_environment awscc_assurance_environment} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/assurance_environment awscc_assurance_environment} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -116,7 +116,7 @@ export class CcEnvironment extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_assurance_environment',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.112.0'
+                providerVersion: '1.112.1'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -509,13 +509,13 @@ export interface IdentityStoreProperty {
     /**
     * IAM role assumed via Trusted Identity Propagation to vend credentials for Identity Center users.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/assurance_environment#identity_center_role CcEnvironment#identity_center_role}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/assurance_environment#identity_center_role CcEnvironment#identity_center_role}
     */
     readonly identityCenterRole?: string;
     /**
     * ARN of the customer's IAM Identity Center instance.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/assurance_environment#instance_arn CcEnvironment#instance_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/assurance_environment#instance_arn CcEnvironment#instance_arn}
     */
     readonly instanceArn?: string;
 }
@@ -613,13 +613,13 @@ export interface TagsProperty {
     /**
     * The tag key.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/assurance_environment#key CcEnvironment#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/assurance_environment#key CcEnvironment#key}
     */
     readonly key?: string;
     /**
     * The tag value.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/assurance_environment#value CcEnvironment#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/assurance_environment#value CcEnvironment#value}
     */
     readonly value?: string;
 }

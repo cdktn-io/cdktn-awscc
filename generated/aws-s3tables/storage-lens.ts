@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/s3tables_storage_lens
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/s3tables_storage_lens
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,55 +10,55 @@ export interface CcStorageLensProps extends cdktn.TerraformMetaArguments {
     /**
     * The advanced metrics categories enabled for the Storage Lens configuration. An empty list enables free metrics only.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/s3tables_storage_lens#advanced_metrics_categories CcStorageLens#advanced_metrics_categories}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/s3tables_storage_lens#advanced_metrics_categories CcStorageLens#advanced_metrics_categories}
     */
     readonly advancedMetricsCategories: string[];
     /**
     * Specifies the AWS Organization for an organization-level Storage Lens configuration.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/s3tables_storage_lens#aws_org CcStorageLens#aws_org}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/s3tables_storage_lens#aws_org CcStorageLens#aws_org}
     */
     readonly awsOrg?: CcStorageLens.AwsOrgProperty;
     /**
     * Specifies where Storage Lens metrics are exported.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/s3tables_storage_lens#data_export CcStorageLens#data_export}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/s3tables_storage_lens#data_export CcStorageLens#data_export}
     */
     readonly dataExport?: CcStorageLens.DataExportProperty;
     /**
     * Specifies a set of table buckets and regions that scope the Storage Lens configuration. Include and Exclude cannot both be set.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/s3tables_storage_lens#exclude CcStorageLens#exclude}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/s3tables_storage_lens#exclude CcStorageLens#exclude}
     */
     readonly exclude?: CcStorageLens.ExcludeProperty;
     /**
     * Specifies a set of table buckets and regions that scope the Storage Lens configuration. Include and Exclude cannot both be set.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/s3tables_storage_lens#include CcStorageLens#include}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/s3tables_storage_lens#include CcStorageLens#include}
     */
     readonly include?: CcStorageLens.IncludeProperty;
     /**
     * Indicates whether the Storage Lens configuration is enabled.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/s3tables_storage_lens#is_enabled CcStorageLens#is_enabled}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/s3tables_storage_lens#is_enabled CcStorageLens#is_enabled}
     */
     readonly isEnabled: boolean | cdktn.IResolvable;
     /**
     * The customer-provided identifier of the Storage Lens configuration. Unique within the account and region.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/s3tables_storage_lens#storage_lens_configuration_id CcStorageLens#storage_lens_configuration_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/s3tables_storage_lens#storage_lens_configuration_id CcStorageLens#storage_lens_configuration_id}
     */
     readonly storageLensConfigurationId: string;
     /**
     * User tags (key-value pairs) to associate with the Storage Lens configuration.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/s3tables_storage_lens#tags CcStorageLens#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/s3tables_storage_lens#tags CcStorageLens#tags}
     */
     readonly tags?: CcStorageLens.TagsProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/s3tables_storage_lens awscc_s3tables_storage_lens}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/s3tables_storage_lens awscc_s3tables_storage_lens}
 */
 export class CcStorageLens extends cdktn.TerraformResource {
 
@@ -74,7 +74,7 @@ export class CcStorageLens extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcStorageLens resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcStorageLens to import
-    * @param importFromId The id of the existing CcStorageLens that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/s3tables_storage_lens#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcStorageLens that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/s3tables_storage_lens#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcStorageLens to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -93,7 +93,7 @@ export class CcStorageLens extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/s3tables_storage_lens awscc_s3tables_storage_lens} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/s3tables_storage_lens awscc_s3tables_storage_lens} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -104,7 +104,7 @@ export class CcStorageLens extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_s3tables_storage_lens',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.112.0'
+                providerVersion: '1.112.1'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -735,7 +735,7 @@ export interface AwsOrgProperty {
     /**
     * The ARN of the AWS Organization.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/s3tables_storage_lens#arn CcStorageLens#arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/s3tables_storage_lens#arn CcStorageLens#arn}
     */
     readonly arn?: string;
 }
@@ -801,7 +801,7 @@ export interface CloudwatchMetricsProperty {
     /**
     * Indicates whether CloudWatch publishing is enabled.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/s3tables_storage_lens#is_enabled CcStorageLens#is_enabled}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/s3tables_storage_lens#is_enabled CcStorageLens#is_enabled}
     */
     readonly isEnabled?: boolean | cdktn.IResolvable;
 }
@@ -867,13 +867,13 @@ export interface DataExportS3BucketDestinationEncryptionProperty {
     /**
     * ARN of the KMS key to use for encryption
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/s3tables_storage_lens#kms_key_arn CcStorageLens#kms_key_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/s3tables_storage_lens#kms_key_arn CcStorageLens#kms_key_arn}
     */
     readonly kmsKeyArn?: string;
     /**
     * Server-side encryption algorithm
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/s3tables_storage_lens#sse_algorithm CcStorageLens#sse_algorithm}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/s3tables_storage_lens#sse_algorithm CcStorageLens#sse_algorithm}
     */
     readonly sseAlgorithm?: string;
 }
@@ -961,37 +961,37 @@ export interface S3BucketDestinationProperty {
     /**
     * The AWS account ID that owns the destination bucket. Must match the account that owns the Storage Lens configuration.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/s3tables_storage_lens#account_id CcStorageLens#account_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/s3tables_storage_lens#account_id CcStorageLens#account_id}
     */
     readonly accountId?: string;
     /**
     * The ARN of the destination bucket.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/s3tables_storage_lens#arn CcStorageLens#arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/s3tables_storage_lens#arn CcStorageLens#arn}
     */
     readonly arn?: string;
     /**
     * Specifies encryption settings for an export destination
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/s3tables_storage_lens#encryption CcStorageLens#encryption}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/s3tables_storage_lens#encryption CcStorageLens#encryption}
     */
     readonly encryption?: DataExportS3BucketDestinationEncryptionProperty;
     /**
     * The export format.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/s3tables_storage_lens#format CcStorageLens#format}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/s3tables_storage_lens#format CcStorageLens#format}
     */
     readonly format?: string;
     /**
     * The schema version of the export file.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/s3tables_storage_lens#output_schema_version CcStorageLens#output_schema_version}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/s3tables_storage_lens#output_schema_version CcStorageLens#output_schema_version}
     */
     readonly outputSchemaVersion?: string;
     /**
     * The prefix under which the export is written.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/s3tables_storage_lens#prefix CcStorageLens#prefix}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/s3tables_storage_lens#prefix CcStorageLens#prefix}
     */
     readonly prefix?: string;
 }
@@ -1167,13 +1167,13 @@ export interface DataExportStorageLensTableDestinationEncryptionProperty {
     /**
     * ARN of the KMS key to use for encryption
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/s3tables_storage_lens#kms_key_arn CcStorageLens#kms_key_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/s3tables_storage_lens#kms_key_arn CcStorageLens#kms_key_arn}
     */
     readonly kmsKeyArn?: string;
     /**
     * Server-side encryption algorithm
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/s3tables_storage_lens#sse_algorithm CcStorageLens#sse_algorithm}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/s3tables_storage_lens#sse_algorithm CcStorageLens#sse_algorithm}
     */
     readonly sseAlgorithm?: string;
 }
@@ -1261,13 +1261,13 @@ export interface StorageLensTableDestinationProperty {
     /**
     * Specifies encryption settings for an export destination
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/s3tables_storage_lens#encryption CcStorageLens#encryption}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/s3tables_storage_lens#encryption CcStorageLens#encryption}
     */
     readonly encryption?: DataExportStorageLensTableDestinationEncryptionProperty;
     /**
     * Indicates whether the S3 Tables export is enabled.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/s3tables_storage_lens#is_enabled CcStorageLens#is_enabled}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/s3tables_storage_lens#is_enabled CcStorageLens#is_enabled}
     */
     readonly isEnabled?: boolean | cdktn.IResolvable;
 }
@@ -1355,19 +1355,19 @@ export interface DataExportProperty {
     /**
     * Specifies whether Storage Lens metrics are published to CloudWatch.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/s3tables_storage_lens#cloudwatch_metrics CcStorageLens#cloudwatch_metrics}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/s3tables_storage_lens#cloudwatch_metrics CcStorageLens#cloudwatch_metrics}
     */
     readonly cloudwatchMetrics?: CloudwatchMetricsProperty;
     /**
     * Specifies the general purpose S3 bucket destination for the Storage Lens metrics export.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/s3tables_storage_lens#s3_bucket_destination CcStorageLens#s3_bucket_destination}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/s3tables_storage_lens#s3_bucket_destination CcStorageLens#s3_bucket_destination}
     */
     readonly s3BucketDestination?: S3BucketDestinationProperty;
     /**
     * Specifies whether Storage Lens metrics are exported to S3 Tables in the account.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/s3tables_storage_lens#storage_lens_table_destination CcStorageLens#storage_lens_table_destination}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/s3tables_storage_lens#storage_lens_table_destination CcStorageLens#storage_lens_table_destination}
     */
     readonly storageLensTableDestination?: StorageLensTableDestinationProperty;
 }
@@ -1477,13 +1477,13 @@ export interface ExcludeProperty {
     /**
     * The list of AWS Regions.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/s3tables_storage_lens#regions CcStorageLens#regions}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/s3tables_storage_lens#regions CcStorageLens#regions}
     */
     readonly regions?: string[];
     /**
     * The list of table bucket ARNs.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/s3tables_storage_lens#table_buckets CcStorageLens#table_buckets}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/s3tables_storage_lens#table_buckets CcStorageLens#table_buckets}
     */
     readonly tableBuckets?: string[];
 }
@@ -1571,13 +1571,13 @@ export interface IncludeProperty {
     /**
     * The list of AWS Regions.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/s3tables_storage_lens#regions CcStorageLens#regions}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/s3tables_storage_lens#regions CcStorageLens#regions}
     */
     readonly regions?: string[];
     /**
     * The list of table bucket ARNs.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/s3tables_storage_lens#table_buckets CcStorageLens#table_buckets}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/s3tables_storage_lens#table_buckets CcStorageLens#table_buckets}
     */
     readonly tableBuckets?: string[];
 }
@@ -1665,13 +1665,13 @@ export interface TagsProperty {
     /**
     * Tag key must be between 1 to 128 characters in length. Tag key cannot start with 'aws:' and can only contain alphanumeric characters, spaces, _, ., /, =, +, -, and @.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/s3tables_storage_lens#key CcStorageLens#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/s3tables_storage_lens#key CcStorageLens#key}
     */
     readonly key?: string;
     /**
     * Tag value must be between 0 to 256 characters in length. Tag value can only contain alphanumeric characters, spaces, _, ., /, =, +, -, and @.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/s3tables_storage_lens#value CcStorageLens#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/s3tables_storage_lens#value CcStorageLens#value}
     */
     readonly value?: string;
 }

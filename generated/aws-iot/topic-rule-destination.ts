@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_topic_rule_destination
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/iot_topic_rule_destination
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,31 +10,31 @@ export interface CcTopicRuleDestinationProps extends cdktn.TerraformMetaArgument
     /**
     * HTTP URL destination properties.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_topic_rule_destination#http_url_properties CcTopicRuleDestination#http_url_properties}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/iot_topic_rule_destination#http_url_properties CcTopicRuleDestination#http_url_properties}
     */
     readonly httpUrlProperties?: CcTopicRuleDestination.HttpUrlDestinationSummaryProperty;
     /**
     * InfluxDB destination properties.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_topic_rule_destination#influx_db_properties CcTopicRuleDestination#influx_db_properties}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/iot_topic_rule_destination#influx_db_properties CcTopicRuleDestination#influx_db_properties}
     */
     readonly influxDbProperties?: CcTopicRuleDestination.InfluxDBDestinationPropertiesProperty;
     /**
     * The status of the TopicRuleDestination.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_topic_rule_destination#status CcTopicRuleDestination#status}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/iot_topic_rule_destination#status CcTopicRuleDestination#status}
     */
     readonly status?: string;
     /**
     * VPC destination properties.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_topic_rule_destination#vpc_properties CcTopicRuleDestination#vpc_properties}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/iot_topic_rule_destination#vpc_properties CcTopicRuleDestination#vpc_properties}
     */
     readonly vpcProperties?: CcTopicRuleDestination.VpcDestinationPropertiesProperty;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_topic_rule_destination awscc_iot_topic_rule_destination}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/iot_topic_rule_destination awscc_iot_topic_rule_destination}
 */
 export class CcTopicRuleDestination extends cdktn.TerraformResource {
 
@@ -50,7 +50,7 @@ export class CcTopicRuleDestination extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcTopicRuleDestination resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcTopicRuleDestination to import
-    * @param importFromId The id of the existing CcTopicRuleDestination that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_topic_rule_destination#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcTopicRuleDestination that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/iot_topic_rule_destination#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcTopicRuleDestination to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -72,7 +72,7 @@ export class CcTopicRuleDestination extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_topic_rule_destination awscc_iot_topic_rule_destination} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/iot_topic_rule_destination awscc_iot_topic_rule_destination} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -83,7 +83,7 @@ export class CcTopicRuleDestination extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_iot_topic_rule_destination',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.112.0'
+                providerVersion: '1.112.1'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -378,7 +378,7 @@ export function ccTopicRuleDestinationVpcDestinationPropertiesPropertyToHclTerra
 export namespace CcTopicRuleDestination {
 export interface HttpUrlDestinationSummaryProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_topic_rule_destination#confirmation_url CcTopicRuleDestination#confirmation_url}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/iot_topic_rule_destination#confirmation_url CcTopicRuleDestination#confirmation_url}
     */
     readonly confirmationUrl?: string;
 }
@@ -444,31 +444,31 @@ export interface InfluxDBDestinationPropertiesProperty {
     /**
     * The endpoint URL of the InfluxDB database.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_topic_rule_destination#endpoint CcTopicRuleDestination#endpoint}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/iot_topic_rule_destination#endpoint CcTopicRuleDestination#endpoint}
     */
     readonly endpoint?: string;
     /**
     * The version of the InfluxDB database (for example, V2 or V3).
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_topic_rule_destination#influx_db_version CcTopicRuleDestination#influx_db_version}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/iot_topic_rule_destination#influx_db_version CcTopicRuleDestination#influx_db_version}
     */
     readonly influxDbVersion?: string;
     /**
     * The ARN or name of the Secrets Manager secret containing the InfluxDB API token.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_topic_rule_destination#secret_id CcTopicRuleDestination#secret_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/iot_topic_rule_destination#secret_id CcTopicRuleDestination#secret_id}
     */
     readonly secretId?: string;
     /**
     * The key name within the secret that contains the InfluxDB token.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_topic_rule_destination#secret_key CcTopicRuleDestination#secret_key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/iot_topic_rule_destination#secret_key CcTopicRuleDestination#secret_key}
     */
     readonly secretKey?: string;
     /**
     * The type of the secret value (SecretString or SecretBinary).
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_topic_rule_destination#secret_type CcTopicRuleDestination#secret_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/iot_topic_rule_destination#secret_type CcTopicRuleDestination#secret_type}
     */
     readonly secretType?: string;
 }
@@ -620,19 +620,19 @@ export class InfluxDBDestinationPropertiesPropertyOutputReference extends cdktn.
 }
 export interface VpcDestinationPropertiesProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_topic_rule_destination#role_arn CcTopicRuleDestination#role_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/iot_topic_rule_destination#role_arn CcTopicRuleDestination#role_arn}
     */
     readonly roleArn?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_topic_rule_destination#security_groups CcTopicRuleDestination#security_groups}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/iot_topic_rule_destination#security_groups CcTopicRuleDestination#security_groups}
     */
     readonly securityGroups?: string[];
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_topic_rule_destination#subnet_ids CcTopicRuleDestination#subnet_ids}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/iot_topic_rule_destination#subnet_ids CcTopicRuleDestination#subnet_ids}
     */
     readonly subnetIds?: string[];
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_topic_rule_destination#vpc_id CcTopicRuleDestination#vpc_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/iot_topic_rule_destination#vpc_id CcTopicRuleDestination#vpc_id}
     */
     readonly vpcId?: string;
 }

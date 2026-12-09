@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/apiportal_managed_api
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/apiportal_managed_api
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,19 +10,19 @@ export interface CcManagedApiProps extends cdktn.TerraformMetaArguments {
     /**
     * Identifies a discovered API by its source resource, method, hostname, port, and path.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/apiportal_managed_api#api_signature CcManagedApi#api_signature}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/apiportal_managed_api#api_signature CcManagedApi#api_signature}
     */
     readonly apiSignature: CcManagedApi.ApiSignatureProperty;
     /**
     * The tags associated with the managed API.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/apiportal_managed_api#tags CcManagedApi#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/apiportal_managed_api#tags CcManagedApi#tags}
     */
     readonly tags?: CcManagedApi.TagsProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/apiportal_managed_api awscc_apiportal_managed_api}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/apiportal_managed_api awscc_apiportal_managed_api}
 */
 export class CcManagedApi extends cdktn.TerraformResource {
 
@@ -38,7 +38,7 @@ export class CcManagedApi extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcManagedApi resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcManagedApi to import
-    * @param importFromId The id of the existing CcManagedApi that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/apiportal_managed_api#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcManagedApi that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/apiportal_managed_api#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcManagedApi to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -57,7 +57,7 @@ export class CcManagedApi extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/apiportal_managed_api awscc_apiportal_managed_api} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/apiportal_managed_api awscc_apiportal_managed_api} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -68,7 +68,7 @@ export class CcManagedApi extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_apiportal_managed_api',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.112.0'
+                providerVersion: '1.112.1'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -280,31 +280,31 @@ export interface ApiSignatureProperty {
     /**
     * The front-door hostname of the API.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/apiportal_managed_api#hostname CcManagedApi#hostname}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/apiportal_managed_api#hostname CcManagedApi#hostname}
     */
     readonly hostname: string;
     /**
     * The HTTP method of the API.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/apiportal_managed_api#method CcManagedApi#method}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/apiportal_managed_api#method CcManagedApi#method}
     */
     readonly method: string;
     /**
     * The route path of the API.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/apiportal_managed_api#path CcManagedApi#path}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/apiportal_managed_api#path CcManagedApi#path}
     */
     readonly path: string;
     /**
     * The port the API is served on.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/apiportal_managed_api#port CcManagedApi#port}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/apiportal_managed_api#port CcManagedApi#port}
     */
     readonly port: number;
     /**
     * ARN of the source-service resource (API Gateway stage, load balancer, or CloudFront distribution).
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/apiportal_managed_api#resource_arn CcManagedApi#resource_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/apiportal_managed_api#resource_arn CcManagedApi#resource_arn}
     */
     readonly resourceArn: string;
 }
@@ -441,11 +441,11 @@ export class ApiSignaturePropertyOutputReference extends cdktn.ComplexObject {
 }
 export interface TagsProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/apiportal_managed_api#key CcManagedApi#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/apiportal_managed_api#key CcManagedApi#key}
     */
     readonly key?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/apiportal_managed_api#value CcManagedApi#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/apiportal_managed_api#value CcManagedApi#value}
     */
     readonly value?: string;
 }

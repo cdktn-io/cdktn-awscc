@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/logs_transformer
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/logs_transformer
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,19 +10,19 @@ export interface CcTransformerProps extends cdktn.TerraformMetaArguments {
     /**
     * Existing log group that you want to associate with this transformer.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/logs_transformer#log_group_identifier CcTransformer#log_group_identifier}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/logs_transformer#log_group_identifier CcTransformer#log_group_identifier}
     */
     readonly logGroupIdentifier: string;
     /**
     * List of processors in a transformer
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/logs_transformer#transformer_config CcTransformer#transformer_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/logs_transformer#transformer_config CcTransformer#transformer_config}
     */
     readonly transformerConfig: CcTransformer.ProcessorProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/logs_transformer awscc_logs_transformer}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/logs_transformer awscc_logs_transformer}
 */
 export class CcTransformer extends cdktn.TerraformResource {
 
@@ -38,7 +38,7 @@ export class CcTransformer extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcTransformer resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcTransformer to import
-    * @param importFromId The id of the existing CcTransformer that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/logs_transformer#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcTransformer that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/logs_transformer#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcTransformer to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -79,7 +79,7 @@ export class CcTransformer extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/logs_transformer awscc_logs_transformer} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/logs_transformer awscc_logs_transformer} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -90,7 +90,7 @@ export class CcTransformer extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_logs_transformer',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.112.0'
+                providerVersion: '1.112.1'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -1525,15 +1525,15 @@ export function ccTransformerProcessorPropertyToHclTerraform(struct?: CcTransfor
 export namespace CcTransformer {
 export interface AddKeyEntryProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/logs_transformer#key CcTransformer#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/logs_transformer#key CcTransformer#key}
     */
     readonly key?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/logs_transformer#overwrite_if_exists CcTransformer#overwrite_if_exists}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/logs_transformer#overwrite_if_exists CcTransformer#overwrite_if_exists}
     */
     readonly overwriteIfExists?: boolean | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/logs_transformer#value CcTransformer#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/logs_transformer#value CcTransformer#value}
     */
     readonly value?: string;
 }
@@ -1663,7 +1663,7 @@ export class AddKeyEntryPropertyList extends cdktn.ComplexList {
 }
 export interface AddKeysProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/logs_transformer#entries CcTransformer#entries}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/logs_transformer#entries CcTransformer#entries}
     */
     readonly entries?: AddKeyEntryProperty[] | cdktn.IResolvable;
 }
@@ -1727,15 +1727,15 @@ export class AddKeysPropertyOutputReference extends cdktn.ComplexObject {
 }
 export interface CopyValueEntryProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/logs_transformer#overwrite_if_exists CcTransformer#overwrite_if_exists}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/logs_transformer#overwrite_if_exists CcTransformer#overwrite_if_exists}
     */
     readonly overwriteIfExists?: boolean | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/logs_transformer#source CcTransformer#source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/logs_transformer#source CcTransformer#source}
     */
     readonly source?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/logs_transformer#target CcTransformer#target}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/logs_transformer#target CcTransformer#target}
     */
     readonly target?: string;
 }
@@ -1865,7 +1865,7 @@ export class CopyValueEntryPropertyList extends cdktn.ComplexList {
 }
 export interface CopyValueProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/logs_transformer#entries CcTransformer#entries}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/logs_transformer#entries CcTransformer#entries}
     */
     readonly entries?: CopyValueEntryProperty[] | cdktn.IResolvable;
 }
@@ -1929,19 +1929,19 @@ export class CopyValuePropertyOutputReference extends cdktn.ComplexObject {
 }
 export interface CsvProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/logs_transformer#columns CcTransformer#columns}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/logs_transformer#columns CcTransformer#columns}
     */
     readonly columns?: string[];
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/logs_transformer#delimiter CcTransformer#delimiter}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/logs_transformer#delimiter CcTransformer#delimiter}
     */
     readonly delimiter?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/logs_transformer#quote_character CcTransformer#quote_character}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/logs_transformer#quote_character CcTransformer#quote_character}
     */
     readonly quoteCharacter?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/logs_transformer#source CcTransformer#source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/logs_transformer#source CcTransformer#source}
     */
     readonly source?: string;
 }
@@ -2071,31 +2071,31 @@ export class CsvPropertyOutputReference extends cdktn.ComplexObject {
 }
 export interface DateTimeConverterProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/logs_transformer#locale CcTransformer#locale}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/logs_transformer#locale CcTransformer#locale}
     */
     readonly locale?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/logs_transformer#match_patterns CcTransformer#match_patterns}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/logs_transformer#match_patterns CcTransformer#match_patterns}
     */
     readonly matchPatterns?: string[];
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/logs_transformer#source CcTransformer#source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/logs_transformer#source CcTransformer#source}
     */
     readonly source?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/logs_transformer#source_timezone CcTransformer#source_timezone}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/logs_transformer#source_timezone CcTransformer#source_timezone}
     */
     readonly sourceTimezone?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/logs_transformer#target CcTransformer#target}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/logs_transformer#target CcTransformer#target}
     */
     readonly target?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/logs_transformer#target_format CcTransformer#target_format}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/logs_transformer#target_format CcTransformer#target_format}
     */
     readonly targetFormat?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/logs_transformer#target_timezone CcTransformer#target_timezone}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/logs_transformer#target_timezone CcTransformer#target_timezone}
     */
     readonly targetTimezone?: string;
 }
@@ -2291,7 +2291,7 @@ export class DateTimeConverterPropertyOutputReference extends cdktn.ComplexObjec
 }
 export interface DeleteKeysProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/logs_transformer#with_keys CcTransformer#with_keys}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/logs_transformer#with_keys CcTransformer#with_keys}
     */
     readonly withKeys?: string[];
 }
@@ -2355,11 +2355,11 @@ export class DeleteKeysPropertyOutputReference extends cdktn.ComplexObject {
 }
 export interface GrokProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/logs_transformer#match CcTransformer#match}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/logs_transformer#match CcTransformer#match}
     */
     readonly match?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/logs_transformer#source CcTransformer#source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/logs_transformer#source CcTransformer#source}
     */
     readonly source?: string;
 }
@@ -2445,27 +2445,27 @@ export class GrokPropertyOutputReference extends cdktn.ComplexObject {
 }
 export interface ListToMapProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/logs_transformer#flatten CcTransformer#flatten}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/logs_transformer#flatten CcTransformer#flatten}
     */
     readonly flatten?: boolean | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/logs_transformer#flattened_element CcTransformer#flattened_element}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/logs_transformer#flattened_element CcTransformer#flattened_element}
     */
     readonly flattenedElement?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/logs_transformer#key CcTransformer#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/logs_transformer#key CcTransformer#key}
     */
     readonly key?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/logs_transformer#source CcTransformer#source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/logs_transformer#source CcTransformer#source}
     */
     readonly source?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/logs_transformer#target CcTransformer#target}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/logs_transformer#target CcTransformer#target}
     */
     readonly target?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/logs_transformer#value_key CcTransformer#value_key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/logs_transformer#value_key CcTransformer#value_key}
     */
     readonly valueKey?: string;
 }
@@ -2639,7 +2639,7 @@ export class ListToMapPropertyOutputReference extends cdktn.ComplexObject {
 }
 export interface LowerCaseStringProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/logs_transformer#with_keys CcTransformer#with_keys}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/logs_transformer#with_keys CcTransformer#with_keys}
     */
     readonly withKeys?: string[];
 }
@@ -2703,15 +2703,15 @@ export class LowerCaseStringPropertyOutputReference extends cdktn.ComplexObject 
 }
 export interface MoveKeyEntryProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/logs_transformer#overwrite_if_exists CcTransformer#overwrite_if_exists}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/logs_transformer#overwrite_if_exists CcTransformer#overwrite_if_exists}
     */
     readonly overwriteIfExists?: boolean | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/logs_transformer#source CcTransformer#source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/logs_transformer#source CcTransformer#source}
     */
     readonly source?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/logs_transformer#target CcTransformer#target}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/logs_transformer#target CcTransformer#target}
     */
     readonly target?: string;
 }
@@ -2841,7 +2841,7 @@ export class MoveKeyEntryPropertyList extends cdktn.ComplexList {
 }
 export interface MoveKeysProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/logs_transformer#entries CcTransformer#entries}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/logs_transformer#entries CcTransformer#entries}
     */
     readonly entries?: MoveKeyEntryProperty[] | cdktn.IResolvable;
 }
@@ -2905,7 +2905,7 @@ export class MoveKeysPropertyOutputReference extends cdktn.ComplexObject {
 }
 export interface ParseCloudfrontProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/logs_transformer#source CcTransformer#source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/logs_transformer#source CcTransformer#source}
     */
     readonly source?: string;
 }
@@ -2969,11 +2969,11 @@ export class ParseCloudfrontPropertyOutputReference extends cdktn.ComplexObject 
 }
 export interface ParseJSONProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/logs_transformer#destination CcTransformer#destination}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/logs_transformer#destination CcTransformer#destination}
     */
     readonly destination?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/logs_transformer#source CcTransformer#source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/logs_transformer#source CcTransformer#source}
     */
     readonly source?: string;
 }
@@ -3059,31 +3059,31 @@ export class ParseJSONPropertyOutputReference extends cdktn.ComplexObject {
 }
 export interface ParseKeyValueProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/logs_transformer#destination CcTransformer#destination}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/logs_transformer#destination CcTransformer#destination}
     */
     readonly destination?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/logs_transformer#field_delimiter CcTransformer#field_delimiter}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/logs_transformer#field_delimiter CcTransformer#field_delimiter}
     */
     readonly fieldDelimiter?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/logs_transformer#key_prefix CcTransformer#key_prefix}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/logs_transformer#key_prefix CcTransformer#key_prefix}
     */
     readonly keyPrefix?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/logs_transformer#key_value_delimiter CcTransformer#key_value_delimiter}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/logs_transformer#key_value_delimiter CcTransformer#key_value_delimiter}
     */
     readonly keyValueDelimiter?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/logs_transformer#non_match_value CcTransformer#non_match_value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/logs_transformer#non_match_value CcTransformer#non_match_value}
     */
     readonly nonMatchValue?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/logs_transformer#overwrite_if_exists CcTransformer#overwrite_if_exists}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/logs_transformer#overwrite_if_exists CcTransformer#overwrite_if_exists}
     */
     readonly overwriteIfExists?: boolean | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/logs_transformer#source CcTransformer#source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/logs_transformer#source CcTransformer#source}
     */
     readonly source?: string;
 }
@@ -3279,7 +3279,7 @@ export class ParseKeyValuePropertyOutputReference extends cdktn.ComplexObject {
 }
 export interface ParsePostgresProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/logs_transformer#source CcTransformer#source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/logs_transformer#source CcTransformer#source}
     */
     readonly source?: string;
 }
@@ -3343,7 +3343,7 @@ export class ParsePostgresPropertyOutputReference extends cdktn.ComplexObject {
 }
 export interface ParseRoute53Property {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/logs_transformer#source CcTransformer#source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/logs_transformer#source CcTransformer#source}
     */
     readonly source?: string;
 }
@@ -3407,19 +3407,19 @@ export class ParseRoute53PropertyOutputReference extends cdktn.ComplexObject {
 }
 export interface ParseToOCSFProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/logs_transformer#event_source CcTransformer#event_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/logs_transformer#event_source CcTransformer#event_source}
     */
     readonly eventSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/logs_transformer#mapping_version CcTransformer#mapping_version}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/logs_transformer#mapping_version CcTransformer#mapping_version}
     */
     readonly mappingVersion?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/logs_transformer#ocsf_version CcTransformer#ocsf_version}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/logs_transformer#ocsf_version CcTransformer#ocsf_version}
     */
     readonly ocsfVersion?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/logs_transformer#source CcTransformer#source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/logs_transformer#source CcTransformer#source}
     */
     readonly source?: string;
 }
@@ -3549,7 +3549,7 @@ export class ParseToOCSFPropertyOutputReference extends cdktn.ComplexObject {
 }
 export interface ParseVPCProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/logs_transformer#source CcTransformer#source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/logs_transformer#source CcTransformer#source}
     */
     readonly source?: string;
 }
@@ -3613,7 +3613,7 @@ export class ParseVPCPropertyOutputReference extends cdktn.ComplexObject {
 }
 export interface ParseWAFProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/logs_transformer#source CcTransformer#source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/logs_transformer#source CcTransformer#source}
     */
     readonly source?: string;
 }
@@ -3677,15 +3677,15 @@ export class ParseWAFPropertyOutputReference extends cdktn.ComplexObject {
 }
 export interface RenameKeyEntryProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/logs_transformer#key CcTransformer#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/logs_transformer#key CcTransformer#key}
     */
     readonly key?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/logs_transformer#overwrite_if_exists CcTransformer#overwrite_if_exists}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/logs_transformer#overwrite_if_exists CcTransformer#overwrite_if_exists}
     */
     readonly overwriteIfExists?: boolean | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/logs_transformer#rename_to CcTransformer#rename_to}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/logs_transformer#rename_to CcTransformer#rename_to}
     */
     readonly renameTo?: string;
 }
@@ -3815,7 +3815,7 @@ export class RenameKeyEntryPropertyList extends cdktn.ComplexList {
 }
 export interface RenameKeysProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/logs_transformer#entries CcTransformer#entries}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/logs_transformer#entries CcTransformer#entries}
     */
     readonly entries?: RenameKeyEntryProperty[] | cdktn.IResolvable;
 }
@@ -3879,11 +3879,11 @@ export class RenameKeysPropertyOutputReference extends cdktn.ComplexObject {
 }
 export interface SplitStringEntryProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/logs_transformer#delimiter CcTransformer#delimiter}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/logs_transformer#delimiter CcTransformer#delimiter}
     */
     readonly delimiter?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/logs_transformer#source CcTransformer#source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/logs_transformer#source CcTransformer#source}
     */
     readonly source?: string;
 }
@@ -3991,7 +3991,7 @@ export class SplitStringEntryPropertyList extends cdktn.ComplexList {
 }
 export interface SplitStringProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/logs_transformer#entries CcTransformer#entries}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/logs_transformer#entries CcTransformer#entries}
     */
     readonly entries?: SplitStringEntryProperty[] | cdktn.IResolvable;
 }
@@ -4055,15 +4055,15 @@ export class SplitStringPropertyOutputReference extends cdktn.ComplexObject {
 }
 export interface SubstituteStringEntryProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/logs_transformer#from CcTransformer#from}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/logs_transformer#from CcTransformer#from}
     */
     readonly from?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/logs_transformer#source CcTransformer#source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/logs_transformer#source CcTransformer#source}
     */
     readonly source?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/logs_transformer#to CcTransformer#to}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/logs_transformer#to CcTransformer#to}
     */
     readonly to?: string;
 }
@@ -4193,7 +4193,7 @@ export class SubstituteStringEntryPropertyList extends cdktn.ComplexList {
 }
 export interface SubstituteStringProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/logs_transformer#entries CcTransformer#entries}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/logs_transformer#entries CcTransformer#entries}
     */
     readonly entries?: SubstituteStringEntryProperty[] | cdktn.IResolvable;
 }
@@ -4257,7 +4257,7 @@ export class SubstituteStringPropertyOutputReference extends cdktn.ComplexObject
 }
 export interface TrimStringProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/logs_transformer#with_keys CcTransformer#with_keys}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/logs_transformer#with_keys CcTransformer#with_keys}
     */
     readonly withKeys?: string[];
 }
@@ -4321,11 +4321,11 @@ export class TrimStringPropertyOutputReference extends cdktn.ComplexObject {
 }
 export interface TypeConverterEntryProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/logs_transformer#key CcTransformer#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/logs_transformer#key CcTransformer#key}
     */
     readonly key?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/logs_transformer#type CcTransformer#type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/logs_transformer#type CcTransformer#type}
     */
     readonly type?: string;
 }
@@ -4433,7 +4433,7 @@ export class TypeConverterEntryPropertyList extends cdktn.ComplexList {
 }
 export interface TypeConverterProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/logs_transformer#entries CcTransformer#entries}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/logs_transformer#entries CcTransformer#entries}
     */
     readonly entries?: TypeConverterEntryProperty[] | cdktn.IResolvable;
 }
@@ -4497,7 +4497,7 @@ export class TypeConverterPropertyOutputReference extends cdktn.ComplexObject {
 }
 export interface UpperCaseStringProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/logs_transformer#with_keys CcTransformer#with_keys}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/logs_transformer#with_keys CcTransformer#with_keys}
     */
     readonly withKeys?: string[];
 }
@@ -4561,95 +4561,95 @@ export class UpperCaseStringPropertyOutputReference extends cdktn.ComplexObject 
 }
 export interface ProcessorProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/logs_transformer#add_keys CcTransformer#add_keys}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/logs_transformer#add_keys CcTransformer#add_keys}
     */
     readonly addKeys?: AddKeysProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/logs_transformer#copy_value CcTransformer#copy_value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/logs_transformer#copy_value CcTransformer#copy_value}
     */
     readonly copyValue?: CopyValueProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/logs_transformer#csv CcTransformer#csv}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/logs_transformer#csv CcTransformer#csv}
     */
     readonly csv?: CsvProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/logs_transformer#date_time_converter CcTransformer#date_time_converter}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/logs_transformer#date_time_converter CcTransformer#date_time_converter}
     */
     readonly dateTimeConverter?: DateTimeConverterProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/logs_transformer#delete_keys CcTransformer#delete_keys}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/logs_transformer#delete_keys CcTransformer#delete_keys}
     */
     readonly deleteKeys?: DeleteKeysProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/logs_transformer#grok CcTransformer#grok}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/logs_transformer#grok CcTransformer#grok}
     */
     readonly grok?: GrokProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/logs_transformer#list_to_map CcTransformer#list_to_map}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/logs_transformer#list_to_map CcTransformer#list_to_map}
     */
     readonly listToMap?: ListToMapProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/logs_transformer#lower_case_string CcTransformer#lower_case_string}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/logs_transformer#lower_case_string CcTransformer#lower_case_string}
     */
     readonly lowerCaseString?: LowerCaseStringProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/logs_transformer#move_keys CcTransformer#move_keys}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/logs_transformer#move_keys CcTransformer#move_keys}
     */
     readonly moveKeys?: MoveKeysProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/logs_transformer#parse_cloudfront CcTransformer#parse_cloudfront}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/logs_transformer#parse_cloudfront CcTransformer#parse_cloudfront}
     */
     readonly parseCloudfront?: ParseCloudfrontProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/logs_transformer#parse_json CcTransformer#parse_json}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/logs_transformer#parse_json CcTransformer#parse_json}
     */
     readonly parseJson?: ParseJSONProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/logs_transformer#parse_key_value CcTransformer#parse_key_value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/logs_transformer#parse_key_value CcTransformer#parse_key_value}
     */
     readonly parseKeyValue?: ParseKeyValueProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/logs_transformer#parse_postgres CcTransformer#parse_postgres}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/logs_transformer#parse_postgres CcTransformer#parse_postgres}
     */
     readonly parsePostgres?: ParsePostgresProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/logs_transformer#parse_route_53 CcTransformer#parse_route_53}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/logs_transformer#parse_route_53 CcTransformer#parse_route_53}
     */
     readonly parseRoute53?: ParseRoute53Property;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/logs_transformer#parse_to_ocsf CcTransformer#parse_to_ocsf}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/logs_transformer#parse_to_ocsf CcTransformer#parse_to_ocsf}
     */
     readonly parseToOcsf?: ParseToOCSFProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/logs_transformer#parse_vpc CcTransformer#parse_vpc}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/logs_transformer#parse_vpc CcTransformer#parse_vpc}
     */
     readonly parseVpc?: ParseVPCProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/logs_transformer#parse_waf CcTransformer#parse_waf}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/logs_transformer#parse_waf CcTransformer#parse_waf}
     */
     readonly parseWaf?: ParseWAFProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/logs_transformer#rename_keys CcTransformer#rename_keys}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/logs_transformer#rename_keys CcTransformer#rename_keys}
     */
     readonly renameKeys?: RenameKeysProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/logs_transformer#split_string CcTransformer#split_string}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/logs_transformer#split_string CcTransformer#split_string}
     */
     readonly splitString?: SplitStringProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/logs_transformer#substitute_string CcTransformer#substitute_string}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/logs_transformer#substitute_string CcTransformer#substitute_string}
     */
     readonly substituteString?: SubstituteStringProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/logs_transformer#trim_string CcTransformer#trim_string}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/logs_transformer#trim_string CcTransformer#trim_string}
     */
     readonly trimString?: TrimStringProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/logs_transformer#type_converter CcTransformer#type_converter}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/logs_transformer#type_converter CcTransformer#type_converter}
     */
     readonly typeConverter?: TypeConverterProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/logs_transformer#upper_case_string CcTransformer#upper_case_string}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/logs_transformer#upper_case_string CcTransformer#upper_case_string}
     */
     readonly upperCaseString?: UpperCaseStringProperty;
 }

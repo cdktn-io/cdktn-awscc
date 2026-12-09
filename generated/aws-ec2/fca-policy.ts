@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_fca_policy
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ec2_fca_policy
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,49 +10,49 @@ export interface CcFcaPolicyProps extends cdktn.TerraformMetaArguments {
     /**
     * The description of the FCA policy.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_fca_policy#description CcFcaPolicy#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ec2_fca_policy#description CcFcaPolicy#description}
     */
     readonly description?: string;
     /**
     * The FCA policy document for EC2 instance cost allocation.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_fca_policy#instance_fca_policy_document CcFcaPolicy#instance_fca_policy_document}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ec2_fca_policy#instance_fca_policy_document CcFcaPolicy#instance_fca_policy_document}
     */
     readonly instanceFcaPolicyDocument?: CcFcaPolicy.InstanceFcaPolicyDocumentProperty;
     /**
     * The FCA policy document for NAT gateway cost allocation.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_fca_policy#nat_fca_policy_document CcFcaPolicy#nat_fca_policy_document}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ec2_fca_policy#nat_fca_policy_document CcFcaPolicy#nat_fca_policy_document}
     */
     readonly natFcaPolicyDocument?: CcFcaPolicy.NatFcaPolicyDocumentProperty;
     /**
     * The type of network resource the FCA policy applies to.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_fca_policy#network_resource_type CcFcaPolicy#network_resource_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ec2_fca_policy#network_resource_type CcFcaPolicy#network_resource_type}
     */
     readonly networkResourceType: string;
     /**
     * The FCA policy document for VPC peering connection cost allocation.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_fca_policy#pcx_fca_policy_document CcFcaPolicy#pcx_fca_policy_document}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ec2_fca_policy#pcx_fca_policy_document CcFcaPolicy#pcx_fca_policy_document}
     */
     readonly pcxFcaPolicyDocument?: CcFcaPolicy.PcxFcaPolicyDocumentProperty;
     /**
     * Indicates whether show-back reporting is enabled for the FCA policy.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_fca_policy#show_back_enabled CcFcaPolicy#show_back_enabled}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ec2_fca_policy#show_back_enabled CcFcaPolicy#show_back_enabled}
     */
     readonly showBackEnabled?: boolean | cdktn.IResolvable;
     /**
     * The tags for the FCA policy.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_fca_policy#tags CcFcaPolicy#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ec2_fca_policy#tags CcFcaPolicy#tags}
     */
     readonly tags?: CcFcaPolicy.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_fca_policy awscc_ec2_fca_policy}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ec2_fca_policy awscc_ec2_fca_policy}
 */
 export class CcFcaPolicy extends cdktn.TerraformResource {
 
@@ -68,7 +68,7 @@ export class CcFcaPolicy extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcFcaPolicy resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcFcaPolicy to import
-    * @param importFromId The id of the existing CcFcaPolicy that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_fca_policy#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcFcaPolicy that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ec2_fca_policy#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcFcaPolicy to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -91,7 +91,7 @@ export class CcFcaPolicy extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_fca_policy awscc_ec2_fca_policy} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ec2_fca_policy awscc_ec2_fca_policy} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -102,7 +102,7 @@ export class CcFcaPolicy extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_ec2_fca_policy',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.112.0'
+                providerVersion: '1.112.1'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -740,13 +740,13 @@ export interface CidrMappingProperty {
     /**
     * The label for the CIDR range.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_fca_policy#cidr_label CcFcaPolicy#cidr_label}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ec2_fca_policy#cidr_label CcFcaPolicy#cidr_label}
     */
     readonly cidrLabel?: string;
     /**
     * The CIDR range.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_fca_policy#cidr_range CcFcaPolicy#cidr_range}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ec2_fca_policy#cidr_range CcFcaPolicy#cidr_range}
     */
     readonly cidrRange?: string;
 }
@@ -856,13 +856,13 @@ export interface CidrRangeSpecificationsProperty {
     /**
     * The CIDR range to label mappings.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_fca_policy#prefixes CcFcaPolicy#prefixes}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ec2_fca_policy#prefixes CcFcaPolicy#prefixes}
     */
     readonly prefixes?: CidrMappingProperty[] | cdktn.IResolvable;
     /**
     * The type of prefixes the mappings apply to.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_fca_policy#prefixes_type CcFcaPolicy#prefixes_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ec2_fca_policy#prefixes_type CcFcaPolicy#prefixes_type}
     */
     readonly prefixesType?: string;
 }
@@ -950,19 +950,19 @@ export interface InstanceFcaPolicyDocumentProperty {
     /**
     * CIDR range specifications, used when the reporting granularity is 'cidr'.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_fca_policy#cidr_range_specifications CcFcaPolicy#cidr_range_specifications}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ec2_fca_policy#cidr_range_specifications CcFcaPolicy#cidr_range_specifications}
     */
     readonly cidrRangeSpecifications?: CidrRangeSpecificationsProperty;
     /**
     * The cost dimensions to allocate.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_fca_policy#dimensions CcFcaPolicy#dimensions}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ec2_fca_policy#dimensions CcFcaPolicy#dimensions}
     */
     readonly dimensions?: string[];
     /**
     * The granularity at which costs are reported. Contains exactly one value.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_fca_policy#reporting_granularity CcFcaPolicy#reporting_granularity}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ec2_fca_policy#reporting_granularity CcFcaPolicy#reporting_granularity}
     */
     readonly reportingGranularity?: string[];
 }
@@ -1072,13 +1072,13 @@ export interface NatFcaPolicyDocumentCidrRangeSpecificationsPrefixesProperty {
     /**
     * The label for the CIDR range.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_fca_policy#cidr_label CcFcaPolicy#cidr_label}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ec2_fca_policy#cidr_label CcFcaPolicy#cidr_label}
     */
     readonly cidrLabel?: string;
     /**
     * The CIDR range.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_fca_policy#cidr_range CcFcaPolicy#cidr_range}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ec2_fca_policy#cidr_range CcFcaPolicy#cidr_range}
     */
     readonly cidrRange?: string;
 }
@@ -1188,13 +1188,13 @@ export interface NatFcaPolicyDocumentCidrRangeSpecificationsProperty {
     /**
     * The CIDR range to label mappings.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_fca_policy#prefixes CcFcaPolicy#prefixes}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ec2_fca_policy#prefixes CcFcaPolicy#prefixes}
     */
     readonly prefixes?: NatFcaPolicyDocumentCidrRangeSpecificationsPrefixesProperty[] | cdktn.IResolvable;
     /**
     * The type of prefixes the mappings apply to.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_fca_policy#prefixes_type CcFcaPolicy#prefixes_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ec2_fca_policy#prefixes_type CcFcaPolicy#prefixes_type}
     */
     readonly prefixesType?: string;
 }
@@ -1282,19 +1282,19 @@ export interface NatFcaPolicyDocumentProperty {
     /**
     * CIDR range specifications, used when the reporting granularity is 'cidr'.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_fca_policy#cidr_range_specifications CcFcaPolicy#cidr_range_specifications}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ec2_fca_policy#cidr_range_specifications CcFcaPolicy#cidr_range_specifications}
     */
     readonly cidrRangeSpecifications?: NatFcaPolicyDocumentCidrRangeSpecificationsProperty;
     /**
     * The cost dimensions to allocate.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_fca_policy#dimensions CcFcaPolicy#dimensions}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ec2_fca_policy#dimensions CcFcaPolicy#dimensions}
     */
     readonly dimensions?: string[];
     /**
     * The granularity at which costs are reported. Contains exactly one value.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_fca_policy#reporting_granularity CcFcaPolicy#reporting_granularity}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ec2_fca_policy#reporting_granularity CcFcaPolicy#reporting_granularity}
     */
     readonly reportingGranularity?: string[];
 }
@@ -1404,13 +1404,13 @@ export interface PcxFcaPolicyDocumentCidrRangeSpecificationsPrefixesProperty {
     /**
     * The label for the CIDR range.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_fca_policy#cidr_label CcFcaPolicy#cidr_label}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ec2_fca_policy#cidr_label CcFcaPolicy#cidr_label}
     */
     readonly cidrLabel?: string;
     /**
     * The CIDR range.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_fca_policy#cidr_range CcFcaPolicy#cidr_range}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ec2_fca_policy#cidr_range CcFcaPolicy#cidr_range}
     */
     readonly cidrRange?: string;
 }
@@ -1520,13 +1520,13 @@ export interface PcxFcaPolicyDocumentCidrRangeSpecificationsProperty {
     /**
     * The CIDR range to label mappings.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_fca_policy#prefixes CcFcaPolicy#prefixes}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ec2_fca_policy#prefixes CcFcaPolicy#prefixes}
     */
     readonly prefixes?: PcxFcaPolicyDocumentCidrRangeSpecificationsPrefixesProperty[] | cdktn.IResolvable;
     /**
     * The type of prefixes the mappings apply to.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_fca_policy#prefixes_type CcFcaPolicy#prefixes_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ec2_fca_policy#prefixes_type CcFcaPolicy#prefixes_type}
     */
     readonly prefixesType?: string;
 }
@@ -1614,19 +1614,19 @@ export interface PcxFcaPolicyDocumentProperty {
     /**
     * CIDR range specifications, used when the reporting granularity is 'cidr'.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_fca_policy#cidr_range_specifications CcFcaPolicy#cidr_range_specifications}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ec2_fca_policy#cidr_range_specifications CcFcaPolicy#cidr_range_specifications}
     */
     readonly cidrRangeSpecifications?: PcxFcaPolicyDocumentCidrRangeSpecificationsProperty;
     /**
     * The cost dimensions to allocate.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_fca_policy#dimensions CcFcaPolicy#dimensions}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ec2_fca_policy#dimensions CcFcaPolicy#dimensions}
     */
     readonly dimensions?: string[];
     /**
     * The granularity at which costs are reported. Contains exactly one value.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_fca_policy#reporting_granularity CcFcaPolicy#reporting_granularity}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ec2_fca_policy#reporting_granularity CcFcaPolicy#reporting_granularity}
     */
     readonly reportingGranularity?: string[];
 }
@@ -1734,11 +1734,11 @@ export class PcxFcaPolicyDocumentPropertyOutputReference extends cdktn.ComplexOb
 }
 export interface TagProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_fca_policy#key CcFcaPolicy#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ec2_fca_policy#key CcFcaPolicy#key}
     */
     readonly key?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_fca_policy#value CcFcaPolicy#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ec2_fca_policy#value CcFcaPolicy#value}
     */
     readonly value?: string;
 }

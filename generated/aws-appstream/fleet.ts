@@ -1,116 +1,116 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/appstream_fleet
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/appstream_fleet
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
 import * as cfnRuntime from '../_from-cfn';
 export interface CcFleetProps extends cdktn.TerraformMetaArguments {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/appstream_fleet#attributes_to_delete CcFleet#attributes_to_delete}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/appstream_fleet#attributes_to_delete CcFleet#attributes_to_delete}
     */
     readonly attributesToDelete?: string[];
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/appstream_fleet#compute_capacity CcFleet#compute_capacity}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/appstream_fleet#compute_capacity CcFleet#compute_capacity}
     */
     readonly computeCapacity?: CcFleet.ComputeCapacityProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/appstream_fleet#description CcFleet#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/appstream_fleet#description CcFleet#description}
     */
     readonly description?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/appstream_fleet#disable_imdsv1 CcFleet#disable_imdsv1}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/appstream_fleet#disable_imdsv1 CcFleet#disable_imdsv1}
     */
     readonly disableImdsv1?: boolean | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/appstream_fleet#disconnect_timeout_in_seconds CcFleet#disconnect_timeout_in_seconds}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/appstream_fleet#disconnect_timeout_in_seconds CcFleet#disconnect_timeout_in_seconds}
     */
     readonly disconnectTimeoutInSeconds?: number;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/appstream_fleet#display_name CcFleet#display_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/appstream_fleet#display_name CcFleet#display_name}
     */
     readonly displayName?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/appstream_fleet#domain_join_info CcFleet#domain_join_info}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/appstream_fleet#domain_join_info CcFleet#domain_join_info}
     */
     readonly domainJoinInfo?: CcFleet.DomainJoinInfoProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/appstream_fleet#enable_default_internet_access CcFleet#enable_default_internet_access}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/appstream_fleet#enable_default_internet_access CcFleet#enable_default_internet_access}
     */
     readonly enableDefaultInternetAccess?: boolean | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/appstream_fleet#fleet_type CcFleet#fleet_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/appstream_fleet#fleet_type CcFleet#fleet_type}
     */
     readonly fleetType?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/appstream_fleet#iam_role_arn CcFleet#iam_role_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/appstream_fleet#iam_role_arn CcFleet#iam_role_arn}
     */
     readonly iamRoleArn?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/appstream_fleet#idle_disconnect_timeout_in_seconds CcFleet#idle_disconnect_timeout_in_seconds}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/appstream_fleet#idle_disconnect_timeout_in_seconds CcFleet#idle_disconnect_timeout_in_seconds}
     */
     readonly idleDisconnectTimeoutInSeconds?: number;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/appstream_fleet#image_arn CcFleet#image_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/appstream_fleet#image_arn CcFleet#image_arn}
     */
     readonly imageArn?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/appstream_fleet#image_name CcFleet#image_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/appstream_fleet#image_name CcFleet#image_name}
     */
     readonly imageName?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/appstream_fleet#instance_type CcFleet#instance_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/appstream_fleet#instance_type CcFleet#instance_type}
     */
     readonly instanceType: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/appstream_fleet#max_concurrent_sessions CcFleet#max_concurrent_sessions}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/appstream_fleet#max_concurrent_sessions CcFleet#max_concurrent_sessions}
     */
     readonly maxConcurrentSessions?: number;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/appstream_fleet#max_sessions_per_instance CcFleet#max_sessions_per_instance}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/appstream_fleet#max_sessions_per_instance CcFleet#max_sessions_per_instance}
     */
     readonly maxSessionsPerInstance?: number;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/appstream_fleet#max_user_duration_in_seconds CcFleet#max_user_duration_in_seconds}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/appstream_fleet#max_user_duration_in_seconds CcFleet#max_user_duration_in_seconds}
     */
     readonly maxUserDurationInSeconds?: number;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/appstream_fleet#name CcFleet#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/appstream_fleet#name CcFleet#name}
     */
     readonly name: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/appstream_fleet#platform CcFleet#platform}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/appstream_fleet#platform CcFleet#platform}
     */
     readonly platform?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/appstream_fleet#root_volume_config CcFleet#root_volume_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/appstream_fleet#root_volume_config CcFleet#root_volume_config}
     */
     readonly rootVolumeConfig?: CcFleet.VolumeConfigProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/appstream_fleet#session_script_s3_location CcFleet#session_script_s3_location}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/appstream_fleet#session_script_s3_location CcFleet#session_script_s3_location}
     */
     readonly sessionScriptS3Location?: CcFleet.S3LocationProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/appstream_fleet#stream_view CcFleet#stream_view}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/appstream_fleet#stream_view CcFleet#stream_view}
     */
     readonly streamView?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/appstream_fleet#tags CcFleet#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/appstream_fleet#tags CcFleet#tags}
     */
     readonly tags?: CcFleet.TagProperty[] | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/appstream_fleet#usb_device_filter_strings CcFleet#usb_device_filter_strings}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/appstream_fleet#usb_device_filter_strings CcFleet#usb_device_filter_strings}
     */
     readonly usbDeviceFilterStrings?: string[];
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/appstream_fleet#vpc_config CcFleet#vpc_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/appstream_fleet#vpc_config CcFleet#vpc_config}
     */
     readonly vpcConfig?: CcFleet.VpcConfigProperty;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/appstream_fleet awscc_appstream_fleet}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/appstream_fleet awscc_appstream_fleet}
 */
 export class CcFleet extends cdktn.TerraformResource {
 
@@ -126,7 +126,7 @@ export class CcFleet extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcFleet resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcFleet to import
-    * @param importFromId The id of the existing CcFleet that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/appstream_fleet#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcFleet that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/appstream_fleet#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcFleet to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -151,7 +151,7 @@ export class CcFleet extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/appstream_fleet awscc_appstream_fleet} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/appstream_fleet awscc_appstream_fleet} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -162,7 +162,7 @@ export class CcFleet extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_appstream_fleet',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.112.0'
+                providerVersion: '1.112.1'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -1026,11 +1026,11 @@ export function ccFleetVpcConfigPropertyToHclTerraform(struct?: CcFleet.VpcConfi
 export namespace CcFleet {
 export interface ComputeCapacityProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/appstream_fleet#desired_instances CcFleet#desired_instances}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/appstream_fleet#desired_instances CcFleet#desired_instances}
     */
     readonly desiredInstances?: number;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/appstream_fleet#desired_sessions CcFleet#desired_sessions}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/appstream_fleet#desired_sessions CcFleet#desired_sessions}
     */
     readonly desiredSessions?: number;
 }
@@ -1116,11 +1116,11 @@ export class ComputeCapacityPropertyOutputReference extends cdktn.ComplexObject 
 }
 export interface DomainJoinInfoProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/appstream_fleet#directory_name CcFleet#directory_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/appstream_fleet#directory_name CcFleet#directory_name}
     */
     readonly directoryName?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/appstream_fleet#organizational_unit_distinguished_name CcFleet#organizational_unit_distinguished_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/appstream_fleet#organizational_unit_distinguished_name CcFleet#organizational_unit_distinguished_name}
     */
     readonly organizationalUnitDistinguishedName?: string;
 }
@@ -1206,7 +1206,7 @@ export class DomainJoinInfoPropertyOutputReference extends cdktn.ComplexObject {
 }
 export interface VolumeConfigProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/appstream_fleet#volume_size_in_gb CcFleet#volume_size_in_gb}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/appstream_fleet#volume_size_in_gb CcFleet#volume_size_in_gb}
     */
     readonly volumeSizeInGb?: number;
 }
@@ -1270,11 +1270,11 @@ export class VolumeConfigPropertyOutputReference extends cdktn.ComplexObject {
 }
 export interface S3LocationProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/appstream_fleet#s3_bucket CcFleet#s3_bucket}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/appstream_fleet#s3_bucket CcFleet#s3_bucket}
     */
     readonly s3Bucket?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/appstream_fleet#s3_key CcFleet#s3_key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/appstream_fleet#s3_key CcFleet#s3_key}
     */
     readonly s3Key?: string;
 }
@@ -1360,11 +1360,11 @@ export class S3LocationPropertyOutputReference extends cdktn.ComplexObject {
 }
 export interface TagProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/appstream_fleet#key CcFleet#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/appstream_fleet#key CcFleet#key}
     */
     readonly key?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/appstream_fleet#value CcFleet#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/appstream_fleet#value CcFleet#value}
     */
     readonly value?: string;
 }
@@ -1472,11 +1472,11 @@ export class TagPropertyList extends cdktn.ComplexList {
 }
 export interface VpcConfigProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/appstream_fleet#security_group_ids CcFleet#security_group_ids}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/appstream_fleet#security_group_ids CcFleet#security_group_ids}
     */
     readonly securityGroupIds?: string[];
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/appstream_fleet#subnet_ids CcFleet#subnet_ids}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/appstream_fleet#subnet_ids CcFleet#subnet_ids}
     */
     readonly subnetIds?: string[];
 }
