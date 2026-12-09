@@ -101,12 +101,14 @@ export class CcCatalog extends cdktn.TerraformResource {
 
     /** @internal */
     public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Glue::Catalog",l:[
-        {AllowFullTableExternalDataAccess:1,CatalogProperties:"@1",CreateDatabaseDefaultPermissions:"[@3]",CreateTableDefaultPermissions:"[@3]",Description:1,FederatedCatalog:"@5",Name:1,OverwriteChildResourcePermissionsWithDefault:1,Parameters:"<s>",Tags:"(@6)",TargetRedshiftCatalog:"@7"},
+        {AllowFullTableExternalDataAccess:1,CatalogProperties:"@1",CreateDatabaseDefaultPermissions:"[@3]",CreateTableDefaultPermissions:"[@3]",Description:1,FederatedCatalog:"@5",Name:1,OverwriteChildResourcePermissionsWithDefault:1,Parameters:"<s>",Tags:"(@8)",TargetRedshiftCatalog:"@9"},
         {CustomProperties:0,DataLakeAccessProperties:"@2"},
         {AllowFullTableExternalDataAccess:1,CatalogType:1,DataLakeAccess:"b",DataTransferRole:1,KmsKey:1,ManagedWorkgroupName:0,ManagedWorkgroupStatus:0,RedshiftDatabaseName:0},
         {Permissions:"[s]",Principal:"@4"},
         {DataLakePrincipalIdentifier:1},
-        {ConnectionName:1,Identifier:1},
+        {ConnectionName:1,ConnectionType:1,Identifier:1,SyncConfiguration:"@6"},
+        {AssetsSyncConfiguration:"@7",LineageSyncConfiguration:"@7",RoleArn:1},
+        {ManagedCrawlerDetails:0,RefreshIntervalMinutes:"n",Status:1},
         {Key:1,Value:1},
         {CatalogArn:1}
     ]}; }
@@ -679,7 +681,7 @@ export function ccCatalogCreateTableDefaultPermissionsPropertyToHclTerraform(str
 }
 
 
-export function ccCatalogFederatedCatalogSyncConfigurationAssetsSyncConfigurationManagedCrawlerDetailsErrorPropertyToTerraform(struct?: CcCatalog.FederatedCatalogSyncConfigurationAssetsSyncConfigurationManagedCrawlerDetailsErrorProperty): any {
+export function ccCatalogErrorDetailPropertyToTerraform(struct?: CcCatalog.ErrorDetailProperty): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -689,7 +691,7 @@ export function ccCatalogFederatedCatalogSyncConfigurationAssetsSyncConfiguratio
 }
 
 
-export function ccCatalogFederatedCatalogSyncConfigurationAssetsSyncConfigurationManagedCrawlerDetailsErrorPropertyToHclTerraform(struct?: CcCatalog.FederatedCatalogSyncConfigurationAssetsSyncConfigurationManagedCrawlerDetailsErrorProperty): any {
+export function ccCatalogErrorDetailPropertyToHclTerraform(struct?: CcCatalog.ErrorDetailProperty): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -700,7 +702,7 @@ export function ccCatalogFederatedCatalogSyncConfigurationAssetsSyncConfiguratio
 }
 
 
-export function ccCatalogFederatedCatalogSyncConfigurationAssetsSyncConfigurationManagedCrawlerDetailsPropertyToTerraform(struct?: CcCatalog.FederatedCatalogSyncConfigurationAssetsSyncConfigurationManagedCrawlerDetailsProperty): any {
+export function ccCatalogManagedCrawlerDetailsPropertyToTerraform(struct?: CcCatalog.ManagedCrawlerDetailsProperty): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -710,7 +712,7 @@ export function ccCatalogFederatedCatalogSyncConfigurationAssetsSyncConfiguratio
 }
 
 
-export function ccCatalogFederatedCatalogSyncConfigurationAssetsSyncConfigurationManagedCrawlerDetailsPropertyToHclTerraform(struct?: CcCatalog.FederatedCatalogSyncConfigurationAssetsSyncConfigurationManagedCrawlerDetailsProperty): any {
+export function ccCatalogManagedCrawlerDetailsPropertyToHclTerraform(struct?: CcCatalog.ManagedCrawlerDetailsProperty): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -758,7 +760,7 @@ export function ccCatalogAssetsSyncConfigurationPropertyToHclTerraform(struct?: 
 }
 
 
-export function ccCatalogFederatedCatalogSyncConfigurationLineageSyncConfigurationManagedCrawlerDetailsErrorPropertyToTerraform(struct?: CcCatalog.FederatedCatalogSyncConfigurationLineageSyncConfigurationManagedCrawlerDetailsErrorProperty): any {
+export function ccCatalogErrorPropertyToTerraform(struct?: CcCatalog.ErrorProperty): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -768,7 +770,7 @@ export function ccCatalogFederatedCatalogSyncConfigurationLineageSyncConfigurati
 }
 
 
-export function ccCatalogFederatedCatalogSyncConfigurationLineageSyncConfigurationManagedCrawlerDetailsErrorPropertyToHclTerraform(struct?: CcCatalog.FederatedCatalogSyncConfigurationLineageSyncConfigurationManagedCrawlerDetailsErrorProperty): any {
+export function ccCatalogErrorPropertyToHclTerraform(struct?: CcCatalog.ErrorProperty): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -1629,9 +1631,9 @@ export class CreateTableDefaultPermissionsPropertyList extends cdktn.ComplexList
         return new CreateTableDefaultPermissionsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
-export interface FederatedCatalogSyncConfigurationAssetsSyncConfigurationManagedCrawlerDetailsErrorProperty {
+export interface ErrorDetailProperty {
 }
-export class FederatedCatalogSyncConfigurationAssetsSyncConfigurationManagedCrawlerDetailsErrorPropertyOutputReference extends cdktn.ComplexObject {
+export class ErrorDetailPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
 
     /**
@@ -1642,13 +1644,13 @@ export class FederatedCatalogSyncConfigurationAssetsSyncConfigurationManagedCraw
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): FederatedCatalogSyncConfigurationAssetsSyncConfigurationManagedCrawlerDetailsErrorProperty | undefined {
+    public get internalValue(): ErrorDetailProperty | undefined {
         let hasAnyValues = this.isEmptyObject;
         const internalValueResult: any = {};
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: FederatedCatalogSyncConfigurationAssetsSyncConfigurationManagedCrawlerDetailsErrorProperty | undefined) {
+    public set internalValue(value: ErrorDetailProperty | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
         }
@@ -1667,9 +1669,9 @@ export class FederatedCatalogSyncConfigurationAssetsSyncConfigurationManagedCraw
         return this.getStringAttribute('error_message');
     }
 }
-export interface FederatedCatalogSyncConfigurationAssetsSyncConfigurationManagedCrawlerDetailsProperty {
+export interface ManagedCrawlerDetailsProperty {
 }
-export class FederatedCatalogSyncConfigurationAssetsSyncConfigurationManagedCrawlerDetailsPropertyOutputReference extends cdktn.ComplexObject {
+export class ManagedCrawlerDetailsPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
 
     /**
@@ -1680,13 +1682,13 @@ export class FederatedCatalogSyncConfigurationAssetsSyncConfigurationManagedCraw
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): FederatedCatalogSyncConfigurationAssetsSyncConfigurationManagedCrawlerDetailsProperty | undefined {
+    public get internalValue(): ManagedCrawlerDetailsProperty | undefined {
         let hasAnyValues = this.isEmptyObject;
         const internalValueResult: any = {};
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: FederatedCatalogSyncConfigurationAssetsSyncConfigurationManagedCrawlerDetailsProperty | undefined) {
+    public set internalValue(value: ManagedCrawlerDetailsProperty | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
         }
@@ -1701,7 +1703,7 @@ export class FederatedCatalogSyncConfigurationAssetsSyncConfigurationManagedCraw
     }
 
     // error - computed: true, optional: false, required: false
-    private _error = new FederatedCatalogSyncConfigurationAssetsSyncConfigurationManagedCrawlerDetailsErrorPropertyOutputReference(this, "error");
+    private _error = new ErrorDetailPropertyOutputReference(this, "error");
     public get error() {
         return this._error;
     }
@@ -1774,7 +1776,7 @@ export class AssetsSyncConfigurationPropertyOutputReference extends cdktn.Comple
     }
 
     // managed_crawler_details - computed: true, optional: false, required: false
-    private _managedCrawlerDetails = new FederatedCatalogSyncConfigurationAssetsSyncConfigurationManagedCrawlerDetailsPropertyOutputReference(this, "managed_crawler_details");
+    private _managedCrawlerDetails = new ManagedCrawlerDetailsPropertyOutputReference(this, "managed_crawler_details");
     public get managedCrawlerDetails() {
         return this._managedCrawlerDetails;
     }
@@ -1811,9 +1813,9 @@ export class AssetsSyncConfigurationPropertyOutputReference extends cdktn.Comple
         return this._status;
     }
 }
-export interface FederatedCatalogSyncConfigurationLineageSyncConfigurationManagedCrawlerDetailsErrorProperty {
+export interface ErrorProperty {
 }
-export class FederatedCatalogSyncConfigurationLineageSyncConfigurationManagedCrawlerDetailsErrorPropertyOutputReference extends cdktn.ComplexObject {
+export class ErrorPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
 
     /**
@@ -1824,13 +1826,13 @@ export class FederatedCatalogSyncConfigurationLineageSyncConfigurationManagedCra
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): FederatedCatalogSyncConfigurationLineageSyncConfigurationManagedCrawlerDetailsErrorProperty | undefined {
+    public get internalValue(): ErrorProperty | undefined {
         let hasAnyValues = this.isEmptyObject;
         const internalValueResult: any = {};
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: FederatedCatalogSyncConfigurationLineageSyncConfigurationManagedCrawlerDetailsErrorProperty | undefined) {
+    public set internalValue(value: ErrorProperty | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
         }
@@ -1883,7 +1885,7 @@ export class FederatedCatalogSyncConfigurationLineageSyncConfigurationManagedCra
     }
 
     // error - computed: true, optional: false, required: false
-    private _error = new FederatedCatalogSyncConfigurationLineageSyncConfigurationManagedCrawlerDetailsErrorPropertyOutputReference(this, "error");
+    private _error = new ErrorPropertyOutputReference(this, "error");
     public get error() {
         return this._error;
     }

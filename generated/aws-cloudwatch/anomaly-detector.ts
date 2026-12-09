@@ -10,7 +10,7 @@ export interface CcAnomalyDetectorProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_anomaly_detector#configuration CcAnomalyDetector#configuration}
     */
-    readonly configuration?: CcAnomalyDetector.MetricConfigurationProperty;
+    readonly configuration?: CcAnomalyDetector.ConfigurationProperty;
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_anomaly_detector#dimensions CcAnomalyDetector#dimensions}
     */
@@ -135,11 +135,11 @@ export class CcAnomalyDetector extends cdktn.TerraformResource {
     }
 
     // configuration - computed: true, optional: true, required: false
-    private _configuration = new CcAnomalyDetector.MetricConfigurationPropertyOutputReference(this, "configuration");
+    private _configuration = new CcAnomalyDetector.ConfigurationPropertyOutputReference(this, "configuration");
     public get configuration() {
         return this._configuration;
     }
-    public putConfiguration(value: CcAnomalyDetector.MetricConfigurationProperty) {
+    public putConfiguration(value: CcAnomalyDetector.ConfigurationProperty) {
         this._configuration.internalValue = value;
     }
     public resetConfiguration() {
@@ -273,7 +273,7 @@ export class CcAnomalyDetector extends cdktn.TerraformResource {
 
     protected synthesizeAttributes(): { [name: string]: any } {
         return {
-            configuration: ccAnomalyDetectorMetricConfigurationPropertyToTerraform(this._configuration.internalValue),
+            configuration: ccAnomalyDetectorConfigurationPropertyToTerraform(this._configuration.internalValue),
             dimensions: cdktn.listMapper(ccAnomalyDetectorDimensionPropertyToTerraform, false)(this._dimensions.internalValue),
             metric_characteristics: ccAnomalyDetectorMetricCharacteristicsPropertyToTerraform(this._metricCharacteristics.internalValue),
             metric_math_anomaly_detector: ccAnomalyDetectorMetricMathAnomalyDetectorPropertyToTerraform(this._metricMathAnomalyDetector.internalValue),
@@ -287,10 +287,10 @@ export class CcAnomalyDetector extends cdktn.TerraformResource {
     protected synthesizeHclAttributes(): { [name: string]: any } {
         const attrs = {
             configuration: {
-                value: ccAnomalyDetectorMetricConfigurationPropertyToHclTerraform(this._configuration.internalValue),
+                value: ccAnomalyDetectorConfigurationPropertyToHclTerraform(this._configuration.internalValue),
                 isBlock: true,
                 type: "struct",
-                storageClassType: "CcAnomalyDetector.MetricConfigurationProperty",
+                storageClassType: "CcAnomalyDetector.ConfigurationProperty",
             },
             dimensions: {
                 value: cdktn.listMapperHcl(ccAnomalyDetectorDimensionPropertyToHclTerraform, false)(this._dimensions.internalValue),
@@ -378,7 +378,7 @@ export function ccAnomalyDetectorRangePropertyToHclTerraform(struct?: CcAnomalyD
 }
 
 
-export function ccAnomalyDetectorMetricConfigurationPropertyToTerraform(struct?: CcAnomalyDetector.MetricConfigurationProperty | cdktn.IResolvable): any {
+export function ccAnomalyDetectorConfigurationPropertyToTerraform(struct?: CcAnomalyDetector.ConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -390,7 +390,7 @@ export function ccAnomalyDetectorMetricConfigurationPropertyToTerraform(struct?:
 }
 
 
-export function ccAnomalyDetectorMetricConfigurationPropertyToHclTerraform(struct?: CcAnomalyDetector.MetricConfigurationProperty | cdktn.IResolvable): any {
+export function ccAnomalyDetectorConfigurationPropertyToHclTerraform(struct?: CcAnomalyDetector.ConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -924,7 +924,7 @@ export class RangePropertyList extends cdktn.ComplexList {
         return new RangePropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
-export interface MetricConfigurationProperty {
+export interface ConfigurationProperty {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_anomaly_detector#excluded_time_ranges CcAnomalyDetector#excluded_time_ranges}
     */
@@ -934,7 +934,7 @@ export interface MetricConfigurationProperty {
     */
     readonly metricTimeZone?: string;
 }
-export class MetricConfigurationPropertyOutputReference extends cdktn.ComplexObject {
+export class ConfigurationPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -946,7 +946,7 @@ export class MetricConfigurationPropertyOutputReference extends cdktn.ComplexObj
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): MetricConfigurationProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): ConfigurationProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -963,7 +963,7 @@ export class MetricConfigurationPropertyOutputReference extends cdktn.ComplexObj
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: MetricConfigurationProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: ConfigurationProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;

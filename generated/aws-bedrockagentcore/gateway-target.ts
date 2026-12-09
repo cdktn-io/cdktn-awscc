@@ -63,7 +63,7 @@ export class CcGatewayTarget extends cdktn.TerraformResource {
 
     /** @internal */
     public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::BedrockAgentCore::GatewayTarget",l:[
-        {CredentialProviderConfigurations:"[@1]",Description:1,GatewayIdentifier:1,MetadataConfiguration:"@6",Name:1,PrivateEndpoint:"@7",TargetConfiguration:"@10"},
+        {CertificateConfigurations:0,CredentialProviderConfigurations:"[@1]",Description:1,GatewayIdentifier:1,MetadataConfiguration:"@6",Name:1,PrivateEndpoint:"@7",TargetConfiguration:"@10"},
         {CredentialProvider:"@2",CredentialProviderType:1},
         {ApiKeyCredentialProvider:"@3",IamCredentialProvider:"@4",OauthCredentialProvider:"@5"},
         {CredentialLocation:1,CredentialParameterName:1,CredentialPrefix:1,ProviderArn:1},

@@ -734,51 +734,23 @@
      },
      "version": 1
     },
-    "awscc_iotevents_alarm_model": {
+    "awscc_sagemaker_experiment_trial_component": {
      "block": {
       "attributes": {
-       "alarm_model_name": {
+       "arn": {
+        "computed": true,
+        "type": "string"
+       },
+       "display_name": {
         "computed": true,
         "optional": true,
         "type": "string"
-       },
-       "alarm_rule": {
-        "nested_type": {
-         "attributes": {
-          "simple_rule": {
-           "computed": true,
-           "nested_type": {
-            "attributes": {
-             "comparison_operator": {
-              "computed": true,
-              "optional": true,
-              "type": "string"
-             },
-             "input_property": {
-              "computed": true,
-              "optional": true,
-              "type": "string"
-             },
-             "threshold": {
-              "computed": true,
-              "optional": true,
-              "type": "string"
-             }
-            },
-            "nesting_mode": "single"
-           },
-           "optional": true
-          }
-         },
-         "nesting_mode": "single"
-        },
-        "required": true
        },
        "id": {
         "computed": true,
         "type": "string"
        },
-       "role_arn": {
+       "trial_component_name": {
         "required": true,
         "type": "string"
        }

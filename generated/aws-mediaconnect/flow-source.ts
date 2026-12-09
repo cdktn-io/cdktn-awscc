@@ -155,10 +155,13 @@ export class CcFlowSource extends cdktn.TerraformResource {
 
     /** @internal */
     public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::MediaConnect::FlowSource",l:[
-        {Decryption:"@1",Description:1,EntitlementArn:1,FlowArn:1,GatewayBridgeSource:"@2",IngestPort:"n",MaxBitrate:"n",MaxLatency:"n",MinLatency:"n",Name:1,Protocol:1,SenderControlPort:"n",SenderIpAddress:1,SourceListenerAddress:1,SourceListenerPort:"n",StreamId:1,Tags:"[@4]",VpcInterfaceName:1,WhitelistCidr:1},
+        {Decryption:"@1",Description:1,EntitlementArn:1,FlowArn:1,GatewayBridgeSource:"@2",IngestPort:"n",MaxBitrate:"n",MaxLatency:"n",MinLatency:"n",Name:1,Protocol:1,RtmpPushSettings:"@4",SenderControlPort:"n",SenderIpAddress:1,SourceListenerAddress:1,SourceListenerPort:"n",StreamId:1,Tags:"[@7]",VpcInterfaceName:1,WhitelistCidr:1},
         {Algorithm:1,ConstantInitializationVector:1,DeviceId:1,KeyType:1,Region:1,ResourceId:1,RoleArn:1,SecretArn:1,Url:1},
         {BridgeArn:1,VpcInterfaceAttachment:"@3"},
         {VpcInterfaceName:1},
+        {NamingConfiguration:"@5"},
+        {Automatic:"j",Manual:"@6"},
+        {ApplicationName:1,StreamName:1},
         {Key:1,Value:1}
     ]}; }
     /** @internal */
@@ -893,7 +896,7 @@ export function ccFlowSourceRtmpPushDetailsPropertyToHclTerraform(struct?: CcFlo
 }
 
 
-export function ccFlowSourceManualPropertyToTerraform(struct?: CcFlowSource.ManualProperty | cdktn.IResolvable): any {
+export function ccFlowSourceManualRtmpPushNamingConfigurationPropertyToTerraform(struct?: CcFlowSource.ManualRtmpPushNamingConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -905,7 +908,7 @@ export function ccFlowSourceManualPropertyToTerraform(struct?: CcFlowSource.Manu
 }
 
 
-export function ccFlowSourceManualPropertyToHclTerraform(struct?: CcFlowSource.ManualProperty | cdktn.IResolvable): any {
+export function ccFlowSourceManualRtmpPushNamingConfigurationPropertyToHclTerraform(struct?: CcFlowSource.ManualRtmpPushNamingConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -930,19 +933,19 @@ export function ccFlowSourceManualPropertyToHclTerraform(struct?: CcFlowSource.M
 }
 
 
-export function ccFlowSourceNamingConfigurationPropertyToTerraform(struct?: CcFlowSource.NamingConfigurationProperty | cdktn.IResolvable): any {
+export function ccFlowSourceRtmpPushNamingConfigurationPropertyToTerraform(struct?: CcFlowSource.RtmpPushNamingConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
         automatic: cdktn.stringToTerraform(struct!.automatic),
-        manual: ccFlowSourceManualPropertyToTerraform(struct!.manual),
+        manual: ccFlowSourceManualRtmpPushNamingConfigurationPropertyToTerraform(struct!.manual),
     }
 }
 
 
-export function ccFlowSourceNamingConfigurationPropertyToHclTerraform(struct?: CcFlowSource.NamingConfigurationProperty | cdktn.IResolvable): any {
+export function ccFlowSourceRtmpPushNamingConfigurationPropertyToHclTerraform(struct?: CcFlowSource.RtmpPushNamingConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -955,10 +958,10 @@ export function ccFlowSourceNamingConfigurationPropertyToHclTerraform(struct?: C
             storageClassType: "string",
         },
         manual: {
-            value: ccFlowSourceManualPropertyToHclTerraform(struct!.manual),
+            value: ccFlowSourceManualRtmpPushNamingConfigurationPropertyToHclTerraform(struct!.manual),
             isBlock: true,
             type: "struct",
-            storageClassType: "ManualProperty",
+            storageClassType: "ManualRtmpPushNamingConfigurationProperty",
         },
     };
 
@@ -973,7 +976,7 @@ export function ccFlowSourceRtmpPushSettingsPropertyToTerraform(struct?: CcFlowS
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
-        naming_configuration: ccFlowSourceNamingConfigurationPropertyToTerraform(struct!.namingConfiguration),
+        naming_configuration: ccFlowSourceRtmpPushNamingConfigurationPropertyToTerraform(struct!.namingConfiguration),
     }
 }
 
@@ -985,10 +988,10 @@ export function ccFlowSourceRtmpPushSettingsPropertyToHclTerraform(struct?: CcFl
     }
     const attrs = {
         naming_configuration: {
-            value: ccFlowSourceNamingConfigurationPropertyToHclTerraform(struct!.namingConfiguration),
+            value: ccFlowSourceRtmpPushNamingConfigurationPropertyToHclTerraform(struct!.namingConfiguration),
             isBlock: true,
             type: "struct",
-            storageClassType: "NamingConfigurationProperty",
+            storageClassType: "RtmpPushNamingConfigurationProperty",
         },
     };
 
@@ -1523,7 +1526,7 @@ export class RtmpPushDetailsPropertyOutputReference extends cdktn.ComplexObject 
         return this.getStringAttribute('stream_name');
     }
 }
-export interface ManualProperty {
+export interface ManualRtmpPushNamingConfigurationProperty {
     /**
     * The name of the RTMP application. Together with the stream name, the application name forms the RTMP URL path, in the pattern rtmp://ingestAddress/applicationName/streamName.
     *
@@ -1537,7 +1540,7 @@ export interface ManualProperty {
     */
     readonly streamName?: string;
 }
-export class ManualPropertyOutputReference extends cdktn.ComplexObject {
+export class ManualRtmpPushNamingConfigurationPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -1549,7 +1552,7 @@ export class ManualPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): ManualProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): ManualRtmpPushNamingConfigurationProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -1566,7 +1569,7 @@ export class ManualPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: ManualProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: ManualRtmpPushNamingConfigurationProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -1617,7 +1620,7 @@ export class ManualPropertyOutputReference extends cdktn.ComplexObject {
         return this._streamName;
     }
 }
-export interface NamingConfigurationProperty {
+export interface RtmpPushNamingConfigurationProperty {
     /**
     * The automatic RTMP naming configuration, where MediaConnect generates the application and stream names. This type does not require any additional settings.
     *
@@ -1629,9 +1632,9 @@ export interface NamingConfigurationProperty {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediaconnect_flow_source#manual CcFlowSource#manual}
     */
-    readonly manual?: ManualProperty;
+    readonly manual?: ManualRtmpPushNamingConfigurationProperty;
 }
-export class NamingConfigurationPropertyOutputReference extends cdktn.ComplexObject {
+export class RtmpPushNamingConfigurationPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -1643,7 +1646,7 @@ export class NamingConfigurationPropertyOutputReference extends cdktn.ComplexObj
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): NamingConfigurationProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): RtmpPushNamingConfigurationProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -1660,7 +1663,7 @@ export class NamingConfigurationPropertyOutputReference extends cdktn.ComplexObj
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: NamingConfigurationProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: RtmpPushNamingConfigurationProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -1696,11 +1699,11 @@ export class NamingConfigurationPropertyOutputReference extends cdktn.ComplexObj
     }
 
     // manual - computed: true, optional: true, required: false
-    private _manual = new ManualPropertyOutputReference(this, "manual");
+    private _manual = new ManualRtmpPushNamingConfigurationPropertyOutputReference(this, "manual");
     public get manual() {
         return this._manual;
     }
-    public putManual(value: ManualProperty) {
+    public putManual(value: ManualRtmpPushNamingConfigurationProperty) {
         this._manual.internalValue = value;
     }
     public resetManual() {
@@ -1717,7 +1720,7 @@ export interface RtmpPushSettingsProperty {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediaconnect_flow_source#naming_configuration CcFlowSource#naming_configuration}
     */
-    readonly namingConfiguration?: NamingConfigurationProperty;
+    readonly namingConfiguration?: RtmpPushNamingConfigurationProperty;
 }
 export class RtmpPushSettingsPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
@@ -1762,11 +1765,11 @@ export class RtmpPushSettingsPropertyOutputReference extends cdktn.ComplexObject
     }
 
     // naming_configuration - computed: true, optional: true, required: false
-    private _namingConfiguration = new NamingConfigurationPropertyOutputReference(this, "naming_configuration");
+    private _namingConfiguration = new RtmpPushNamingConfigurationPropertyOutputReference(this, "naming_configuration");
     public get namingConfiguration() {
         return this._namingConfiguration;
     }
-    public putNamingConfiguration(value: NamingConfigurationProperty) {
+    public putNamingConfiguration(value: RtmpPushNamingConfigurationProperty) {
         this._namingConfiguration.internalValue = value;
     }
     public resetNamingConfiguration() {

@@ -24,7 +24,7 @@ export interface CcAlertProps extends cdktn.TerraformMetaArguments {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_alert#notification_rules CcAlert#notification_rules}
     */
-    readonly notificationRules?: CcAlert.NotificationRulesProperty[] | cdktn.IResolvable;
+    readonly notificationRules?: CcAlert.NotificationRuleProperty[] | cdktn.IResolvable;
     /**
     * Whether the alert sends notifications. When false, the alert is still evaluated and records its state, but sends nothing. Defaults to true.
     *
@@ -54,7 +54,7 @@ export interface CcAlertProps extends cdktn.TerraformMetaArguments {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_alert#tags CcAlert#tags}
     */
-    readonly tags?: CcAlert.TagsProperty[] | cdktn.IResolvable;
+    readonly tags?: CcAlert.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
@@ -82,8 +82,18 @@ export class CcAlert extends cdktn.TerraformResource {
       }
 
     /** @internal */
-    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"",l:[
-        {}
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::CloudWatch::Alert",l:[
+        {Description:1,Name:1,NotificationRules:"[@1]",NotificationsEnabled:"b",ProfileId:1,Rule:"@4",SpaceId:1,Tags:"(@10)"},
+        {Target:"@2",Trigger:"@3"},
+        {Arn:1,Metadata:"<s>",Type:1},
+        {StateValues:"[s]"},
+        {TelemetryRule:"@5"},
+        {Condition:"@6",Evaluation:"@7",NoData:"@8",Query:"@9"},
+        {Comparator:1,CriticalThreshold:"n",ThresholdField:1,ThresholdMode:1,WarningThreshold:"n"},
+        {IntervalSeconds:"n",PendingDurationSeconds:"n",RecoveryDurationSeconds:"n"},
+        {TreatAs:1},
+        {Expression:1,Language:1},
+        {Key:1,Value:1}
     ]}; }
     /** @internal */
     public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcAlert { return cfnRuntime.fromCfn(CcAlert, scope, id, props, options); }
@@ -191,11 +201,11 @@ export class CcAlert extends cdktn.TerraformResource {
     }
 
     // notification_rules - computed: true, optional: true, required: false
-    private _notificationRules = new CcAlert.NotificationRulesPropertyList(this, "notification_rules", false);
+    private _notificationRules = new CcAlert.NotificationRulePropertyList(this, "notification_rules", false);
     public get notificationRules() {
         return this._notificationRules;
     }
-    public putNotificationRules(value: CcAlert.NotificationRulesProperty[] | cdktn.IResolvable) {
+    public putNotificationRules(value: CcAlert.NotificationRuleProperty[] | cdktn.IResolvable) {
         this._notificationRules.internalValue = value;
     }
     public resetNotificationRules() {
@@ -262,11 +272,11 @@ export class CcAlert extends cdktn.TerraformResource {
     }
 
     // tags - computed: true, optional: true, required: false
-    private _tags = new CcAlert.TagsPropertyList(this, "tags", true);
+    private _tags = new CcAlert.TagPropertyList(this, "tags", true);
     public get tags() {
         return this._tags;
     }
-    public putTags(value: CcAlert.TagsProperty[] | cdktn.IResolvable) {
+    public putTags(value: CcAlert.TagProperty[] | cdktn.IResolvable) {
         this._tags.internalValue = value;
     }
     public resetTags() {
@@ -290,12 +300,12 @@ export class CcAlert extends cdktn.TerraformResource {
         return {
             description: cdktn.stringToTerraform(this._description),
             name: cdktn.stringToTerraform(this._name),
-            notification_rules: cdktn.listMapper(ccAlertNotificationRulesPropertyToTerraform, false)(this._notificationRules.internalValue),
+            notification_rules: cdktn.listMapper(ccAlertNotificationRulePropertyToTerraform, false)(this._notificationRules.internalValue),
             notifications_enabled: cdktn.booleanToTerraform(this._notificationsEnabled),
             profile_id: cdktn.stringToTerraform(this._profileId),
             rule: ccAlertRulePropertyToTerraform(this._rule.internalValue),
             space_id: cdktn.stringToTerraform(this._spaceId),
-            tags: cdktn.listMapper(ccAlertTagsPropertyToTerraform, false)(this._tags.internalValue),
+            tags: cdktn.listMapper(ccAlertTagPropertyToTerraform, false)(this._tags.internalValue),
         };
     }
 
@@ -314,10 +324,10 @@ export class CcAlert extends cdktn.TerraformResource {
                 storageClassType: "string",
             },
             notification_rules: {
-                value: cdktn.listMapperHcl(ccAlertNotificationRulesPropertyToHclTerraform, false)(this._notificationRules.internalValue),
+                value: cdktn.listMapperHcl(ccAlertNotificationRulePropertyToHclTerraform, false)(this._notificationRules.internalValue),
                 isBlock: true,
                 type: "list",
-                storageClassType: "CcAlert.NotificationRulesPropertyList",
+                storageClassType: "CcAlert.NotificationRulePropertyList",
             },
             notifications_enabled: {
                 value: cdktn.booleanToHclTerraform(this._notificationsEnabled),
@@ -344,10 +354,10 @@ export class CcAlert extends cdktn.TerraformResource {
                 storageClassType: "string",
             },
             tags: {
-                value: cdktn.listMapperHcl(ccAlertTagsPropertyToHclTerraform, false)(this._tags.internalValue),
+                value: cdktn.listMapperHcl(ccAlertTagPropertyToHclTerraform, false)(this._tags.internalValue),
                 isBlock: true,
                 type: "set",
-                storageClassType: "CcAlert.TagsPropertyList",
+                storageClassType: "CcAlert.TagPropertyList",
             },
         };
 
@@ -430,7 +440,7 @@ export function ccAlertTriggerPropertyToHclTerraform(struct?: CcAlert.TriggerPro
 }
 
 
-export function ccAlertNotificationRulesPropertyToTerraform(struct?: CcAlert.NotificationRulesProperty | cdktn.IResolvable): any {
+export function ccAlertNotificationRulePropertyToTerraform(struct?: CcAlert.NotificationRuleProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -442,7 +452,7 @@ export function ccAlertNotificationRulesPropertyToTerraform(struct?: CcAlert.Not
 }
 
 
-export function ccAlertNotificationRulesPropertyToHclTerraform(struct?: CcAlert.NotificationRulesProperty | cdktn.IResolvable): any {
+export function ccAlertNotificationRulePropertyToHclTerraform(struct?: CcAlert.NotificationRuleProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -717,7 +727,7 @@ export function ccAlertSloRulePropertyToHclTerraform(struct?: CcAlert.SloRulePro
 }
 
 
-export function ccAlertRuleTelemetryRuleConditionPropertyToTerraform(struct?: CcAlert.RuleTelemetryRuleConditionProperty | cdktn.IResolvable): any {
+export function ccAlertConditionPropertyToTerraform(struct?: CcAlert.ConditionProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -732,7 +742,7 @@ export function ccAlertRuleTelemetryRuleConditionPropertyToTerraform(struct?: Cc
 }
 
 
-export function ccAlertRuleTelemetryRuleConditionPropertyToHclTerraform(struct?: CcAlert.RuleTelemetryRuleConditionProperty | cdktn.IResolvable): any {
+export function ccAlertConditionPropertyToHclTerraform(struct?: CcAlert.ConditionProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -775,7 +785,7 @@ export function ccAlertRuleTelemetryRuleConditionPropertyToHclTerraform(struct?:
 }
 
 
-export function ccAlertRuleTelemetryRuleEvaluationPropertyToTerraform(struct?: CcAlert.RuleTelemetryRuleEvaluationProperty | cdktn.IResolvable): any {
+export function ccAlertEvaluationPropertyToTerraform(struct?: CcAlert.EvaluationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -788,7 +798,7 @@ export function ccAlertRuleTelemetryRuleEvaluationPropertyToTerraform(struct?: C
 }
 
 
-export function ccAlertRuleTelemetryRuleEvaluationPropertyToHclTerraform(struct?: CcAlert.RuleTelemetryRuleEvaluationProperty | cdktn.IResolvable): any {
+export function ccAlertEvaluationPropertyToHclTerraform(struct?: CcAlert.EvaluationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -819,7 +829,7 @@ export function ccAlertRuleTelemetryRuleEvaluationPropertyToHclTerraform(struct?
 }
 
 
-export function ccAlertRuleTelemetryRuleNoDataPropertyToTerraform(struct?: CcAlert.RuleTelemetryRuleNoDataProperty | cdktn.IResolvable): any {
+export function ccAlertNoDataPropertyToTerraform(struct?: CcAlert.NoDataProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -830,7 +840,7 @@ export function ccAlertRuleTelemetryRuleNoDataPropertyToTerraform(struct?: CcAle
 }
 
 
-export function ccAlertRuleTelemetryRuleNoDataPropertyToHclTerraform(struct?: CcAlert.RuleTelemetryRuleNoDataProperty | cdktn.IResolvable): any {
+export function ccAlertNoDataPropertyToHclTerraform(struct?: CcAlert.NoDataProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -892,9 +902,9 @@ export function ccAlertTelemetryRulePropertyToTerraform(struct?: CcAlert.Telemet
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
-        condition: ccAlertRuleTelemetryRuleConditionPropertyToTerraform(struct!.condition),
-        evaluation: ccAlertRuleTelemetryRuleEvaluationPropertyToTerraform(struct!.evaluation),
-        no_data: ccAlertRuleTelemetryRuleNoDataPropertyToTerraform(struct!.noData),
+        condition: ccAlertConditionPropertyToTerraform(struct!.condition),
+        evaluation: ccAlertEvaluationPropertyToTerraform(struct!.evaluation),
+        no_data: ccAlertNoDataPropertyToTerraform(struct!.noData),
         query: ccAlertQueryPropertyToTerraform(struct!.query),
     }
 }
@@ -907,22 +917,22 @@ export function ccAlertTelemetryRulePropertyToHclTerraform(struct?: CcAlert.Tele
     }
     const attrs = {
         condition: {
-            value: ccAlertRuleTelemetryRuleConditionPropertyToHclTerraform(struct!.condition),
+            value: ccAlertConditionPropertyToHclTerraform(struct!.condition),
             isBlock: true,
             type: "struct",
-            storageClassType: "RuleTelemetryRuleConditionProperty",
+            storageClassType: "ConditionProperty",
         },
         evaluation: {
-            value: ccAlertRuleTelemetryRuleEvaluationPropertyToHclTerraform(struct!.evaluation),
+            value: ccAlertEvaluationPropertyToHclTerraform(struct!.evaluation),
             isBlock: true,
             type: "struct",
-            storageClassType: "RuleTelemetryRuleEvaluationProperty",
+            storageClassType: "EvaluationProperty",
         },
         no_data: {
-            value: ccAlertRuleTelemetryRuleNoDataPropertyToHclTerraform(struct!.noData),
+            value: ccAlertNoDataPropertyToHclTerraform(struct!.noData),
             isBlock: true,
             type: "struct",
-            storageClassType: "RuleTelemetryRuleNoDataProperty",
+            storageClassType: "NoDataProperty",
         },
         query: {
             value: ccAlertQueryPropertyToHclTerraform(struct!.query),
@@ -974,7 +984,7 @@ export function ccAlertRulePropertyToHclTerraform(struct?: CcAlert.RuleProperty 
 }
 
 
-export function ccAlertTagsPropertyToTerraform(struct?: CcAlert.TagsProperty | cdktn.IResolvable): any {
+export function ccAlertTagPropertyToTerraform(struct?: CcAlert.TagProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -986,7 +996,7 @@ export function ccAlertTagsPropertyToTerraform(struct?: CcAlert.TagsProperty | c
 }
 
 
-export function ccAlertTagsPropertyToHclTerraform(struct?: CcAlert.TagsProperty | cdktn.IResolvable): any {
+export function ccAlertTagPropertyToHclTerraform(struct?: CcAlert.TagProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -1200,7 +1210,7 @@ export class TriggerPropertyOutputReference extends cdktn.ComplexObject {
         return this._stateValues;
     }
 }
-export interface NotificationRulesProperty {
+export interface NotificationRuleProperty {
     /**
     * Where the notification is sent.
     *
@@ -1214,7 +1224,7 @@ export interface NotificationRulesProperty {
     */
     readonly trigger?: TriggerProperty;
 }
-export class NotificationRulesPropertyOutputReference extends cdktn.ComplexObject {
+export class NotificationRulePropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -1228,7 +1238,7 @@ export class NotificationRulesPropertyOutputReference extends cdktn.ComplexObjec
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): NotificationRulesProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): NotificationRuleProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -1245,7 +1255,7 @@ export class NotificationRulesPropertyOutputReference extends cdktn.ComplexObjec
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: NotificationRulesProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: NotificationRuleProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -1297,8 +1307,8 @@ export class NotificationRulesPropertyOutputReference extends cdktn.ComplexObjec
     }
 }
 
-export class NotificationRulesPropertyList extends cdktn.ComplexList {
-    public internalValue? : NotificationRulesProperty[] | cdktn.IResolvable
+export class NotificationRulePropertyList extends cdktn.ComplexList {
+    public internalValue? : NotificationRuleProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -1312,8 +1322,8 @@ export class NotificationRulesPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): NotificationRulesPropertyOutputReference {
-        return new NotificationRulesPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): NotificationRulePropertyOutputReference {
+        return new NotificationRulePropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
 export interface BurnRateProperty {
@@ -1992,7 +2002,7 @@ export class SloRulePropertyOutputReference extends cdktn.ComplexObject {
         return this._sloId;
     }
 }
-export interface RuleTelemetryRuleConditionProperty {
+export interface ConditionProperty {
     /**
     * The comparison operator. Valid values: GT, GTE, LT, LTE (greater than, greater than or equal to, less than, less than or equal to).
     *
@@ -2024,7 +2034,7 @@ export interface RuleTelemetryRuleConditionProperty {
     */
     readonly warningThreshold?: number;
 }
-export class RuleTelemetryRuleConditionPropertyOutputReference extends cdktn.ComplexObject {
+export class ConditionPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -2036,7 +2046,7 @@ export class RuleTelemetryRuleConditionPropertyOutputReference extends cdktn.Com
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): RuleTelemetryRuleConditionProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): ConditionProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -2065,7 +2075,7 @@ export class RuleTelemetryRuleConditionPropertyOutputReference extends cdktn.Com
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: RuleTelemetryRuleConditionProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: ConditionProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -2170,7 +2180,7 @@ export class RuleTelemetryRuleConditionPropertyOutputReference extends cdktn.Com
         return this._warningThreshold;
     }
 }
-export interface RuleTelemetryRuleEvaluationProperty {
+export interface EvaluationProperty {
     /**
     * The time between evaluations, in seconds. Valid values: 30, 60, 120, 300, 600, 900, 1800, 3600.
     *
@@ -2190,7 +2200,7 @@ export interface RuleTelemetryRuleEvaluationProperty {
     */
     readonly recoveryDurationSeconds?: number;
 }
-export class RuleTelemetryRuleEvaluationPropertyOutputReference extends cdktn.ComplexObject {
+export class EvaluationPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -2202,7 +2212,7 @@ export class RuleTelemetryRuleEvaluationPropertyOutputReference extends cdktn.Co
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): RuleTelemetryRuleEvaluationProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): EvaluationProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -2223,7 +2233,7 @@ export class RuleTelemetryRuleEvaluationPropertyOutputReference extends cdktn.Co
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: RuleTelemetryRuleEvaluationProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: EvaluationProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -2292,7 +2302,7 @@ export class RuleTelemetryRuleEvaluationPropertyOutputReference extends cdktn.Co
         return this._recoveryDurationSeconds;
     }
 }
-export interface RuleTelemetryRuleNoDataProperty {
+export interface NoDataProperty {
     /**
     * The state to report when an evaluation returns no data. Valid values: OK, WARNING, CRITICAL, NODATA.
     *
@@ -2300,7 +2310,7 @@ export interface RuleTelemetryRuleNoDataProperty {
     */
     readonly treatAs?: string;
 }
-export class RuleTelemetryRuleNoDataPropertyOutputReference extends cdktn.ComplexObject {
+export class NoDataPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -2312,7 +2322,7 @@ export class RuleTelemetryRuleNoDataPropertyOutputReference extends cdktn.Comple
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): RuleTelemetryRuleNoDataProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): NoDataProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -2325,7 +2335,7 @@ export class RuleTelemetryRuleNoDataPropertyOutputReference extends cdktn.Comple
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: RuleTelemetryRuleNoDataProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: NoDataProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -2458,19 +2468,19 @@ export interface TelemetryRuleProperty {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_alert#condition CcAlert#condition}
     */
-    readonly condition?: RuleTelemetryRuleConditionProperty;
+    readonly condition?: ConditionProperty;
     /**
     * How often the alert is evaluated, and how long a change must last before the state changes.
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_alert#evaluation CcAlert#evaluation}
     */
-    readonly evaluation?: RuleTelemetryRuleEvaluationProperty;
+    readonly evaluation?: EvaluationProperty;
     /**
     * How the alert behaves when an evaluation returns no data. If omitted, the alert reports NODATA.
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_alert#no_data CcAlert#no_data}
     */
-    readonly noData?: RuleTelemetryRuleNoDataProperty;
+    readonly noData?: NoDataProperty;
     /**
     * The query the alert runs, and the language it is written in.
     *
@@ -2539,11 +2549,11 @@ export class TelemetryRulePropertyOutputReference extends cdktn.ComplexObject {
     }
 
     // condition - computed: true, optional: true, required: false
-    private _condition = new RuleTelemetryRuleConditionPropertyOutputReference(this, "condition");
+    private _condition = new ConditionPropertyOutputReference(this, "condition");
     public get condition() {
         return this._condition;
     }
-    public putCondition(value: RuleTelemetryRuleConditionProperty) {
+    public putCondition(value: ConditionProperty) {
         this._condition.internalValue = value;
     }
     public resetCondition() {
@@ -2555,11 +2565,11 @@ export class TelemetryRulePropertyOutputReference extends cdktn.ComplexObject {
     }
 
     // evaluation - computed: true, optional: true, required: false
-    private _evaluation = new RuleTelemetryRuleEvaluationPropertyOutputReference(this, "evaluation");
+    private _evaluation = new EvaluationPropertyOutputReference(this, "evaluation");
     public get evaluation() {
         return this._evaluation;
     }
-    public putEvaluation(value: RuleTelemetryRuleEvaluationProperty) {
+    public putEvaluation(value: EvaluationProperty) {
         this._evaluation.internalValue = value;
     }
     public resetEvaluation() {
@@ -2571,11 +2581,11 @@ export class TelemetryRulePropertyOutputReference extends cdktn.ComplexObject {
     }
 
     // no_data - computed: true, optional: true, required: false
-    private _noData = new RuleTelemetryRuleNoDataPropertyOutputReference(this, "no_data");
+    private _noData = new NoDataPropertyOutputReference(this, "no_data");
     public get noData() {
         return this._noData;
     }
-    public putNoData(value: RuleTelemetryRuleNoDataProperty) {
+    public putNoData(value: NoDataProperty) {
         this._noData.internalValue = value;
     }
     public resetNoData() {
@@ -2696,7 +2706,7 @@ export class RulePropertyOutputReference extends cdktn.ComplexObject {
         return this._telemetryRule.internalValue;
     }
 }
-export interface TagsProperty {
+export interface TagProperty {
     /**
     * The key name of the tag.
     *
@@ -2710,7 +2720,7 @@ export interface TagsProperty {
     */
     readonly value?: string;
 }
-export class TagsPropertyOutputReference extends cdktn.ComplexObject {
+export class TagPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -2724,7 +2734,7 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): TagsProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): TagProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -2741,7 +2751,7 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: TagsProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: TagProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -2793,8 +2803,8 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
     }
 }
 
-export class TagsPropertyList extends cdktn.ComplexList {
-    public internalValue? : TagsProperty[] | cdktn.IResolvable
+export class TagPropertyList extends cdktn.ComplexList {
+    public internalValue? : TagProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -2808,8 +2818,8 @@ export class TagsPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): TagsPropertyOutputReference {
-        return new TagsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): TagPropertyOutputReference {
+        return new TagPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
 }

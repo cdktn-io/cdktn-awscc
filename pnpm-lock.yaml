@@ -9,11 +9,11 @@ importers:
   .:
     dependencies:
       '@aws-cdk/aws-service-spec':
-        specifier: 0.1.222
-        version: 0.1.222
+        specifier: 0.1.234
+        version: 0.1.234
       '@aws-cdk/service-spec-types':
-        specifier: 0.0.288
-        version: 0.0.288
+        specifier: 0.0.300
+        version: 0.0.300
       '@cdktn/commons':
         specifier: 0.25.2
         version: 0.25.2(@opentelemetry/core@2.12.0(@opentelemetry/api@1.9.1))(constructs@10.7.0)(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)
@@ -84,8 +84,8 @@ packages:
   '@aws-cdk/asset-node-proxy-agent-v6@2.1.2':
     resolution: {integrity: sha512-pDiuqH+qY3zM9lhhLjbKJ1tnKOHzQ2V4Wr/3qsxyKeKAkuPMI/BVGvZG1PbrikUw949cGVTfVEt4ETKKYnrj0Q==}
 
-  '@aws-cdk/aws-service-spec@0.1.222':
-    resolution: {integrity: sha512-gN3Y/KT/9fEc7hJK3D4ojf6zYRHm/uiAeNWrv7LI+hjQwXwIMJniLu9WLCuRKz46/q5X5lBhUmWivpG8WGzEPw==}
+  '@aws-cdk/aws-service-spec@0.1.234':
+    resolution: {integrity: sha512-a/WmafvxpQAidNHYjZXeVN+bL4/EGSumy3jcpA1B+Nr3xQK+DTio6smtHANsIOxh2Q0wBQOqE1QRtWH2wMY2lw==}
 
   '@aws-cdk/cloud-assembly-schema@54.21.0':
     resolution: {integrity: sha512-URh+k3/xG+e48lF41qBn/J8TzxwBaHt7Wsg5ZF+W4l76yiPhFmW7atV0BMVrWy7jh4SGO+yCuuqJe+CNjSk31w==}
@@ -94,8 +94,8 @@ packages:
       - jsonschema
       - semver
 
-  '@aws-cdk/service-spec-types@0.0.288':
-    resolution: {integrity: sha512-BN3imuY6M1x4CgM0wpwqC0kbOweU7PUqdy6MxsqBitF+Ci6E5i0/3roxFaiuMVvZhlssBljQS7pqnlpvgP8ngg==}
+  '@aws-cdk/service-spec-types@0.0.300':
+    resolution: {integrity: sha512-i6hUfmSCYznqoIOd35/eXeFe6xGzT543jXtKKAri7BNaTMNrcHIlT2rAxMxXMPSUNacGhUvZY1as4WHhhu5Phg==}
 
   '@aws-sdk/client-codeartifact@3.1121.0':
     resolution: {integrity: sha512-U7oxgvQyPQi6VbliwanPWU9ogjl5gW6ik4kp2l2Bl/D25yGgEh0dqhiTS3TxSRqRLs+8LPJqFqtx9cE16BthMg==}
@@ -1879,14 +1879,14 @@ snapshots:
 
   '@aws-cdk/asset-node-proxy-agent-v6@2.1.2': {}
 
-  '@aws-cdk/aws-service-spec@0.1.222':
+  '@aws-cdk/aws-service-spec@0.1.234':
     dependencies:
-      '@aws-cdk/service-spec-types': 0.0.288
+      '@aws-cdk/service-spec-types': 0.0.300
       '@cdklabs/tskb': 0.0.4
 
   '@aws-cdk/cloud-assembly-schema@54.21.0': {}
 
-  '@aws-cdk/service-spec-types@0.0.288':
+  '@aws-cdk/service-spec-types@0.0.300':
     dependencies:
       '@cdklabs/tskb': 0.0.4
 

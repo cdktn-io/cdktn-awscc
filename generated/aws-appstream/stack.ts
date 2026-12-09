@@ -137,7 +137,7 @@ export class CcStack extends cdktn.TerraformResource {
 
     /** @internal */
     public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::AppStream::Stack",l:[
-        {AccessEndpoints:"[@1]",AgentAccessConfig:"@2",ApplicationSettings:"@4",AttributesToDelete:"[s]",ContentRedirection:"@5",DeleteStorageConnectors:"b",Description:1,DisplayName:1,EmbedHostDomains:"[s]",FeedbackURL:1,Name:1,RedirectURL:1,StorageConnectors:"[@7]",StreamingExperienceSettings:"@8",Tags:"[@9]",UserSettings:"[@10]"},
+        {AccessEndpoints:"[@1]",AgentAccessConfig:"@2",ApplicationSettings:"@4",AttributesToDelete:"[s]",ContentRedirection:"@5",DeleteStorageConnectors:"b",Description:1,DisplayName:1,EmbedHostDomains:"[s]",FeedbackURL:1,Name:1,RedirectURL:1,StorageConnectorAuthentication:1,StorageConnectors:"[@7]",StreamingExperienceSettings:"@8",Tags:"[@9]",UserSettings:"[@10]"},
         {EndpointType:1,VpceId:1},
         {S3BucketArn:1,ScreenImageFormat:1,ScreenResolution:1,ScreenshotsUploadEnabled:"b",Settings:"[@3]",UserControlMode:1},
         {AgentAction:1,Permission:1},

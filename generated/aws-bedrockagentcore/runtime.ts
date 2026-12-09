@@ -54,7 +54,7 @@ export interface CcRuntimeProps extends cdktn.TerraformMetaArguments {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_runtime#hooks_configuration CcRuntime#hooks_configuration}
     */
-    readonly hooksConfiguration?: CcRuntime.HooksConfigurationProperty;
+    readonly hooksConfiguration?: CcRuntime.RuntimeHooksConfigurationProperty;
     /**
     * Lifecycle configuration for managing runtime sessions
     *
@@ -90,7 +90,7 @@ export interface CcRuntimeProps extends cdktn.TerraformMetaArguments {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_runtime#resource_configurations CcRuntime#resource_configurations}
     */
-    readonly resourceConfigurations?: CcRuntime.ResourceConfigurationsProperty[] | cdktn.IResolvable;
+    readonly resourceConfigurations?: CcRuntime.ResourceConfigurationProperty[] | cdktn.IResolvable;
     /**
     * Amazon Resource Name (ARN) of an IAM role
     *
@@ -131,7 +131,7 @@ export class CcRuntime extends cdktn.TerraformResource {
 
     /** @internal */
     public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::BedrockAgentCore::Runtime",l:[
-        {AgentRuntimeArtifact:"@1",AgentRuntimeName:1,AuthorizerConfiguration:"@6",CapacityProviderConfiguration:"@17",Description:1,EnvironmentVariables:"<s>",FilesystemConfigurations:"[@18]",LifecycleConfiguration:"@22",NetworkConfiguration:"@23",PlatformVersion:1,ProtocolConfiguration:1,RequestHeaderConfiguration:"@25",RoleArn:1,Tags:"<s>"},
+        {AgentRuntimeArtifact:"@1",AgentRuntimeName:1,AuthorizerConfiguration:"@6",CapacityProviderConfiguration:"@17",Description:1,EnvironmentVariables:"<s>",FilesystemConfigurations:"[@18]",HooksConfiguration:"@22",LifecycleConfiguration:"@27",NetworkConfiguration:"@28",PlatformVersion:1,ProtocolConfiguration:1,RequestHeaderConfiguration:"@30",ResourceConfigurations:"[@31]",RoleArn:1,Tags:"<s>"},
         {CodeConfiguration:"@2",ContainerConfiguration:"@5"},
         {Code:"@3",EntryPoint:"[s]",Runtime:1},
         {S3:"@4"},
@@ -153,10 +153,16 @@ export class CcRuntime extends cdktn.TerraformResource {
         {MountPath:1,VolumeName:1},
         {AccessPointArn:1,MountPath:1},
         {MountPath:1},
+        {Build:["@23","build","buildAttribute"]},
+        {Warmup:"@24"},
+        {Action:"@25"},
+        {HttpPost:"@26"},
+        {Path:1,Port:"n"},
         {IdleRuntimeSessionTimeout:"n",MaxLifetime:"n"},
-        {NetworkMode:1,NetworkModeConfig:"@24"},
+        {NetworkMode:1,NetworkModeConfig:"@29"},
         {SecurityGroups:"[s]",Subnets:"[s]"},
-        {RequestHeaderAllowlist:"(s)"}
+        {RequestHeaderAllowlist:"(s)"},
+        {MinimumMemoryInMiB:"n"}
     ]}; }
     /** @internal */
     public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcRuntime { return cfnRuntime.fromCfn(CcRuntime, scope, id, props, options); }
@@ -349,11 +355,11 @@ export class CcRuntime extends cdktn.TerraformResource {
     }
 
     // hooks_configuration - computed: true, optional: true, required: false
-    private _hooksConfiguration = new CcRuntime.HooksConfigurationPropertyOutputReference(this, "hooks_configuration");
+    private _hooksConfiguration = new CcRuntime.RuntimeHooksConfigurationPropertyOutputReference(this, "hooks_configuration");
     public get hooksConfiguration() {
         return this._hooksConfiguration;
     }
-    public putHooksConfiguration(value: CcRuntime.HooksConfigurationProperty) {
+    public putHooksConfiguration(value: CcRuntime.RuntimeHooksConfigurationProperty) {
         this._hooksConfiguration.internalValue = value;
     }
     public resetHooksConfiguration() {
@@ -455,11 +461,11 @@ export class CcRuntime extends cdktn.TerraformResource {
     }
 
     // resource_configurations - computed: true, optional: true, required: false
-    private _resourceConfigurations = new CcRuntime.ResourceConfigurationsPropertyList(this, "resource_configurations", false);
+    private _resourceConfigurations = new CcRuntime.ResourceConfigurationPropertyList(this, "resource_configurations", false);
     public get resourceConfigurations() {
         return this._resourceConfigurations;
     }
-    public putResourceConfigurations(value: CcRuntime.ResourceConfigurationsProperty[] | cdktn.IResolvable) {
+    public putResourceConfigurations(value: CcRuntime.ResourceConfigurationProperty[] | cdktn.IResolvable) {
         this._resourceConfigurations.internalValue = value;
     }
     public resetResourceConfigurations() {
@@ -523,13 +529,13 @@ export class CcRuntime extends cdktn.TerraformResource {
             description: cdktn.stringToTerraform(this._description),
             environment_variables: cdktn.hashMapper(cdktn.stringToTerraform)(this._environmentVariables),
             filesystem_configurations: cdktn.listMapper(ccRuntimeFilesystemConfigurationPropertyToTerraform, false)(this._filesystemConfigurations.internalValue),
-            hooks_configuration: ccRuntimeHooksConfigurationPropertyToTerraform(this._hooksConfiguration.internalValue),
+            hooks_configuration: ccRuntimeRuntimeHooksConfigurationPropertyToTerraform(this._hooksConfiguration.internalValue),
             lifecycle_configuration: ccRuntimeLifecycleConfigurationPropertyToTerraform(this._lifecycleConfiguration.internalValue),
             network_configuration: ccRuntimeNetworkConfigurationPropertyToTerraform(this._networkConfiguration.internalValue),
             platform_version: cdktn.stringToTerraform(this._platformVersion),
             protocol_configuration: cdktn.stringToTerraform(this._protocolConfiguration),
             request_header_configuration: ccRuntimeRequestHeaderConfigurationPropertyToTerraform(this._requestHeaderConfiguration.internalValue),
-            resource_configurations: cdktn.listMapper(ccRuntimeResourceConfigurationsPropertyToTerraform, false)(this._resourceConfigurations.internalValue),
+            resource_configurations: cdktn.listMapper(ccRuntimeResourceConfigurationPropertyToTerraform, false)(this._resourceConfigurations.internalValue),
             role_arn: cdktn.stringToTerraform(this._roleArn),
             tags: cdktn.hashMapper(cdktn.stringToTerraform)(this._tags),
         };
@@ -580,10 +586,10 @@ export class CcRuntime extends cdktn.TerraformResource {
                 storageClassType: "CcRuntime.FilesystemConfigurationPropertyList",
             },
             hooks_configuration: {
-                value: ccRuntimeHooksConfigurationPropertyToHclTerraform(this._hooksConfiguration.internalValue),
+                value: ccRuntimeRuntimeHooksConfigurationPropertyToHclTerraform(this._hooksConfiguration.internalValue),
                 isBlock: true,
                 type: "struct",
-                storageClassType: "CcRuntime.HooksConfigurationProperty",
+                storageClassType: "CcRuntime.RuntimeHooksConfigurationProperty",
             },
             lifecycle_configuration: {
                 value: ccRuntimeLifecycleConfigurationPropertyToHclTerraform(this._lifecycleConfiguration.internalValue),
@@ -616,10 +622,10 @@ export class CcRuntime extends cdktn.TerraformResource {
                 storageClassType: "CcRuntime.RequestHeaderConfigurationProperty",
             },
             resource_configurations: {
-                value: cdktn.listMapperHcl(ccRuntimeResourceConfigurationsPropertyToHclTerraform, false)(this._resourceConfigurations.internalValue),
+                value: cdktn.listMapperHcl(ccRuntimeResourceConfigurationPropertyToHclTerraform, false)(this._resourceConfigurations.internalValue),
                 isBlock: true,
                 type: "list",
-                storageClassType: "CcRuntime.ResourceConfigurationsPropertyList",
+                storageClassType: "CcRuntime.ResourceConfigurationPropertyList",
             },
             role_arn: {
                 value: cdktn.stringToHclTerraform(this._roleArn),
@@ -1707,7 +1713,7 @@ export function ccRuntimeFilesystemConfigurationPropertyToHclTerraform(struct?: 
 }
 
 
-export function ccRuntimeHttpPostPropertyToTerraform(struct?: CcRuntime.HttpPostProperty | cdktn.IResolvable): any {
+export function ccRuntimeHttpPostLifecycleHookActionPropertyToTerraform(struct?: CcRuntime.HttpPostLifecycleHookActionProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -1719,7 +1725,7 @@ export function ccRuntimeHttpPostPropertyToTerraform(struct?: CcRuntime.HttpPost
 }
 
 
-export function ccRuntimeHttpPostPropertyToHclTerraform(struct?: CcRuntime.HttpPostProperty | cdktn.IResolvable): any {
+export function ccRuntimeHttpPostLifecycleHookActionPropertyToHclTerraform(struct?: CcRuntime.HttpPostLifecycleHookActionProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -1744,28 +1750,28 @@ export function ccRuntimeHttpPostPropertyToHclTerraform(struct?: CcRuntime.HttpP
 }
 
 
-export function ccRuntimeActionPropertyToTerraform(struct?: CcRuntime.ActionProperty | cdktn.IResolvable): any {
+export function ccRuntimeLifecycleHookActionPropertyToTerraform(struct?: CcRuntime.LifecycleHookActionProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
-        http_post: ccRuntimeHttpPostPropertyToTerraform(struct!.httpPost),
+        http_post: ccRuntimeHttpPostLifecycleHookActionPropertyToTerraform(struct!.httpPost),
     }
 }
 
 
-export function ccRuntimeActionPropertyToHclTerraform(struct?: CcRuntime.ActionProperty | cdktn.IResolvable): any {
+export function ccRuntimeLifecycleHookActionPropertyToHclTerraform(struct?: CcRuntime.LifecycleHookActionProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     const attrs = {
         http_post: {
-            value: ccRuntimeHttpPostPropertyToHclTerraform(struct!.httpPost),
+            value: ccRuntimeHttpPostLifecycleHookActionPropertyToHclTerraform(struct!.httpPost),
             isBlock: true,
             type: "struct",
-            storageClassType: "HttpPostProperty",
+            storageClassType: "HttpPostLifecycleHookActionProperty",
         },
     };
 
@@ -1774,28 +1780,28 @@ export function ccRuntimeActionPropertyToHclTerraform(struct?: CcRuntime.ActionP
 }
 
 
-export function ccRuntimeWarmupPropertyToTerraform(struct?: CcRuntime.WarmupProperty | cdktn.IResolvable): any {
+export function ccRuntimeLifecycleHookPropertyToTerraform(struct?: CcRuntime.LifecycleHookProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
-        action: ccRuntimeActionPropertyToTerraform(struct!.action),
+        action: ccRuntimeLifecycleHookActionPropertyToTerraform(struct!.action),
     }
 }
 
 
-export function ccRuntimeWarmupPropertyToHclTerraform(struct?: CcRuntime.WarmupProperty | cdktn.IResolvable): any {
+export function ccRuntimeLifecycleHookPropertyToHclTerraform(struct?: CcRuntime.LifecycleHookProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     const attrs = {
         action: {
-            value: ccRuntimeActionPropertyToHclTerraform(struct!.action),
+            value: ccRuntimeLifecycleHookActionPropertyToHclTerraform(struct!.action),
             isBlock: true,
             type: "struct",
-            storageClassType: "ActionProperty",
+            storageClassType: "LifecycleHookActionProperty",
         },
     };
 
@@ -1804,28 +1810,28 @@ export function ccRuntimeWarmupPropertyToHclTerraform(struct?: CcRuntime.WarmupP
 }
 
 
-export function ccRuntimeBuildPropertyToTerraform(struct?: CcRuntime.BuildProperty | cdktn.IResolvable): any {
+export function ccRuntimeBuildLifecycleHooksPropertyToTerraform(struct?: CcRuntime.BuildLifecycleHooksProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
-        warmup: ccRuntimeWarmupPropertyToTerraform(struct!.warmup),
+        warmup: ccRuntimeLifecycleHookPropertyToTerraform(struct!.warmup),
     }
 }
 
 
-export function ccRuntimeBuildPropertyToHclTerraform(struct?: CcRuntime.BuildProperty | cdktn.IResolvable): any {
+export function ccRuntimeBuildLifecycleHooksPropertyToHclTerraform(struct?: CcRuntime.BuildLifecycleHooksProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     const attrs = {
         warmup: {
-            value: ccRuntimeWarmupPropertyToHclTerraform(struct!.warmup),
+            value: ccRuntimeLifecycleHookPropertyToHclTerraform(struct!.warmup),
             isBlock: true,
             type: "struct",
-            storageClassType: "WarmupProperty",
+            storageClassType: "LifecycleHookProperty",
         },
     };
 
@@ -1834,28 +1840,28 @@ export function ccRuntimeBuildPropertyToHclTerraform(struct?: CcRuntime.BuildPro
 }
 
 
-export function ccRuntimeHooksConfigurationPropertyToTerraform(struct?: CcRuntime.HooksConfigurationProperty | cdktn.IResolvable): any {
+export function ccRuntimeRuntimeHooksConfigurationPropertyToTerraform(struct?: CcRuntime.RuntimeHooksConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
-        build: ccRuntimeBuildPropertyToTerraform(struct!.buildAttribute),
+        build: ccRuntimeBuildLifecycleHooksPropertyToTerraform(struct!.buildAttribute),
     }
 }
 
 
-export function ccRuntimeHooksConfigurationPropertyToHclTerraform(struct?: CcRuntime.HooksConfigurationProperty | cdktn.IResolvable): any {
+export function ccRuntimeRuntimeHooksConfigurationPropertyToHclTerraform(struct?: CcRuntime.RuntimeHooksConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     const attrs = {
         build: {
-            value: ccRuntimeBuildPropertyToHclTerraform(struct!.buildAttribute),
+            value: ccRuntimeBuildLifecycleHooksPropertyToHclTerraform(struct!.buildAttribute),
             isBlock: true,
             type: "struct",
-            storageClassType: "BuildProperty",
+            storageClassType: "BuildLifecycleHooksProperty",
         },
     };
 
@@ -2005,7 +2011,7 @@ export function ccRuntimeRequestHeaderConfigurationPropertyToHclTerraform(struct
 }
 
 
-export function ccRuntimeResourceConfigurationsPropertyToTerraform(struct?: CcRuntime.ResourceConfigurationsProperty | cdktn.IResolvable): any {
+export function ccRuntimeResourceConfigurationPropertyToTerraform(struct?: CcRuntime.ResourceConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -2016,7 +2022,7 @@ export function ccRuntimeResourceConfigurationsPropertyToTerraform(struct?: CcRu
 }
 
 
-export function ccRuntimeResourceConfigurationsPropertyToHclTerraform(struct?: CcRuntime.ResourceConfigurationsProperty | cdktn.IResolvable): any {
+export function ccRuntimeResourceConfigurationPropertyToHclTerraform(struct?: CcRuntime.ResourceConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -5007,7 +5013,7 @@ export class FilesystemConfigurationPropertyList extends cdktn.ComplexList {
         return new FilesystemConfigurationPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
-export interface HttpPostProperty {
+export interface HttpPostLifecycleHookActionProperty {
     /**
     * Path the platform sends the POST to. Must start with a slash.
     *
@@ -5021,7 +5027,7 @@ export interface HttpPostProperty {
     */
     readonly port?: number;
 }
-export class HttpPostPropertyOutputReference extends cdktn.ComplexObject {
+export class HttpPostLifecycleHookActionPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -5033,7 +5039,7 @@ export class HttpPostPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): HttpPostProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): HttpPostLifecycleHookActionProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -5050,7 +5056,7 @@ export class HttpPostPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: HttpPostProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: HttpPostLifecycleHookActionProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -5101,15 +5107,15 @@ export class HttpPostPropertyOutputReference extends cdktn.ComplexObject {
         return this._port;
     }
 }
-export interface ActionProperty {
+export interface LifecycleHookActionProperty {
     /**
     * Sends an HTTP POST to the agent's container. Any 2xx response ends the hook; anything else fails it. The path and port must not be a route the platform already calls on the container, such as the protocol's invocation path or the default health check.
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_runtime#http_post CcRuntime#http_post}
     */
-    readonly httpPost?: HttpPostProperty;
+    readonly httpPost?: HttpPostLifecycleHookActionProperty;
 }
-export class ActionPropertyOutputReference extends cdktn.ComplexObject {
+export class LifecycleHookActionPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -5121,7 +5127,7 @@ export class ActionPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): ActionProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): LifecycleHookActionProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -5134,7 +5140,7 @@ export class ActionPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: ActionProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: LifecycleHookActionProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -5152,11 +5158,11 @@ export class ActionPropertyOutputReference extends cdktn.ComplexObject {
     }
 
     // http_post - computed: true, optional: true, required: false
-    private _httpPost = new HttpPostPropertyOutputReference(this, "http_post");
+    private _httpPost = new HttpPostLifecycleHookActionPropertyOutputReference(this, "http_post");
     public get httpPost() {
         return this._httpPost;
     }
-    public putHttpPost(value: HttpPostProperty) {
+    public putHttpPost(value: HttpPostLifecycleHookActionProperty) {
         this._httpPost.internalValue = value;
     }
     public resetHttpPost() {
@@ -5167,15 +5173,15 @@ export class ActionPropertyOutputReference extends cdktn.ComplexObject {
         return this._httpPost.internalValue;
     }
 }
-export interface WarmupProperty {
+export interface LifecycleHookProperty {
     /**
     * The action a lifecycle hook runs. HttpPost is the only action.
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_runtime#action CcRuntime#action}
     */
-    readonly action?: ActionProperty;
+    readonly action?: LifecycleHookActionProperty;
 }
-export class WarmupPropertyOutputReference extends cdktn.ComplexObject {
+export class LifecycleHookPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -5187,7 +5193,7 @@ export class WarmupPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): WarmupProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): LifecycleHookProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -5200,7 +5206,7 @@ export class WarmupPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: WarmupProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: LifecycleHookProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -5218,11 +5224,11 @@ export class WarmupPropertyOutputReference extends cdktn.ComplexObject {
     }
 
     // action - computed: true, optional: true, required: false
-    private _action = new ActionPropertyOutputReference(this, "action");
+    private _action = new LifecycleHookActionPropertyOutputReference(this, "action");
     public get action() {
         return this._action;
     }
-    public putAction(value: ActionProperty) {
+    public putAction(value: LifecycleHookActionProperty) {
         this._action.internalValue = value;
     }
     public resetAction() {
@@ -5233,15 +5239,15 @@ export class WarmupPropertyOutputReference extends cdktn.ComplexObject {
         return this._action.internalValue;
     }
 }
-export interface BuildProperty {
+export interface BuildLifecycleHooksProperty {
     /**
     * A lifecycle hook and the action it runs
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_runtime#warmup CcRuntime#warmup}
     */
-    readonly warmup?: WarmupProperty;
+    readonly warmup?: LifecycleHookProperty;
 }
-export class BuildPropertyOutputReference extends cdktn.ComplexObject {
+export class BuildLifecycleHooksPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -5253,7 +5259,7 @@ export class BuildPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): BuildProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): BuildLifecycleHooksProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -5266,7 +5272,7 @@ export class BuildPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: BuildProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: BuildLifecycleHooksProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -5284,11 +5290,11 @@ export class BuildPropertyOutputReference extends cdktn.ComplexObject {
     }
 
     // warmup - computed: true, optional: true, required: false
-    private _warmup = new WarmupPropertyOutputReference(this, "warmup");
+    private _warmup = new LifecycleHookPropertyOutputReference(this, "warmup");
     public get warmup() {
         return this._warmup;
     }
-    public putWarmup(value: WarmupProperty) {
+    public putWarmup(value: LifecycleHookProperty) {
         this._warmup.internalValue = value;
     }
     public resetWarmup() {
@@ -5299,15 +5305,15 @@ export class BuildPropertyOutputReference extends cdktn.ComplexObject {
         return this._warmup.internalValue;
     }
 }
-export interface HooksConfigurationProperty {
+export interface RuntimeHooksConfigurationProperty {
     /**
     * Hooks that run while the platform builds a runtime version, before any session exists
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_runtime#build CcRuntime#build}
     */
-    readonly buildAttribute?: BuildProperty;
+    readonly buildAttribute?: BuildLifecycleHooksProperty;
 }
-export class HooksConfigurationPropertyOutputReference extends cdktn.ComplexObject {
+export class RuntimeHooksConfigurationPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -5319,7 +5325,7 @@ export class HooksConfigurationPropertyOutputReference extends cdktn.ComplexObje
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): HooksConfigurationProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): RuntimeHooksConfigurationProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -5332,7 +5338,7 @@ export class HooksConfigurationPropertyOutputReference extends cdktn.ComplexObje
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: HooksConfigurationProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: RuntimeHooksConfigurationProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -5350,11 +5356,11 @@ export class HooksConfigurationPropertyOutputReference extends cdktn.ComplexObje
     }
 
     // build - computed: true, optional: true, required: false
-    private _build = new BuildPropertyOutputReference(this, "build");
+    private _build = new BuildLifecycleHooksPropertyOutputReference(this, "build");
     public get buildAttribute() {
         return this._build;
     }
-    public putBuildAttribute(value: BuildProperty) {
+    public putBuildAttribute(value: BuildLifecycleHooksProperty) {
         this._build.internalValue = value;
     }
     public resetBuildAttribute() {
@@ -5713,7 +5719,7 @@ export class RequestHeaderConfigurationPropertyOutputReference extends cdktn.Com
         return this._requestHeaderAllowlist;
     }
 }
-export interface ResourceConfigurationsProperty {
+export interface ResourceConfigurationProperty {
     /**
     * The minimum amount of memory in MiB to allocate to the agent runtime
     *
@@ -5721,7 +5727,7 @@ export interface ResourceConfigurationsProperty {
     */
     readonly minimumMemoryInMiB?: number;
 }
-export class ResourceConfigurationsPropertyOutputReference extends cdktn.ComplexObject {
+export class ResourceConfigurationPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -5735,7 +5741,7 @@ export class ResourceConfigurationsPropertyOutputReference extends cdktn.Complex
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): ResourceConfigurationsProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): ResourceConfigurationProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -5748,7 +5754,7 @@ export class ResourceConfigurationsPropertyOutputReference extends cdktn.Complex
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: ResourceConfigurationsProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: ResourceConfigurationProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -5782,8 +5788,8 @@ export class ResourceConfigurationsPropertyOutputReference extends cdktn.Complex
     }
 }
 
-export class ResourceConfigurationsPropertyList extends cdktn.ComplexList {
-    public internalValue? : ResourceConfigurationsProperty[] | cdktn.IResolvable
+export class ResourceConfigurationPropertyList extends cdktn.ComplexList {
+    public internalValue? : ResourceConfigurationProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -5797,8 +5803,8 @@ export class ResourceConfigurationsPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): ResourceConfigurationsPropertyOutputReference {
-        return new ResourceConfigurationsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): ResourceConfigurationPropertyOutputReference {
+        return new ResourceConfigurationPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
 export interface WorkloadIdentityDetailsProperty {

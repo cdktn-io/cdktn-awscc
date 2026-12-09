@@ -59,9 +59,10 @@ export class CcNetworkConnector extends cdktn.TerraformResource {
 
     /** @internal */
     public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Lambda::NetworkConnector",l:[
-        {Configuration:"@1",Name:1,OperatorRole:1,Tags:"(@3)"},
+        {Configuration:"@1",Name:1,OperatorRole:1,Tags:"(@4)"},
         {VpcEgressConfiguration:"@2"},
-        {AssociatedComputeResourceTypes:"[s]",NetworkProtocol:1,SecurityGroupIds:"[s]",SubnetIds:"[s]"},
+        {AssociatedComputeResourceTypes:"[s]",ElasticIpConfiguration:"@3",NetworkProtocol:1,SecurityGroupIds:"[s]",SubnetIds:"[s]"},
+        {Type:1},
         {Key:1,Value:1}
     ]}; }
     /** @internal */

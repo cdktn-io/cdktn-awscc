@@ -105,10 +105,11 @@ export class CcTaskTemplate extends cdktn.TerraformResource {
 
     /** @internal */
     public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Connect::TaskTemplate",l:[
-        {ClientToken:1,Constraints:"@1",ContactFlowArn:1,Defaults:"[@4]",Description:1,Fields:"[@5]",InstanceArn:1,Name:1,SelfAssignContactFlowArn:1,Status:1,Tags:"(@6)"},
+        {ClientToken:1,Constraints:"@1",ContactFlowArn:1,ContactHooks:"@4",Defaults:"[@5]",Description:1,Fields:"[@6]",InstanceArn:1,Name:1,SelfAssignContactFlowArn:1,Status:1,Tags:"(@7)"},
         {InvisibleFields:"[@2]",ReadOnlyFields:"[@2]",RequiredFields:"[@2]"},
         {Id:"@3"},
         {Name:1},
+        {WrapUpFlowArn:1},
         {DefaultValue:1,Id:"@3"},
         {Description:1,Id:"@3",SingleSelectOptions:"[s]",Type:1},
         {Key:1,Value:1}

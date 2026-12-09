@@ -12,7 +12,7 @@ export interface CcSourceEndpointProps extends cdktn.TerraformMetaArguments {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediaconnect_source_endpoint#configuration CcSourceEndpoint#configuration}
     */
-    readonly configuration: CcSourceEndpoint.ConfigurationProperty;
+    readonly configuration: CcSourceEndpoint.SourceEndpointConfigurationProperty;
     /**
     * The description of the source endpoint.
     *
@@ -30,7 +30,7 @@ export interface CcSourceEndpointProps extends cdktn.TerraformMetaArguments {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediaconnect_source_endpoint#tags CcSourceEndpoint#tags}
     */
-    readonly tags?: CcSourceEndpoint.TagsProperty[] | cdktn.IResolvable;
+    readonly tags?: CcSourceEndpoint.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
@@ -58,8 +58,22 @@ export class CcSourceEndpoint extends cdktn.TerraformResource {
       }
 
     /** @internal */
-    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"",l:[
-        {}
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::MediaConnect::SourceEndpoint",l:[
+        {Configuration:"@1",Description:1,RegionName:1,Tags:"[@14]"},
+        {RouterOutput:"@2",Standard:"@3"},
+        {RouterOutputArn:1},
+        {Name:1,Protocol:1,ProtocolConfiguration:"@4",SourceNetworkingConfiguration:"@10",SourceNetworkingType:1},
+        {Rist:"@5",Rtp:"@6",SrtCaller:"@7",SrtListener:"@9"},
+        {DestinationIngestPort:"n",RecoveryLatencyMilliseconds:"n"},
+        {DestinationIngestPort:"n",ForwardErrorCorrectionState:1},
+        {DestinationIngestPort:"n",EncryptionPassphrase:"@8",MinimumLatencyMilliseconds:"n"},
+        {SecretArn:1},
+        {EncryptionPassphrase:"@8",MinimumLatencyMilliseconds:"n",SourceAddress:1,SourceListenerPort:"n",StreamId:1},
+        {Public:"@11",Vpc:"@13"},
+        {SourceAllowRules:"[@12]"},
+        {Cidr:1},
+        {SecurityGroupIds:"[s]",SubnetId:1},
+        {Key:1,Value:1}
     ]}; }
     /** @internal */
     public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcSourceEndpoint { return cfnRuntime.fromCfn(CcSourceEndpoint, scope, id, props, options); }
@@ -130,11 +144,11 @@ export class CcSourceEndpoint extends cdktn.TerraformResource {
     }
 
     // configuration - computed: false, optional: false, required: true
-    private _configuration = new CcSourceEndpoint.ConfigurationPropertyOutputReference(this, "configuration");
+    private _configuration = new CcSourceEndpoint.SourceEndpointConfigurationPropertyOutputReference(this, "configuration");
     public get configuration() {
         return this._configuration;
     }
-    public putConfiguration(value: CcSourceEndpoint.ConfigurationProperty) {
+    public putConfiguration(value: CcSourceEndpoint.SourceEndpointConfigurationProperty) {
         this._configuration.internalValue = value;
     }
     // Temporarily expose input value. Use with caution.
@@ -215,11 +229,11 @@ export class CcSourceEndpoint extends cdktn.TerraformResource {
     }
 
     // tags - computed: true, optional: true, required: false
-    private _tags = new CcSourceEndpoint.TagsPropertyList(this, "tags", false);
+    private _tags = new CcSourceEndpoint.TagPropertyList(this, "tags", false);
     public get tags() {
         return this._tags;
     }
-    public putTags(value: CcSourceEndpoint.TagsProperty[] | cdktn.IResolvable) {
+    public putTags(value: CcSourceEndpoint.TagProperty[] | cdktn.IResolvable) {
         this._tags.internalValue = value;
     }
     public resetTags() {
@@ -241,20 +255,20 @@ export class CcSourceEndpoint extends cdktn.TerraformResource {
 
     protected synthesizeAttributes(): { [name: string]: any } {
         return {
-            configuration: ccSourceEndpointConfigurationPropertyToTerraform(this._configuration.internalValue),
+            configuration: ccSourceEndpointSourceEndpointConfigurationPropertyToTerraform(this._configuration.internalValue),
             description: cdktn.stringToTerraform(this._description),
             region_name: cdktn.stringToTerraform(this._regionName),
-            tags: cdktn.listMapper(ccSourceEndpointTagsPropertyToTerraform, false)(this._tags.internalValue),
+            tags: cdktn.listMapper(ccSourceEndpointTagPropertyToTerraform, false)(this._tags.internalValue),
         };
     }
 
     protected synthesizeHclAttributes(): { [name: string]: any } {
         const attrs = {
             configuration: {
-                value: ccSourceEndpointConfigurationPropertyToHclTerraform(this._configuration.internalValue),
+                value: ccSourceEndpointSourceEndpointConfigurationPropertyToHclTerraform(this._configuration.internalValue),
                 isBlock: true,
                 type: "struct",
-                storageClassType: "CcSourceEndpoint.ConfigurationProperty",
+                storageClassType: "CcSourceEndpoint.SourceEndpointConfigurationProperty",
             },
             description: {
                 value: cdktn.stringToHclTerraform(this._description),
@@ -269,10 +283,10 @@ export class CcSourceEndpoint extends cdktn.TerraformResource {
                 storageClassType: "string",
             },
             tags: {
-                value: cdktn.listMapperHcl(ccSourceEndpointTagsPropertyToHclTerraform, false)(this._tags.internalValue),
+                value: cdktn.listMapperHcl(ccSourceEndpointTagPropertyToHclTerraform, false)(this._tags.internalValue),
                 isBlock: true,
                 type: "list",
-                storageClassType: "CcSourceEndpoint.TagsPropertyList",
+                storageClassType: "CcSourceEndpoint.TagPropertyList",
             },
         };
 
@@ -281,7 +295,7 @@ export class CcSourceEndpoint extends cdktn.TerraformResource {
     }
 }
 
-export function ccSourceEndpointAssociatedResourceDetailsRouterOutputPropertyToTerraform(struct?: CcSourceEndpoint.AssociatedResourceDetailsRouterOutputProperty): any {
+export function ccSourceEndpointRouterOutputPropertyToTerraform(struct?: CcSourceEndpoint.RouterOutputProperty): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -291,7 +305,7 @@ export function ccSourceEndpointAssociatedResourceDetailsRouterOutputPropertyToT
 }
 
 
-export function ccSourceEndpointAssociatedResourceDetailsRouterOutputPropertyToHclTerraform(struct?: CcSourceEndpoint.AssociatedResourceDetailsRouterOutputProperty): any {
+export function ccSourceEndpointRouterOutputPropertyToHclTerraform(struct?: CcSourceEndpoint.RouterOutputProperty): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -323,7 +337,7 @@ export function ccSourceEndpointAssociatedResourceDetailsPropertyToHclTerraform(
 }
 
 
-export function ccSourceEndpointConfigurationRouterOutputPropertyToTerraform(struct?: CcSourceEndpoint.ConfigurationRouterOutputProperty | cdktn.IResolvable): any {
+export function ccSourceEndpointRouterOutputSourceEndpointConfigurationPropertyToTerraform(struct?: CcSourceEndpoint.RouterOutputSourceEndpointConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -334,7 +348,7 @@ export function ccSourceEndpointConfigurationRouterOutputPropertyToTerraform(str
 }
 
 
-export function ccSourceEndpointConfigurationRouterOutputPropertyToHclTerraform(struct?: CcSourceEndpoint.ConfigurationRouterOutputProperty | cdktn.IResolvable): any {
+export function ccSourceEndpointRouterOutputSourceEndpointConfigurationPropertyToHclTerraform(struct?: CcSourceEndpoint.RouterOutputSourceEndpointConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -353,7 +367,7 @@ export function ccSourceEndpointConfigurationRouterOutputPropertyToHclTerraform(
 }
 
 
-export function ccSourceEndpointRistPropertyToTerraform(struct?: CcSourceEndpoint.RistProperty | cdktn.IResolvable): any {
+export function ccSourceEndpointRistStandardSourceEndpointConfigurationPropertyToTerraform(struct?: CcSourceEndpoint.RistStandardSourceEndpointConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -365,7 +379,7 @@ export function ccSourceEndpointRistPropertyToTerraform(struct?: CcSourceEndpoin
 }
 
 
-export function ccSourceEndpointRistPropertyToHclTerraform(struct?: CcSourceEndpoint.RistProperty | cdktn.IResolvable): any {
+export function ccSourceEndpointRistStandardSourceEndpointConfigurationPropertyToHclTerraform(struct?: CcSourceEndpoint.RistStandardSourceEndpointConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -390,7 +404,7 @@ export function ccSourceEndpointRistPropertyToHclTerraform(struct?: CcSourceEndp
 }
 
 
-export function ccSourceEndpointRtpPropertyToTerraform(struct?: CcSourceEndpoint.RtpProperty | cdktn.IResolvable): any {
+export function ccSourceEndpointRtpStandardSourceEndpointConfigurationPropertyToTerraform(struct?: CcSourceEndpoint.RtpStandardSourceEndpointConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -402,7 +416,7 @@ export function ccSourceEndpointRtpPropertyToTerraform(struct?: CcSourceEndpoint
 }
 
 
-export function ccSourceEndpointRtpPropertyToHclTerraform(struct?: CcSourceEndpoint.RtpProperty | cdktn.IResolvable): any {
+export function ccSourceEndpointRtpStandardSourceEndpointConfigurationPropertyToHclTerraform(struct?: CcSourceEndpoint.RtpStandardSourceEndpointConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -427,7 +441,7 @@ export function ccSourceEndpointRtpPropertyToHclTerraform(struct?: CcSourceEndpo
 }
 
 
-export function ccSourceEndpointConfigurationStandardProtocolConfigurationSrtCallerEncryptionPassphrasePropertyToTerraform(struct?: CcSourceEndpoint.ConfigurationStandardProtocolConfigurationSrtCallerEncryptionPassphraseProperty | cdktn.IResolvable): any {
+export function ccSourceEndpointEndpointEncryptionSecretConfigurationPropertyToTerraform(struct?: CcSourceEndpoint.EndpointEncryptionSecretConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -438,7 +452,7 @@ export function ccSourceEndpointConfigurationStandardProtocolConfigurationSrtCal
 }
 
 
-export function ccSourceEndpointConfigurationStandardProtocolConfigurationSrtCallerEncryptionPassphrasePropertyToHclTerraform(struct?: CcSourceEndpoint.ConfigurationStandardProtocolConfigurationSrtCallerEncryptionPassphraseProperty | cdktn.IResolvable): any {
+export function ccSourceEndpointEndpointEncryptionSecretConfigurationPropertyToHclTerraform(struct?: CcSourceEndpoint.EndpointEncryptionSecretConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -457,20 +471,20 @@ export function ccSourceEndpointConfigurationStandardProtocolConfigurationSrtCal
 }
 
 
-export function ccSourceEndpointSrtCallerPropertyToTerraform(struct?: CcSourceEndpoint.SrtCallerProperty | cdktn.IResolvable): any {
+export function ccSourceEndpointSrtCallerStandardSourceEndpointConfigurationPropertyToTerraform(struct?: CcSourceEndpoint.SrtCallerStandardSourceEndpointConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
         destination_ingest_port: cdktn.numberToTerraform(struct!.destinationIngestPort),
-        encryption_passphrase: ccSourceEndpointConfigurationStandardProtocolConfigurationSrtCallerEncryptionPassphrasePropertyToTerraform(struct!.encryptionPassphrase),
+        encryption_passphrase: ccSourceEndpointEndpointEncryptionSecretConfigurationPropertyToTerraform(struct!.encryptionPassphrase),
         minimum_latency_milliseconds: cdktn.numberToTerraform(struct!.minimumLatencyMilliseconds),
     }
 }
 
 
-export function ccSourceEndpointSrtCallerPropertyToHclTerraform(struct?: CcSourceEndpoint.SrtCallerProperty | cdktn.IResolvable): any {
+export function ccSourceEndpointSrtCallerStandardSourceEndpointConfigurationPropertyToHclTerraform(struct?: CcSourceEndpoint.SrtCallerStandardSourceEndpointConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -483,10 +497,10 @@ export function ccSourceEndpointSrtCallerPropertyToHclTerraform(struct?: CcSourc
             storageClassType: "number",
         },
         encryption_passphrase: {
-            value: ccSourceEndpointConfigurationStandardProtocolConfigurationSrtCallerEncryptionPassphrasePropertyToHclTerraform(struct!.encryptionPassphrase),
+            value: ccSourceEndpointEndpointEncryptionSecretConfigurationPropertyToHclTerraform(struct!.encryptionPassphrase),
             isBlock: true,
             type: "struct",
-            storageClassType: "ConfigurationStandardProtocolConfigurationSrtCallerEncryptionPassphraseProperty",
+            storageClassType: "EndpointEncryptionSecretConfigurationProperty",
         },
         minimum_latency_milliseconds: {
             value: cdktn.numberToHclTerraform(struct!.minimumLatencyMilliseconds),
@@ -501,7 +515,7 @@ export function ccSourceEndpointSrtCallerPropertyToHclTerraform(struct?: CcSourc
 }
 
 
-export function ccSourceEndpointConfigurationStandardProtocolConfigurationSrtListenerEncryptionPassphrasePropertyToTerraform(struct?: CcSourceEndpoint.ConfigurationStandardProtocolConfigurationSrtListenerEncryptionPassphraseProperty | cdktn.IResolvable): any {
+export function ccSourceEndpointEncryptionPassphrasePropertyToTerraform(struct?: CcSourceEndpoint.EncryptionPassphraseProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -512,7 +526,7 @@ export function ccSourceEndpointConfigurationStandardProtocolConfigurationSrtLis
 }
 
 
-export function ccSourceEndpointConfigurationStandardProtocolConfigurationSrtListenerEncryptionPassphrasePropertyToHclTerraform(struct?: CcSourceEndpoint.ConfigurationStandardProtocolConfigurationSrtListenerEncryptionPassphraseProperty | cdktn.IResolvable): any {
+export function ccSourceEndpointEncryptionPassphrasePropertyToHclTerraform(struct?: CcSourceEndpoint.EncryptionPassphraseProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -531,13 +545,13 @@ export function ccSourceEndpointConfigurationStandardProtocolConfigurationSrtLis
 }
 
 
-export function ccSourceEndpointSrtListenerPropertyToTerraform(struct?: CcSourceEndpoint.SrtListenerProperty | cdktn.IResolvable): any {
+export function ccSourceEndpointSrtListenerStandardSourceEndpointConfigurationPropertyToTerraform(struct?: CcSourceEndpoint.SrtListenerStandardSourceEndpointConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
-        encryption_passphrase: ccSourceEndpointConfigurationStandardProtocolConfigurationSrtListenerEncryptionPassphrasePropertyToTerraform(struct!.encryptionPassphrase),
+        encryption_passphrase: ccSourceEndpointEncryptionPassphrasePropertyToTerraform(struct!.encryptionPassphrase),
         minimum_latency_milliseconds: cdktn.numberToTerraform(struct!.minimumLatencyMilliseconds),
         source_address: cdktn.stringToTerraform(struct!.sourceAddress),
         source_listener_port: cdktn.numberToTerraform(struct!.sourceListenerPort),
@@ -546,17 +560,17 @@ export function ccSourceEndpointSrtListenerPropertyToTerraform(struct?: CcSource
 }
 
 
-export function ccSourceEndpointSrtListenerPropertyToHclTerraform(struct?: CcSourceEndpoint.SrtListenerProperty | cdktn.IResolvable): any {
+export function ccSourceEndpointSrtListenerStandardSourceEndpointConfigurationPropertyToHclTerraform(struct?: CcSourceEndpoint.SrtListenerStandardSourceEndpointConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     const attrs = {
         encryption_passphrase: {
-            value: ccSourceEndpointConfigurationStandardProtocolConfigurationSrtListenerEncryptionPassphrasePropertyToHclTerraform(struct!.encryptionPassphrase),
+            value: ccSourceEndpointEncryptionPassphrasePropertyToHclTerraform(struct!.encryptionPassphrase),
             isBlock: true,
             type: "struct",
-            storageClassType: "ConfigurationStandardProtocolConfigurationSrtListenerEncryptionPassphraseProperty",
+            storageClassType: "EncryptionPassphraseProperty",
         },
         minimum_latency_milliseconds: {
             value: cdktn.numberToHclTerraform(struct!.minimumLatencyMilliseconds),
@@ -589,49 +603,49 @@ export function ccSourceEndpointSrtListenerPropertyToHclTerraform(struct?: CcSou
 }
 
 
-export function ccSourceEndpointProtocolConfigurationPropertyToTerraform(struct?: CcSourceEndpoint.ProtocolConfigurationProperty | cdktn.IResolvable): any {
+export function ccSourceEndpointStandardSourceEndpointProtocolConfigurationPropertyToTerraform(struct?: CcSourceEndpoint.StandardSourceEndpointProtocolConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
-        rist: ccSourceEndpointRistPropertyToTerraform(struct!.rist),
-        rtp: ccSourceEndpointRtpPropertyToTerraform(struct!.rtp),
-        srt_caller: ccSourceEndpointSrtCallerPropertyToTerraform(struct!.srtCaller),
-        srt_listener: ccSourceEndpointSrtListenerPropertyToTerraform(struct!.srtListener),
+        rist: ccSourceEndpointRistStandardSourceEndpointConfigurationPropertyToTerraform(struct!.rist),
+        rtp: ccSourceEndpointRtpStandardSourceEndpointConfigurationPropertyToTerraform(struct!.rtp),
+        srt_caller: ccSourceEndpointSrtCallerStandardSourceEndpointConfigurationPropertyToTerraform(struct!.srtCaller),
+        srt_listener: ccSourceEndpointSrtListenerStandardSourceEndpointConfigurationPropertyToTerraform(struct!.srtListener),
     }
 }
 
 
-export function ccSourceEndpointProtocolConfigurationPropertyToHclTerraform(struct?: CcSourceEndpoint.ProtocolConfigurationProperty | cdktn.IResolvable): any {
+export function ccSourceEndpointStandardSourceEndpointProtocolConfigurationPropertyToHclTerraform(struct?: CcSourceEndpoint.StandardSourceEndpointProtocolConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     const attrs = {
         rist: {
-            value: ccSourceEndpointRistPropertyToHclTerraform(struct!.rist),
+            value: ccSourceEndpointRistStandardSourceEndpointConfigurationPropertyToHclTerraform(struct!.rist),
             isBlock: true,
             type: "struct",
-            storageClassType: "RistProperty",
+            storageClassType: "RistStandardSourceEndpointConfigurationProperty",
         },
         rtp: {
-            value: ccSourceEndpointRtpPropertyToHclTerraform(struct!.rtp),
+            value: ccSourceEndpointRtpStandardSourceEndpointConfigurationPropertyToHclTerraform(struct!.rtp),
             isBlock: true,
             type: "struct",
-            storageClassType: "RtpProperty",
+            storageClassType: "RtpStandardSourceEndpointConfigurationProperty",
         },
         srt_caller: {
-            value: ccSourceEndpointSrtCallerPropertyToHclTerraform(struct!.srtCaller),
+            value: ccSourceEndpointSrtCallerStandardSourceEndpointConfigurationPropertyToHclTerraform(struct!.srtCaller),
             isBlock: true,
             type: "struct",
-            storageClassType: "SrtCallerProperty",
+            storageClassType: "SrtCallerStandardSourceEndpointConfigurationProperty",
         },
         srt_listener: {
-            value: ccSourceEndpointSrtListenerPropertyToHclTerraform(struct!.srtListener),
+            value: ccSourceEndpointSrtListenerStandardSourceEndpointConfigurationPropertyToHclTerraform(struct!.srtListener),
             isBlock: true,
             type: "struct",
-            storageClassType: "SrtListenerProperty",
+            storageClassType: "SrtListenerStandardSourceEndpointConfigurationProperty",
         },
     };
 
@@ -640,7 +654,7 @@ export function ccSourceEndpointProtocolConfigurationPropertyToHclTerraform(stru
 }
 
 
-export function ccSourceEndpointSourceAllowRulesPropertyToTerraform(struct?: CcSourceEndpoint.SourceAllowRulesProperty | cdktn.IResolvable): any {
+export function ccSourceEndpointPublicSourceEndpointNetworkingConfigurationAllowRulePropertyToTerraform(struct?: CcSourceEndpoint.PublicSourceEndpointNetworkingConfigurationAllowRuleProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -651,7 +665,7 @@ export function ccSourceEndpointSourceAllowRulesPropertyToTerraform(struct?: CcS
 }
 
 
-export function ccSourceEndpointSourceAllowRulesPropertyToHclTerraform(struct?: CcSourceEndpoint.SourceAllowRulesProperty | cdktn.IResolvable): any {
+export function ccSourceEndpointPublicSourceEndpointNetworkingConfigurationAllowRulePropertyToHclTerraform(struct?: CcSourceEndpoint.PublicSourceEndpointNetworkingConfigurationAllowRuleProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -670,28 +684,28 @@ export function ccSourceEndpointSourceAllowRulesPropertyToHclTerraform(struct?: 
 }
 
 
-export function ccSourceEndpointPublicPropertyToTerraform(struct?: CcSourceEndpoint.PublicProperty | cdktn.IResolvable): any {
+export function ccSourceEndpointPublicSourceEndpointNetworkingConfigurationPropertyToTerraform(struct?: CcSourceEndpoint.PublicSourceEndpointNetworkingConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
-        source_allow_rules: cdktn.listMapper(ccSourceEndpointSourceAllowRulesPropertyToTerraform, false)(struct!.sourceAllowRules),
+        source_allow_rules: cdktn.listMapper(ccSourceEndpointPublicSourceEndpointNetworkingConfigurationAllowRulePropertyToTerraform, false)(struct!.sourceAllowRules),
     }
 }
 
 
-export function ccSourceEndpointPublicPropertyToHclTerraform(struct?: CcSourceEndpoint.PublicProperty | cdktn.IResolvable): any {
+export function ccSourceEndpointPublicSourceEndpointNetworkingConfigurationPropertyToHclTerraform(struct?: CcSourceEndpoint.PublicSourceEndpointNetworkingConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     const attrs = {
         source_allow_rules: {
-            value: cdktn.listMapperHcl(ccSourceEndpointSourceAllowRulesPropertyToHclTerraform, false)(struct!.sourceAllowRules),
+            value: cdktn.listMapperHcl(ccSourceEndpointPublicSourceEndpointNetworkingConfigurationAllowRulePropertyToHclTerraform, false)(struct!.sourceAllowRules),
             isBlock: true,
             type: "list",
-            storageClassType: "SourceAllowRulesPropertyList",
+            storageClassType: "PublicSourceEndpointNetworkingConfigurationAllowRulePropertyList",
         },
     };
 
@@ -700,7 +714,7 @@ export function ccSourceEndpointPublicPropertyToHclTerraform(struct?: CcSourceEn
 }
 
 
-export function ccSourceEndpointVpcPropertyToTerraform(struct?: CcSourceEndpoint.VpcProperty | cdktn.IResolvable): any {
+export function ccSourceEndpointVpcSourceEndpointNetworkingConfigurationPropertyToTerraform(struct?: CcSourceEndpoint.VpcSourceEndpointNetworkingConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -712,7 +726,7 @@ export function ccSourceEndpointVpcPropertyToTerraform(struct?: CcSourceEndpoint
 }
 
 
-export function ccSourceEndpointVpcPropertyToHclTerraform(struct?: CcSourceEndpoint.VpcProperty | cdktn.IResolvable): any {
+export function ccSourceEndpointVpcSourceEndpointNetworkingConfigurationPropertyToHclTerraform(struct?: CcSourceEndpoint.VpcSourceEndpointNetworkingConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -737,35 +751,35 @@ export function ccSourceEndpointVpcPropertyToHclTerraform(struct?: CcSourceEndpo
 }
 
 
-export function ccSourceEndpointSourceNetworkingConfigurationPropertyToTerraform(struct?: CcSourceEndpoint.SourceNetworkingConfigurationProperty | cdktn.IResolvable): any {
+export function ccSourceEndpointStandardSourceEndpointNetworkingConfigurationPropertyToTerraform(struct?: CcSourceEndpoint.StandardSourceEndpointNetworkingConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
-        public: ccSourceEndpointPublicPropertyToTerraform(struct!.public),
-        vpc: ccSourceEndpointVpcPropertyToTerraform(struct!.vpc),
+        public: ccSourceEndpointPublicSourceEndpointNetworkingConfigurationPropertyToTerraform(struct!.public),
+        vpc: ccSourceEndpointVpcSourceEndpointNetworkingConfigurationPropertyToTerraform(struct!.vpc),
     }
 }
 
 
-export function ccSourceEndpointSourceNetworkingConfigurationPropertyToHclTerraform(struct?: CcSourceEndpoint.SourceNetworkingConfigurationProperty | cdktn.IResolvable): any {
+export function ccSourceEndpointStandardSourceEndpointNetworkingConfigurationPropertyToHclTerraform(struct?: CcSourceEndpoint.StandardSourceEndpointNetworkingConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     const attrs = {
         public: {
-            value: ccSourceEndpointPublicPropertyToHclTerraform(struct!.public),
+            value: ccSourceEndpointPublicSourceEndpointNetworkingConfigurationPropertyToHclTerraform(struct!.public),
             isBlock: true,
             type: "struct",
-            storageClassType: "PublicProperty",
+            storageClassType: "PublicSourceEndpointNetworkingConfigurationProperty",
         },
         vpc: {
-            value: ccSourceEndpointVpcPropertyToHclTerraform(struct!.vpc),
+            value: ccSourceEndpointVpcSourceEndpointNetworkingConfigurationPropertyToHclTerraform(struct!.vpc),
             isBlock: true,
             type: "struct",
-            storageClassType: "VpcProperty",
+            storageClassType: "VpcSourceEndpointNetworkingConfigurationProperty",
         },
     };
 
@@ -774,7 +788,7 @@ export function ccSourceEndpointSourceNetworkingConfigurationPropertyToHclTerraf
 }
 
 
-export function ccSourceEndpointStandardPropertyToTerraform(struct?: CcSourceEndpoint.StandardProperty | cdktn.IResolvable): any {
+export function ccSourceEndpointStandardSourceEndpointConfigurationPropertyToTerraform(struct?: CcSourceEndpoint.StandardSourceEndpointConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -782,14 +796,14 @@ export function ccSourceEndpointStandardPropertyToTerraform(struct?: CcSourceEnd
     return {
         name: cdktn.stringToTerraform(struct!.name),
         protocol: cdktn.stringToTerraform(struct!.protocol),
-        protocol_configuration: ccSourceEndpointProtocolConfigurationPropertyToTerraform(struct!.protocolConfiguration),
-        source_networking_configuration: ccSourceEndpointSourceNetworkingConfigurationPropertyToTerraform(struct!.sourceNetworkingConfiguration),
+        protocol_configuration: ccSourceEndpointStandardSourceEndpointProtocolConfigurationPropertyToTerraform(struct!.protocolConfiguration),
+        source_networking_configuration: ccSourceEndpointStandardSourceEndpointNetworkingConfigurationPropertyToTerraform(struct!.sourceNetworkingConfiguration),
         source_networking_type: cdktn.stringToTerraform(struct!.sourceNetworkingType),
     }
 }
 
 
-export function ccSourceEndpointStandardPropertyToHclTerraform(struct?: CcSourceEndpoint.StandardProperty | cdktn.IResolvable): any {
+export function ccSourceEndpointStandardSourceEndpointConfigurationPropertyToHclTerraform(struct?: CcSourceEndpoint.StandardSourceEndpointConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -808,16 +822,16 @@ export function ccSourceEndpointStandardPropertyToHclTerraform(struct?: CcSource
             storageClassType: "string",
         },
         protocol_configuration: {
-            value: ccSourceEndpointProtocolConfigurationPropertyToHclTerraform(struct!.protocolConfiguration),
+            value: ccSourceEndpointStandardSourceEndpointProtocolConfigurationPropertyToHclTerraform(struct!.protocolConfiguration),
             isBlock: true,
             type: "struct",
-            storageClassType: "ProtocolConfigurationProperty",
+            storageClassType: "StandardSourceEndpointProtocolConfigurationProperty",
         },
         source_networking_configuration: {
-            value: ccSourceEndpointSourceNetworkingConfigurationPropertyToHclTerraform(struct!.sourceNetworkingConfiguration),
+            value: ccSourceEndpointStandardSourceEndpointNetworkingConfigurationPropertyToHclTerraform(struct!.sourceNetworkingConfiguration),
             isBlock: true,
             type: "struct",
-            storageClassType: "SourceNetworkingConfigurationProperty",
+            storageClassType: "StandardSourceEndpointNetworkingConfigurationProperty",
         },
         source_networking_type: {
             value: cdktn.stringToHclTerraform(struct!.sourceNetworkingType),
@@ -832,35 +846,35 @@ export function ccSourceEndpointStandardPropertyToHclTerraform(struct?: CcSource
 }
 
 
-export function ccSourceEndpointConfigurationPropertyToTerraform(struct?: CcSourceEndpoint.ConfigurationProperty | cdktn.IResolvable): any {
+export function ccSourceEndpointSourceEndpointConfigurationPropertyToTerraform(struct?: CcSourceEndpoint.SourceEndpointConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
-        router_output: ccSourceEndpointConfigurationRouterOutputPropertyToTerraform(struct!.routerOutput),
-        standard: ccSourceEndpointStandardPropertyToTerraform(struct!.standard),
+        router_output: ccSourceEndpointRouterOutputSourceEndpointConfigurationPropertyToTerraform(struct!.routerOutput),
+        standard: ccSourceEndpointStandardSourceEndpointConfigurationPropertyToTerraform(struct!.standard),
     }
 }
 
 
-export function ccSourceEndpointConfigurationPropertyToHclTerraform(struct?: CcSourceEndpoint.ConfigurationProperty | cdktn.IResolvable): any {
+export function ccSourceEndpointSourceEndpointConfigurationPropertyToHclTerraform(struct?: CcSourceEndpoint.SourceEndpointConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     const attrs = {
         router_output: {
-            value: ccSourceEndpointConfigurationRouterOutputPropertyToHclTerraform(struct!.routerOutput),
+            value: ccSourceEndpointRouterOutputSourceEndpointConfigurationPropertyToHclTerraform(struct!.routerOutput),
             isBlock: true,
             type: "struct",
-            storageClassType: "ConfigurationRouterOutputProperty",
+            storageClassType: "RouterOutputSourceEndpointConfigurationProperty",
         },
         standard: {
-            value: ccSourceEndpointStandardPropertyToHclTerraform(struct!.standard),
+            value: ccSourceEndpointStandardSourceEndpointConfigurationPropertyToHclTerraform(struct!.standard),
             isBlock: true,
             type: "struct",
-            storageClassType: "StandardProperty",
+            storageClassType: "StandardSourceEndpointConfigurationProperty",
         },
     };
 
@@ -869,7 +883,7 @@ export function ccSourceEndpointConfigurationPropertyToHclTerraform(struct?: CcS
 }
 
 
-export function ccSourceEndpointTagsPropertyToTerraform(struct?: CcSourceEndpoint.TagsProperty | cdktn.IResolvable): any {
+export function ccSourceEndpointTagPropertyToTerraform(struct?: CcSourceEndpoint.TagProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -881,7 +895,7 @@ export function ccSourceEndpointTagsPropertyToTerraform(struct?: CcSourceEndpoin
 }
 
 
-export function ccSourceEndpointTagsPropertyToHclTerraform(struct?: CcSourceEndpoint.TagsProperty | cdktn.IResolvable): any {
+export function ccSourceEndpointTagPropertyToHclTerraform(struct?: CcSourceEndpoint.TagProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -907,9 +921,9 @@ export function ccSourceEndpointTagsPropertyToHclTerraform(struct?: CcSourceEndp
 
 
 export namespace CcSourceEndpoint {
-export interface AssociatedResourceDetailsRouterOutputProperty {
+export interface RouterOutputProperty {
 }
-export class AssociatedResourceDetailsRouterOutputPropertyOutputReference extends cdktn.ComplexObject {
+export class RouterOutputPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
 
     /**
@@ -920,13 +934,13 @@ export class AssociatedResourceDetailsRouterOutputPropertyOutputReference extend
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): AssociatedResourceDetailsRouterOutputProperty | undefined {
+    public get internalValue(): RouterOutputProperty | undefined {
         let hasAnyValues = this.isEmptyObject;
         const internalValueResult: any = {};
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: AssociatedResourceDetailsRouterOutputProperty | undefined) {
+    public set internalValue(value: RouterOutputProperty | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
         }
@@ -979,7 +993,7 @@ export class AssociatedResourceDetailsPropertyOutputReference extends cdktn.Comp
     }
 
     // router_output - computed: true, optional: false, required: false
-    private _routerOutput = new AssociatedResourceDetailsRouterOutputPropertyOutputReference(this, "router_output");
+    private _routerOutput = new RouterOutputPropertyOutputReference(this, "router_output");
     public get routerOutput() {
         return this._routerOutput;
     }
@@ -989,7 +1003,7 @@ export class AssociatedResourceDetailsPropertyOutputReference extends cdktn.Comp
         return this.getStringAttribute('standard');
     }
 }
-export interface ConfigurationRouterOutputProperty {
+export interface RouterOutputSourceEndpointConfigurationProperty {
     /**
     * The Amazon Resource Name (ARN) of the router output that the source endpoint represents.
     *
@@ -997,7 +1011,7 @@ export interface ConfigurationRouterOutputProperty {
     */
     readonly routerOutputArn?: string;
 }
-export class ConfigurationRouterOutputPropertyOutputReference extends cdktn.ComplexObject {
+export class RouterOutputSourceEndpointConfigurationPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -1009,7 +1023,7 @@ export class ConfigurationRouterOutputPropertyOutputReference extends cdktn.Comp
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): ConfigurationRouterOutputProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): RouterOutputSourceEndpointConfigurationProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -1022,7 +1036,7 @@ export class ConfigurationRouterOutputPropertyOutputReference extends cdktn.Comp
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: ConfigurationRouterOutputProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: RouterOutputSourceEndpointConfigurationProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -1055,7 +1069,7 @@ export class ConfigurationRouterOutputPropertyOutputReference extends cdktn.Comp
         return this._routerOutputArn;
     }
 }
-export interface RistProperty {
+export interface RistStandardSourceEndpointConfigurationProperty {
     /**
     * The port on the destination that receives the content. The valid range is 3000 to 30000.
     *
@@ -1069,7 +1083,7 @@ export interface RistProperty {
     */
     readonly recoveryLatencyMilliseconds?: number;
 }
-export class RistPropertyOutputReference extends cdktn.ComplexObject {
+export class RistStandardSourceEndpointConfigurationPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -1081,7 +1095,7 @@ export class RistPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): RistProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): RistStandardSourceEndpointConfigurationProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -1098,7 +1112,7 @@ export class RistPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: RistProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: RistStandardSourceEndpointConfigurationProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -1149,7 +1163,7 @@ export class RistPropertyOutputReference extends cdktn.ComplexObject {
         return this._recoveryLatencyMilliseconds;
     }
 }
-export interface RtpProperty {
+export interface RtpStandardSourceEndpointConfigurationProperty {
     /**
     * The port on the destination that receives the content. The valid range is 3000 to 30000.
     *
@@ -1161,7 +1175,7 @@ export interface RtpProperty {
     */
     readonly forwardErrorCorrectionState?: string;
 }
-export class RtpPropertyOutputReference extends cdktn.ComplexObject {
+export class RtpStandardSourceEndpointConfigurationPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -1173,7 +1187,7 @@ export class RtpPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): RtpProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): RtpStandardSourceEndpointConfigurationProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -1190,7 +1204,7 @@ export class RtpPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: RtpProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: RtpStandardSourceEndpointConfigurationProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -1241,7 +1255,7 @@ export class RtpPropertyOutputReference extends cdktn.ComplexObject {
         return this._forwardErrorCorrectionState;
     }
 }
-export interface ConfigurationStandardProtocolConfigurationSrtCallerEncryptionPassphraseProperty {
+export interface EndpointEncryptionSecretConfigurationProperty {
     /**
     * The ARN of the Secrets Manager secret that holds the key or passphrase. The secret must be encrypted with a customer managed Amazon Web Services KMS key that is enabled and symmetric; it cannot use the Amazon Web Services managed key aws/secretsmanager. The secret must be in the same Amazon Web Services account and Region as the endpoint.
     *
@@ -1249,7 +1263,7 @@ export interface ConfigurationStandardProtocolConfigurationSrtCallerEncryptionPa
     */
     readonly secretArn?: string;
 }
-export class ConfigurationStandardProtocolConfigurationSrtCallerEncryptionPassphrasePropertyOutputReference extends cdktn.ComplexObject {
+export class EndpointEncryptionSecretConfigurationPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -1261,7 +1275,7 @@ export class ConfigurationStandardProtocolConfigurationSrtCallerEncryptionPassph
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): ConfigurationStandardProtocolConfigurationSrtCallerEncryptionPassphraseProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): EndpointEncryptionSecretConfigurationProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -1274,7 +1288,7 @@ export class ConfigurationStandardProtocolConfigurationSrtCallerEncryptionPassph
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: ConfigurationStandardProtocolConfigurationSrtCallerEncryptionPassphraseProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: EndpointEncryptionSecretConfigurationProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -1307,7 +1321,7 @@ export class ConfigurationStandardProtocolConfigurationSrtCallerEncryptionPassph
         return this._secretArn;
     }
 }
-export interface SrtCallerProperty {
+export interface SrtCallerStandardSourceEndpointConfigurationProperty {
     /**
     * The port on which the destination listens for the connection. The valid range is 3000 to 30000.
     *
@@ -1319,7 +1333,7 @@ export interface SrtCallerProperty {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediaconnect_source_endpoint#encryption_passphrase CcSourceEndpoint#encryption_passphrase}
     */
-    readonly encryptionPassphrase?: ConfigurationStandardProtocolConfigurationSrtCallerEncryptionPassphraseProperty;
+    readonly encryptionPassphrase?: EndpointEncryptionSecretConfigurationProperty;
     /**
     * The minimum latency, in milliseconds, for the SRT connection. The valid range is 10 to 10000.
     *
@@ -1327,7 +1341,7 @@ export interface SrtCallerProperty {
     */
     readonly minimumLatencyMilliseconds?: number;
 }
-export class SrtCallerPropertyOutputReference extends cdktn.ComplexObject {
+export class SrtCallerStandardSourceEndpointConfigurationPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -1339,7 +1353,7 @@ export class SrtCallerPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): SrtCallerProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): SrtCallerStandardSourceEndpointConfigurationProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -1360,7 +1374,7 @@ export class SrtCallerPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: SrtCallerProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: SrtCallerStandardSourceEndpointConfigurationProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -1398,11 +1412,11 @@ export class SrtCallerPropertyOutputReference extends cdktn.ComplexObject {
     }
 
     // encryption_passphrase - computed: true, optional: true, required: false
-    private _encryptionPassphrase = new ConfigurationStandardProtocolConfigurationSrtCallerEncryptionPassphrasePropertyOutputReference(this, "encryption_passphrase");
+    private _encryptionPassphrase = new EndpointEncryptionSecretConfigurationPropertyOutputReference(this, "encryption_passphrase");
     public get encryptionPassphrase() {
         return this._encryptionPassphrase;
     }
-    public putEncryptionPassphrase(value: ConfigurationStandardProtocolConfigurationSrtCallerEncryptionPassphraseProperty) {
+    public putEncryptionPassphrase(value: EndpointEncryptionSecretConfigurationProperty) {
         this._encryptionPassphrase.internalValue = value;
     }
     public resetEncryptionPassphrase() {
@@ -1429,7 +1443,7 @@ export class SrtCallerPropertyOutputReference extends cdktn.ComplexObject {
         return this._minimumLatencyMilliseconds;
     }
 }
-export interface ConfigurationStandardProtocolConfigurationSrtListenerEncryptionPassphraseProperty {
+export interface EncryptionPassphraseProperty {
     /**
     * The ARN of the Secrets Manager secret that holds the key or passphrase. The secret must be encrypted with a customer managed Amazon Web Services KMS key that is enabled and symmetric; it cannot use the Amazon Web Services managed key aws/secretsmanager. The secret must be in the same Amazon Web Services account and Region as the endpoint.
     *
@@ -1437,7 +1451,7 @@ export interface ConfigurationStandardProtocolConfigurationSrtListenerEncryption
     */
     readonly secretArn?: string;
 }
-export class ConfigurationStandardProtocolConfigurationSrtListenerEncryptionPassphrasePropertyOutputReference extends cdktn.ComplexObject {
+export class EncryptionPassphrasePropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -1449,7 +1463,7 @@ export class ConfigurationStandardProtocolConfigurationSrtListenerEncryptionPass
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): ConfigurationStandardProtocolConfigurationSrtListenerEncryptionPassphraseProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): EncryptionPassphraseProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -1462,7 +1476,7 @@ export class ConfigurationStandardProtocolConfigurationSrtListenerEncryptionPass
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: ConfigurationStandardProtocolConfigurationSrtListenerEncryptionPassphraseProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: EncryptionPassphraseProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -1495,13 +1509,13 @@ export class ConfigurationStandardProtocolConfigurationSrtListenerEncryptionPass
         return this._secretArn;
     }
 }
-export interface SrtListenerProperty {
+export interface SrtListenerStandardSourceEndpointConfigurationProperty {
     /**
     * The configuration for the Secrets Manager secret that holds the key or passphrase used to encrypt an endpoint connection.
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediaconnect_source_endpoint#encryption_passphrase CcSourceEndpoint#encryption_passphrase}
     */
-    readonly encryptionPassphrase?: ConfigurationStandardProtocolConfigurationSrtListenerEncryptionPassphraseProperty;
+    readonly encryptionPassphrase?: EncryptionPassphraseProperty;
     /**
     * The minimum latency, in milliseconds, for the SRT connection. The valid range is 10 to 10000.
     *
@@ -1527,7 +1541,7 @@ export interface SrtListenerProperty {
     */
     readonly streamId?: string;
 }
-export class SrtListenerPropertyOutputReference extends cdktn.ComplexObject {
+export class SrtListenerStandardSourceEndpointConfigurationPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -1539,7 +1553,7 @@ export class SrtListenerPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): SrtListenerProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): SrtListenerStandardSourceEndpointConfigurationProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -1568,7 +1582,7 @@ export class SrtListenerPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: SrtListenerProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: SrtListenerStandardSourceEndpointConfigurationProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -1594,11 +1608,11 @@ export class SrtListenerPropertyOutputReference extends cdktn.ComplexObject {
     }
 
     // encryption_passphrase - computed: true, optional: true, required: false
-    private _encryptionPassphrase = new ConfigurationStandardProtocolConfigurationSrtListenerEncryptionPassphrasePropertyOutputReference(this, "encryption_passphrase");
+    private _encryptionPassphrase = new EncryptionPassphrasePropertyOutputReference(this, "encryption_passphrase");
     public get encryptionPassphrase() {
         return this._encryptionPassphrase;
     }
-    public putEncryptionPassphrase(value: ConfigurationStandardProtocolConfigurationSrtListenerEncryptionPassphraseProperty) {
+    public putEncryptionPassphrase(value: EncryptionPassphraseProperty) {
         this._encryptionPassphrase.internalValue = value;
     }
     public resetEncryptionPassphrase() {
@@ -1673,33 +1687,33 @@ export class SrtListenerPropertyOutputReference extends cdktn.ComplexObject {
         return this._streamId;
     }
 }
-export interface ProtocolConfigurationProperty {
+export interface StandardSourceEndpointProtocolConfigurationProperty {
     /**
     * The configuration settings for a source endpoint that uses the RIST protocol.
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediaconnect_source_endpoint#rist CcSourceEndpoint#rist}
     */
-    readonly rist?: RistProperty;
+    readonly rist?: RistStandardSourceEndpointConfigurationProperty;
     /**
     * The configuration settings for a source endpoint that uses the RTP protocol.
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediaconnect_source_endpoint#rtp CcSourceEndpoint#rtp}
     */
-    readonly rtp?: RtpProperty;
+    readonly rtp?: RtpStandardSourceEndpointConfigurationProperty;
     /**
     * The configuration settings for a source endpoint that uses SRT in caller mode.
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediaconnect_source_endpoint#srt_caller CcSourceEndpoint#srt_caller}
     */
-    readonly srtCaller?: SrtCallerProperty;
+    readonly srtCaller?: SrtCallerStandardSourceEndpointConfigurationProperty;
     /**
     * The configuration settings for a source endpoint that uses SRT in listener mode.
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediaconnect_source_endpoint#srt_listener CcSourceEndpoint#srt_listener}
     */
-    readonly srtListener?: SrtListenerProperty;
+    readonly srtListener?: SrtListenerStandardSourceEndpointConfigurationProperty;
 }
-export class ProtocolConfigurationPropertyOutputReference extends cdktn.ComplexObject {
+export class StandardSourceEndpointProtocolConfigurationPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -1711,7 +1725,7 @@ export class ProtocolConfigurationPropertyOutputReference extends cdktn.ComplexO
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): ProtocolConfigurationProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): StandardSourceEndpointProtocolConfigurationProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -1736,7 +1750,7 @@ export class ProtocolConfigurationPropertyOutputReference extends cdktn.ComplexO
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: ProtocolConfigurationProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: StandardSourceEndpointProtocolConfigurationProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -1760,11 +1774,11 @@ export class ProtocolConfigurationPropertyOutputReference extends cdktn.ComplexO
     }
 
     // rist - computed: true, optional: true, required: false
-    private _rist = new RistPropertyOutputReference(this, "rist");
+    private _rist = new RistStandardSourceEndpointConfigurationPropertyOutputReference(this, "rist");
     public get rist() {
         return this._rist;
     }
-    public putRist(value: RistProperty) {
+    public putRist(value: RistStandardSourceEndpointConfigurationProperty) {
         this._rist.internalValue = value;
     }
     public resetRist() {
@@ -1776,11 +1790,11 @@ export class ProtocolConfigurationPropertyOutputReference extends cdktn.ComplexO
     }
 
     // rtp - computed: true, optional: true, required: false
-    private _rtp = new RtpPropertyOutputReference(this, "rtp");
+    private _rtp = new RtpStandardSourceEndpointConfigurationPropertyOutputReference(this, "rtp");
     public get rtp() {
         return this._rtp;
     }
-    public putRtp(value: RtpProperty) {
+    public putRtp(value: RtpStandardSourceEndpointConfigurationProperty) {
         this._rtp.internalValue = value;
     }
     public resetRtp() {
@@ -1792,11 +1806,11 @@ export class ProtocolConfigurationPropertyOutputReference extends cdktn.ComplexO
     }
 
     // srt_caller - computed: true, optional: true, required: false
-    private _srtCaller = new SrtCallerPropertyOutputReference(this, "srt_caller");
+    private _srtCaller = new SrtCallerStandardSourceEndpointConfigurationPropertyOutputReference(this, "srt_caller");
     public get srtCaller() {
         return this._srtCaller;
     }
-    public putSrtCaller(value: SrtCallerProperty) {
+    public putSrtCaller(value: SrtCallerStandardSourceEndpointConfigurationProperty) {
         this._srtCaller.internalValue = value;
     }
     public resetSrtCaller() {
@@ -1808,11 +1822,11 @@ export class ProtocolConfigurationPropertyOutputReference extends cdktn.ComplexO
     }
 
     // srt_listener - computed: true, optional: true, required: false
-    private _srtListener = new SrtListenerPropertyOutputReference(this, "srt_listener");
+    private _srtListener = new SrtListenerStandardSourceEndpointConfigurationPropertyOutputReference(this, "srt_listener");
     public get srtListener() {
         return this._srtListener;
     }
-    public putSrtListener(value: SrtListenerProperty) {
+    public putSrtListener(value: SrtListenerStandardSourceEndpointConfigurationProperty) {
         this._srtListener.internalValue = value;
     }
     public resetSrtListener() {
@@ -1823,7 +1837,7 @@ export class ProtocolConfigurationPropertyOutputReference extends cdktn.ComplexO
         return this._srtListener.internalValue;
     }
 }
-export interface SourceAllowRulesProperty {
+export interface PublicSourceEndpointNetworkingConfigurationAllowRuleProperty {
     /**
     * The CIDR block that is allowed to connect to the source endpoint, in CIDR notation.
     *
@@ -1831,7 +1845,7 @@ export interface SourceAllowRulesProperty {
     */
     readonly cidr?: string;
 }
-export class SourceAllowRulesPropertyOutputReference extends cdktn.ComplexObject {
+export class PublicSourceEndpointNetworkingConfigurationAllowRulePropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -1845,7 +1859,7 @@ export class SourceAllowRulesPropertyOutputReference extends cdktn.ComplexObject
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): SourceAllowRulesProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): PublicSourceEndpointNetworkingConfigurationAllowRuleProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -1858,7 +1872,7 @@ export class SourceAllowRulesPropertyOutputReference extends cdktn.ComplexObject
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: SourceAllowRulesProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: PublicSourceEndpointNetworkingConfigurationAllowRuleProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -1892,8 +1906,8 @@ export class SourceAllowRulesPropertyOutputReference extends cdktn.ComplexObject
     }
 }
 
-export class SourceAllowRulesPropertyList extends cdktn.ComplexList {
-    public internalValue? : SourceAllowRulesProperty[] | cdktn.IResolvable
+export class PublicSourceEndpointNetworkingConfigurationAllowRulePropertyList extends cdktn.ComplexList {
+    public internalValue? : PublicSourceEndpointNetworkingConfigurationAllowRuleProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -1907,19 +1921,19 @@ export class SourceAllowRulesPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): SourceAllowRulesPropertyOutputReference {
-        return new SourceAllowRulesPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): PublicSourceEndpointNetworkingConfigurationAllowRulePropertyOutputReference {
+        return new PublicSourceEndpointNetworkingConfigurationAllowRulePropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
-export interface PublicProperty {
+export interface PublicSourceEndpointNetworkingConfigurationProperty {
     /**
     * The rules that specify which CIDR blocks can connect to the source endpoint. You can specify up to 10 rules.
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediaconnect_source_endpoint#source_allow_rules CcSourceEndpoint#source_allow_rules}
     */
-    readonly sourceAllowRules?: SourceAllowRulesProperty[] | cdktn.IResolvable;
+    readonly sourceAllowRules?: PublicSourceEndpointNetworkingConfigurationAllowRuleProperty[] | cdktn.IResolvable;
 }
-export class PublicPropertyOutputReference extends cdktn.ComplexObject {
+export class PublicSourceEndpointNetworkingConfigurationPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -1931,7 +1945,7 @@ export class PublicPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): PublicProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): PublicSourceEndpointNetworkingConfigurationProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -1944,7 +1958,7 @@ export class PublicPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: PublicProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: PublicSourceEndpointNetworkingConfigurationProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -1962,11 +1976,11 @@ export class PublicPropertyOutputReference extends cdktn.ComplexObject {
     }
 
     // source_allow_rules - computed: true, optional: true, required: false
-    private _sourceAllowRules = new SourceAllowRulesPropertyList(this, "source_allow_rules", false);
+    private _sourceAllowRules = new PublicSourceEndpointNetworkingConfigurationAllowRulePropertyList(this, "source_allow_rules", false);
     public get sourceAllowRules() {
         return this._sourceAllowRules;
     }
-    public putSourceAllowRules(value: SourceAllowRulesProperty[] | cdktn.IResolvable) {
+    public putSourceAllowRules(value: PublicSourceEndpointNetworkingConfigurationAllowRuleProperty[] | cdktn.IResolvable) {
         this._sourceAllowRules.internalValue = value;
     }
     public resetSourceAllowRules() {
@@ -1977,7 +1991,7 @@ export class PublicPropertyOutputReference extends cdktn.ComplexObject {
         return this._sourceAllowRules.internalValue;
     }
 }
-export interface VpcProperty {
+export interface VpcSourceEndpointNetworkingConfigurationProperty {
     /**
     * The IDs of the security groups to associate with the source endpoint. You can specify from 1 to 5 security groups.
     *
@@ -1991,7 +2005,7 @@ export interface VpcProperty {
     */
     readonly subnetId?: string;
 }
-export class VpcPropertyOutputReference extends cdktn.ComplexObject {
+export class VpcSourceEndpointNetworkingConfigurationPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -2003,7 +2017,7 @@ export class VpcPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): VpcProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): VpcSourceEndpointNetworkingConfigurationProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -2020,7 +2034,7 @@ export class VpcPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: VpcProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: VpcSourceEndpointNetworkingConfigurationProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -2071,21 +2085,21 @@ export class VpcPropertyOutputReference extends cdktn.ComplexObject {
         return this._subnetId;
     }
 }
-export interface SourceNetworkingConfigurationProperty {
+export interface StandardSourceEndpointNetworkingConfigurationProperty {
     /**
     * The networking configuration for a publicly accessible source endpoint, including the CIDR blocks that are allowed to connect.
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediaconnect_source_endpoint#public CcSourceEndpoint#public}
     */
-    readonly public?: PublicProperty;
+    readonly public?: PublicSourceEndpointNetworkingConfigurationProperty;
     /**
     * The networking configuration for a source endpoint in a virtual private cloud (VPC).
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediaconnect_source_endpoint#vpc CcSourceEndpoint#vpc}
     */
-    readonly vpc?: VpcProperty;
+    readonly vpc?: VpcSourceEndpointNetworkingConfigurationProperty;
 }
-export class SourceNetworkingConfigurationPropertyOutputReference extends cdktn.ComplexObject {
+export class StandardSourceEndpointNetworkingConfigurationPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -2097,7 +2111,7 @@ export class SourceNetworkingConfigurationPropertyOutputReference extends cdktn.
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): SourceNetworkingConfigurationProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): StandardSourceEndpointNetworkingConfigurationProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -2114,7 +2128,7 @@ export class SourceNetworkingConfigurationPropertyOutputReference extends cdktn.
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: SourceNetworkingConfigurationProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: StandardSourceEndpointNetworkingConfigurationProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -2134,11 +2148,11 @@ export class SourceNetworkingConfigurationPropertyOutputReference extends cdktn.
     }
 
     // public - computed: true, optional: true, required: false
-    private _public = new PublicPropertyOutputReference(this, "public");
+    private _public = new PublicSourceEndpointNetworkingConfigurationPropertyOutputReference(this, "public");
     public get public() {
         return this._public;
     }
-    public putPublic(value: PublicProperty) {
+    public putPublic(value: PublicSourceEndpointNetworkingConfigurationProperty) {
         this._public.internalValue = value;
     }
     public resetPublic() {
@@ -2150,11 +2164,11 @@ export class SourceNetworkingConfigurationPropertyOutputReference extends cdktn.
     }
 
     // vpc - computed: true, optional: true, required: false
-    private _vpc = new VpcPropertyOutputReference(this, "vpc");
+    private _vpc = new VpcSourceEndpointNetworkingConfigurationPropertyOutputReference(this, "vpc");
     public get vpc() {
         return this._vpc;
     }
-    public putVpc(value: VpcProperty) {
+    public putVpc(value: VpcSourceEndpointNetworkingConfigurationProperty) {
         this._vpc.internalValue = value;
     }
     public resetVpc() {
@@ -2165,7 +2179,7 @@ export class SourceNetworkingConfigurationPropertyOutputReference extends cdktn.
         return this._vpc.internalValue;
     }
 }
-export interface StandardProperty {
+export interface StandardSourceEndpointConfigurationProperty {
     /**
     * The name of the source endpoint.
     *
@@ -2181,19 +2195,19 @@ export interface StandardProperty {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediaconnect_source_endpoint#protocol_configuration CcSourceEndpoint#protocol_configuration}
     */
-    readonly protocolConfiguration?: ProtocolConfigurationProperty;
+    readonly protocolConfiguration?: StandardSourceEndpointProtocolConfigurationProperty;
     /**
     * The networking configuration for a standard source endpoint. This is a union type, so exactly one of its members is set: public for a publicly accessible endpoint, or vpc for an endpoint in a virtual private cloud (VPC).
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediaconnect_source_endpoint#source_networking_configuration CcSourceEndpoint#source_networking_configuration}
     */
-    readonly sourceNetworkingConfiguration?: SourceNetworkingConfigurationProperty;
+    readonly sourceNetworkingConfiguration?: StandardSourceEndpointNetworkingConfigurationProperty;
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediaconnect_source_endpoint#source_networking_type CcSourceEndpoint#source_networking_type}
     */
     readonly sourceNetworkingType?: string;
 }
-export class StandardPropertyOutputReference extends cdktn.ComplexObject {
+export class StandardSourceEndpointConfigurationPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -2205,7 +2219,7 @@ export class StandardPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): StandardProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): StandardSourceEndpointConfigurationProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -2234,7 +2248,7 @@ export class StandardPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: StandardProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: StandardSourceEndpointConfigurationProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -2292,11 +2306,11 @@ export class StandardPropertyOutputReference extends cdktn.ComplexObject {
     }
 
     // protocol_configuration - computed: true, optional: true, required: false
-    private _protocolConfiguration = new ProtocolConfigurationPropertyOutputReference(this, "protocol_configuration");
+    private _protocolConfiguration = new StandardSourceEndpointProtocolConfigurationPropertyOutputReference(this, "protocol_configuration");
     public get protocolConfiguration() {
         return this._protocolConfiguration;
     }
-    public putProtocolConfiguration(value: ProtocolConfigurationProperty) {
+    public putProtocolConfiguration(value: StandardSourceEndpointProtocolConfigurationProperty) {
         this._protocolConfiguration.internalValue = value;
     }
     public resetProtocolConfiguration() {
@@ -2308,11 +2322,11 @@ export class StandardPropertyOutputReference extends cdktn.ComplexObject {
     }
 
     // source_networking_configuration - computed: true, optional: true, required: false
-    private _sourceNetworkingConfiguration = new SourceNetworkingConfigurationPropertyOutputReference(this, "source_networking_configuration");
+    private _sourceNetworkingConfiguration = new StandardSourceEndpointNetworkingConfigurationPropertyOutputReference(this, "source_networking_configuration");
     public get sourceNetworkingConfiguration() {
         return this._sourceNetworkingConfiguration;
     }
-    public putSourceNetworkingConfiguration(value: SourceNetworkingConfigurationProperty) {
+    public putSourceNetworkingConfiguration(value: StandardSourceEndpointNetworkingConfigurationProperty) {
         this._sourceNetworkingConfiguration.internalValue = value;
     }
     public resetSourceNetworkingConfiguration() {
@@ -2339,21 +2353,21 @@ export class StandardPropertyOutputReference extends cdktn.ComplexObject {
         return this._sourceNetworkingType;
     }
 }
-export interface ConfigurationProperty {
+export interface SourceEndpointConfigurationProperty {
     /**
     * The configuration settings for a source endpoint that represents a router output.
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediaconnect_source_endpoint#router_output CcSourceEndpoint#router_output}
     */
-    readonly routerOutput?: ConfigurationRouterOutputProperty;
+    readonly routerOutput?: RouterOutputSourceEndpointConfigurationProperty;
     /**
     * The configuration settings for a standard source endpoint.
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediaconnect_source_endpoint#standard CcSourceEndpoint#standard}
     */
-    readonly standard?: StandardProperty;
+    readonly standard?: StandardSourceEndpointConfigurationProperty;
 }
-export class ConfigurationPropertyOutputReference extends cdktn.ComplexObject {
+export class SourceEndpointConfigurationPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -2365,7 +2379,7 @@ export class ConfigurationPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): ConfigurationProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): SourceEndpointConfigurationProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -2382,7 +2396,7 @@ export class ConfigurationPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: ConfigurationProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: SourceEndpointConfigurationProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -2402,11 +2416,11 @@ export class ConfigurationPropertyOutputReference extends cdktn.ComplexObject {
     }
 
     // router_output - computed: true, optional: true, required: false
-    private _routerOutput = new ConfigurationRouterOutputPropertyOutputReference(this, "router_output");
+    private _routerOutput = new RouterOutputSourceEndpointConfigurationPropertyOutputReference(this, "router_output");
     public get routerOutput() {
         return this._routerOutput;
     }
-    public putRouterOutput(value: ConfigurationRouterOutputProperty) {
+    public putRouterOutput(value: RouterOutputSourceEndpointConfigurationProperty) {
         this._routerOutput.internalValue = value;
     }
     public resetRouterOutput() {
@@ -2418,11 +2432,11 @@ export class ConfigurationPropertyOutputReference extends cdktn.ComplexObject {
     }
 
     // standard - computed: true, optional: true, required: false
-    private _standard = new StandardPropertyOutputReference(this, "standard");
+    private _standard = new StandardSourceEndpointConfigurationPropertyOutputReference(this, "standard");
     public get standard() {
         return this._standard;
     }
-    public putStandard(value: StandardProperty) {
+    public putStandard(value: StandardSourceEndpointConfigurationProperty) {
         this._standard.internalValue = value;
     }
     public resetStandard() {
@@ -2433,7 +2447,7 @@ export class ConfigurationPropertyOutputReference extends cdktn.ComplexObject {
         return this._standard.internalValue;
     }
 }
-export interface TagsProperty {
+export interface TagProperty {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediaconnect_source_endpoint#key CcSourceEndpoint#key}
     */
@@ -2443,7 +2457,7 @@ export interface TagsProperty {
     */
     readonly value?: string;
 }
-export class TagsPropertyOutputReference extends cdktn.ComplexObject {
+export class TagPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -2457,7 +2471,7 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): TagsProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): TagProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -2474,7 +2488,7 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: TagsProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: TagProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -2526,8 +2540,8 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
     }
 }
 
-export class TagsPropertyList extends cdktn.ComplexList {
-    public internalValue? : TagsProperty[] | cdktn.IResolvable
+export class TagPropertyList extends cdktn.ComplexList {
+    public internalValue? : TagProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -2541,8 +2555,8 @@ export class TagsPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): TagsPropertyOutputReference {
-        return new TagsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): TagPropertyOutputReference {
+        return new TagPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
 }

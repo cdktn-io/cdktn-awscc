@@ -61,7 +61,7 @@ export class CcConfiguration extends cdktn.TerraformResource {
     public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Omics::Configuration",l:[
         {Description:1,Name:1,RunConfigurations:"@1",Tags:"<s>"},
         {VpcConfig:"@2"},
-        {SecurityGroupIds:"[s]",SubnetIds:"[s]"}
+        {SecurityGroupIds:"[s]",SubnetIds:"[s]",VpcOwnerAccountId:1}
     ]}; }
     /** @internal */
     public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcConfiguration { return cfnRuntime.fromCfn(CcConfiguration, scope, id, props, options); }

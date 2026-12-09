@@ -29,8 +29,8 @@
     "package": "ts-node --transpile-only tools/awscc2cdk/bin/package.ts"
   },
   "dependencies": {
-    "@aws-cdk/aws-service-spec": "0.1.222",
-    "@aws-cdk/service-spec-types": "0.0.288",
+    "@aws-cdk/aws-service-spec": "0.1.234",
+    "@aws-cdk/service-spec-types": "0.0.300",
     "@cdktn/commons": "0.25.2",
     "@cdktn/provider-schema": "0.25.2",
     "camelcase": "^6.3.0",

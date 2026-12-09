@@ -64,8 +64,9 @@ export class CcRuntimeAlias extends cdktn.TerraformResource {
       }
 
     /** @internal */
-    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"",l:[
-        {}
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Lambda::RuntimeAlias",l:[
+        {Description:1,Name:1,ReleaseLifecycle:"@1",RuntimeName:1,RuntimeVersion:1},
+        {DeprecationDate:1,FunctionCreateBlockDate:1,FunctionUpdateBlockDate:1,ReleaseState:1}
     ]}; }
     /** @internal */
     public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcRuntimeAlias { return cfnRuntime.fromCfn(CcRuntimeAlias, scope, id, props, options); }

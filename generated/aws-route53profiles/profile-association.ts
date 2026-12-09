@@ -71,7 +71,7 @@ export class CcProfileAssociation extends cdktn.TerraformResource {
 
     /** @internal */
     public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Route53Profiles::ProfileAssociation",l:[
-        {Arn:1,Name:1,ProfileId:1,ResourceId:1,Tags:"[@1]"},
+        {Arn:1,Name:1,Priority:"n",ProfileId:1,ResourceId:1,Tags:"[@1]"},
         {Key:1,Value:1}
     ]}; }
     /** @internal */

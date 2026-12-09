@@ -58,8 +58,8 @@ export class CcRecordSetProtection extends cdktn.TerraformResource {
       }
 
     /** @internal */
-    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"",l:[
-        {}
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Route53::RecordSetProtection",l:[
+        {Comment:1,HostedZoneId:1,RecordName:1,RecordType:1}
     ]}; }
     /** @internal */
     public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcRecordSetProtection { return cfnRuntime.fromCfn(CcRecordSetProtection, scope, id, props, options); }

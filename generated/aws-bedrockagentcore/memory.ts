@@ -93,10 +93,10 @@ export class CcMemory extends cdktn.TerraformResource {
 
     /** @internal */
     public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::BedrockAgentCore::Memory",l:[
-        {Description:1,EncryptionKeyArn:1,EventExpiryDuration:"n",IndexedKeys:"[@1]",MemoryExecutionRoleArn:1,MemoryStrategies:"[@2]",Name:1,NamespaceKeys:"[@27]",StreamDeliveryResources:"@29",Tags:"<s>"},
+        {Description:1,EncryptionKeyArn:1,EventExpiryDuration:"n",IndexedKeys:"[@1]",MemoryExecutionRoleArn:1,MemoryStrategies:"[@2]",Name:1,NamespaceKeys:"[@28]",StreamDeliveryResources:"@30",Tags:"<s>"},
         {Key:1,Type:1},
-        {CustomMemoryStrategy:"@3",EpisodicMemoryStrategy:"@24",SemanticMemoryStrategy:"@26",SummaryMemoryStrategy:"@26",UserPreferenceMemoryStrategy:"@26"},
-        {Configuration:"@4",CreatedAt:1,Description:1,MemoryRecordSchema:"@8",Name:1,NamespaceTemplates:"[s]",Namespaces:"[s]",Status:1,StrategyId:1,Type:1,UpdatedAt:1},
+        {CustomMemoryStrategy:"@3",EpisodicMemoryStrategy:"@25",SemanticMemoryStrategy:"@27",SummaryMemoryStrategy:"@27",UserPreferenceMemoryStrategy:"@27"},
+        {Configuration:"@4",CreatedAt:1,Description:1,MemoryRecordSchema:"@8",Name:1,NamespaceTemplates:"[s]",Namespaces:"[s]",RecordExpiryDurationDays:"n",RecordExpirySpecification:"@24",Status:1,StrategyId:1,Type:1,UpdatedAt:1},
         {EpisodicOverride:"@5",SelfManagedConfiguration:"@16",SemanticOverride:"@22",SummaryOverride:"@23",UserPreferenceOverride:"@22"},
         {Consolidation:"@6",Extraction:"@6",Reflection:"@7"},
         {AppendToPrompt:1,ModelId:1},
@@ -117,14 +117,15 @@ export class CcMemory extends cdktn.TerraformResource {
         {TokenCount:"n"},
         {Consolidation:"@6",Extraction:"@6"},
         {Consolidation:"@6"},
-        {CreatedAt:1,Description:1,MemoryRecordSchema:"@8",Name:1,NamespaceTemplates:"[s]",Namespaces:"[s]",ReflectionConfiguration:"@25",Status:1,StrategyId:1,Type:1,UpdatedAt:1},
+        {RecordExpiryDurationDays:"n"},
+        {CreatedAt:1,Description:1,MemoryRecordSchema:"@8",Name:1,NamespaceTemplates:"[s]",Namespaces:"[s]",RecordExpiryDurationDays:"n",RecordExpirySpecification:"@24",ReflectionConfiguration:"@26",Status:1,StrategyId:1,Type:1,UpdatedAt:1},
         {MemoryRecordSchema:"@8",NamespaceTemplates:"[s]",Namespaces:"[s]"},
-        {CreatedAt:1,Description:1,MemoryRecordSchema:"@8",Name:1,NamespaceTemplates:"[s]",Namespaces:"[s]",Status:1,StrategyId:1,Type:1,UpdatedAt:1},
-        {Key:1,Validation:"@28"},
+        {CreatedAt:1,Description:1,MemoryRecordSchema:"@8",Name:1,NamespaceTemplates:"[s]",Namespaces:"[s]",RecordExpiryDurationDays:"n",RecordExpirySpecification:"@24",Status:1,StrategyId:1,Type:1,UpdatedAt:1},
+        {Key:1,Validation:"@29"},
         {AllowedValues:"[s]",RegexPattern:1},
-        {Resources:"[@30]"},
-        {Kinesis:"@31"},
-        {ContentConfigurations:"[@32]",DataStreamArn:1},
+        {Resources:"[@31]"},
+        {Kinesis:"@32"},
+        {ContentConfigurations:"[@33]",DataStreamArn:1},
         {Level:1,Type:1}
     ]}; }
     /** @internal */
@@ -1838,7 +1839,7 @@ export function ccMemoryMemoryStrategiesCustomMemoryStrategyMemoryRecordSchemaPr
 }
 
 
-export function ccMemoryMemoryStrategiesCustomMemoryStrategyRecordExpirySpecificationPropertyToTerraform(struct?: CcMemory.MemoryStrategiesCustomMemoryStrategyRecordExpirySpecificationProperty | cdktn.IResolvable): any {
+export function ccMemoryRecordExpirySpecificationPropertyToTerraform(struct?: CcMemory.RecordExpirySpecificationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -1849,7 +1850,7 @@ export function ccMemoryMemoryStrategiesCustomMemoryStrategyRecordExpirySpecific
 }
 
 
-export function ccMemoryMemoryStrategiesCustomMemoryStrategyRecordExpirySpecificationPropertyToHclTerraform(struct?: CcMemory.MemoryStrategiesCustomMemoryStrategyRecordExpirySpecificationProperty | cdktn.IResolvable): any {
+export function ccMemoryRecordExpirySpecificationPropertyToHclTerraform(struct?: CcMemory.RecordExpirySpecificationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -1882,7 +1883,7 @@ export function ccMemoryCustomMemoryStrategyPropertyToTerraform(struct?: CcMemor
         namespace_templates: cdktn.listMapper(cdktn.stringToTerraform, false)(struct!.namespaceTemplates),
         namespaces: cdktn.listMapper(cdktn.stringToTerraform, false)(struct!.namespaces),
         record_expiry_duration_days: cdktn.numberToTerraform(struct!.recordExpiryDurationDays),
-        record_expiry_specification: ccMemoryMemoryStrategiesCustomMemoryStrategyRecordExpirySpecificationPropertyToTerraform(struct!.recordExpirySpecification),
+        record_expiry_specification: ccMemoryRecordExpirySpecificationPropertyToTerraform(struct!.recordExpirySpecification),
         status: cdktn.stringToTerraform(struct!.status),
         strategy_id: cdktn.stringToTerraform(struct!.strategyId),
         type: cdktn.stringToTerraform(struct!.type),
@@ -1946,10 +1947,10 @@ export function ccMemoryCustomMemoryStrategyPropertyToHclTerraform(struct?: CcMe
             storageClassType: "number",
         },
         record_expiry_specification: {
-            value: ccMemoryMemoryStrategiesCustomMemoryStrategyRecordExpirySpecificationPropertyToHclTerraform(struct!.recordExpirySpecification),
+            value: ccMemoryRecordExpirySpecificationPropertyToHclTerraform(struct!.recordExpirySpecification),
             isBlock: true,
             type: "struct",
-            storageClassType: "MemoryStrategiesCustomMemoryStrategyRecordExpirySpecificationProperty",
+            storageClassType: "RecordExpirySpecificationProperty",
         },
         status: {
             value: cdktn.stringToHclTerraform(struct!.status),
@@ -7923,7 +7924,7 @@ export class MemoryStrategiesCustomMemoryStrategyMemoryRecordSchemaPropertyOutpu
         return this._metadataSchema.internalValue;
     }
 }
-export interface MemoryStrategiesCustomMemoryStrategyRecordExpirySpecificationProperty {
+export interface RecordExpirySpecificationProperty {
     /**
     * The duration, in days, after which long-term memory records generated by this strategy expire (LTM TTL). Minimum 31 days.
     *
@@ -7931,7 +7932,7 @@ export interface MemoryStrategiesCustomMemoryStrategyRecordExpirySpecificationPr
     */
     readonly recordExpiryDurationDays?: number;
 }
-export class MemoryStrategiesCustomMemoryStrategyRecordExpirySpecificationPropertyOutputReference extends cdktn.ComplexObject {
+export class RecordExpirySpecificationPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -7943,7 +7944,7 @@ export class MemoryStrategiesCustomMemoryStrategyRecordExpirySpecificationProper
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): MemoryStrategiesCustomMemoryStrategyRecordExpirySpecificationProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): RecordExpirySpecificationProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -7956,7 +7957,7 @@ export class MemoryStrategiesCustomMemoryStrategyRecordExpirySpecificationProper
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: MemoryStrategiesCustomMemoryStrategyRecordExpirySpecificationProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: RecordExpirySpecificationProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -8039,7 +8040,7 @@ export interface CustomMemoryStrategyProperty {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_memory#record_expiry_specification CcMemory#record_expiry_specification}
     */
-    readonly recordExpirySpecification?: MemoryStrategiesCustomMemoryStrategyRecordExpirySpecificationProperty;
+    readonly recordExpirySpecification?: RecordExpirySpecificationProperty;
     /**
     * Status of the memory strategy
     *
@@ -8308,11 +8309,11 @@ export class CustomMemoryStrategyPropertyOutputReference extends cdktn.ComplexOb
     }
 
     // record_expiry_specification - computed: true, optional: true, required: false
-    private _recordExpirySpecification = new MemoryStrategiesCustomMemoryStrategyRecordExpirySpecificationPropertyOutputReference(this, "record_expiry_specification");
+    private _recordExpirySpecification = new RecordExpirySpecificationPropertyOutputReference(this, "record_expiry_specification");
     public get recordExpirySpecification() {
         return this._recordExpirySpecification;
     }
-    public putRecordExpirySpecification(value: MemoryStrategiesCustomMemoryStrategyRecordExpirySpecificationProperty) {
+    public putRecordExpirySpecification(value: RecordExpirySpecificationProperty) {
         this._recordExpirySpecification.internalValue = value;
     }
     public resetRecordExpirySpecification() {

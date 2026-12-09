@@ -30,7 +30,7 @@ export interface CcPrivateConnectionProps extends cdktn.TerraformMetaArguments {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/securityagent_private_connection#tags CcPrivateConnection#tags}
     */
-    readonly tags?: CcPrivateConnection.TagsProperty[] | cdktn.IResolvable;
+    readonly tags?: CcPrivateConnection.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
@@ -58,8 +58,12 @@ export class CcPrivateConnection extends cdktn.TerraformResource {
       }
 
     /** @internal */
-    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"",l:[
-        {}
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::SecurityAgent::PrivateConnection",l:[
+        {Certificate:1,Mode:"@1",PrivateConnectionName:1,Tags:"(@4)"},
+        {SelfManaged:"@2",ServiceManaged:"@3"},
+        {ResourceConfigurationId:1},
+        {DnsResolution:1,HostAddress:1,IpAddressType:1,Ipv4AddressesPerEni:["n","ipv_4_addresses_per_eni"],PortRanges:"[s]",SecurityGroupIds:"[s]",SubnetIds:"[s]",VpcId:1},
+        {Key:1,Value:1}
     ]}; }
     /** @internal */
     public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcPrivateConnection { return cfnRuntime.fromCfn(CcPrivateConnection, scope, id, props, options); }
@@ -194,11 +198,11 @@ export class CcPrivateConnection extends cdktn.TerraformResource {
     }
 
     // tags - computed: true, optional: true, required: false
-    private _tags = new CcPrivateConnection.TagsPropertyList(this, "tags", true);
+    private _tags = new CcPrivateConnection.TagPropertyList(this, "tags", true);
     public get tags() {
         return this._tags;
     }
-    public putTags(value: CcPrivateConnection.TagsProperty[] | cdktn.IResolvable) {
+    public putTags(value: CcPrivateConnection.TagProperty[] | cdktn.IResolvable) {
         this._tags.internalValue = value;
     }
     public resetTags() {
@@ -228,7 +232,7 @@ export class CcPrivateConnection extends cdktn.TerraformResource {
             certificate: cdktn.stringToTerraform(this._certificate),
             mode: ccPrivateConnectionModePropertyToTerraform(this._mode.internalValue),
             private_connection_name: cdktn.stringToTerraform(this._privateConnectionName),
-            tags: cdktn.listMapper(ccPrivateConnectionTagsPropertyToTerraform, false)(this._tags.internalValue),
+            tags: cdktn.listMapper(ccPrivateConnectionTagPropertyToTerraform, false)(this._tags.internalValue),
         };
     }
 
@@ -253,10 +257,10 @@ export class CcPrivateConnection extends cdktn.TerraformResource {
                 storageClassType: "string",
             },
             tags: {
-                value: cdktn.listMapperHcl(ccPrivateConnectionTagsPropertyToHclTerraform, false)(this._tags.internalValue),
+                value: cdktn.listMapperHcl(ccPrivateConnectionTagPropertyToHclTerraform, false)(this._tags.internalValue),
                 isBlock: true,
                 type: "set",
-                storageClassType: "CcPrivateConnection.TagsPropertyList",
+                storageClassType: "CcPrivateConnection.TagPropertyList",
             },
         };
 
@@ -411,7 +415,7 @@ export function ccPrivateConnectionModePropertyToHclTerraform(struct?: CcPrivate
 }
 
 
-export function ccPrivateConnectionTagsPropertyToTerraform(struct?: CcPrivateConnection.TagsProperty | cdktn.IResolvable): any {
+export function ccPrivateConnectionTagPropertyToTerraform(struct?: CcPrivateConnection.TagProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -423,7 +427,7 @@ export function ccPrivateConnectionTagsPropertyToTerraform(struct?: CcPrivateCon
 }
 
 
-export function ccPrivateConnectionTagsPropertyToHclTerraform(struct?: CcPrivateConnection.TagsProperty | cdktn.IResolvable): any {
+export function ccPrivateConnectionTagPropertyToHclTerraform(struct?: CcPrivateConnection.TagProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -871,7 +875,7 @@ export class ModePropertyOutputReference extends cdktn.ComplexObject {
         return this._serviceManaged.internalValue;
     }
 }
-export interface TagsProperty {
+export interface TagProperty {
     /**
     * The key name of the tag.
     *
@@ -885,7 +889,7 @@ export interface TagsProperty {
     */
     readonly value?: string;
 }
-export class TagsPropertyOutputReference extends cdktn.ComplexObject {
+export class TagPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -899,7 +903,7 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): TagsProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): TagProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -916,7 +920,7 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: TagsProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: TagProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -968,8 +972,8 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
     }
 }
 
-export class TagsPropertyList extends cdktn.ComplexList {
-    public internalValue? : TagsProperty[] | cdktn.IResolvable
+export class TagPropertyList extends cdktn.ComplexList {
+    public internalValue? : TagProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -983,8 +987,8 @@ export class TagsPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): TagsPropertyOutputReference {
-        return new TagsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): TagPropertyOutputReference {
+        return new TagPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
 }

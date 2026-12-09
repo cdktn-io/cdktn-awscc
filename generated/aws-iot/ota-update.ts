@@ -6,75 +6,75 @@
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
 import * as cfnRuntime from '../_from-cfn';
-export interface CcOtaUpdateProps extends cdktn.TerraformMetaArguments {
+export interface CcOTAUpdateProps extends cdktn.TerraformMetaArguments {
     /**
     * A list of additional OTA update parameters, which are name-value pairs.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#additional_parameters CcOtaUpdate#additional_parameters}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#additional_parameters CcOTAUpdate#additional_parameters}
     */
     readonly additionalParameters?: { [key: string]: string };
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#aws_job_abort_config CcOtaUpdate#aws_job_abort_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#aws_job_abort_config CcOTAUpdate#aws_job_abort_config}
     */
-    readonly awsJobAbortConfig?: CcOtaUpdate.AwsJobAbortConfigProperty;
+    readonly awsJobAbortConfig?: CcOTAUpdate.AwsJobAbortConfigProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#aws_job_executions_rollout_config CcOtaUpdate#aws_job_executions_rollout_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#aws_job_executions_rollout_config CcOTAUpdate#aws_job_executions_rollout_config}
     */
-    readonly awsJobExecutionsRolloutConfig?: CcOtaUpdate.AwsJobExecutionsRolloutConfigProperty;
+    readonly awsJobExecutionsRolloutConfig?: CcOTAUpdate.AwsJobExecutionsRolloutConfigProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#aws_job_presigned_url_config CcOtaUpdate#aws_job_presigned_url_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#aws_job_presigned_url_config CcOTAUpdate#aws_job_presigned_url_config}
     */
-    readonly awsJobPresignedUrlConfig?: CcOtaUpdate.AwsJobPresignedUrlConfigProperty;
+    readonly awsJobPresignedUrlConfig?: CcOTAUpdate.AwsJobPresignedUrlConfigProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#aws_job_timeout_config CcOtaUpdate#aws_job_timeout_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#aws_job_timeout_config CcOTAUpdate#aws_job_timeout_config}
     */
-    readonly awsJobTimeoutConfig?: CcOtaUpdate.AwsJobTimeoutConfigProperty;
+    readonly awsJobTimeoutConfig?: CcOTAUpdate.AwsJobTimeoutConfigProperty;
     /**
     * The description of the OTA update.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#description CcOtaUpdate#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#description CcOTAUpdate#description}
     */
     readonly description?: string;
     /**
     * The files to be streamed by the OTA update.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#files CcOtaUpdate#files}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#files CcOTAUpdate#files}
     */
-    readonly files: CcOtaUpdate.FilesProperty[] | cdktn.IResolvable;
+    readonly files: CcOTAUpdate.OTAUpdateFileProperty[] | cdktn.IResolvable;
     /**
     * The ID of the OTA update to be created.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#ota_update_id CcOtaUpdate#ota_update_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#ota_update_id CcOTAUpdate#ota_update_id}
     */
     readonly otaUpdateId: string;
     /**
     * The protocol used to transfer the OTA update image.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#protocols CcOtaUpdate#protocols}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#protocols CcOTAUpdate#protocols}
     */
     readonly protocols?: string[];
     /**
     * The IAM role that grants AWS IoT Core access to the Amazon S3, IoT jobs and AWS Code Signing resources to create an OTA update job.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#role_arn CcOtaUpdate#role_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#role_arn CcOTAUpdate#role_arn}
     */
     readonly roleArn?: string;
     /**
     * Metadata which can be used to manage updates.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#tags CcOtaUpdate#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#tags CcOTAUpdate#tags}
     */
-    readonly tags?: CcOtaUpdate.TagsProperty[] | cdktn.IResolvable;
+    readonly tags?: CcOTAUpdate.TagProperty[] | cdktn.IResolvable;
     /**
     * Specifies whether the update will continue to run (CONTINUOUS), or will be complete after all things specified as targets have completed the update (SNAPSHOT).
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#target_selection CcOtaUpdate#target_selection}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#target_selection CcOTAUpdate#target_selection}
     */
     readonly targetSelection?: string;
     /**
     * The devices targeted to receive OTA updates.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#targets CcOtaUpdate#targets}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#targets CcOTAUpdate#targets}
     */
     readonly targets: string[];
 }
@@ -82,7 +82,7 @@ export interface CcOtaUpdateProps extends cdktn.TerraformMetaArguments {
 /**
 * Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update awscc_iot_ota_update}
 */
-export class CcOtaUpdate extends cdktn.TerraformResource {
+export class CcOTAUpdate extends cdktn.TerraformResource {
 
     // =================
     // STATIC PROPERTIES
@@ -93,22 +93,42 @@ export class CcOtaUpdate extends cdktn.TerraformResource {
     // STATIC Methods
     // ==============
     /**
-    * Generates CDKTN code for importing a CcOtaUpdate resource upon running "cdktn plan <stack-name>"
+    * Generates CDKTN code for importing a CcOTAUpdate resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
-    * @param importToId The construct id used in the generated config for the CcOtaUpdate to import
-    * @param importFromId The id of the existing CcOtaUpdate that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#import import section} in the documentation of this resource for the id to use
-    * @param provider? Optional instance of the provider where the CcOtaUpdate to import is found
+    * @param importToId The construct id used in the generated config for the CcOTAUpdate to import
+    * @param importFromId The id of the existing CcOTAUpdate that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#import import section} in the documentation of this resource for the id to use
+    * @param provider? Optional instance of the provider where the CcOTAUpdate to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_iot_ota_update", importId: importFromId, provider });
       }
 
     /** @internal */
-    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"",l:[
-        {}
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::IoT::OTAUpdate",l:[
+        {AdditionalParameters:"<s>",AwsJobAbortConfig:"@1",AwsJobExecutionsRolloutConfig:"@3",AwsJobPresignedUrlConfig:"@6",AwsJobTimeoutConfig:"@7",Description:1,Files:"[@8]",OtaUpdateId:1,Protocols:"[s]",RoleArn:1,Tags:"[@20]",TargetSelection:1,Targets:"[s]"},
+        {AbortCriteriaList:"[@2]"},
+        {Action:1,FailureType:1,MinNumberOfExecutedThings:"n",ThresholdPercentage:"n"},
+        {ExponentialRate:"@4",MaximumPerMinute:"n"},
+        {BaseRatePerMinute:"n",IncrementFactor:"n",RateIncreaseCriteria:"@5"},
+        {NumberOfNotifiedThings:"n",NumberOfSucceededThings:"n"},
+        {ExpiresInSec:"n"},
+        {InProgressTimeoutInMinutes:"n"},
+        {Attributes:"<s>",CodeSigning:"@9",FileLocation:"@17",FileName:1,FileType:"n",FileVersion:1},
+        {AwsSignerJobId:1,CustomCodeSigning:"@10",StartSigningJobParameter:"@13"},
+        {CertificateChain:"@11",HashAlgorithm:1,Signature:"@12",SignatureAlgorithm:1},
+        {CertificateName:1,InlineDocument:1},
+        {InlineDocument:1},
+        {Destination:"@14",SigningProfileName:1,SigningProfileParameter:"@16"},
+        {S3Destination:"@15"},
+        {Bucket:1,Prefix:1},
+        {CertificateArn:1,CertificatePathOnDevice:1,Platform:1},
+        {S3Location:"@18",Stream:"@19"},
+        {Bucket:1,Key:1,Version:1},
+        {FileId:"n",StreamId:1},
+        {Key:1,Value:1}
     ]}; }
     /** @internal */
-    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcOtaUpdate { return cfnRuntime.fromCfn(CcOtaUpdate, scope, id, props, options); }
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcOTAUpdate { return cfnRuntime.fromCfn(CcOTAUpdate, scope, id, props, options); }
 
     // ===========
     // INITIALIZER
@@ -119,9 +139,9 @@ export class CcOtaUpdate extends cdktn.TerraformResource {
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
-    * @param options CcOtaUpdateProps
+    * @param options CcOTAUpdateProps
     */
-    public constructor(scope: Construct, id: string, config: CcOtaUpdateProps) {
+    public constructor(scope: Construct, id: string, config: CcOTAUpdateProps) {
         super(scope, id, {
             terraformResourceType: 'awscc_iot_ota_update',
             terraformGeneratorMetadata: {
@@ -140,7 +160,7 @@ export class CcOtaUpdate extends cdktn.TerraformResource {
     }
 
     /** @internal */
-    public _hydrate(config: CcOtaUpdateProps) {
+    public _hydrate(config: CcOTAUpdateProps) {
         if (config.additionalParameters !== undefined) { this._additionalParameters = config.additionalParameters; }
         if (config.awsJobAbortConfig !== undefined) { this._awsJobAbortConfig.internalValue = config.awsJobAbortConfig; }
         if (config.awsJobExecutionsRolloutConfig !== undefined) { this._awsJobExecutionsRolloutConfig.internalValue = config.awsJobExecutionsRolloutConfig; }
@@ -180,11 +200,11 @@ export class CcOtaUpdate extends cdktn.TerraformResource {
     }
 
     // aws_job_abort_config - computed: true, optional: true, required: false
-    private _awsJobAbortConfig = new CcOtaUpdate.AwsJobAbortConfigPropertyOutputReference(this, "aws_job_abort_config");
+    private _awsJobAbortConfig = new CcOTAUpdate.AwsJobAbortConfigPropertyOutputReference(this, "aws_job_abort_config");
     public get awsJobAbortConfig() {
         return this._awsJobAbortConfig;
     }
-    public putAwsJobAbortConfig(value: CcOtaUpdate.AwsJobAbortConfigProperty) {
+    public putAwsJobAbortConfig(value: CcOTAUpdate.AwsJobAbortConfigProperty) {
         this._awsJobAbortConfig.internalValue = value;
     }
     public resetAwsJobAbortConfig() {
@@ -196,11 +216,11 @@ export class CcOtaUpdate extends cdktn.TerraformResource {
     }
 
     // aws_job_executions_rollout_config - computed: true, optional: true, required: false
-    private _awsJobExecutionsRolloutConfig = new CcOtaUpdate.AwsJobExecutionsRolloutConfigPropertyOutputReference(this, "aws_job_executions_rollout_config");
+    private _awsJobExecutionsRolloutConfig = new CcOTAUpdate.AwsJobExecutionsRolloutConfigPropertyOutputReference(this, "aws_job_executions_rollout_config");
     public get awsJobExecutionsRolloutConfig() {
         return this._awsJobExecutionsRolloutConfig;
     }
-    public putAwsJobExecutionsRolloutConfig(value: CcOtaUpdate.AwsJobExecutionsRolloutConfigProperty) {
+    public putAwsJobExecutionsRolloutConfig(value: CcOTAUpdate.AwsJobExecutionsRolloutConfigProperty) {
         this._awsJobExecutionsRolloutConfig.internalValue = value;
     }
     public resetAwsJobExecutionsRolloutConfig() {
@@ -212,11 +232,11 @@ export class CcOtaUpdate extends cdktn.TerraformResource {
     }
 
     // aws_job_presigned_url_config - computed: true, optional: true, required: false
-    private _awsJobPresignedUrlConfig = new CcOtaUpdate.AwsJobPresignedUrlConfigPropertyOutputReference(this, "aws_job_presigned_url_config");
+    private _awsJobPresignedUrlConfig = new CcOTAUpdate.AwsJobPresignedUrlConfigPropertyOutputReference(this, "aws_job_presigned_url_config");
     public get awsJobPresignedUrlConfig() {
         return this._awsJobPresignedUrlConfig;
     }
-    public putAwsJobPresignedUrlConfig(value: CcOtaUpdate.AwsJobPresignedUrlConfigProperty) {
+    public putAwsJobPresignedUrlConfig(value: CcOTAUpdate.AwsJobPresignedUrlConfigProperty) {
         this._awsJobPresignedUrlConfig.internalValue = value;
     }
     public resetAwsJobPresignedUrlConfig() {
@@ -228,11 +248,11 @@ export class CcOtaUpdate extends cdktn.TerraformResource {
     }
 
     // aws_job_timeout_config - computed: true, optional: true, required: false
-    private _awsJobTimeoutConfig = new CcOtaUpdate.AwsJobTimeoutConfigPropertyOutputReference(this, "aws_job_timeout_config");
+    private _awsJobTimeoutConfig = new CcOTAUpdate.AwsJobTimeoutConfigPropertyOutputReference(this, "aws_job_timeout_config");
     public get awsJobTimeoutConfig() {
         return this._awsJobTimeoutConfig;
     }
-    public putAwsJobTimeoutConfig(value: CcOtaUpdate.AwsJobTimeoutConfigProperty) {
+    public putAwsJobTimeoutConfig(value: CcOTAUpdate.AwsJobTimeoutConfigProperty) {
         this._awsJobTimeoutConfig.internalValue = value;
     }
     public resetAwsJobTimeoutConfig() {
@@ -265,11 +285,11 @@ export class CcOtaUpdate extends cdktn.TerraformResource {
     }
 
     // files - computed: false, optional: false, required: true
-    private _files = new CcOtaUpdate.FilesPropertyList(this, "files", false);
+    private _files = new CcOTAUpdate.OTAUpdateFilePropertyList(this, "files", false);
     public get files() {
         return this._files;
     }
-    public putFiles(value: CcOtaUpdate.FilesProperty[] | cdktn.IResolvable) {
+    public putFiles(value: CcOTAUpdate.OTAUpdateFileProperty[] | cdktn.IResolvable) {
         this._files.internalValue = value;
     }
     // Temporarily expose input value. Use with caution.
@@ -343,11 +363,11 @@ export class CcOtaUpdate extends cdktn.TerraformResource {
     }
 
     // tags - computed: true, optional: true, required: false
-    private _tags = new CcOtaUpdate.TagsPropertyList(this, "tags", false);
+    private _tags = new CcOTAUpdate.TagPropertyList(this, "tags", false);
     public get tags() {
         return this._tags;
     }
-    public putTags(value: CcOtaUpdate.TagsProperty[] | cdktn.IResolvable) {
+    public putTags(value: CcOTAUpdate.TagProperty[] | cdktn.IResolvable) {
         this._tags.internalValue = value;
     }
     public resetTags() {
@@ -394,16 +414,16 @@ export class CcOtaUpdate extends cdktn.TerraformResource {
     protected synthesizeAttributes(): { [name: string]: any } {
         return {
             additional_parameters: cdktn.hashMapper(cdktn.stringToTerraform)(this._additionalParameters),
-            aws_job_abort_config: ccOtaUpdateAwsJobAbortConfigPropertyToTerraform(this._awsJobAbortConfig.internalValue),
-            aws_job_executions_rollout_config: ccOtaUpdateAwsJobExecutionsRolloutConfigPropertyToTerraform(this._awsJobExecutionsRolloutConfig.internalValue),
-            aws_job_presigned_url_config: ccOtaUpdateAwsJobPresignedUrlConfigPropertyToTerraform(this._awsJobPresignedUrlConfig.internalValue),
-            aws_job_timeout_config: ccOtaUpdateAwsJobTimeoutConfigPropertyToTerraform(this._awsJobTimeoutConfig.internalValue),
+            aws_job_abort_config: ccOTAUpdateAwsJobAbortConfigPropertyToTerraform(this._awsJobAbortConfig.internalValue),
+            aws_job_executions_rollout_config: ccOTAUpdateAwsJobExecutionsRolloutConfigPropertyToTerraform(this._awsJobExecutionsRolloutConfig.internalValue),
+            aws_job_presigned_url_config: ccOTAUpdateAwsJobPresignedUrlConfigPropertyToTerraform(this._awsJobPresignedUrlConfig.internalValue),
+            aws_job_timeout_config: ccOTAUpdateAwsJobTimeoutConfigPropertyToTerraform(this._awsJobTimeoutConfig.internalValue),
             description: cdktn.stringToTerraform(this._description),
-            files: cdktn.listMapper(ccOtaUpdateFilesPropertyToTerraform, false)(this._files.internalValue),
+            files: cdktn.listMapper(ccOTAUpdateOTAUpdateFilePropertyToTerraform, false)(this._files.internalValue),
             ota_update_id: cdktn.stringToTerraform(this._otaUpdateId),
             protocols: cdktn.listMapper(cdktn.stringToTerraform, false)(this._protocols),
             role_arn: cdktn.stringToTerraform(this._roleArn),
-            tags: cdktn.listMapper(ccOtaUpdateTagsPropertyToTerraform, false)(this._tags.internalValue),
+            tags: cdktn.listMapper(ccOTAUpdateTagPropertyToTerraform, false)(this._tags.internalValue),
             target_selection: cdktn.stringToTerraform(this._targetSelection),
             targets: cdktn.listMapper(cdktn.stringToTerraform, false)(this._targets),
         };
@@ -418,28 +438,28 @@ export class CcOtaUpdate extends cdktn.TerraformResource {
                 storageClassType: "stringMap",
             },
             aws_job_abort_config: {
-                value: ccOtaUpdateAwsJobAbortConfigPropertyToHclTerraform(this._awsJobAbortConfig.internalValue),
+                value: ccOTAUpdateAwsJobAbortConfigPropertyToHclTerraform(this._awsJobAbortConfig.internalValue),
                 isBlock: true,
                 type: "struct",
-                storageClassType: "CcOtaUpdate.AwsJobAbortConfigProperty",
+                storageClassType: "CcOTAUpdate.AwsJobAbortConfigProperty",
             },
             aws_job_executions_rollout_config: {
-                value: ccOtaUpdateAwsJobExecutionsRolloutConfigPropertyToHclTerraform(this._awsJobExecutionsRolloutConfig.internalValue),
+                value: ccOTAUpdateAwsJobExecutionsRolloutConfigPropertyToHclTerraform(this._awsJobExecutionsRolloutConfig.internalValue),
                 isBlock: true,
                 type: "struct",
-                storageClassType: "CcOtaUpdate.AwsJobExecutionsRolloutConfigProperty",
+                storageClassType: "CcOTAUpdate.AwsJobExecutionsRolloutConfigProperty",
             },
             aws_job_presigned_url_config: {
-                value: ccOtaUpdateAwsJobPresignedUrlConfigPropertyToHclTerraform(this._awsJobPresignedUrlConfig.internalValue),
+                value: ccOTAUpdateAwsJobPresignedUrlConfigPropertyToHclTerraform(this._awsJobPresignedUrlConfig.internalValue),
                 isBlock: true,
                 type: "struct",
-                storageClassType: "CcOtaUpdate.AwsJobPresignedUrlConfigProperty",
+                storageClassType: "CcOTAUpdate.AwsJobPresignedUrlConfigProperty",
             },
             aws_job_timeout_config: {
-                value: ccOtaUpdateAwsJobTimeoutConfigPropertyToHclTerraform(this._awsJobTimeoutConfig.internalValue),
+                value: ccOTAUpdateAwsJobTimeoutConfigPropertyToHclTerraform(this._awsJobTimeoutConfig.internalValue),
                 isBlock: true,
                 type: "struct",
-                storageClassType: "CcOtaUpdate.AwsJobTimeoutConfigProperty",
+                storageClassType: "CcOTAUpdate.AwsJobTimeoutConfigProperty",
             },
             description: {
                 value: cdktn.stringToHclTerraform(this._description),
@@ -448,10 +468,10 @@ export class CcOtaUpdate extends cdktn.TerraformResource {
                 storageClassType: "string",
             },
             files: {
-                value: cdktn.listMapperHcl(ccOtaUpdateFilesPropertyToHclTerraform, false)(this._files.internalValue),
+                value: cdktn.listMapperHcl(ccOTAUpdateOTAUpdateFilePropertyToHclTerraform, false)(this._files.internalValue),
                 isBlock: true,
                 type: "list",
-                storageClassType: "CcOtaUpdate.FilesPropertyList",
+                storageClassType: "CcOTAUpdate.OTAUpdateFilePropertyList",
             },
             ota_update_id: {
                 value: cdktn.stringToHclTerraform(this._otaUpdateId),
@@ -472,10 +492,10 @@ export class CcOtaUpdate extends cdktn.TerraformResource {
                 storageClassType: "string",
             },
             tags: {
-                value: cdktn.listMapperHcl(ccOtaUpdateTagsPropertyToHclTerraform, false)(this._tags.internalValue),
+                value: cdktn.listMapperHcl(ccOTAUpdateTagPropertyToHclTerraform, false)(this._tags.internalValue),
                 isBlock: true,
                 type: "list",
-                storageClassType: "CcOtaUpdate.TagsPropertyList",
+                storageClassType: "CcOTAUpdate.TagPropertyList",
             },
             target_selection: {
                 value: cdktn.stringToHclTerraform(this._targetSelection),
@@ -496,7 +516,7 @@ export class CcOtaUpdate extends cdktn.TerraformResource {
     }
 }
 
-export function ccOtaUpdateAbortCriteriaListPropertyToTerraform(struct?: CcOtaUpdate.AbortCriteriaListProperty | cdktn.IResolvable): any {
+export function ccOTAUpdateAwsJobAbortCriteriaPropertyToTerraform(struct?: CcOTAUpdate.AwsJobAbortCriteriaProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -510,7 +530,7 @@ export function ccOtaUpdateAbortCriteriaListPropertyToTerraform(struct?: CcOtaUp
 }
 
 
-export function ccOtaUpdateAbortCriteriaListPropertyToHclTerraform(struct?: CcOtaUpdate.AbortCriteriaListProperty | cdktn.IResolvable): any {
+export function ccOTAUpdateAwsJobAbortCriteriaPropertyToHclTerraform(struct?: CcOTAUpdate.AwsJobAbortCriteriaProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -547,28 +567,28 @@ export function ccOtaUpdateAbortCriteriaListPropertyToHclTerraform(struct?: CcOt
 }
 
 
-export function ccOtaUpdateAwsJobAbortConfigPropertyToTerraform(struct?: CcOtaUpdate.AwsJobAbortConfigProperty | cdktn.IResolvable): any {
+export function ccOTAUpdateAwsJobAbortConfigPropertyToTerraform(struct?: CcOTAUpdate.AwsJobAbortConfigProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
-        abort_criteria_list: cdktn.listMapper(ccOtaUpdateAbortCriteriaListPropertyToTerraform, false)(struct!.abortCriteriaList),
+        abort_criteria_list: cdktn.listMapper(ccOTAUpdateAwsJobAbortCriteriaPropertyToTerraform, false)(struct!.abortCriteriaList),
     }
 }
 
 
-export function ccOtaUpdateAwsJobAbortConfigPropertyToHclTerraform(struct?: CcOtaUpdate.AwsJobAbortConfigProperty | cdktn.IResolvable): any {
+export function ccOTAUpdateAwsJobAbortConfigPropertyToHclTerraform(struct?: CcOTAUpdate.AwsJobAbortConfigProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     const attrs = {
         abort_criteria_list: {
-            value: cdktn.listMapperHcl(ccOtaUpdateAbortCriteriaListPropertyToHclTerraform, false)(struct!.abortCriteriaList),
+            value: cdktn.listMapperHcl(ccOTAUpdateAwsJobAbortCriteriaPropertyToHclTerraform, false)(struct!.abortCriteriaList),
             isBlock: true,
             type: "list",
-            storageClassType: "AbortCriteriaListPropertyList",
+            storageClassType: "AwsJobAbortCriteriaPropertyList",
         },
     };
 
@@ -577,7 +597,7 @@ export function ccOtaUpdateAwsJobAbortConfigPropertyToHclTerraform(struct?: CcOt
 }
 
 
-export function ccOtaUpdateRateIncreaseCriteriaPropertyToTerraform(struct?: CcOtaUpdate.RateIncreaseCriteriaProperty | cdktn.IResolvable): any {
+export function ccOTAUpdateAwsJobRateIncreaseCriteriaPropertyToTerraform(struct?: CcOTAUpdate.AwsJobRateIncreaseCriteriaProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -589,7 +609,7 @@ export function ccOtaUpdateRateIncreaseCriteriaPropertyToTerraform(struct?: CcOt
 }
 
 
-export function ccOtaUpdateRateIncreaseCriteriaPropertyToHclTerraform(struct?: CcOtaUpdate.RateIncreaseCriteriaProperty | cdktn.IResolvable): any {
+export function ccOTAUpdateAwsJobRateIncreaseCriteriaPropertyToHclTerraform(struct?: CcOTAUpdate.AwsJobRateIncreaseCriteriaProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -614,7 +634,7 @@ export function ccOtaUpdateRateIncreaseCriteriaPropertyToHclTerraform(struct?: C
 }
 
 
-export function ccOtaUpdateExponentialRatePropertyToTerraform(struct?: CcOtaUpdate.ExponentialRateProperty | cdktn.IResolvable): any {
+export function ccOTAUpdateAwsJobExponentialRolloutRatePropertyToTerraform(struct?: CcOTAUpdate.AwsJobExponentialRolloutRateProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -622,12 +642,12 @@ export function ccOtaUpdateExponentialRatePropertyToTerraform(struct?: CcOtaUpda
     return {
         base_rate_per_minute: cdktn.numberToTerraform(struct!.baseRatePerMinute),
         increment_factor: cdktn.numberToTerraform(struct!.incrementFactor),
-        rate_increase_criteria: ccOtaUpdateRateIncreaseCriteriaPropertyToTerraform(struct!.rateIncreaseCriteria),
+        rate_increase_criteria: ccOTAUpdateAwsJobRateIncreaseCriteriaPropertyToTerraform(struct!.rateIncreaseCriteria),
     }
 }
 
 
-export function ccOtaUpdateExponentialRatePropertyToHclTerraform(struct?: CcOtaUpdate.ExponentialRateProperty | cdktn.IResolvable): any {
+export function ccOTAUpdateAwsJobExponentialRolloutRatePropertyToHclTerraform(struct?: CcOTAUpdate.AwsJobExponentialRolloutRateProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -646,10 +666,10 @@ export function ccOtaUpdateExponentialRatePropertyToHclTerraform(struct?: CcOtaU
             storageClassType: "number",
         },
         rate_increase_criteria: {
-            value: ccOtaUpdateRateIncreaseCriteriaPropertyToHclTerraform(struct!.rateIncreaseCriteria),
+            value: ccOTAUpdateAwsJobRateIncreaseCriteriaPropertyToHclTerraform(struct!.rateIncreaseCriteria),
             isBlock: true,
             type: "struct",
-            storageClassType: "RateIncreaseCriteriaProperty",
+            storageClassType: "AwsJobRateIncreaseCriteriaProperty",
         },
     };
 
@@ -658,29 +678,29 @@ export function ccOtaUpdateExponentialRatePropertyToHclTerraform(struct?: CcOtaU
 }
 
 
-export function ccOtaUpdateAwsJobExecutionsRolloutConfigPropertyToTerraform(struct?: CcOtaUpdate.AwsJobExecutionsRolloutConfigProperty | cdktn.IResolvable): any {
+export function ccOTAUpdateAwsJobExecutionsRolloutConfigPropertyToTerraform(struct?: CcOTAUpdate.AwsJobExecutionsRolloutConfigProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
-        exponential_rate: ccOtaUpdateExponentialRatePropertyToTerraform(struct!.exponentialRate),
+        exponential_rate: ccOTAUpdateAwsJobExponentialRolloutRatePropertyToTerraform(struct!.exponentialRate),
         maximum_per_minute: cdktn.numberToTerraform(struct!.maximumPerMinute),
     }
 }
 
 
-export function ccOtaUpdateAwsJobExecutionsRolloutConfigPropertyToHclTerraform(struct?: CcOtaUpdate.AwsJobExecutionsRolloutConfigProperty | cdktn.IResolvable): any {
+export function ccOTAUpdateAwsJobExecutionsRolloutConfigPropertyToHclTerraform(struct?: CcOTAUpdate.AwsJobExecutionsRolloutConfigProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     const attrs = {
         exponential_rate: {
-            value: ccOtaUpdateExponentialRatePropertyToHclTerraform(struct!.exponentialRate),
+            value: ccOTAUpdateAwsJobExponentialRolloutRatePropertyToHclTerraform(struct!.exponentialRate),
             isBlock: true,
             type: "struct",
-            storageClassType: "ExponentialRateProperty",
+            storageClassType: "AwsJobExponentialRolloutRateProperty",
         },
         maximum_per_minute: {
             value: cdktn.numberToHclTerraform(struct!.maximumPerMinute),
@@ -695,7 +715,7 @@ export function ccOtaUpdateAwsJobExecutionsRolloutConfigPropertyToHclTerraform(s
 }
 
 
-export function ccOtaUpdateAwsJobPresignedUrlConfigPropertyToTerraform(struct?: CcOtaUpdate.AwsJobPresignedUrlConfigProperty | cdktn.IResolvable): any {
+export function ccOTAUpdateAwsJobPresignedUrlConfigPropertyToTerraform(struct?: CcOTAUpdate.AwsJobPresignedUrlConfigProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -706,7 +726,7 @@ export function ccOtaUpdateAwsJobPresignedUrlConfigPropertyToTerraform(struct?: 
 }
 
 
-export function ccOtaUpdateAwsJobPresignedUrlConfigPropertyToHclTerraform(struct?: CcOtaUpdate.AwsJobPresignedUrlConfigProperty | cdktn.IResolvable): any {
+export function ccOTAUpdateAwsJobPresignedUrlConfigPropertyToHclTerraform(struct?: CcOTAUpdate.AwsJobPresignedUrlConfigProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -725,7 +745,7 @@ export function ccOtaUpdateAwsJobPresignedUrlConfigPropertyToHclTerraform(struct
 }
 
 
-export function ccOtaUpdateAwsJobTimeoutConfigPropertyToTerraform(struct?: CcOtaUpdate.AwsJobTimeoutConfigProperty | cdktn.IResolvable): any {
+export function ccOTAUpdateAwsJobTimeoutConfigPropertyToTerraform(struct?: CcOTAUpdate.AwsJobTimeoutConfigProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -736,7 +756,7 @@ export function ccOtaUpdateAwsJobTimeoutConfigPropertyToTerraform(struct?: CcOta
 }
 
 
-export function ccOtaUpdateAwsJobTimeoutConfigPropertyToHclTerraform(struct?: CcOtaUpdate.AwsJobTimeoutConfigProperty | cdktn.IResolvable): any {
+export function ccOTAUpdateAwsJobTimeoutConfigPropertyToHclTerraform(struct?: CcOTAUpdate.AwsJobTimeoutConfigProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -755,7 +775,7 @@ export function ccOtaUpdateAwsJobTimeoutConfigPropertyToHclTerraform(struct?: Cc
 }
 
 
-export function ccOtaUpdateCertificateChainPropertyToTerraform(struct?: CcOtaUpdate.CertificateChainProperty | cdktn.IResolvable): any {
+export function ccOTAUpdateCodeSigningCertificateChainPropertyToTerraform(struct?: CcOTAUpdate.CodeSigningCertificateChainProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -767,7 +787,7 @@ export function ccOtaUpdateCertificateChainPropertyToTerraform(struct?: CcOtaUpd
 }
 
 
-export function ccOtaUpdateCertificateChainPropertyToHclTerraform(struct?: CcOtaUpdate.CertificateChainProperty | cdktn.IResolvable): any {
+export function ccOTAUpdateCodeSigningCertificateChainPropertyToHclTerraform(struct?: CcOTAUpdate.CodeSigningCertificateChainProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -792,7 +812,7 @@ export function ccOtaUpdateCertificateChainPropertyToHclTerraform(struct?: CcOta
 }
 
 
-export function ccOtaUpdateSignaturePropertyToTerraform(struct?: CcOtaUpdate.SignatureProperty | cdktn.IResolvable): any {
+export function ccOTAUpdateCodeSigningSignaturePropertyToTerraform(struct?: CcOTAUpdate.CodeSigningSignatureProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -803,7 +823,7 @@ export function ccOtaUpdateSignaturePropertyToTerraform(struct?: CcOtaUpdate.Sig
 }
 
 
-export function ccOtaUpdateSignaturePropertyToHclTerraform(struct?: CcOtaUpdate.SignatureProperty | cdktn.IResolvable): any {
+export function ccOTAUpdateCodeSigningSignaturePropertyToHclTerraform(struct?: CcOTAUpdate.CodeSigningSignatureProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -822,31 +842,31 @@ export function ccOtaUpdateSignaturePropertyToHclTerraform(struct?: CcOtaUpdate.
 }
 
 
-export function ccOtaUpdateCustomCodeSigningPropertyToTerraform(struct?: CcOtaUpdate.CustomCodeSigningProperty | cdktn.IResolvable): any {
+export function ccOTAUpdateCustomCodeSigningPropertyToTerraform(struct?: CcOTAUpdate.CustomCodeSigningProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
-        certificate_chain: ccOtaUpdateCertificateChainPropertyToTerraform(struct!.certificateChain),
+        certificate_chain: ccOTAUpdateCodeSigningCertificateChainPropertyToTerraform(struct!.certificateChain),
         hash_algorithm: cdktn.stringToTerraform(struct!.hashAlgorithm),
-        signature: ccOtaUpdateSignaturePropertyToTerraform(struct!.signature),
+        signature: ccOTAUpdateCodeSigningSignaturePropertyToTerraform(struct!.signature),
         signature_algorithm: cdktn.stringToTerraform(struct!.signatureAlgorithm),
     }
 }
 
 
-export function ccOtaUpdateCustomCodeSigningPropertyToHclTerraform(struct?: CcOtaUpdate.CustomCodeSigningProperty | cdktn.IResolvable): any {
+export function ccOTAUpdateCustomCodeSigningPropertyToHclTerraform(struct?: CcOTAUpdate.CustomCodeSigningProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     const attrs = {
         certificate_chain: {
-            value: ccOtaUpdateCertificateChainPropertyToHclTerraform(struct!.certificateChain),
+            value: ccOTAUpdateCodeSigningCertificateChainPropertyToHclTerraform(struct!.certificateChain),
             isBlock: true,
             type: "struct",
-            storageClassType: "CertificateChainProperty",
+            storageClassType: "CodeSigningCertificateChainProperty",
         },
         hash_algorithm: {
             value: cdktn.stringToHclTerraform(struct!.hashAlgorithm),
@@ -855,10 +875,10 @@ export function ccOtaUpdateCustomCodeSigningPropertyToHclTerraform(struct?: CcOt
             storageClassType: "string",
         },
         signature: {
-            value: ccOtaUpdateSignaturePropertyToHclTerraform(struct!.signature),
+            value: ccOTAUpdateCodeSigningSignaturePropertyToHclTerraform(struct!.signature),
             isBlock: true,
             type: "struct",
-            storageClassType: "SignatureProperty",
+            storageClassType: "CodeSigningSignatureProperty",
         },
         signature_algorithm: {
             value: cdktn.stringToHclTerraform(struct!.signatureAlgorithm),
@@ -873,7 +893,7 @@ export function ccOtaUpdateCustomCodeSigningPropertyToHclTerraform(struct?: CcOt
 }
 
 
-export function ccOtaUpdateS3DestinationPropertyToTerraform(struct?: CcOtaUpdate.S3DestinationProperty | cdktn.IResolvable): any {
+export function ccOTAUpdateS3DestinationPropertyToTerraform(struct?: CcOTAUpdate.S3DestinationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -885,7 +905,7 @@ export function ccOtaUpdateS3DestinationPropertyToTerraform(struct?: CcOtaUpdate
 }
 
 
-export function ccOtaUpdateS3DestinationPropertyToHclTerraform(struct?: CcOtaUpdate.S3DestinationProperty | cdktn.IResolvable): any {
+export function ccOTAUpdateS3DestinationPropertyToHclTerraform(struct?: CcOTAUpdate.S3DestinationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -910,25 +930,25 @@ export function ccOtaUpdateS3DestinationPropertyToHclTerraform(struct?: CcOtaUpd
 }
 
 
-export function ccOtaUpdateDestinationPropertyToTerraform(struct?: CcOtaUpdate.DestinationProperty | cdktn.IResolvable): any {
+export function ccOTAUpdateDestinationPropertyToTerraform(struct?: CcOTAUpdate.DestinationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
-        s3_destination: ccOtaUpdateS3DestinationPropertyToTerraform(struct!.s3Destination),
+        s3_destination: ccOTAUpdateS3DestinationPropertyToTerraform(struct!.s3Destination),
     }
 }
 
 
-export function ccOtaUpdateDestinationPropertyToHclTerraform(struct?: CcOtaUpdate.DestinationProperty | cdktn.IResolvable): any {
+export function ccOTAUpdateDestinationPropertyToHclTerraform(struct?: CcOTAUpdate.DestinationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     const attrs = {
         s3_destination: {
-            value: ccOtaUpdateS3DestinationPropertyToHclTerraform(struct!.s3Destination),
+            value: ccOTAUpdateS3DestinationPropertyToHclTerraform(struct!.s3Destination),
             isBlock: true,
             type: "struct",
             storageClassType: "S3DestinationProperty",
@@ -940,7 +960,7 @@ export function ccOtaUpdateDestinationPropertyToHclTerraform(struct?: CcOtaUpdat
 }
 
 
-export function ccOtaUpdateSigningProfileParameterPropertyToTerraform(struct?: CcOtaUpdate.SigningProfileParameterProperty | cdktn.IResolvable): any {
+export function ccOTAUpdateSigningProfileParameterPropertyToTerraform(struct?: CcOTAUpdate.SigningProfileParameterProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -953,7 +973,7 @@ export function ccOtaUpdateSigningProfileParameterPropertyToTerraform(struct?: C
 }
 
 
-export function ccOtaUpdateSigningProfileParameterPropertyToHclTerraform(struct?: CcOtaUpdate.SigningProfileParameterProperty | cdktn.IResolvable): any {
+export function ccOTAUpdateSigningProfileParameterPropertyToHclTerraform(struct?: CcOTAUpdate.SigningProfileParameterProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -984,27 +1004,27 @@ export function ccOtaUpdateSigningProfileParameterPropertyToHclTerraform(struct?
 }
 
 
-export function ccOtaUpdateStartSigningJobParameterPropertyToTerraform(struct?: CcOtaUpdate.StartSigningJobParameterProperty | cdktn.IResolvable): any {
+export function ccOTAUpdateStartSigningJobParameterPropertyToTerraform(struct?: CcOTAUpdate.StartSigningJobParameterProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
-        destination: ccOtaUpdateDestinationPropertyToTerraform(struct!.destination),
+        destination: ccOTAUpdateDestinationPropertyToTerraform(struct!.destination),
         signing_profile_name: cdktn.stringToTerraform(struct!.signingProfileName),
-        signing_profile_parameter: ccOtaUpdateSigningProfileParameterPropertyToTerraform(struct!.signingProfileParameter),
+        signing_profile_parameter: ccOTAUpdateSigningProfileParameterPropertyToTerraform(struct!.signingProfileParameter),
     }
 }
 
 
-export function ccOtaUpdateStartSigningJobParameterPropertyToHclTerraform(struct?: CcOtaUpdate.StartSigningJobParameterProperty | cdktn.IResolvable): any {
+export function ccOTAUpdateStartSigningJobParameterPropertyToHclTerraform(struct?: CcOTAUpdate.StartSigningJobParameterProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     const attrs = {
         destination: {
-            value: ccOtaUpdateDestinationPropertyToHclTerraform(struct!.destination),
+            value: ccOTAUpdateDestinationPropertyToHclTerraform(struct!.destination),
             isBlock: true,
             type: "struct",
             storageClassType: "DestinationProperty",
@@ -1016,7 +1036,7 @@ export function ccOtaUpdateStartSigningJobParameterPropertyToHclTerraform(struct
             storageClassType: "string",
         },
         signing_profile_parameter: {
-            value: ccOtaUpdateSigningProfileParameterPropertyToHclTerraform(struct!.signingProfileParameter),
+            value: ccOTAUpdateSigningProfileParameterPropertyToHclTerraform(struct!.signingProfileParameter),
             isBlock: true,
             type: "struct",
             storageClassType: "SigningProfileParameterProperty",
@@ -1028,20 +1048,20 @@ export function ccOtaUpdateStartSigningJobParameterPropertyToHclTerraform(struct
 }
 
 
-export function ccOtaUpdateCodeSigningPropertyToTerraform(struct?: CcOtaUpdate.CodeSigningProperty | cdktn.IResolvable): any {
+export function ccOTAUpdateCodeSigningPropertyToTerraform(struct?: CcOTAUpdate.CodeSigningProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
         aws_signer_job_id: cdktn.stringToTerraform(struct!.awsSignerJobId),
-        custom_code_signing: ccOtaUpdateCustomCodeSigningPropertyToTerraform(struct!.customCodeSigning),
-        start_signing_job_parameter: ccOtaUpdateStartSigningJobParameterPropertyToTerraform(struct!.startSigningJobParameter),
+        custom_code_signing: ccOTAUpdateCustomCodeSigningPropertyToTerraform(struct!.customCodeSigning),
+        start_signing_job_parameter: ccOTAUpdateStartSigningJobParameterPropertyToTerraform(struct!.startSigningJobParameter),
     }
 }
 
 
-export function ccOtaUpdateCodeSigningPropertyToHclTerraform(struct?: CcOtaUpdate.CodeSigningProperty | cdktn.IResolvable): any {
+export function ccOTAUpdateCodeSigningPropertyToHclTerraform(struct?: CcOTAUpdate.CodeSigningProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -1054,13 +1074,13 @@ export function ccOtaUpdateCodeSigningPropertyToHclTerraform(struct?: CcOtaUpdat
             storageClassType: "string",
         },
         custom_code_signing: {
-            value: ccOtaUpdateCustomCodeSigningPropertyToHclTerraform(struct!.customCodeSigning),
+            value: ccOTAUpdateCustomCodeSigningPropertyToHclTerraform(struct!.customCodeSigning),
             isBlock: true,
             type: "struct",
             storageClassType: "CustomCodeSigningProperty",
         },
         start_signing_job_parameter: {
-            value: ccOtaUpdateStartSigningJobParameterPropertyToHclTerraform(struct!.startSigningJobParameter),
+            value: ccOTAUpdateStartSigningJobParameterPropertyToHclTerraform(struct!.startSigningJobParameter),
             isBlock: true,
             type: "struct",
             storageClassType: "StartSigningJobParameterProperty",
@@ -1072,7 +1092,7 @@ export function ccOtaUpdateCodeSigningPropertyToHclTerraform(struct?: CcOtaUpdat
 }
 
 
-export function ccOtaUpdateS3LocationPropertyToTerraform(struct?: CcOtaUpdate.S3LocationProperty | cdktn.IResolvable): any {
+export function ccOTAUpdateS3LocationPropertyToTerraform(struct?: CcOTAUpdate.S3LocationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -1085,7 +1105,7 @@ export function ccOtaUpdateS3LocationPropertyToTerraform(struct?: CcOtaUpdate.S3
 }
 
 
-export function ccOtaUpdateS3LocationPropertyToHclTerraform(struct?: CcOtaUpdate.S3LocationProperty | cdktn.IResolvable): any {
+export function ccOTAUpdateS3LocationPropertyToHclTerraform(struct?: CcOTAUpdate.S3LocationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -1116,7 +1136,7 @@ export function ccOtaUpdateS3LocationPropertyToHclTerraform(struct?: CcOtaUpdate
 }
 
 
-export function ccOtaUpdateStreamPropertyToTerraform(struct?: CcOtaUpdate.StreamProperty | cdktn.IResolvable): any {
+export function ccOTAUpdateStreamPropertyToTerraform(struct?: CcOTAUpdate.StreamProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -1128,7 +1148,7 @@ export function ccOtaUpdateStreamPropertyToTerraform(struct?: CcOtaUpdate.Stream
 }
 
 
-export function ccOtaUpdateStreamPropertyToHclTerraform(struct?: CcOtaUpdate.StreamProperty | cdktn.IResolvable): any {
+export function ccOTAUpdateStreamPropertyToHclTerraform(struct?: CcOTAUpdate.StreamProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -1153,32 +1173,32 @@ export function ccOtaUpdateStreamPropertyToHclTerraform(struct?: CcOtaUpdate.Str
 }
 
 
-export function ccOtaUpdateFileLocationPropertyToTerraform(struct?: CcOtaUpdate.FileLocationProperty | cdktn.IResolvable): any {
+export function ccOTAUpdateFileLocationPropertyToTerraform(struct?: CcOTAUpdate.FileLocationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
-        s3_location: ccOtaUpdateS3LocationPropertyToTerraform(struct!.s3Location),
-        stream: ccOtaUpdateStreamPropertyToTerraform(struct!.stream),
+        s3_location: ccOTAUpdateS3LocationPropertyToTerraform(struct!.s3Location),
+        stream: ccOTAUpdateStreamPropertyToTerraform(struct!.stream),
     }
 }
 
 
-export function ccOtaUpdateFileLocationPropertyToHclTerraform(struct?: CcOtaUpdate.FileLocationProperty | cdktn.IResolvable): any {
+export function ccOTAUpdateFileLocationPropertyToHclTerraform(struct?: CcOTAUpdate.FileLocationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     const attrs = {
         s3_location: {
-            value: ccOtaUpdateS3LocationPropertyToHclTerraform(struct!.s3Location),
+            value: ccOTAUpdateS3LocationPropertyToHclTerraform(struct!.s3Location),
             isBlock: true,
             type: "struct",
             storageClassType: "S3LocationProperty",
         },
         stream: {
-            value: ccOtaUpdateStreamPropertyToHclTerraform(struct!.stream),
+            value: ccOTAUpdateStreamPropertyToHclTerraform(struct!.stream),
             isBlock: true,
             type: "struct",
             storageClassType: "StreamProperty",
@@ -1190,15 +1210,15 @@ export function ccOtaUpdateFileLocationPropertyToHclTerraform(struct?: CcOtaUpda
 }
 
 
-export function ccOtaUpdateFilesPropertyToTerraform(struct?: CcOtaUpdate.FilesProperty | cdktn.IResolvable): any {
+export function ccOTAUpdateOTAUpdateFilePropertyToTerraform(struct?: CcOTAUpdate.OTAUpdateFileProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
         attributes: cdktn.hashMapper(cdktn.stringToTerraform)(struct!.attributes),
-        code_signing: ccOtaUpdateCodeSigningPropertyToTerraform(struct!.codeSigning),
-        file_location: ccOtaUpdateFileLocationPropertyToTerraform(struct!.fileLocation),
+        code_signing: ccOTAUpdateCodeSigningPropertyToTerraform(struct!.codeSigning),
+        file_location: ccOTAUpdateFileLocationPropertyToTerraform(struct!.fileLocation),
         file_name: cdktn.stringToTerraform(struct!.fileName),
         file_type: cdktn.numberToTerraform(struct!.fileType),
         file_version: cdktn.stringToTerraform(struct!.fileVersion),
@@ -1206,7 +1226,7 @@ export function ccOtaUpdateFilesPropertyToTerraform(struct?: CcOtaUpdate.FilesPr
 }
 
 
-export function ccOtaUpdateFilesPropertyToHclTerraform(struct?: CcOtaUpdate.FilesProperty | cdktn.IResolvable): any {
+export function ccOTAUpdateOTAUpdateFilePropertyToHclTerraform(struct?: CcOTAUpdate.OTAUpdateFileProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -1219,13 +1239,13 @@ export function ccOtaUpdateFilesPropertyToHclTerraform(struct?: CcOtaUpdate.File
             storageClassType: "stringMap",
         },
         code_signing: {
-            value: ccOtaUpdateCodeSigningPropertyToHclTerraform(struct!.codeSigning),
+            value: ccOTAUpdateCodeSigningPropertyToHclTerraform(struct!.codeSigning),
             isBlock: true,
             type: "struct",
             storageClassType: "CodeSigningProperty",
         },
         file_location: {
-            value: ccOtaUpdateFileLocationPropertyToHclTerraform(struct!.fileLocation),
+            value: ccOTAUpdateFileLocationPropertyToHclTerraform(struct!.fileLocation),
             isBlock: true,
             type: "struct",
             storageClassType: "FileLocationProperty",
@@ -1255,7 +1275,7 @@ export function ccOtaUpdateFilesPropertyToHclTerraform(struct?: CcOtaUpdate.File
 }
 
 
-export function ccOtaUpdateTagsPropertyToTerraform(struct?: CcOtaUpdate.TagsProperty | cdktn.IResolvable): any {
+export function ccOTAUpdateTagPropertyToTerraform(struct?: CcOTAUpdate.TagProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -1267,7 +1287,7 @@ export function ccOtaUpdateTagsPropertyToTerraform(struct?: CcOtaUpdate.TagsProp
 }
 
 
-export function ccOtaUpdateTagsPropertyToHclTerraform(struct?: CcOtaUpdate.TagsProperty | cdktn.IResolvable): any {
+export function ccOTAUpdateTagPropertyToHclTerraform(struct?: CcOTAUpdate.TagProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -1292,34 +1312,34 @@ export function ccOtaUpdateTagsPropertyToHclTerraform(struct?: CcOtaUpdate.TagsP
 }
 
 
-export namespace CcOtaUpdate {
-export interface AbortCriteriaListProperty {
+export namespace CcOTAUpdate {
+export interface AwsJobAbortCriteriaProperty {
     /**
     * The type of job action to take to initiate the job abort.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#action CcOtaUpdate#action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#action CcOTAUpdate#action}
     */
     readonly action?: string;
     /**
     * The type of job execution failures that can initiate a job abort.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#failure_type CcOtaUpdate#failure_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#failure_type CcOTAUpdate#failure_type}
     */
     readonly failureType?: string;
     /**
     * The minimum number of things which must receive job execution notifications before the job can be aborted.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#min_number_of_executed_things CcOtaUpdate#min_number_of_executed_things}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#min_number_of_executed_things CcOTAUpdate#min_number_of_executed_things}
     */
     readonly minNumberOfExecutedThings?: number;
     /**
     * The minimum percentage of job execution failures that must occur to initiate the job abort.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#threshold_percentage CcOtaUpdate#threshold_percentage}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#threshold_percentage CcOTAUpdate#threshold_percentage}
     */
     readonly thresholdPercentage?: number;
 }
-export class AbortCriteriaListPropertyOutputReference extends cdktn.ComplexObject {
+export class AwsJobAbortCriteriaPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -1333,7 +1353,7 @@ export class AbortCriteriaListPropertyOutputReference extends cdktn.ComplexObjec
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): AbortCriteriaListProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): AwsJobAbortCriteriaProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -1358,7 +1378,7 @@ export class AbortCriteriaListPropertyOutputReference extends cdktn.ComplexObjec
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: AbortCriteriaListProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: AwsJobAbortCriteriaProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -1446,8 +1466,8 @@ export class AbortCriteriaListPropertyOutputReference extends cdktn.ComplexObjec
     }
 }
 
-export class AbortCriteriaListPropertyList extends cdktn.ComplexList {
-    public internalValue? : AbortCriteriaListProperty[] | cdktn.IResolvable
+export class AwsJobAbortCriteriaPropertyList extends cdktn.ComplexList {
+    public internalValue? : AwsJobAbortCriteriaProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -1461,17 +1481,17 @@ export class AbortCriteriaListPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): AbortCriteriaListPropertyOutputReference {
-        return new AbortCriteriaListPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): AwsJobAbortCriteriaPropertyOutputReference {
+        return new AwsJobAbortCriteriaPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
 export interface AwsJobAbortConfigProperty {
     /**
     * The list of criteria that determine when and how to abort the job.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#abort_criteria_list CcOtaUpdate#abort_criteria_list}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#abort_criteria_list CcOTAUpdate#abort_criteria_list}
     */
-    readonly abortCriteriaList?: AbortCriteriaListProperty[] | cdktn.IResolvable;
+    readonly abortCriteriaList?: AwsJobAbortCriteriaProperty[] | cdktn.IResolvable;
 }
 export class AwsJobAbortConfigPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
@@ -1516,11 +1536,11 @@ export class AwsJobAbortConfigPropertyOutputReference extends cdktn.ComplexObjec
     }
 
     // abort_criteria_list - computed: true, optional: true, required: false
-    private _abortCriteriaList = new AbortCriteriaListPropertyList(this, "abort_criteria_list", false);
+    private _abortCriteriaList = new AwsJobAbortCriteriaPropertyList(this, "abort_criteria_list", false);
     public get abortCriteriaList() {
         return this._abortCriteriaList;
     }
-    public putAbortCriteriaList(value: AbortCriteriaListProperty[] | cdktn.IResolvable) {
+    public putAbortCriteriaList(value: AwsJobAbortCriteriaProperty[] | cdktn.IResolvable) {
         this._abortCriteriaList.internalValue = value;
     }
     public resetAbortCriteriaList() {
@@ -1531,21 +1551,21 @@ export class AwsJobAbortConfigPropertyOutputReference extends cdktn.ComplexObjec
         return this._abortCriteriaList.internalValue;
     }
 }
-export interface RateIncreaseCriteriaProperty {
+export interface AwsJobRateIncreaseCriteriaProperty {
     /**
     * When this number of things have been notified, it will initiate an increase in the rollout rate.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#number_of_notified_things CcOtaUpdate#number_of_notified_things}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#number_of_notified_things CcOTAUpdate#number_of_notified_things}
     */
     readonly numberOfNotifiedThings?: number;
     /**
     * When this number of things have succeeded in their job execution, it will initiate an increase in the rollout rate.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#number_of_succeeded_things CcOtaUpdate#number_of_succeeded_things}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#number_of_succeeded_things CcOTAUpdate#number_of_succeeded_things}
     */
     readonly numberOfSucceededThings?: number;
 }
-export class RateIncreaseCriteriaPropertyOutputReference extends cdktn.ComplexObject {
+export class AwsJobRateIncreaseCriteriaPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -1557,7 +1577,7 @@ export class RateIncreaseCriteriaPropertyOutputReference extends cdktn.ComplexOb
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): RateIncreaseCriteriaProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): AwsJobRateIncreaseCriteriaProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -1574,7 +1594,7 @@ export class RateIncreaseCriteriaPropertyOutputReference extends cdktn.ComplexOb
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: RateIncreaseCriteriaProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: AwsJobRateIncreaseCriteriaProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -1625,25 +1645,25 @@ export class RateIncreaseCriteriaPropertyOutputReference extends cdktn.ComplexOb
         return this._numberOfSucceededThings;
     }
 }
-export interface ExponentialRateProperty {
+export interface AwsJobExponentialRolloutRateProperty {
     /**
     * The minimum number of things that will be notified of a pending job, per minute, at the start of the job rollout.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#base_rate_per_minute CcOtaUpdate#base_rate_per_minute}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#base_rate_per_minute CcOTAUpdate#base_rate_per_minute}
     */
     readonly baseRatePerMinute?: number;
     /**
     * The rate of increase for a job rollout.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#increment_factor CcOtaUpdate#increment_factor}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#increment_factor CcOTAUpdate#increment_factor}
     */
     readonly incrementFactor?: number;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#rate_increase_criteria CcOtaUpdate#rate_increase_criteria}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#rate_increase_criteria CcOTAUpdate#rate_increase_criteria}
     */
-    readonly rateIncreaseCriteria?: RateIncreaseCriteriaProperty;
+    readonly rateIncreaseCriteria?: AwsJobRateIncreaseCriteriaProperty;
 }
-export class ExponentialRatePropertyOutputReference extends cdktn.ComplexObject {
+export class AwsJobExponentialRolloutRatePropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -1655,7 +1675,7 @@ export class ExponentialRatePropertyOutputReference extends cdktn.ComplexObject 
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): ExponentialRateProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): AwsJobExponentialRolloutRateProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -1676,7 +1696,7 @@ export class ExponentialRatePropertyOutputReference extends cdktn.ComplexObject 
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: ExponentialRateProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: AwsJobExponentialRolloutRateProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -1730,11 +1750,11 @@ export class ExponentialRatePropertyOutputReference extends cdktn.ComplexObject 
     }
 
     // rate_increase_criteria - computed: true, optional: true, required: false
-    private _rateIncreaseCriteria = new RateIncreaseCriteriaPropertyOutputReference(this, "rate_increase_criteria");
+    private _rateIncreaseCriteria = new AwsJobRateIncreaseCriteriaPropertyOutputReference(this, "rate_increase_criteria");
     public get rateIncreaseCriteria() {
         return this._rateIncreaseCriteria;
     }
-    public putRateIncreaseCriteria(value: RateIncreaseCriteriaProperty) {
+    public putRateIncreaseCriteria(value: AwsJobRateIncreaseCriteriaProperty) {
         this._rateIncreaseCriteria.internalValue = value;
     }
     public resetRateIncreaseCriteria() {
@@ -1747,13 +1767,13 @@ export class ExponentialRatePropertyOutputReference extends cdktn.ComplexObject 
 }
 export interface AwsJobExecutionsRolloutConfigProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#exponential_rate CcOtaUpdate#exponential_rate}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#exponential_rate CcOTAUpdate#exponential_rate}
     */
-    readonly exponentialRate?: ExponentialRateProperty;
+    readonly exponentialRate?: AwsJobExponentialRolloutRateProperty;
     /**
     * The maximum number of OTA update job executions started per minute.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#maximum_per_minute CcOtaUpdate#maximum_per_minute}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#maximum_per_minute CcOTAUpdate#maximum_per_minute}
     */
     readonly maximumPerMinute?: number;
 }
@@ -1806,11 +1826,11 @@ export class AwsJobExecutionsRolloutConfigPropertyOutputReference extends cdktn.
     }
 
     // exponential_rate - computed: true, optional: true, required: false
-    private _exponentialRate = new ExponentialRatePropertyOutputReference(this, "exponential_rate");
+    private _exponentialRate = new AwsJobExponentialRolloutRatePropertyOutputReference(this, "exponential_rate");
     public get exponentialRate() {
         return this._exponentialRate;
     }
-    public putExponentialRate(value: ExponentialRateProperty) {
+    public putExponentialRate(value: AwsJobExponentialRolloutRateProperty) {
         this._exponentialRate.internalValue = value;
     }
     public resetExponentialRate() {
@@ -1841,7 +1861,7 @@ export interface AwsJobPresignedUrlConfigProperty {
     /**
     * How long (in seconds) pre-signed URLs are valid. Valid values are 60 - 3600, the default value is 1800 seconds.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#expires_in_sec CcOtaUpdate#expires_in_sec}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#expires_in_sec CcOTAUpdate#expires_in_sec}
     */
     readonly expiresInSec?: number;
 }
@@ -1907,7 +1927,7 @@ export interface AwsJobTimeoutConfigProperty {
     /**
     * Specifies the amount of time, in minutes, this device has to finish execution of this job.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#in_progress_timeout_in_minutes CcOtaUpdate#in_progress_timeout_in_minutes}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#in_progress_timeout_in_minutes CcOTAUpdate#in_progress_timeout_in_minutes}
     */
     readonly inProgressTimeoutInMinutes?: number;
 }
@@ -1969,21 +1989,21 @@ export class AwsJobTimeoutConfigPropertyOutputReference extends cdktn.ComplexObj
         return this._inProgressTimeoutInMinutes;
     }
 }
-export interface CertificateChainProperty {
+export interface CodeSigningCertificateChainProperty {
     /**
     * The name of the certificate.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#certificate_name CcOtaUpdate#certificate_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#certificate_name CcOTAUpdate#certificate_name}
     */
     readonly certificateName?: string;
     /**
     * A base64 encoded binary representation of the code signing certificate chain.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#inline_document CcOtaUpdate#inline_document}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#inline_document CcOTAUpdate#inline_document}
     */
     readonly inlineDocument?: string;
 }
-export class CertificateChainPropertyOutputReference extends cdktn.ComplexObject {
+export class CodeSigningCertificateChainPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -1995,7 +2015,7 @@ export class CertificateChainPropertyOutputReference extends cdktn.ComplexObject
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): CertificateChainProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): CodeSigningCertificateChainProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -2012,7 +2032,7 @@ export class CertificateChainPropertyOutputReference extends cdktn.ComplexObject
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: CertificateChainProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: CodeSigningCertificateChainProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -2063,15 +2083,15 @@ export class CertificateChainPropertyOutputReference extends cdktn.ComplexObject
         return this._inlineDocument;
     }
 }
-export interface SignatureProperty {
+export interface CodeSigningSignatureProperty {
     /**
     * A base64 encoded binary representation of the code signing signature.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#inline_document CcOtaUpdate#inline_document}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#inline_document CcOTAUpdate#inline_document}
     */
     readonly inlineDocument?: string;
 }
-export class SignaturePropertyOutputReference extends cdktn.ComplexObject {
+export class CodeSigningSignaturePropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -2083,7 +2103,7 @@ export class SignaturePropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): SignatureProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): CodeSigningSignatureProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -2096,7 +2116,7 @@ export class SignaturePropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: SignatureProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: CodeSigningSignatureProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -2131,23 +2151,23 @@ export class SignaturePropertyOutputReference extends cdktn.ComplexObject {
 }
 export interface CustomCodeSigningProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#certificate_chain CcOtaUpdate#certificate_chain}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#certificate_chain CcOTAUpdate#certificate_chain}
     */
-    readonly certificateChain?: CertificateChainProperty;
+    readonly certificateChain?: CodeSigningCertificateChainProperty;
     /**
     * The hash algorithm used to code sign the file.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#hash_algorithm CcOtaUpdate#hash_algorithm}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#hash_algorithm CcOTAUpdate#hash_algorithm}
     */
     readonly hashAlgorithm?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#signature CcOtaUpdate#signature}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#signature CcOTAUpdate#signature}
     */
-    readonly signature?: SignatureProperty;
+    readonly signature?: CodeSigningSignatureProperty;
     /**
     * The signature algorithm used to code sign the file.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#signature_algorithm CcOtaUpdate#signature_algorithm}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#signature_algorithm CcOTAUpdate#signature_algorithm}
     */
     readonly signatureAlgorithm?: string;
 }
@@ -2212,11 +2232,11 @@ export class CustomCodeSigningPropertyOutputReference extends cdktn.ComplexObjec
     }
 
     // certificate_chain - computed: true, optional: true, required: false
-    private _certificateChain = new CertificateChainPropertyOutputReference(this, "certificate_chain");
+    private _certificateChain = new CodeSigningCertificateChainPropertyOutputReference(this, "certificate_chain");
     public get certificateChain() {
         return this._certificateChain;
     }
-    public putCertificateChain(value: CertificateChainProperty) {
+    public putCertificateChain(value: CodeSigningCertificateChainProperty) {
         this._certificateChain.internalValue = value;
     }
     public resetCertificateChain() {
@@ -2244,11 +2264,11 @@ export class CustomCodeSigningPropertyOutputReference extends cdktn.ComplexObjec
     }
 
     // signature - computed: true, optional: true, required: false
-    private _signature = new SignaturePropertyOutputReference(this, "signature");
+    private _signature = new CodeSigningSignaturePropertyOutputReference(this, "signature");
     public get signature() {
         return this._signature;
     }
-    public putSignature(value: SignatureProperty) {
+    public putSignature(value: CodeSigningSignatureProperty) {
         this._signature.internalValue = value;
     }
     public resetSignature() {
@@ -2279,13 +2299,13 @@ export interface S3DestinationProperty {
     /**
     * The S3 bucket that contains the updated firmware.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#bucket CcOtaUpdate#bucket}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#bucket CcOTAUpdate#bucket}
     */
     readonly bucket?: string;
     /**
     * The S3 prefix.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#prefix CcOtaUpdate#prefix}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#prefix CcOTAUpdate#prefix}
     */
     readonly prefix?: string;
 }
@@ -2371,7 +2391,7 @@ export class S3DestinationPropertyOutputReference extends cdktn.ComplexObject {
 }
 export interface DestinationProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#s3_destination CcOtaUpdate#s3_destination}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#s3_destination CcOTAUpdate#s3_destination}
     */
     readonly s3Destination?: S3DestinationProperty;
 }
@@ -2437,19 +2457,19 @@ export interface SigningProfileParameterProperty {
     /**
     * Certificate ARN.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#certificate_arn CcOtaUpdate#certificate_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#certificate_arn CcOTAUpdate#certificate_arn}
     */
     readonly certificateArn?: string;
     /**
     * The location of the code-signing certificate on your device.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#certificate_path_on_device CcOtaUpdate#certificate_path_on_device}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#certificate_path_on_device CcOTAUpdate#certificate_path_on_device}
     */
     readonly certificatePathOnDevice?: string;
     /**
     * The hardware platform of your device.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#platform CcOtaUpdate#platform}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#platform CcOTAUpdate#platform}
     */
     readonly platform?: string;
 }
@@ -2557,17 +2577,17 @@ export class SigningProfileParameterPropertyOutputReference extends cdktn.Comple
 }
 export interface StartSigningJobParameterProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#destination CcOtaUpdate#destination}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#destination CcOTAUpdate#destination}
     */
     readonly destination?: DestinationProperty;
     /**
     * The code-signing profile name.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#signing_profile_name CcOtaUpdate#signing_profile_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#signing_profile_name CcOTAUpdate#signing_profile_name}
     */
     readonly signingProfileName?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#signing_profile_parameter CcOtaUpdate#signing_profile_parameter}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#signing_profile_parameter CcOTAUpdate#signing_profile_parameter}
     */
     readonly signingProfileParameter?: SigningProfileParameterProperty;
 }
@@ -2677,15 +2697,15 @@ export interface CodeSigningProperty {
     /**
     * The ID of the AWSSignerJob which was created to sign the file.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#aws_signer_job_id CcOtaUpdate#aws_signer_job_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#aws_signer_job_id CcOTAUpdate#aws_signer_job_id}
     */
     readonly awsSignerJobId?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#custom_code_signing CcOtaUpdate#custom_code_signing}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#custom_code_signing CcOTAUpdate#custom_code_signing}
     */
     readonly customCodeSigning?: CustomCodeSigningProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#start_signing_job_parameter CcOtaUpdate#start_signing_job_parameter}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#start_signing_job_parameter CcOTAUpdate#start_signing_job_parameter}
     */
     readonly startSigningJobParameter?: StartSigningJobParameterProperty;
 }
@@ -2795,19 +2815,19 @@ export interface S3LocationProperty {
     /**
     * The S3 bucket.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#bucket CcOtaUpdate#bucket}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#bucket CcOTAUpdate#bucket}
     */
     readonly bucket?: string;
     /**
     * The S3 key.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#key CcOtaUpdate#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#key CcOTAUpdate#key}
     */
     readonly key?: string;
     /**
     * The S3 bucket version.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#version CcOtaUpdate#version}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#version CcOTAUpdate#version}
     */
     readonly version?: string;
 }
@@ -2917,13 +2937,13 @@ export interface StreamProperty {
     /**
     * The ID of a file associated with a stream.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#file_id CcOtaUpdate#file_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#file_id CcOTAUpdate#file_id}
     */
     readonly fileId?: number;
     /**
     * The stream ID.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#stream_id CcOtaUpdate#stream_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#stream_id CcOTAUpdate#stream_id}
     */
     readonly streamId?: string;
 }
@@ -3009,11 +3029,11 @@ export class StreamPropertyOutputReference extends cdktn.ComplexObject {
 }
 export interface FileLocationProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#s3_location CcOtaUpdate#s3_location}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#s3_location CcOTAUpdate#s3_location}
     */
     readonly s3Location?: S3LocationProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#stream CcOtaUpdate#stream}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#stream CcOTAUpdate#stream}
     */
     readonly stream?: StreamProperty;
 }
@@ -3097,41 +3117,41 @@ export class FileLocationPropertyOutputReference extends cdktn.ComplexObject {
         return this._stream.internalValue;
     }
 }
-export interface FilesProperty {
+export interface OTAUpdateFileProperty {
     /**
     * A list of name-attribute pairs.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#attributes CcOtaUpdate#attributes}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#attributes CcOTAUpdate#attributes}
     */
     readonly attributes?: { [key: string]: string };
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#code_signing CcOtaUpdate#code_signing}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#code_signing CcOTAUpdate#code_signing}
     */
     readonly codeSigning?: CodeSigningProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#file_location CcOtaUpdate#file_location}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#file_location CcOTAUpdate#file_location}
     */
     readonly fileLocation?: FileLocationProperty;
     /**
     * The name of the file.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#file_name CcOtaUpdate#file_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#file_name CcOTAUpdate#file_name}
     */
     readonly fileName?: string;
     /**
     * An integer value you can include in the job document to allow your devices to identify the type of file received from the cloud.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#file_type CcOtaUpdate#file_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#file_type CcOTAUpdate#file_type}
     */
     readonly fileType?: number;
     /**
     * The file version.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#file_version CcOtaUpdate#file_version}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#file_version CcOTAUpdate#file_version}
     */
     readonly fileVersion?: string;
 }
-export class FilesPropertyOutputReference extends cdktn.ComplexObject {
+export class OTAUpdateFilePropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -3145,7 +3165,7 @@ export class FilesPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): FilesProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): OTAUpdateFileProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -3178,7 +3198,7 @@ export class FilesPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: FilesProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: OTAUpdateFileProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -3302,8 +3322,8 @@ export class FilesPropertyOutputReference extends cdktn.ComplexObject {
     }
 }
 
-export class FilesPropertyList extends cdktn.ComplexList {
-    public internalValue? : FilesProperty[] | cdktn.IResolvable
+export class OTAUpdateFilePropertyList extends cdktn.ComplexList {
+    public internalValue? : OTAUpdateFileProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -3317,21 +3337,21 @@ export class FilesPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): FilesPropertyOutputReference {
-        return new FilesPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): OTAUpdateFilePropertyOutputReference {
+        return new OTAUpdateFilePropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
-export interface TagsProperty {
+export interface TagProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#key CcOtaUpdate#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#key CcOTAUpdate#key}
     */
     readonly key?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#value CcOtaUpdate#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#value CcOTAUpdate#value}
     */
     readonly value?: string;
 }
-export class TagsPropertyOutputReference extends cdktn.ComplexObject {
+export class TagPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -3345,7 +3365,7 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): TagsProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): TagProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -3362,7 +3382,7 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: TagsProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: TagProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -3414,8 +3434,8 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
     }
 }
 
-export class TagsPropertyList extends cdktn.ComplexList {
-    public internalValue? : TagsProperty[] | cdktn.IResolvable
+export class TagPropertyList extends cdktn.ComplexList {
+    public internalValue? : TagProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -3429,8 +3449,8 @@ export class TagsPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): TagsPropertyOutputReference {
-        return new TagsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): TagPropertyOutputReference {
+        return new TagPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
 }

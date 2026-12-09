@@ -1,0 +1,31 @@
+{
+  "awsccProviderVersion": "1.112.0",
+  "formatVersion": 1,
+  "module": "aws-sagemaker",
+  "overrides": {},
+  "resources": {
+    "AWS::SageMaker::ExperimentTrialComponent": {
+      "attributes": {
+        "Arn": "arn",
+        "Id": "id"
+      },
+      "binding": "aws_sagemaker.CcExperimentTrialComponent",
+      "className": "CcExperimentTrialComponent",
+      "coercions": [],
+      "module": "aws-sagemaker",
+      "properties": {
+        "DisplayName": "display_name",
+        "TrialComponentName": "trial_component_name"
+      },
+      "ref": {
+        "attributes": [
+          "id"
+        ],
+        "composite": false,
+        "source": "primaryIdentifier",
+        "status": "resolved"
+      },
+      "tfType": "awscc_sagemaker_experiment_trial_component"
+    }
+  }
+}

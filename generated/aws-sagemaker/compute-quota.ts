@@ -48,7 +48,7 @@ export interface CcComputeQuotaProps extends cdktn.TerraformMetaArguments {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_compute_quota#tags CcComputeQuota#tags}
     */
-    readonly tags?: CcComputeQuota.TagsProperty[] | cdktn.IResolvable;
+    readonly tags?: CcComputeQuota.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
@@ -76,8 +76,14 @@ export class CcComputeQuota extends cdktn.TerraformResource {
       }
 
     /** @internal */
-    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"",l:[
-        {}
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::SageMaker::ComputeQuota",l:[
+        {ActivationState:1,ClusterArn:1,ComputeQuotaConfig:"@1",ComputeQuotaTarget:"@5",Description:1,Name:1,Tags:"[@6]"},
+        {ComputeQuotaResources:"[@2]",PreemptTeamTasks:1,ResourceSharingConfig:"@4"},
+        {AcceleratorPartition:"@3",Accelerators:"n",Count:"n",InstanceType:1,MemoryInGiB:"n",VCpu:"n"},
+        {Count:"n",Type:1},
+        {AbsoluteBorrowLimits:"[@2]",BorrowLimit:"n",Strategy:1},
+        {FairShareWeight:"n",TeamName:1},
+        {Key:1,Value:1}
     ]}; }
     /** @internal */
     public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcComputeQuota { return cfnRuntime.fromCfn(CcComputeQuota, scope, id, props, options); }
@@ -249,11 +255,11 @@ export class CcComputeQuota extends cdktn.TerraformResource {
     }
 
     // tags - computed: true, optional: true, required: false
-    private _tags = new CcComputeQuota.TagsPropertyList(this, "tags", false);
+    private _tags = new CcComputeQuota.TagPropertyList(this, "tags", false);
     public get tags() {
         return this._tags;
     }
-    public putTags(value: CcComputeQuota.TagsProperty[] | cdktn.IResolvable) {
+    public putTags(value: CcComputeQuota.TagProperty[] | cdktn.IResolvable) {
         this._tags.internalValue = value;
     }
     public resetTags() {
@@ -276,7 +282,7 @@ export class CcComputeQuota extends cdktn.TerraformResource {
             compute_quota_target: ccComputeQuotaComputeQuotaTargetPropertyToTerraform(this._computeQuotaTarget.internalValue),
             description: cdktn.stringToTerraform(this._description),
             name: cdktn.stringToTerraform(this._name),
-            tags: cdktn.listMapper(ccComputeQuotaTagsPropertyToTerraform, false)(this._tags.internalValue),
+            tags: cdktn.listMapper(ccComputeQuotaTagPropertyToTerraform, false)(this._tags.internalValue),
         };
     }
 
@@ -319,10 +325,10 @@ export class CcComputeQuota extends cdktn.TerraformResource {
                 storageClassType: "string",
             },
             tags: {
-                value: cdktn.listMapperHcl(ccComputeQuotaTagsPropertyToHclTerraform, false)(this._tags.internalValue),
+                value: cdktn.listMapperHcl(ccComputeQuotaTagPropertyToHclTerraform, false)(this._tags.internalValue),
                 isBlock: true,
                 type: "list",
-                storageClassType: "CcComputeQuota.TagsPropertyList",
+                storageClassType: "CcComputeQuota.TagPropertyList",
             },
         };
 
@@ -331,7 +337,7 @@ export class CcComputeQuota extends cdktn.TerraformResource {
     }
 }
 
-export function ccComputeQuotaComputeQuotaConfigComputeQuotaResourcesAcceleratorPartitionPropertyToTerraform(struct?: CcComputeQuota.ComputeQuotaConfigComputeQuotaResourcesAcceleratorPartitionProperty | cdktn.IResolvable): any {
+export function ccComputeQuotaAcceleratorPartitionConfigPropertyToTerraform(struct?: CcComputeQuota.AcceleratorPartitionConfigProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -343,7 +349,7 @@ export function ccComputeQuotaComputeQuotaConfigComputeQuotaResourcesAccelerator
 }
 
 
-export function ccComputeQuotaComputeQuotaConfigComputeQuotaResourcesAcceleratorPartitionPropertyToHclTerraform(struct?: CcComputeQuota.ComputeQuotaConfigComputeQuotaResourcesAcceleratorPartitionProperty | cdktn.IResolvable): any {
+export function ccComputeQuotaAcceleratorPartitionConfigPropertyToHclTerraform(struct?: CcComputeQuota.AcceleratorPartitionConfigProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -368,13 +374,13 @@ export function ccComputeQuotaComputeQuotaConfigComputeQuotaResourcesAccelerator
 }
 
 
-export function ccComputeQuotaComputeQuotaResourcesPropertyToTerraform(struct?: CcComputeQuota.ComputeQuotaResourcesProperty | cdktn.IResolvable): any {
+export function ccComputeQuotaComputeQuotaResourceConfigPropertyToTerraform(struct?: CcComputeQuota.ComputeQuotaResourceConfigProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
-        accelerator_partition: ccComputeQuotaComputeQuotaConfigComputeQuotaResourcesAcceleratorPartitionPropertyToTerraform(struct!.acceleratorPartition),
+        accelerator_partition: ccComputeQuotaAcceleratorPartitionConfigPropertyToTerraform(struct!.acceleratorPartition),
         accelerators: cdktn.numberToTerraform(struct!.accelerators),
         count: cdktn.numberToTerraform(struct!.count),
         instance_type: cdktn.stringToTerraform(struct!.instanceType),
@@ -384,17 +390,17 @@ export function ccComputeQuotaComputeQuotaResourcesPropertyToTerraform(struct?: 
 }
 
 
-export function ccComputeQuotaComputeQuotaResourcesPropertyToHclTerraform(struct?: CcComputeQuota.ComputeQuotaResourcesProperty | cdktn.IResolvable): any {
+export function ccComputeQuotaComputeQuotaResourceConfigPropertyToHclTerraform(struct?: CcComputeQuota.ComputeQuotaResourceConfigProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     const attrs = {
         accelerator_partition: {
-            value: ccComputeQuotaComputeQuotaConfigComputeQuotaResourcesAcceleratorPartitionPropertyToHclTerraform(struct!.acceleratorPartition),
+            value: ccComputeQuotaAcceleratorPartitionConfigPropertyToHclTerraform(struct!.acceleratorPartition),
             isBlock: true,
             type: "struct",
-            storageClassType: "ComputeQuotaConfigComputeQuotaResourcesAcceleratorPartitionProperty",
+            storageClassType: "AcceleratorPartitionConfigProperty",
         },
         accelerators: {
             value: cdktn.numberToHclTerraform(struct!.accelerators),
@@ -433,7 +439,7 @@ export function ccComputeQuotaComputeQuotaResourcesPropertyToHclTerraform(struct
 }
 
 
-export function ccComputeQuotaComputeQuotaConfigResourceSharingConfigAbsoluteBorrowLimitsAcceleratorPartitionPropertyToTerraform(struct?: CcComputeQuota.ComputeQuotaConfigResourceSharingConfigAbsoluteBorrowLimitsAcceleratorPartitionProperty | cdktn.IResolvable): any {
+export function ccComputeQuotaAcceleratorPartitionPropertyToTerraform(struct?: CcComputeQuota.AcceleratorPartitionProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -445,7 +451,7 @@ export function ccComputeQuotaComputeQuotaConfigResourceSharingConfigAbsoluteBor
 }
 
 
-export function ccComputeQuotaComputeQuotaConfigResourceSharingConfigAbsoluteBorrowLimitsAcceleratorPartitionPropertyToHclTerraform(struct?: CcComputeQuota.ComputeQuotaConfigResourceSharingConfigAbsoluteBorrowLimitsAcceleratorPartitionProperty | cdktn.IResolvable): any {
+export function ccComputeQuotaAcceleratorPartitionPropertyToHclTerraform(struct?: CcComputeQuota.AcceleratorPartitionProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -476,7 +482,7 @@ export function ccComputeQuotaAbsoluteBorrowLimitsPropertyToTerraform(struct?: C
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
-        accelerator_partition: ccComputeQuotaComputeQuotaConfigResourceSharingConfigAbsoluteBorrowLimitsAcceleratorPartitionPropertyToTerraform(struct!.acceleratorPartition),
+        accelerator_partition: ccComputeQuotaAcceleratorPartitionPropertyToTerraform(struct!.acceleratorPartition),
         accelerators: cdktn.numberToTerraform(struct!.accelerators),
         count: cdktn.numberToTerraform(struct!.count),
         instance_type: cdktn.stringToTerraform(struct!.instanceType),
@@ -493,10 +499,10 @@ export function ccComputeQuotaAbsoluteBorrowLimitsPropertyToHclTerraform(struct?
     }
     const attrs = {
         accelerator_partition: {
-            value: ccComputeQuotaComputeQuotaConfigResourceSharingConfigAbsoluteBorrowLimitsAcceleratorPartitionPropertyToHclTerraform(struct!.acceleratorPartition),
+            value: ccComputeQuotaAcceleratorPartitionPropertyToHclTerraform(struct!.acceleratorPartition),
             isBlock: true,
             type: "struct",
-            storageClassType: "ComputeQuotaConfigResourceSharingConfigAbsoluteBorrowLimitsAcceleratorPartitionProperty",
+            storageClassType: "AcceleratorPartitionProperty",
         },
         accelerators: {
             value: cdktn.numberToHclTerraform(struct!.accelerators),
@@ -585,7 +591,7 @@ export function ccComputeQuotaComputeQuotaConfigPropertyToTerraform(struct?: CcC
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
-        compute_quota_resources: cdktn.listMapper(ccComputeQuotaComputeQuotaResourcesPropertyToTerraform, false)(struct!.computeQuotaResources),
+        compute_quota_resources: cdktn.listMapper(ccComputeQuotaComputeQuotaResourceConfigPropertyToTerraform, false)(struct!.computeQuotaResources),
         preempt_team_tasks: cdktn.stringToTerraform(struct!.preemptTeamTasks),
         resource_sharing_config: ccComputeQuotaResourceSharingConfigPropertyToTerraform(struct!.resourceSharingConfig),
     }
@@ -599,10 +605,10 @@ export function ccComputeQuotaComputeQuotaConfigPropertyToHclTerraform(struct?: 
     }
     const attrs = {
         compute_quota_resources: {
-            value: cdktn.listMapperHcl(ccComputeQuotaComputeQuotaResourcesPropertyToHclTerraform, false)(struct!.computeQuotaResources),
+            value: cdktn.listMapperHcl(ccComputeQuotaComputeQuotaResourceConfigPropertyToHclTerraform, false)(struct!.computeQuotaResources),
             isBlock: true,
             type: "list",
-            storageClassType: "ComputeQuotaResourcesPropertyList",
+            storageClassType: "ComputeQuotaResourceConfigPropertyList",
         },
         preempt_team_tasks: {
             value: cdktn.stringToHclTerraform(struct!.preemptTeamTasks),
@@ -660,7 +666,7 @@ export function ccComputeQuotaComputeQuotaTargetPropertyToHclTerraform(struct?: 
 }
 
 
-export function ccComputeQuotaTagsPropertyToTerraform(struct?: CcComputeQuota.TagsProperty | cdktn.IResolvable): any {
+export function ccComputeQuotaTagPropertyToTerraform(struct?: CcComputeQuota.TagProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -672,7 +678,7 @@ export function ccComputeQuotaTagsPropertyToTerraform(struct?: CcComputeQuota.Ta
 }
 
 
-export function ccComputeQuotaTagsPropertyToHclTerraform(struct?: CcComputeQuota.TagsProperty | cdktn.IResolvable): any {
+export function ccComputeQuotaTagPropertyToHclTerraform(struct?: CcComputeQuota.TagProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -698,7 +704,7 @@ export function ccComputeQuotaTagsPropertyToHclTerraform(struct?: CcComputeQuota
 
 
 export namespace CcComputeQuota {
-export interface ComputeQuotaConfigComputeQuotaResourcesAcceleratorPartitionProperty {
+export interface AcceleratorPartitionConfigProperty {
     /**
     * The number of MIG partitions of the specified Type allocated to the team.
     *
@@ -712,7 +718,7 @@ export interface ComputeQuotaConfigComputeQuotaResourcesAcceleratorPartitionProp
     */
     readonly type?: string;
 }
-export class ComputeQuotaConfigComputeQuotaResourcesAcceleratorPartitionPropertyOutputReference extends cdktn.ComplexObject {
+export class AcceleratorPartitionConfigPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -724,7 +730,7 @@ export class ComputeQuotaConfigComputeQuotaResourcesAcceleratorPartitionProperty
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): ComputeQuotaConfigComputeQuotaResourcesAcceleratorPartitionProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): AcceleratorPartitionConfigProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -741,7 +747,7 @@ export class ComputeQuotaConfigComputeQuotaResourcesAcceleratorPartitionProperty
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: ComputeQuotaConfigComputeQuotaResourcesAcceleratorPartitionProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: AcceleratorPartitionConfigProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -792,13 +798,13 @@ export class ComputeQuotaConfigComputeQuotaResourcesAcceleratorPartitionProperty
         return this._type;
     }
 }
-export interface ComputeQuotaResourcesProperty {
+export interface ComputeQuotaResourceConfigProperty {
     /**
     * Multi-instance GPU (MIG) partition profile and count, for fractional accelerator allocation. Service rejects MIG profiles that the chosen InstanceType does not support.
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_compute_quota#accelerator_partition CcComputeQuota#accelerator_partition}
     */
-    readonly acceleratorPartition?: ComputeQuotaConfigComputeQuotaResourcesAcceleratorPartitionProperty;
+    readonly acceleratorPartition?: AcceleratorPartitionConfigProperty;
     /**
     * The number of accelerators (e.g., GPUs) of this type allocated to the team. SageMaker auto-fills VCpu / MemoryInGiB ratio-proportionally if only this is set.
     *
@@ -830,7 +836,7 @@ export interface ComputeQuotaResourcesProperty {
     */
     readonly vCpu?: number;
 }
-export class ComputeQuotaResourcesPropertyOutputReference extends cdktn.ComplexObject {
+export class ComputeQuotaResourceConfigPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -844,7 +850,7 @@ export class ComputeQuotaResourcesPropertyOutputReference extends cdktn.ComplexO
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): ComputeQuotaResourcesProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): ComputeQuotaResourceConfigProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -877,7 +883,7 @@ export class ComputeQuotaResourcesPropertyOutputReference extends cdktn.ComplexO
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: ComputeQuotaResourcesProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: ComputeQuotaResourceConfigProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -905,11 +911,11 @@ export class ComputeQuotaResourcesPropertyOutputReference extends cdktn.ComplexO
     }
 
     // accelerator_partition - computed: true, optional: true, required: false
-    private _acceleratorPartition = new ComputeQuotaConfigComputeQuotaResourcesAcceleratorPartitionPropertyOutputReference(this, "accelerator_partition");
+    private _acceleratorPartition = new AcceleratorPartitionConfigPropertyOutputReference(this, "accelerator_partition");
     public get acceleratorPartition() {
         return this._acceleratorPartition;
     }
-    public putAcceleratorPartition(value: ComputeQuotaConfigComputeQuotaResourcesAcceleratorPartitionProperty) {
+    public putAcceleratorPartition(value: AcceleratorPartitionConfigProperty) {
         this._acceleratorPartition.internalValue = value;
     }
     public resetAcceleratorPartition() {
@@ -1001,8 +1007,8 @@ export class ComputeQuotaResourcesPropertyOutputReference extends cdktn.ComplexO
     }
 }
 
-export class ComputeQuotaResourcesPropertyList extends cdktn.ComplexList {
-    public internalValue? : ComputeQuotaResourcesProperty[] | cdktn.IResolvable
+export class ComputeQuotaResourceConfigPropertyList extends cdktn.ComplexList {
+    public internalValue? : ComputeQuotaResourceConfigProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -1016,11 +1022,11 @@ export class ComputeQuotaResourcesPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): ComputeQuotaResourcesPropertyOutputReference {
-        return new ComputeQuotaResourcesPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): ComputeQuotaResourceConfigPropertyOutputReference {
+        return new ComputeQuotaResourceConfigPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
-export interface ComputeQuotaConfigResourceSharingConfigAbsoluteBorrowLimitsAcceleratorPartitionProperty {
+export interface AcceleratorPartitionProperty {
     /**
     * The number of MIG partitions of the specified Type allocated to the team.
     *
@@ -1034,7 +1040,7 @@ export interface ComputeQuotaConfigResourceSharingConfigAbsoluteBorrowLimitsAcce
     */
     readonly type?: string;
 }
-export class ComputeQuotaConfigResourceSharingConfigAbsoluteBorrowLimitsAcceleratorPartitionPropertyOutputReference extends cdktn.ComplexObject {
+export class AcceleratorPartitionPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -1046,7 +1052,7 @@ export class ComputeQuotaConfigResourceSharingConfigAbsoluteBorrowLimitsAccelera
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): ComputeQuotaConfigResourceSharingConfigAbsoluteBorrowLimitsAcceleratorPartitionProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): AcceleratorPartitionProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -1063,7 +1069,7 @@ export class ComputeQuotaConfigResourceSharingConfigAbsoluteBorrowLimitsAccelera
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: ComputeQuotaConfigResourceSharingConfigAbsoluteBorrowLimitsAcceleratorPartitionProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: AcceleratorPartitionProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -1120,7 +1126,7 @@ export interface AbsoluteBorrowLimitsProperty {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_compute_quota#accelerator_partition CcComputeQuota#accelerator_partition}
     */
-    readonly acceleratorPartition?: ComputeQuotaConfigResourceSharingConfigAbsoluteBorrowLimitsAcceleratorPartitionProperty;
+    readonly acceleratorPartition?: AcceleratorPartitionProperty;
     /**
     * The number of accelerators (e.g., GPUs) of this type allocated to the team. SageMaker auto-fills VCpu / MemoryInGiB ratio-proportionally if only this is set.
     *
@@ -1227,11 +1233,11 @@ export class AbsoluteBorrowLimitsPropertyOutputReference extends cdktn.ComplexOb
     }
 
     // accelerator_partition - computed: true, optional: true, required: false
-    private _acceleratorPartition = new ComputeQuotaConfigResourceSharingConfigAbsoluteBorrowLimitsAcceleratorPartitionPropertyOutputReference(this, "accelerator_partition");
+    private _acceleratorPartition = new AcceleratorPartitionPropertyOutputReference(this, "accelerator_partition");
     public get acceleratorPartition() {
         return this._acceleratorPartition;
     }
-    public putAcceleratorPartition(value: ComputeQuotaConfigResourceSharingConfigAbsoluteBorrowLimitsAcceleratorPartitionProperty) {
+    public putAcceleratorPartition(value: AcceleratorPartitionProperty) {
         this._acceleratorPartition.internalValue = value;
     }
     public resetAcceleratorPartition() {
@@ -1470,7 +1476,7 @@ export interface ComputeQuotaConfigProperty {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_compute_quota#compute_quota_resources CcComputeQuota#compute_quota_resources}
     */
-    readonly computeQuotaResources?: ComputeQuotaResourcesProperty[] | cdktn.IResolvable;
+    readonly computeQuotaResources?: ComputeQuotaResourceConfigProperty[] | cdktn.IResolvable;
     /**
     * Team-task preemption policy. Defaults service-side to 'LowerPriority' when omitted on Create.
     *
@@ -1539,11 +1545,11 @@ export class ComputeQuotaConfigPropertyOutputReference extends cdktn.ComplexObje
     }
 
     // compute_quota_resources - computed: true, optional: true, required: false
-    private _computeQuotaResources = new ComputeQuotaResourcesPropertyList(this, "compute_quota_resources", false);
+    private _computeQuotaResources = new ComputeQuotaResourceConfigPropertyList(this, "compute_quota_resources", false);
     public get computeQuotaResources() {
         return this._computeQuotaResources;
     }
-    public putComputeQuotaResources(value: ComputeQuotaResourcesProperty[] | cdktn.IResolvable) {
+    public putComputeQuotaResources(value: ComputeQuotaResourceConfigProperty[] | cdktn.IResolvable) {
         this._computeQuotaResources.internalValue = value;
     }
     public resetComputeQuotaResources() {
@@ -1677,7 +1683,7 @@ export class ComputeQuotaTargetPropertyOutputReference extends cdktn.ComplexObje
         return this._teamName;
     }
 }
-export interface TagsProperty {
+export interface TagProperty {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_compute_quota#key CcComputeQuota#key}
     */
@@ -1687,7 +1693,7 @@ export interface TagsProperty {
     */
     readonly value?: string;
 }
-export class TagsPropertyOutputReference extends cdktn.ComplexObject {
+export class TagPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -1701,7 +1707,7 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): TagsProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): TagProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -1718,7 +1724,7 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: TagsProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: TagProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -1770,8 +1776,8 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
     }
 }
 
-export class TagsPropertyList extends cdktn.ComplexList {
-    public internalValue? : TagsProperty[] | cdktn.IResolvable
+export class TagPropertyList extends cdktn.ComplexList {
+    public internalValue? : TagProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -1785,8 +1791,8 @@ export class TagsPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): TagsPropertyOutputReference {
-        return new TagsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): TagPropertyOutputReference {
+        return new TagPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
 }

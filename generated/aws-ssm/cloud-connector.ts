@@ -71,11 +71,14 @@ export class CcCloudConnector extends cdktn.TerraformResource {
 
     /** @internal */
     public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::SSM::CloudConnector",l:[
-        {ConfigConnectorArn:1,Configuration:"@1",Description:1,DisplayName:1,RoleArn:1,Tags:"[@5]"},
-        {AzureConfiguration:"@2"},
+        {ConfigConnectorArn:1,Configuration:"@1",Description:1,DisplayName:1,RoleArn:1,Tags:"[@8]"},
+        {AzureConfiguration:"@2",GcpConfiguration:"@5"},
         {ApplicationDisplayName:1,ApplicationId:1,Targets:"@3",TenantDisplayName:1,TenantId:1},
         {Subscriptions:"[@4]"},
         {DisplayName:1,Id:1},
+        {OrganizationId:1,ServiceAccountEmail:1,Targets:"@6",WorkloadIdentityPoolProvider:1},
+        {Projects:"[@7]"},
+        {ProjectDisplayName:1,ProjectId:1},
         {Key:1,Value:1}
     ]}; }
     /** @internal */
@@ -421,7 +424,7 @@ export function ccCloudConnectorAzureConfigurationPropertyToHclTerraform(struct?
 }
 
 
-export function ccCloudConnectorProjectsPropertyToTerraform(struct?: CcCloudConnector.ProjectsProperty | cdktn.IResolvable): any {
+export function ccCloudConnectorGcpProjectPropertyToTerraform(struct?: CcCloudConnector.GcpProjectProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -433,7 +436,7 @@ export function ccCloudConnectorProjectsPropertyToTerraform(struct?: CcCloudConn
 }
 
 
-export function ccCloudConnectorProjectsPropertyToHclTerraform(struct?: CcCloudConnector.ProjectsProperty | cdktn.IResolvable): any {
+export function ccCloudConnectorGcpProjectPropertyToHclTerraform(struct?: CcCloudConnector.GcpProjectProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -458,28 +461,28 @@ export function ccCloudConnectorProjectsPropertyToHclTerraform(struct?: CcCloudC
 }
 
 
-export function ccCloudConnectorTargetsPropertyToTerraform(struct?: CcCloudConnector.TargetsProperty | cdktn.IResolvable): any {
+export function ccCloudConnectorGcpConfigurationTargetsPropertyToTerraform(struct?: CcCloudConnector.GcpConfigurationTargetsProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
-        projects: cdktn.listMapper(ccCloudConnectorProjectsPropertyToTerraform, false)(struct!.projects),
+        projects: cdktn.listMapper(ccCloudConnectorGcpProjectPropertyToTerraform, false)(struct!.projects),
     }
 }
 
 
-export function ccCloudConnectorTargetsPropertyToHclTerraform(struct?: CcCloudConnector.TargetsProperty | cdktn.IResolvable): any {
+export function ccCloudConnectorGcpConfigurationTargetsPropertyToHclTerraform(struct?: CcCloudConnector.GcpConfigurationTargetsProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     const attrs = {
         projects: {
-            value: cdktn.listMapperHcl(ccCloudConnectorProjectsPropertyToHclTerraform, false)(struct!.projects),
+            value: cdktn.listMapperHcl(ccCloudConnectorGcpProjectPropertyToHclTerraform, false)(struct!.projects),
             isBlock: true,
             type: "list",
-            storageClassType: "ProjectsPropertyList",
+            storageClassType: "GcpProjectPropertyList",
         },
     };
 
@@ -496,7 +499,7 @@ export function ccCloudConnectorGcpConfigurationPropertyToTerraform(struct?: CcC
     return {
         organization_id: cdktn.stringToTerraform(struct!.organizationId),
         service_account_email: cdktn.stringToTerraform(struct!.serviceAccountEmail),
-        targets: ccCloudConnectorTargetsPropertyToTerraform(struct!.targets),
+        targets: ccCloudConnectorGcpConfigurationTargetsPropertyToTerraform(struct!.targets),
         workload_identity_pool_provider: cdktn.stringToTerraform(struct!.workloadIdentityPoolProvider),
     }
 }
@@ -521,10 +524,10 @@ export function ccCloudConnectorGcpConfigurationPropertyToHclTerraform(struct?: 
             storageClassType: "string",
         },
         targets: {
-            value: ccCloudConnectorTargetsPropertyToHclTerraform(struct!.targets),
+            value: ccCloudConnectorGcpConfigurationTargetsPropertyToHclTerraform(struct!.targets),
             isBlock: true,
             type: "struct",
-            storageClassType: "TargetsProperty",
+            storageClassType: "GcpConfigurationTargetsProperty",
         },
         workload_identity_pool_provider: {
             value: cdktn.stringToHclTerraform(struct!.workloadIdentityPoolProvider),
@@ -977,7 +980,7 @@ export class AzureConfigurationPropertyOutputReference extends cdktn.ComplexObje
         return this._tenantId;
     }
 }
-export interface ProjectsProperty {
+export interface GcpProjectProperty {
     /**
     * The display name of the GCP project.
     *
@@ -991,7 +994,7 @@ export interface ProjectsProperty {
     */
     readonly projectId?: string;
 }
-export class ProjectsPropertyOutputReference extends cdktn.ComplexObject {
+export class GcpProjectPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -1005,7 +1008,7 @@ export class ProjectsPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): ProjectsProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): GcpProjectProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -1022,7 +1025,7 @@ export class ProjectsPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: ProjectsProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: GcpProjectProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -1074,8 +1077,8 @@ export class ProjectsPropertyOutputReference extends cdktn.ComplexObject {
     }
 }
 
-export class ProjectsPropertyList extends cdktn.ComplexList {
-    public internalValue? : ProjectsProperty[] | cdktn.IResolvable
+export class GcpProjectPropertyList extends cdktn.ComplexList {
+    public internalValue? : GcpProjectProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -1089,19 +1092,19 @@ export class ProjectsPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): ProjectsPropertyOutputReference {
-        return new ProjectsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): GcpProjectPropertyOutputReference {
+        return new GcpProjectPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
-export interface TargetsProperty {
+export interface GcpConfigurationTargetsProperty {
     /**
     * List of GCP projects.
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ssm_cloud_connector#projects CcCloudConnector#projects}
     */
-    readonly projects?: ProjectsProperty[] | cdktn.IResolvable;
+    readonly projects?: GcpProjectProperty[] | cdktn.IResolvable;
 }
-export class TargetsPropertyOutputReference extends cdktn.ComplexObject {
+export class GcpConfigurationTargetsPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -1113,7 +1116,7 @@ export class TargetsPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): TargetsProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): GcpConfigurationTargetsProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -1126,7 +1129,7 @@ export class TargetsPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: TargetsProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: GcpConfigurationTargetsProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -1144,11 +1147,11 @@ export class TargetsPropertyOutputReference extends cdktn.ComplexObject {
     }
 
     // projects - computed: true, optional: true, required: false
-    private _projects = new ProjectsPropertyList(this, "projects", false);
+    private _projects = new GcpProjectPropertyList(this, "projects", false);
     public get projects() {
         return this._projects;
     }
-    public putProjects(value: ProjectsProperty[] | cdktn.IResolvable) {
+    public putProjects(value: GcpProjectProperty[] | cdktn.IResolvable) {
         this._projects.internalValue = value;
     }
     public resetProjects() {
@@ -1177,7 +1180,7 @@ export interface GcpConfigurationProperty {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ssm_cloud_connector#targets CcCloudConnector#targets}
     */
-    readonly targets?: TargetsProperty;
+    readonly targets?: GcpConfigurationTargetsProperty;
     /**
     * The resource name of the workload identity pool provider that trusts the connector's IAM role.
     *
@@ -1278,11 +1281,11 @@ export class GcpConfigurationPropertyOutputReference extends cdktn.ComplexObject
     }
 
     // targets - computed: true, optional: true, required: false
-    private _targets = new TargetsPropertyOutputReference(this, "targets");
+    private _targets = new GcpConfigurationTargetsPropertyOutputReference(this, "targets");
     public get targets() {
         return this._targets;
     }
-    public putTargets(value: TargetsProperty) {
+    public putTargets(value: GcpConfigurationTargetsProperty) {
         this._targets.internalValue = value;
     }
     public resetTargets() {

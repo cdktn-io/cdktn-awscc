@@ -171,7 +171,7 @@ export class CcCluster extends cdktn.TerraformResource {
 
     /** @internal */
     public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::EKS::Cluster",l:[
-        {AccessConfig:"@1",ActiveCertificateAuthorityId:0,BootstrapSelfManagedAddons:"b",CertificateAuthority:0,ComputeConfig:"@2",ControlPlaneScalingConfig:"@3",DeletionProtection:"b",EncryptionConfig:"[@4]",Force:"b",KubeApiServerConfig:"@6",KubeControllerManagerConfig:"@8",KubeSchedulerConfig:"@10",KubernetesNetworkConfig:"@14",Logging:"@16",Name:1,OutpostConfig:"@19",RemoteNetworkConfig:"@22",ResourcesVpcConfig:"@24",RoleArn:1,RollbackConfig:"@25",StorageConfig:"@26",Tags:"(@27)",UpgradePolicy:"@28",Version:1,ZonalShiftConfig:"@15"},
+        {AccessConfig:"@1",ActiveCertificateAuthorityId:0,BootstrapSelfManagedAddons:"b",CertificateAuthority:0,ComputeConfig:"@2",ControlPlaneScalingConfig:"@3",DeletionProtection:"b",EncryptionConfig:"[@4]",Force:"b",KubeApiServerConfig:"@6",KubeControllerManagerConfig:"@8",KubeSchedulerConfig:"@10",KubernetesNetworkConfig:"@14",Logging:"@16",Name:1,OutpostConfig:"@19",RemoteNetworkConfig:"@22",ResourcesVpcConfig:"@24",RoleArn:1,RollbackConfig:"@25",StorageConfig:"@26",Tags:"(@28)",UpgradePolicy:"@29",Version:1,ZonalShiftConfig:"@27"},
         {AuthenticationMode:1,BootstrapClusterCreatorAdminPermissions:"b"},
         {Enabled:"b",NodePools:"[s]",NodeRoleArn:1},
         {Tier:1},
@@ -186,7 +186,7 @@ export class CcCluster extends cdktn.TerraformResource {
         {Resources:"[@13]",Type:1},
         {Name:1,Weight:"n"},
         {ElasticLoadBalancing:"@15",IpFamily:1,ServiceIpv4Cidr:["s","service_ipv_4_cidr"],ServiceIpv6Cidr:0},
-        {Enabled:"b"},
+        {Enabled:"b",GatewayApi:0},
         {ClusterLogging:"@17"},
         {EnabledTypes:"[@18]"},
         {Type:1},
@@ -197,7 +197,8 @@ export class CcCluster extends cdktn.TerraformResource {
         {Cidrs:"[s]"},
         {ControlPlaneEgressMode:1,EndpointPrivateAccess:"b",EndpointPublicAccess:"b",PublicAccessCidrs:"[s]",SecurityGroupIds:"[s]",SubnetIds:"[s]"},
         {TimeoutMinutes:"n"},
-        {BlockStorage:"@15"},
+        {BlockStorage:"@27"},
+        {Enabled:"b"},
         {Key:1,Value:1},
         {SupportType:1}
     ]}; }

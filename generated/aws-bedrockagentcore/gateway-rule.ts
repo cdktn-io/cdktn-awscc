@@ -55,20 +55,26 @@ export class CcGatewayRule extends cdktn.TerraformResource {
 
     /** @internal */
     public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::BedrockAgentCore::GatewayRule",l:[
-        {Actions:"[@1]",Conditions:"[@10]",Description:1,GatewayIdentifier:1,Priority:"n"},
+        {Actions:"[@1]",Conditions:"[@14]",Description:1,GatewayIdentifier:1,Priority:"n"},
         {ConfigurationBundle:"@2",RouteToTarget:"@6"},
         {StaticOverride:"@3",WeightedOverride:"@4"},
         {BundleArn:1,BundleVersion:1},
         {TrafficSplit:"[@5]"},
         {ConfigurationBundle:"@3",Description:1,Metadata:"<s>",Name:1,Weight:"n"},
-        {StaticRoute:"@7",WeightedRoute:"@8"},
-        {TargetName:1},
-        {TrafficSplit:"[@9]"},
-        {Description:1,Metadata:"<s>",Name:1,TargetName:1,Weight:"n"},
-        {MatchPaths:"@11",MatchPrincipals:"@12"},
+        {StaticRoute:"@7",WeightedRoute:"@12"},
+        {Fallback:"@8",Model:1,TargetName:1},
+        {CircuitBreaker:"@9",FirstByteTimeoutMilliseconds:"n",TargetFallback:"[@10]",TriggerOn:"@11"},
+        {Mode:1},
+        {FirstByteTimeoutMilliseconds:"n",Model:1,TargetName:1,TriggerOn:"@11"},
+        {Errors:"[s]",StatusCodes:"[s]"},
+        {TrafficSplit:"[@13]"},
+        {Description:1,Fallback:"@8",Metadata:"<s>",Model:1,Name:1,TargetName:1,Weight:"n"},
+        {MatchModels:"@15",MatchPaths:"@17",MatchPrincipals:"@18"},
+        {AnyOf:"[@16]"},
+        {Operator:1,Value:1},
         {AnyOf:"[s]"},
-        {AnyOf:"[@13]"},
-        {IamPrincipal:"@14"},
+        {AnyOf:"[@19]"},
+        {IamPrincipal:"@20"},
         {Arn:1,Operator:1}
     ]}; }
     /** @internal */
@@ -481,7 +487,7 @@ export function ccGatewayRuleConfigurationBundleActionPropertyToHclTerraform(str
 }
 
 
-export function ccGatewayRuleActionsRouteToTargetStaticRouteFallbackCircuitBreakerPropertyToTerraform(struct?: CcGatewayRule.ActionsRouteToTargetStaticRouteFallbackCircuitBreakerProperty | cdktn.IResolvable): any {
+export function ccGatewayRuleCircuitBreakerConfigurationPropertyToTerraform(struct?: CcGatewayRule.CircuitBreakerConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -492,7 +498,7 @@ export function ccGatewayRuleActionsRouteToTargetStaticRouteFallbackCircuitBreak
 }
 
 
-export function ccGatewayRuleActionsRouteToTargetStaticRouteFallbackCircuitBreakerPropertyToHclTerraform(struct?: CcGatewayRule.ActionsRouteToTargetStaticRouteFallbackCircuitBreakerProperty | cdktn.IResolvable): any {
+export function ccGatewayRuleCircuitBreakerConfigurationPropertyToHclTerraform(struct?: CcGatewayRule.CircuitBreakerConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -511,7 +517,7 @@ export function ccGatewayRuleActionsRouteToTargetStaticRouteFallbackCircuitBreak
 }
 
 
-export function ccGatewayRuleActionsRouteToTargetStaticRouteFallbackTargetFallbackTriggerOnPropertyToTerraform(struct?: CcGatewayRule.ActionsRouteToTargetStaticRouteFallbackTargetFallbackTriggerOnProperty | cdktn.IResolvable): any {
+export function ccGatewayRuleFallbackTriggersPropertyToTerraform(struct?: CcGatewayRule.FallbackTriggersProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -523,7 +529,7 @@ export function ccGatewayRuleActionsRouteToTargetStaticRouteFallbackTargetFallba
 }
 
 
-export function ccGatewayRuleActionsRouteToTargetStaticRouteFallbackTargetFallbackTriggerOnPropertyToHclTerraform(struct?: CcGatewayRule.ActionsRouteToTargetStaticRouteFallbackTargetFallbackTriggerOnProperty | cdktn.IResolvable): any {
+export function ccGatewayRuleFallbackTriggersPropertyToHclTerraform(struct?: CcGatewayRule.FallbackTriggersProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -548,7 +554,7 @@ export function ccGatewayRuleActionsRouteToTargetStaticRouteFallbackTargetFallba
 }
 
 
-export function ccGatewayRuleActionsRouteToTargetStaticRouteFallbackTargetFallbackPropertyToTerraform(struct?: CcGatewayRule.ActionsRouteToTargetStaticRouteFallbackTargetFallbackProperty | cdktn.IResolvable): any {
+export function ccGatewayRuleFallbackTargetPropertyToTerraform(struct?: CcGatewayRule.FallbackTargetProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -557,12 +563,12 @@ export function ccGatewayRuleActionsRouteToTargetStaticRouteFallbackTargetFallba
         first_byte_timeout_milliseconds: cdktn.numberToTerraform(struct!.firstByteTimeoutMilliseconds),
         model: cdktn.stringToTerraform(struct!.model),
         target_name: cdktn.stringToTerraform(struct!.targetName),
-        trigger_on: ccGatewayRuleActionsRouteToTargetStaticRouteFallbackTargetFallbackTriggerOnPropertyToTerraform(struct!.triggerOn),
+        trigger_on: ccGatewayRuleFallbackTriggersPropertyToTerraform(struct!.triggerOn),
     }
 }
 
 
-export function ccGatewayRuleActionsRouteToTargetStaticRouteFallbackTargetFallbackPropertyToHclTerraform(struct?: CcGatewayRule.ActionsRouteToTargetStaticRouteFallbackTargetFallbackProperty | cdktn.IResolvable): any {
+export function ccGatewayRuleFallbackTargetPropertyToHclTerraform(struct?: CcGatewayRule.FallbackTargetProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -587,10 +593,10 @@ export function ccGatewayRuleActionsRouteToTargetStaticRouteFallbackTargetFallba
             storageClassType: "string",
         },
         trigger_on: {
-            value: ccGatewayRuleActionsRouteToTargetStaticRouteFallbackTargetFallbackTriggerOnPropertyToHclTerraform(struct!.triggerOn),
+            value: ccGatewayRuleFallbackTriggersPropertyToHclTerraform(struct!.triggerOn),
             isBlock: true,
             type: "struct",
-            storageClassType: "ActionsRouteToTargetStaticRouteFallbackTargetFallbackTriggerOnProperty",
+            storageClassType: "FallbackTriggersProperty",
         },
     };
 
@@ -636,31 +642,31 @@ export function ccGatewayRuleActionsRouteToTargetStaticRouteFallbackTriggerOnPro
 }
 
 
-export function ccGatewayRuleActionsRouteToTargetStaticRouteFallbackPropertyToTerraform(struct?: CcGatewayRule.ActionsRouteToTargetStaticRouteFallbackProperty | cdktn.IResolvable): any {
+export function ccGatewayRuleFallbackPropertyToTerraform(struct?: CcGatewayRule.FallbackProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
-        circuit_breaker: ccGatewayRuleActionsRouteToTargetStaticRouteFallbackCircuitBreakerPropertyToTerraform(struct!.circuitBreaker),
+        circuit_breaker: ccGatewayRuleCircuitBreakerConfigurationPropertyToTerraform(struct!.circuitBreaker),
         first_byte_timeout_milliseconds: cdktn.numberToTerraform(struct!.firstByteTimeoutMilliseconds),
-        target_fallback: cdktn.listMapper(ccGatewayRuleActionsRouteToTargetStaticRouteFallbackTargetFallbackPropertyToTerraform, false)(struct!.targetFallback),
+        target_fallback: cdktn.listMapper(ccGatewayRuleFallbackTargetPropertyToTerraform, false)(struct!.targetFallback),
         trigger_on: ccGatewayRuleActionsRouteToTargetStaticRouteFallbackTriggerOnPropertyToTerraform(struct!.triggerOn),
     }
 }
 
 
-export function ccGatewayRuleActionsRouteToTargetStaticRouteFallbackPropertyToHclTerraform(struct?: CcGatewayRule.ActionsRouteToTargetStaticRouteFallbackProperty | cdktn.IResolvable): any {
+export function ccGatewayRuleFallbackPropertyToHclTerraform(struct?: CcGatewayRule.FallbackProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     const attrs = {
         circuit_breaker: {
-            value: ccGatewayRuleActionsRouteToTargetStaticRouteFallbackCircuitBreakerPropertyToHclTerraform(struct!.circuitBreaker),
+            value: ccGatewayRuleCircuitBreakerConfigurationPropertyToHclTerraform(struct!.circuitBreaker),
             isBlock: true,
             type: "struct",
-            storageClassType: "ActionsRouteToTargetStaticRouteFallbackCircuitBreakerProperty",
+            storageClassType: "CircuitBreakerConfigurationProperty",
         },
         first_byte_timeout_milliseconds: {
             value: cdktn.numberToHclTerraform(struct!.firstByteTimeoutMilliseconds),
@@ -669,10 +675,10 @@ export function ccGatewayRuleActionsRouteToTargetStaticRouteFallbackPropertyToHc
             storageClassType: "number",
         },
         target_fallback: {
-            value: cdktn.listMapperHcl(ccGatewayRuleActionsRouteToTargetStaticRouteFallbackTargetFallbackPropertyToHclTerraform, false)(struct!.targetFallback),
+            value: cdktn.listMapperHcl(ccGatewayRuleFallbackTargetPropertyToHclTerraform, false)(struct!.targetFallback),
             isBlock: true,
             type: "list",
-            storageClassType: "ActionsRouteToTargetStaticRouteFallbackTargetFallbackPropertyList",
+            storageClassType: "FallbackTargetPropertyList",
         },
         trigger_on: {
             value: ccGatewayRuleActionsRouteToTargetStaticRouteFallbackTriggerOnPropertyToHclTerraform(struct!.triggerOn),
@@ -693,7 +699,7 @@ export function ccGatewayRuleStaticRoutePropertyToTerraform(struct?: CcGatewayRu
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
-        fallback: ccGatewayRuleActionsRouteToTargetStaticRouteFallbackPropertyToTerraform(struct!.fallback),
+        fallback: ccGatewayRuleFallbackPropertyToTerraform(struct!.fallback),
         model: cdktn.stringToTerraform(struct!.model),
         target_name: cdktn.stringToTerraform(struct!.targetName),
     }
@@ -707,10 +713,10 @@ export function ccGatewayRuleStaticRoutePropertyToHclTerraform(struct?: CcGatewa
     }
     const attrs = {
         fallback: {
-            value: ccGatewayRuleActionsRouteToTargetStaticRouteFallbackPropertyToHclTerraform(struct!.fallback),
+            value: ccGatewayRuleFallbackPropertyToHclTerraform(struct!.fallback),
             isBlock: true,
             type: "struct",
-            storageClassType: "ActionsRouteToTargetStaticRouteFallbackProperty",
+            storageClassType: "FallbackProperty",
         },
         model: {
             value: cdktn.stringToHclTerraform(struct!.model),
@@ -731,7 +737,7 @@ export function ccGatewayRuleStaticRoutePropertyToHclTerraform(struct?: CcGatewa
 }
 
 
-export function ccGatewayRuleActionsRouteToTargetWeightedRouteTrafficSplitFallbackCircuitBreakerPropertyToTerraform(struct?: CcGatewayRule.ActionsRouteToTargetWeightedRouteTrafficSplitFallbackCircuitBreakerProperty | cdktn.IResolvable): any {
+export function ccGatewayRuleCircuitBreakerPropertyToTerraform(struct?: CcGatewayRule.CircuitBreakerProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -742,7 +748,7 @@ export function ccGatewayRuleActionsRouteToTargetWeightedRouteTrafficSplitFallba
 }
 
 
-export function ccGatewayRuleActionsRouteToTargetWeightedRouteTrafficSplitFallbackCircuitBreakerPropertyToHclTerraform(struct?: CcGatewayRule.ActionsRouteToTargetWeightedRouteTrafficSplitFallbackCircuitBreakerProperty | cdktn.IResolvable): any {
+export function ccGatewayRuleCircuitBreakerPropertyToHclTerraform(struct?: CcGatewayRule.CircuitBreakerProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -798,7 +804,7 @@ export function ccGatewayRuleActionsRouteToTargetWeightedRouteTrafficSplitFallba
 }
 
 
-export function ccGatewayRuleActionsRouteToTargetWeightedRouteTrafficSplitFallbackTargetFallbackPropertyToTerraform(struct?: CcGatewayRule.ActionsRouteToTargetWeightedRouteTrafficSplitFallbackTargetFallbackProperty | cdktn.IResolvable): any {
+export function ccGatewayRuleTargetFallbackPropertyToTerraform(struct?: CcGatewayRule.TargetFallbackProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -812,7 +818,7 @@ export function ccGatewayRuleActionsRouteToTargetWeightedRouteTrafficSplitFallba
 }
 
 
-export function ccGatewayRuleActionsRouteToTargetWeightedRouteTrafficSplitFallbackTargetFallbackPropertyToHclTerraform(struct?: CcGatewayRule.ActionsRouteToTargetWeightedRouteTrafficSplitFallbackTargetFallbackProperty | cdktn.IResolvable): any {
+export function ccGatewayRuleTargetFallbackPropertyToHclTerraform(struct?: CcGatewayRule.TargetFallbackProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -892,9 +898,9 @@ export function ccGatewayRuleActionsRouteToTargetWeightedRouteTrafficSplitFallba
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
-        circuit_breaker: ccGatewayRuleActionsRouteToTargetWeightedRouteTrafficSplitFallbackCircuitBreakerPropertyToTerraform(struct!.circuitBreaker),
+        circuit_breaker: ccGatewayRuleCircuitBreakerPropertyToTerraform(struct!.circuitBreaker),
         first_byte_timeout_milliseconds: cdktn.numberToTerraform(struct!.firstByteTimeoutMilliseconds),
-        target_fallback: cdktn.listMapper(ccGatewayRuleActionsRouteToTargetWeightedRouteTrafficSplitFallbackTargetFallbackPropertyToTerraform, false)(struct!.targetFallback),
+        target_fallback: cdktn.listMapper(ccGatewayRuleTargetFallbackPropertyToTerraform, false)(struct!.targetFallback),
         trigger_on: ccGatewayRuleActionsRouteToTargetWeightedRouteTrafficSplitFallbackTriggerOnPropertyToTerraform(struct!.triggerOn),
     }
 }
@@ -907,10 +913,10 @@ export function ccGatewayRuleActionsRouteToTargetWeightedRouteTrafficSplitFallba
     }
     const attrs = {
         circuit_breaker: {
-            value: ccGatewayRuleActionsRouteToTargetWeightedRouteTrafficSplitFallbackCircuitBreakerPropertyToHclTerraform(struct!.circuitBreaker),
+            value: ccGatewayRuleCircuitBreakerPropertyToHclTerraform(struct!.circuitBreaker),
             isBlock: true,
             type: "struct",
-            storageClassType: "ActionsRouteToTargetWeightedRouteTrafficSplitFallbackCircuitBreakerProperty",
+            storageClassType: "CircuitBreakerProperty",
         },
         first_byte_timeout_milliseconds: {
             value: cdktn.numberToHclTerraform(struct!.firstByteTimeoutMilliseconds),
@@ -919,10 +925,10 @@ export function ccGatewayRuleActionsRouteToTargetWeightedRouteTrafficSplitFallba
             storageClassType: "number",
         },
         target_fallback: {
-            value: cdktn.listMapperHcl(ccGatewayRuleActionsRouteToTargetWeightedRouteTrafficSplitFallbackTargetFallbackPropertyToHclTerraform, false)(struct!.targetFallback),
+            value: cdktn.listMapperHcl(ccGatewayRuleTargetFallbackPropertyToHclTerraform, false)(struct!.targetFallback),
             isBlock: true,
             type: "list",
-            storageClassType: "ActionsRouteToTargetWeightedRouteTrafficSplitFallbackTargetFallbackPropertyList",
+            storageClassType: "TargetFallbackPropertyList",
         },
         trigger_on: {
             value: ccGatewayRuleActionsRouteToTargetWeightedRouteTrafficSplitFallbackTriggerOnPropertyToHclTerraform(struct!.triggerOn),
@@ -1113,7 +1119,7 @@ export function ccGatewayRuleActionPropertyToHclTerraform(struct?: CcGatewayRule
 }
 
 
-export function ccGatewayRuleAnyOfPropertyToTerraform(struct?: CcGatewayRule.AnyOfProperty | cdktn.IResolvable): any {
+export function ccGatewayRuleMatchModelEntryPropertyToTerraform(struct?: CcGatewayRule.MatchModelEntryProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -1125,7 +1131,7 @@ export function ccGatewayRuleAnyOfPropertyToTerraform(struct?: CcGatewayRule.Any
 }
 
 
-export function ccGatewayRuleAnyOfPropertyToHclTerraform(struct?: CcGatewayRule.AnyOfProperty | cdktn.IResolvable): any {
+export function ccGatewayRuleMatchModelEntryPropertyToHclTerraform(struct?: CcGatewayRule.MatchModelEntryProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -1156,7 +1162,7 @@ export function ccGatewayRuleMatchModelsPropertyToTerraform(struct?: CcGatewayRu
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
-        any_of: cdktn.listMapper(ccGatewayRuleAnyOfPropertyToTerraform, false)(struct!.anyOf),
+        any_of: cdktn.listMapper(ccGatewayRuleMatchModelEntryPropertyToTerraform, false)(struct!.anyOf),
     }
 }
 
@@ -1168,10 +1174,10 @@ export function ccGatewayRuleMatchModelsPropertyToHclTerraform(struct?: CcGatewa
     }
     const attrs = {
         any_of: {
-            value: cdktn.listMapperHcl(ccGatewayRuleAnyOfPropertyToHclTerraform, false)(struct!.anyOf),
+            value: cdktn.listMapperHcl(ccGatewayRuleMatchModelEntryPropertyToHclTerraform, false)(struct!.anyOf),
             isBlock: true,
             type: "list",
-            storageClassType: "AnyOfPropertyList",
+            storageClassType: "MatchModelEntryPropertyList",
         },
     };
 
@@ -1897,13 +1903,13 @@ export class ConfigurationBundleActionPropertyOutputReference extends cdktn.Comp
         return this._weightedOverride.internalValue;
     }
 }
-export interface ActionsRouteToTargetStaticRouteFallbackCircuitBreakerProperty {
+export interface CircuitBreakerConfigurationProperty {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_rule#mode CcGatewayRule#mode}
     */
     readonly mode?: string;
 }
-export class ActionsRouteToTargetStaticRouteFallbackCircuitBreakerPropertyOutputReference extends cdktn.ComplexObject {
+export class CircuitBreakerConfigurationPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -1915,7 +1921,7 @@ export class ActionsRouteToTargetStaticRouteFallbackCircuitBreakerPropertyOutput
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): ActionsRouteToTargetStaticRouteFallbackCircuitBreakerProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): CircuitBreakerConfigurationProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -1928,7 +1934,7 @@ export class ActionsRouteToTargetStaticRouteFallbackCircuitBreakerPropertyOutput
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: ActionsRouteToTargetStaticRouteFallbackCircuitBreakerProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: CircuitBreakerConfigurationProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -1961,7 +1967,7 @@ export class ActionsRouteToTargetStaticRouteFallbackCircuitBreakerPropertyOutput
         return this._mode;
     }
 }
-export interface ActionsRouteToTargetStaticRouteFallbackTargetFallbackTriggerOnProperty {
+export interface FallbackTriggersProperty {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_rule#errors CcGatewayRule#errors}
     */
@@ -1971,7 +1977,7 @@ export interface ActionsRouteToTargetStaticRouteFallbackTargetFallbackTriggerOnP
     */
     readonly statusCodes?: string[];
 }
-export class ActionsRouteToTargetStaticRouteFallbackTargetFallbackTriggerOnPropertyOutputReference extends cdktn.ComplexObject {
+export class FallbackTriggersPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -1983,7 +1989,7 @@ export class ActionsRouteToTargetStaticRouteFallbackTargetFallbackTriggerOnPrope
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): ActionsRouteToTargetStaticRouteFallbackTargetFallbackTriggerOnProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): FallbackTriggersProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -2000,7 +2006,7 @@ export class ActionsRouteToTargetStaticRouteFallbackTargetFallbackTriggerOnPrope
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: ActionsRouteToTargetStaticRouteFallbackTargetFallbackTriggerOnProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: FallbackTriggersProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -2051,7 +2057,7 @@ export class ActionsRouteToTargetStaticRouteFallbackTargetFallbackTriggerOnPrope
         return this._statusCodes;
     }
 }
-export interface ActionsRouteToTargetStaticRouteFallbackTargetFallbackProperty {
+export interface FallbackTargetProperty {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_rule#first_byte_timeout_milliseconds CcGatewayRule#first_byte_timeout_milliseconds}
     */
@@ -2067,9 +2073,9 @@ export interface ActionsRouteToTargetStaticRouteFallbackTargetFallbackProperty {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_rule#trigger_on CcGatewayRule#trigger_on}
     */
-    readonly triggerOn?: ActionsRouteToTargetStaticRouteFallbackTargetFallbackTriggerOnProperty;
+    readonly triggerOn?: FallbackTriggersProperty;
 }
-export class ActionsRouteToTargetStaticRouteFallbackTargetFallbackPropertyOutputReference extends cdktn.ComplexObject {
+export class FallbackTargetPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -2083,7 +2089,7 @@ export class ActionsRouteToTargetStaticRouteFallbackTargetFallbackPropertyOutput
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): ActionsRouteToTargetStaticRouteFallbackTargetFallbackProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): FallbackTargetProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -2108,7 +2114,7 @@ export class ActionsRouteToTargetStaticRouteFallbackTargetFallbackPropertyOutput
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: ActionsRouteToTargetStaticRouteFallbackTargetFallbackProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: FallbackTargetProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -2180,11 +2186,11 @@ export class ActionsRouteToTargetStaticRouteFallbackTargetFallbackPropertyOutput
     }
 
     // trigger_on - computed: true, optional: true, required: false
-    private _triggerOn = new ActionsRouteToTargetStaticRouteFallbackTargetFallbackTriggerOnPropertyOutputReference(this, "trigger_on");
+    private _triggerOn = new FallbackTriggersPropertyOutputReference(this, "trigger_on");
     public get triggerOn() {
         return this._triggerOn;
     }
-    public putTriggerOn(value: ActionsRouteToTargetStaticRouteFallbackTargetFallbackTriggerOnProperty) {
+    public putTriggerOn(value: FallbackTriggersProperty) {
         this._triggerOn.internalValue = value;
     }
     public resetTriggerOn() {
@@ -2196,8 +2202,8 @@ export class ActionsRouteToTargetStaticRouteFallbackTargetFallbackPropertyOutput
     }
 }
 
-export class ActionsRouteToTargetStaticRouteFallbackTargetFallbackPropertyList extends cdktn.ComplexList {
-    public internalValue? : ActionsRouteToTargetStaticRouteFallbackTargetFallbackProperty[] | cdktn.IResolvable
+export class FallbackTargetPropertyList extends cdktn.ComplexList {
+    public internalValue? : FallbackTargetProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -2211,8 +2217,8 @@ export class ActionsRouteToTargetStaticRouteFallbackTargetFallbackPropertyList e
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): ActionsRouteToTargetStaticRouteFallbackTargetFallbackPropertyOutputReference {
-        return new ActionsRouteToTargetStaticRouteFallbackTargetFallbackPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): FallbackTargetPropertyOutputReference {
+        return new FallbackTargetPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
 export interface ActionsRouteToTargetStaticRouteFallbackTriggerOnProperty {
@@ -2305,11 +2311,11 @@ export class ActionsRouteToTargetStaticRouteFallbackTriggerOnPropertyOutputRefer
         return this._statusCodes;
     }
 }
-export interface ActionsRouteToTargetStaticRouteFallbackProperty {
+export interface FallbackProperty {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_rule#circuit_breaker CcGatewayRule#circuit_breaker}
     */
-    readonly circuitBreaker?: ActionsRouteToTargetStaticRouteFallbackCircuitBreakerProperty;
+    readonly circuitBreaker?: CircuitBreakerConfigurationProperty;
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_rule#first_byte_timeout_milliseconds CcGatewayRule#first_byte_timeout_milliseconds}
     */
@@ -2317,13 +2323,13 @@ export interface ActionsRouteToTargetStaticRouteFallbackProperty {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_rule#target_fallback CcGatewayRule#target_fallback}
     */
-    readonly targetFallback?: ActionsRouteToTargetStaticRouteFallbackTargetFallbackProperty[] | cdktn.IResolvable;
+    readonly targetFallback?: FallbackTargetProperty[] | cdktn.IResolvable;
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_rule#trigger_on CcGatewayRule#trigger_on}
     */
     readonly triggerOn?: ActionsRouteToTargetStaticRouteFallbackTriggerOnProperty;
 }
-export class ActionsRouteToTargetStaticRouteFallbackPropertyOutputReference extends cdktn.ComplexObject {
+export class FallbackPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -2335,7 +2341,7 @@ export class ActionsRouteToTargetStaticRouteFallbackPropertyOutputReference exte
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): ActionsRouteToTargetStaticRouteFallbackProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): FallbackProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -2360,7 +2366,7 @@ export class ActionsRouteToTargetStaticRouteFallbackPropertyOutputReference exte
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: ActionsRouteToTargetStaticRouteFallbackProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: FallbackProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -2384,11 +2390,11 @@ export class ActionsRouteToTargetStaticRouteFallbackPropertyOutputReference exte
     }
 
     // circuit_breaker - computed: true, optional: true, required: false
-    private _circuitBreaker = new ActionsRouteToTargetStaticRouteFallbackCircuitBreakerPropertyOutputReference(this, "circuit_breaker");
+    private _circuitBreaker = new CircuitBreakerConfigurationPropertyOutputReference(this, "circuit_breaker");
     public get circuitBreaker() {
         return this._circuitBreaker;
     }
-    public putCircuitBreaker(value: ActionsRouteToTargetStaticRouteFallbackCircuitBreakerProperty) {
+    public putCircuitBreaker(value: CircuitBreakerConfigurationProperty) {
         this._circuitBreaker.internalValue = value;
     }
     public resetCircuitBreaker() {
@@ -2416,11 +2422,11 @@ export class ActionsRouteToTargetStaticRouteFallbackPropertyOutputReference exte
     }
 
     // target_fallback - computed: true, optional: true, required: false
-    private _targetFallback = new ActionsRouteToTargetStaticRouteFallbackTargetFallbackPropertyList(this, "target_fallback", false);
+    private _targetFallback = new FallbackTargetPropertyList(this, "target_fallback", false);
     public get targetFallback() {
         return this._targetFallback;
     }
-    public putTargetFallback(value: ActionsRouteToTargetStaticRouteFallbackTargetFallbackProperty[] | cdktn.IResolvable) {
+    public putTargetFallback(value: FallbackTargetProperty[] | cdktn.IResolvable) {
         this._targetFallback.internalValue = value;
     }
     public resetTargetFallback() {
@@ -2451,7 +2457,7 @@ export interface StaticRouteProperty {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_rule#fallback CcGatewayRule#fallback}
     */
-    readonly fallback?: ActionsRouteToTargetStaticRouteFallbackProperty;
+    readonly fallback?: FallbackProperty;
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_rule#model CcGatewayRule#model}
     */
@@ -2516,11 +2522,11 @@ export class StaticRoutePropertyOutputReference extends cdktn.ComplexObject {
     }
 
     // fallback - computed: true, optional: true, required: false
-    private _fallback = new ActionsRouteToTargetStaticRouteFallbackPropertyOutputReference(this, "fallback");
+    private _fallback = new FallbackPropertyOutputReference(this, "fallback");
     public get fallback() {
         return this._fallback;
     }
-    public putFallback(value: ActionsRouteToTargetStaticRouteFallbackProperty) {
+    public putFallback(value: FallbackProperty) {
         this._fallback.internalValue = value;
     }
     public resetFallback() {
@@ -2563,13 +2569,13 @@ export class StaticRoutePropertyOutputReference extends cdktn.ComplexObject {
         return this._targetName;
     }
 }
-export interface ActionsRouteToTargetWeightedRouteTrafficSplitFallbackCircuitBreakerProperty {
+export interface CircuitBreakerProperty {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_rule#mode CcGatewayRule#mode}
     */
     readonly mode?: string;
 }
-export class ActionsRouteToTargetWeightedRouteTrafficSplitFallbackCircuitBreakerPropertyOutputReference extends cdktn.ComplexObject {
+export class CircuitBreakerPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -2581,7 +2587,7 @@ export class ActionsRouteToTargetWeightedRouteTrafficSplitFallbackCircuitBreaker
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): ActionsRouteToTargetWeightedRouteTrafficSplitFallbackCircuitBreakerProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): CircuitBreakerProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -2594,7 +2600,7 @@ export class ActionsRouteToTargetWeightedRouteTrafficSplitFallbackCircuitBreaker
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: ActionsRouteToTargetWeightedRouteTrafficSplitFallbackCircuitBreakerProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: CircuitBreakerProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -2717,7 +2723,7 @@ export class ActionsRouteToTargetWeightedRouteTrafficSplitFallbackTargetFallback
         return this._statusCodes;
     }
 }
-export interface ActionsRouteToTargetWeightedRouteTrafficSplitFallbackTargetFallbackProperty {
+export interface TargetFallbackProperty {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_rule#first_byte_timeout_milliseconds CcGatewayRule#first_byte_timeout_milliseconds}
     */
@@ -2735,7 +2741,7 @@ export interface ActionsRouteToTargetWeightedRouteTrafficSplitFallbackTargetFall
     */
     readonly triggerOn?: ActionsRouteToTargetWeightedRouteTrafficSplitFallbackTargetFallbackTriggerOnProperty;
 }
-export class ActionsRouteToTargetWeightedRouteTrafficSplitFallbackTargetFallbackPropertyOutputReference extends cdktn.ComplexObject {
+export class TargetFallbackPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -2749,7 +2755,7 @@ export class ActionsRouteToTargetWeightedRouteTrafficSplitFallbackTargetFallback
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): ActionsRouteToTargetWeightedRouteTrafficSplitFallbackTargetFallbackProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): TargetFallbackProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -2774,7 +2780,7 @@ export class ActionsRouteToTargetWeightedRouteTrafficSplitFallbackTargetFallback
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: ActionsRouteToTargetWeightedRouteTrafficSplitFallbackTargetFallbackProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: TargetFallbackProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -2862,8 +2868,8 @@ export class ActionsRouteToTargetWeightedRouteTrafficSplitFallbackTargetFallback
     }
 }
 
-export class ActionsRouteToTargetWeightedRouteTrafficSplitFallbackTargetFallbackPropertyList extends cdktn.ComplexList {
-    public internalValue? : ActionsRouteToTargetWeightedRouteTrafficSplitFallbackTargetFallbackProperty[] | cdktn.IResolvable
+export class TargetFallbackPropertyList extends cdktn.ComplexList {
+    public internalValue? : TargetFallbackProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -2877,8 +2883,8 @@ export class ActionsRouteToTargetWeightedRouteTrafficSplitFallbackTargetFallback
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): ActionsRouteToTargetWeightedRouteTrafficSplitFallbackTargetFallbackPropertyOutputReference {
-        return new ActionsRouteToTargetWeightedRouteTrafficSplitFallbackTargetFallbackPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): TargetFallbackPropertyOutputReference {
+        return new TargetFallbackPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
 export interface ActionsRouteToTargetWeightedRouteTrafficSplitFallbackTriggerOnProperty {
@@ -2975,7 +2981,7 @@ export interface ActionsRouteToTargetWeightedRouteTrafficSplitFallbackProperty {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_rule#circuit_breaker CcGatewayRule#circuit_breaker}
     */
-    readonly circuitBreaker?: ActionsRouteToTargetWeightedRouteTrafficSplitFallbackCircuitBreakerProperty;
+    readonly circuitBreaker?: CircuitBreakerProperty;
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_rule#first_byte_timeout_milliseconds CcGatewayRule#first_byte_timeout_milliseconds}
     */
@@ -2983,7 +2989,7 @@ export interface ActionsRouteToTargetWeightedRouteTrafficSplitFallbackProperty {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_rule#target_fallback CcGatewayRule#target_fallback}
     */
-    readonly targetFallback?: ActionsRouteToTargetWeightedRouteTrafficSplitFallbackTargetFallbackProperty[] | cdktn.IResolvable;
+    readonly targetFallback?: TargetFallbackProperty[] | cdktn.IResolvable;
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_rule#trigger_on CcGatewayRule#trigger_on}
     */
@@ -3050,11 +3056,11 @@ export class ActionsRouteToTargetWeightedRouteTrafficSplitFallbackPropertyOutput
     }
 
     // circuit_breaker - computed: true, optional: true, required: false
-    private _circuitBreaker = new ActionsRouteToTargetWeightedRouteTrafficSplitFallbackCircuitBreakerPropertyOutputReference(this, "circuit_breaker");
+    private _circuitBreaker = new CircuitBreakerPropertyOutputReference(this, "circuit_breaker");
     public get circuitBreaker() {
         return this._circuitBreaker;
     }
-    public putCircuitBreaker(value: ActionsRouteToTargetWeightedRouteTrafficSplitFallbackCircuitBreakerProperty) {
+    public putCircuitBreaker(value: CircuitBreakerProperty) {
         this._circuitBreaker.internalValue = value;
     }
     public resetCircuitBreaker() {
@@ -3082,11 +3088,11 @@ export class ActionsRouteToTargetWeightedRouteTrafficSplitFallbackPropertyOutput
     }
 
     // target_fallback - computed: true, optional: true, required: false
-    private _targetFallback = new ActionsRouteToTargetWeightedRouteTrafficSplitFallbackTargetFallbackPropertyList(this, "target_fallback", false);
+    private _targetFallback = new TargetFallbackPropertyList(this, "target_fallback", false);
     public get targetFallback() {
         return this._targetFallback;
     }
-    public putTargetFallback(value: ActionsRouteToTargetWeightedRouteTrafficSplitFallbackTargetFallbackProperty[] | cdktn.IResolvable) {
+    public putTargetFallback(value: TargetFallbackProperty[] | cdktn.IResolvable) {
         this._targetFallback.internalValue = value;
     }
     public resetTargetFallback() {
@@ -3621,7 +3627,7 @@ export class ActionPropertyList extends cdktn.ComplexList {
         return new ActionPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
-export interface AnyOfProperty {
+export interface MatchModelEntryProperty {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_rule#operator CcGatewayRule#operator}
     */
@@ -3631,7 +3637,7 @@ export interface AnyOfProperty {
     */
     readonly value?: string;
 }
-export class AnyOfPropertyOutputReference extends cdktn.ComplexObject {
+export class MatchModelEntryPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -3645,7 +3651,7 @@ export class AnyOfPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): AnyOfProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): MatchModelEntryProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -3662,7 +3668,7 @@ export class AnyOfPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: AnyOfProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: MatchModelEntryProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -3714,8 +3720,8 @@ export class AnyOfPropertyOutputReference extends cdktn.ComplexObject {
     }
 }
 
-export class AnyOfPropertyList extends cdktn.ComplexList {
-    public internalValue? : AnyOfProperty[] | cdktn.IResolvable
+export class MatchModelEntryPropertyList extends cdktn.ComplexList {
+    public internalValue? : MatchModelEntryProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -3729,15 +3735,15 @@ export class AnyOfPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): AnyOfPropertyOutputReference {
-        return new AnyOfPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): MatchModelEntryPropertyOutputReference {
+        return new MatchModelEntryPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
 export interface MatchModelsProperty {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_gateway_rule#any_of CcGatewayRule#any_of}
     */
-    readonly anyOf?: AnyOfProperty[] | cdktn.IResolvable;
+    readonly anyOf?: MatchModelEntryProperty[] | cdktn.IResolvable;
 }
 export class MatchModelsPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
@@ -3782,11 +3788,11 @@ export class MatchModelsPropertyOutputReference extends cdktn.ComplexObject {
     }
 
     // any_of - computed: true, optional: true, required: false
-    private _anyOf = new AnyOfPropertyList(this, "any_of", false);
+    private _anyOf = new MatchModelEntryPropertyList(this, "any_of", false);
     public get anyOf() {
         return this._anyOf;
     }
-    public putAnyOf(value: AnyOfProperty[] | cdktn.IResolvable) {
+    public putAnyOf(value: MatchModelEntryProperty[] | cdktn.IResolvable) {
         this._anyOf.internalValue = value;
     }
     public resetAnyOf() {

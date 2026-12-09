@@ -52,8 +52,8 @@ Two deviations from the list in plan §7, both measured against awscc 1.98.0:
   `STRUCT_SHARDING_THRESHOLD` (400) and gets an `index-structs/` folder. The test asserts the
   observed behaviour: lex_bot shards, firehose does not.
 
-Pinned spec: `@aws-cdk/aws-service-spec@0.1.222` / `@aws-cdk/service-spec-types@0.0.288`
-(1,882 CFN resources), exactly what aws-cdk-lib v2.275.0 pins (was 0.1.206 / 0.0.272, 1,747).
+Pinned spec: `@aws-cdk/aws-service-spec@0.1.234` / `@aws-cdk/service-spec-types@0.0.300`
+(1,934 CFN resources), exactly what aws-cdk-lib v2.278.0 pins (was 0.1.222 / 0.0.288, 1,882, for v2.275.0).
 Both are exact-pinned in `package.json`; do not float them, and move them only with that aws-cdk-lib.
 
 ## Public API the implementer must expose
@@ -914,7 +914,7 @@ aws-ec2/index.ts .jsiirc.json vpc.ts subnet.ts …
 
 Asserted:
 
-* **1,794 resource files** for cdktn-io/awscc 1.112.0 — 1,703 matched plus 91 the pinned spec does
+* **1,794 resource files** for cdktn-io/awscc 1.112.0 — 1,753 matched plus 41 the pinned spec does
   not know (frozen as 1,494 = 1,493 + `awscc_datasync_storage_system` on the upstream schema).
   **Rule for an unmatched awscc resource** (plan §2 step 4's fallback, made explicit):
   module = `aws-<awscc service token>` resolved through the effective map (auto-extended if absent), class = `Cc` + PascalCase of the awscc name minus the service token, file = the
@@ -922,7 +922,7 @@ Asserted:
   recovery is possible). So `awscc_datasync_storage_system` → `aws-datasync/storage-system.ts`,
   `CcStorageSystem` / `CcStorageSystemProps`. It is **emitted**, not skipped: dropping resources
   because a pinned spec lags would make the package's contents depend on spec timing.
-* **305 module directories** (276 when frozen), each with `index.ts` + `.jsiirc.json`; the module
+* **304 module directories** (276 when frozen), each with `index.ts` + `.jsiirc.json`; the module
   barrel exports every resource file of that module and no shard; the root barrel has exactly one
   `export * as <snake_case> from './<dir>';` per directory, sorted.
 * **No empty module**: `core` and `interfaces` must not appear (every module has ≥1 resource).
@@ -994,7 +994,7 @@ Asserted in the default suite (cheap, and it is what has to be right before the 
 Gated on `RUN_FULL_JSII=1`:
 
 * `jsii --project-references=false --silence-warnings=reserved-word` exits **0**; `.jsii` exists and
-  has **305** submodules including `@cdktn/awscc.aws_ec2`, the type `@cdktn/awscc.aws_ec2.CcVPC`,
+  has **304** submodules including `@cdktn/awscc.aws_ec2`, the type `@cdktn/awscc.aws_ec2.CcVPC`,
   and more than 1,794 types (the counts `step6.full-emit.test.ts` asserts for cdktn-io/awscc
   1.112.0; written as 276 / 1,494 against the upstream schema this contract was frozen on);
 * `jsii-pacmak --targets python` exits **0**, `dist/python/src/cdktn_awscc/aws_ec2/__init__.py`
@@ -1377,7 +1377,7 @@ Acceptance, in order:
    (`var value = require("./aws-…")`).
 5. `generated/index.js` declares `_noFold` and contains a getter for `aws_ec2` → `./aws-ec2` and for
    `aws_s3` → `./aws-s3`; the count of `Object.defineProperty(exports, _noFold = "aws_…` occurrences
-   is exactly **610** = 305 submodules × 2 (the getter, plus the memoising re-definition inside it;
+   is exactly **608** = 304 submodules × 2 (the getter, plus the memoising re-definition inside it;
    552 = 276 × 2 against the upstream schema this contract was frozen on).
 6. `generated/aws-ec2/index.js` has no `__exportStar(require(` **call** left (the helper
    *definition* stays — it is emitted unconditionally by tsc) and has a `CcVPC` → `./vpc` getter.

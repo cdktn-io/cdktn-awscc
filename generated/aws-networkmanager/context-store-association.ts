@@ -46,8 +46,8 @@ export class CcContextStoreAssociation extends cdktn.TerraformResource {
       }
 
     /** @internal */
-    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"",l:[
-        {}
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::NetworkManager::ContextStoreAssociation",l:[
+        {ContextStoreId:1,ResourceArn:1}
     ]}; }
     /** @internal */
     public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcContextStoreAssociation { return cfnRuntime.fromCfn(CcContextStoreAssociation, scope, id, props, options); }

@@ -61,7 +61,7 @@ export class CcCapacityProvider extends cdktn.TerraformResource {
         {AutoRepairConfiguration:"@4",InfrastructureOptimization:"@5",InfrastructureRoleArn:1,InstanceLaunchTemplate:"@6",PropagateTags:1},
         {ActionsStatus:1},
         {ScaleInAfter:"n"},
-        {CapacityOptionType:1,CapacityReservations:"@7",Ec2InstanceProfileArn:["s","ec_2_instance_profile_arn"],FipsEnabled:"b",InstanceMetadataTagsPropagation:"b",InstanceRequirements:"@8",LocalStorageConfiguration:"@10",Monitoring:1,NetworkConfiguration:"@11",StorageConfiguration:"@12"},
+        {CapacityOptionType:1,CapacityReservations:"@7",Ec2InstanceProfileArn:["s","ec_2_instance_profile_arn"],FipsEnabled:"b",InstanceMetadataTagsPropagation:"b",InstanceRequirements:"@8",LocalStorageConfiguration:"@10",Monitoring:1,NetworkConfiguration:"@11",NitroEnclavesEnabled:"b",StorageConfiguration:"@12"},
         {ReservationGroupArn:1,ReservationPreference:1},
         {AcceleratorCount:"@9",AcceleratorManufacturers:"[s]",AcceleratorNames:"[s]",AcceleratorTotalMemoryMiB:"@9",AcceleratorTypes:"[s]",AllowedInstanceTypes:"[s]",BareMetal:1,BaselineEbsBandwidthMbps:"@9",BurstablePerformance:1,CpuManufacturers:"[s]",ExcludedInstanceTypes:"[s]",InstanceGenerations:"[s]",LocalStorage:1,LocalStorageTypes:"[s]",MaxSpotPriceAsPercentageOfOptimalOnDemandPrice:"n",MemoryGiBPerVCpu:"@9",MemoryMiB:"@9",NetworkBandwidthGbps:"@9",NetworkInterfaceCount:"@9",OnDemandMaxPricePercentageOverLowestPrice:"n",RequireHibernateSupport:"b",SpotMaxPricePercentageOverLowestPrice:"n",TotalLocalStorageGB:"@9",VCpuCount:"@9"},
         {Max:"n",Min:"n"},

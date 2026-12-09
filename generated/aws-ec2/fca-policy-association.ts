@@ -52,8 +52,8 @@ export class CcFcaPolicyAssociation extends cdktn.TerraformResource {
       }
 
     /** @internal */
-    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"",l:[
-        {}
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::EC2::FcaPolicyAssociation",l:[
+        {FcaPolicyId:1,NetworkResourceId:1,NetworkResourceScopeType:1}
     ]}; }
     /** @internal */
     public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcFcaPolicyAssociation { return cfnRuntime.fromCfn(CcFcaPolicyAssociation, scope, id, props, options); }

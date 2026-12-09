@@ -114,8 +114,9 @@ export class CcDaemonTaskDefinition extends cdktn.TerraformResource {
         {Namespace:1,Value:1},
         {HardLimit:"n",Name:1,SoftLimit:"n"},
         {Key:1,Value:1},
-        {Host:"@20",Name:1},
-        {SourcePath:1}
+        {Host:"@20",LogDriverVolumeConfiguration:"@21",Name:1},
+        {SourcePath:1},
+        {Driver:1}
     ]}; }
     /** @internal */
     public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcDaemonTaskDefinition { return cfnRuntime.fromCfn(CcDaemonTaskDefinition, scope, id, props, options); }

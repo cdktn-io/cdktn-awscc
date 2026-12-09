@@ -59,7 +59,7 @@ export class CcTrustAnchor extends cdktn.TerraformResource {
 
     /** @internal */
     public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::RolesAnywhere::TrustAnchor",l:[
-        {Enabled:"b",Name:1,NotificationSettings:"[@1]",Source:"@2",Tags:"[@4]"},
+        {CrlDpRevocationEnabled:"b",Enabled:"b",Name:1,NotificationSettings:"[@1]",Source:"@2",Tags:"[@4]"},
         {Channel:1,Enabled:"b",Event:1,Threshold:"n"},
         {SourceData:"@3",SourceType:1},
         {AcmPcaArn:1,X509CertificateData:1},

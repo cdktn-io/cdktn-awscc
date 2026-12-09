@@ -139,7 +139,7 @@ export class CcTrail extends cdktn.TerraformResource {
 
     /** @internal */
     public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::CloudTrail::Trail",l:[
-        {AdvancedEventSelectors:"(@1)",AggregationConfigurations:"(@3)",CloudWatchLogsLogGroupArn:["s","cloudwatch_logs_log_group_arn"],CloudWatchLogsRoleArn:["s","cloudwatch_logs_role_arn"],EnableLogFileValidation:"b",EventSelectors:"(@4)",IncludeGlobalServiceEvents:"b",InsightSelectors:"(@6)",IsLogging:"b",IsMultiRegionTrail:"b",IsOrganizationTrail:"b",KMSKeyId:1,S3BucketName:1,S3KeyPrefix:1,SnsTopicName:1,Tags:"[@7]",TrailName:1},
+        {AdvancedEventSelectors:"(@1)",AggregationConfigurations:"(@3)",CloudWatchLogsLogGroupArn:["s","cloudwatch_logs_log_group_arn"],CloudWatchLogsRoleArn:["s","cloudwatch_logs_role_arn"],EnableLogFileValidation:"b",EventSelectors:"(@4)",IncludeGlobalServiceEvents:"b",InsightSelectors:"(@6)",IsLogging:"b",IsMultiRegionTrail:"b",IsOrganizationTrail:"b",KMSKeyId:1,RecursiveLogging:"b",S3BucketName:1,S3KeyPrefix:1,SnsTopicName:1,Tags:"[@7]",TrailName:1},
         {FieldSelectors:"(@2)",Name:1},
         {EndsWith:"(s)",Equals:["(s)","equals","equalTo"],Field:1,NotEndsWith:"(s)",NotEquals:"(s)",NotStartsWith:"(s)",StartsWith:"(s)"},
         {EventCategory:1,Templates:"(s)"},

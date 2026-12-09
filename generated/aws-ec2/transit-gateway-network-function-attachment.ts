@@ -30,7 +30,7 @@ export interface CcTransitGatewayNetworkFunctionAttachmentProps extends cdktn.Te
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_transit_gateway_network_function_attachment#tags CcTransitGatewayNetworkFunctionAttachment#tags}
     */
-    readonly tags?: CcTransitGatewayNetworkFunctionAttachment.TagsProperty[] | cdktn.IResolvable;
+    readonly tags?: CcTransitGatewayNetworkFunctionAttachment.TagProperty[] | cdktn.IResolvable;
     /**
     * The ID of the transit gateway.
     *
@@ -64,8 +64,9 @@ export class CcTransitGatewayNetworkFunctionAttachment extends cdktn.TerraformRe
       }
 
     /** @internal */
-    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"",l:[
-        {}
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::EC2::TransitGatewayNetworkFunctionAttachment",l:[
+        {AvailabilityZoneIds:"[s]",AvailabilityZones:"[s]",ServiceName:1,Tags:"[@1]",TransitGatewayId:1},
+        {Key:1,Value:1}
     ]}; }
     /** @internal */
     public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcTransitGatewayNetworkFunctionAttachment { return cfnRuntime.fromCfn(CcTransitGatewayNetworkFunctionAttachment, scope, id, props, options); }
@@ -184,11 +185,11 @@ export class CcTransitGatewayNetworkFunctionAttachment extends cdktn.TerraformRe
     }
 
     // tags - computed: true, optional: true, required: false
-    private _tags = new CcTransitGatewayNetworkFunctionAttachment.TagsPropertyList(this, "tags", false);
+    private _tags = new CcTransitGatewayNetworkFunctionAttachment.TagPropertyList(this, "tags", false);
     public get tags() {
         return this._tags;
     }
-    public putTags(value: CcTransitGatewayNetworkFunctionAttachment.TagsProperty[] | cdktn.IResolvable) {
+    public putTags(value: CcTransitGatewayNetworkFunctionAttachment.TagProperty[] | cdktn.IResolvable) {
         this._tags.internalValue = value;
     }
     public resetTags() {
@@ -226,7 +227,7 @@ export class CcTransitGatewayNetworkFunctionAttachment extends cdktn.TerraformRe
             availability_zone_ids: cdktn.listMapper(cdktn.stringToTerraform, false)(this._availabilityZoneIds),
             availability_zones: cdktn.listMapper(cdktn.stringToTerraform, false)(this._availabilityZones),
             service_name: cdktn.stringToTerraform(this._serviceName),
-            tags: cdktn.listMapper(ccTransitGatewayNetworkFunctionAttachmentTagsPropertyToTerraform, false)(this._tags.internalValue),
+            tags: cdktn.listMapper(ccTransitGatewayNetworkFunctionAttachmentTagPropertyToTerraform, false)(this._tags.internalValue),
             transit_gateway_id: cdktn.stringToTerraform(this._transitGatewayId),
         };
     }
@@ -252,10 +253,10 @@ export class CcTransitGatewayNetworkFunctionAttachment extends cdktn.TerraformRe
                 storageClassType: "string",
             },
             tags: {
-                value: cdktn.listMapperHcl(ccTransitGatewayNetworkFunctionAttachmentTagsPropertyToHclTerraform, false)(this._tags.internalValue),
+                value: cdktn.listMapperHcl(ccTransitGatewayNetworkFunctionAttachmentTagPropertyToHclTerraform, false)(this._tags.internalValue),
                 isBlock: true,
                 type: "list",
-                storageClassType: "CcTransitGatewayNetworkFunctionAttachment.TagsPropertyList",
+                storageClassType: "CcTransitGatewayNetworkFunctionAttachment.TagPropertyList",
             },
             transit_gateway_id: {
                 value: cdktn.stringToHclTerraform(this._transitGatewayId),
@@ -270,7 +271,7 @@ export class CcTransitGatewayNetworkFunctionAttachment extends cdktn.TerraformRe
     }
 }
 
-export function ccTransitGatewayNetworkFunctionAttachmentTagsPropertyToTerraform(struct?: CcTransitGatewayNetworkFunctionAttachment.TagsProperty | cdktn.IResolvable): any {
+export function ccTransitGatewayNetworkFunctionAttachmentTagPropertyToTerraform(struct?: CcTransitGatewayNetworkFunctionAttachment.TagProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -282,7 +283,7 @@ export function ccTransitGatewayNetworkFunctionAttachmentTagsPropertyToTerraform
 }
 
 
-export function ccTransitGatewayNetworkFunctionAttachmentTagsPropertyToHclTerraform(struct?: CcTransitGatewayNetworkFunctionAttachment.TagsProperty | cdktn.IResolvable): any {
+export function ccTransitGatewayNetworkFunctionAttachmentTagPropertyToHclTerraform(struct?: CcTransitGatewayNetworkFunctionAttachment.TagProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -308,7 +309,7 @@ export function ccTransitGatewayNetworkFunctionAttachmentTagsPropertyToHclTerraf
 
 
 export namespace CcTransitGatewayNetworkFunctionAttachment {
-export interface TagsProperty {
+export interface TagProperty {
     /**
     * The key of the tag.
     *
@@ -322,7 +323,7 @@ export interface TagsProperty {
     */
     readonly value?: string;
 }
-export class TagsPropertyOutputReference extends cdktn.ComplexObject {
+export class TagPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -336,7 +337,7 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): TagsProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): TagProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -353,7 +354,7 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: TagsProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: TagProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -405,8 +406,8 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
     }
 }
 
-export class TagsPropertyList extends cdktn.ComplexList {
-    public internalValue? : TagsProperty[] | cdktn.IResolvable
+export class TagPropertyList extends cdktn.ComplexList {
+    public internalValue? : TagProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -420,8 +421,8 @@ export class TagsPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): TagsPropertyOutputReference {
-        return new TagsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): TagPropertyOutputReference {
+        return new TagPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
 }

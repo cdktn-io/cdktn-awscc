@@ -24,7 +24,7 @@ export interface CcMetricDataQueryDefinitionProps extends cdktn.TerraformMetaArg
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_metric_data_query_definition#tags CcMetricDataQueryDefinition#tags}
     */
-    readonly tags?: CcMetricDataQueryDefinition.TagsProperty[] | cdktn.IResolvable;
+    readonly tags?: CcMetricDataQueryDefinition.TagProperty[] | cdktn.IResolvable;
     /**
     * The query language of Expression.
     *
@@ -58,8 +58,9 @@ export class CcMetricDataQueryDefinition extends cdktn.TerraformResource {
       }
 
     /** @internal */
-    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"",l:[
-        {}
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::CloudWatch::MetricDataQueryDefinition",l:[
+        {Expression:1,Path:1,Tags:"(@1)",Type:1},
+        {Key:1,Value:1}
     ]}; }
     /** @internal */
     public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcMetricDataQueryDefinition { return cfnRuntime.fromCfn(CcMetricDataQueryDefinition, scope, id, props, options); }
@@ -155,11 +156,11 @@ export class CcMetricDataQueryDefinition extends cdktn.TerraformResource {
     }
 
     // tags - computed: true, optional: true, required: false
-    private _tags = new CcMetricDataQueryDefinition.TagsPropertyList(this, "tags", true);
+    private _tags = new CcMetricDataQueryDefinition.TagPropertyList(this, "tags", true);
     public get tags() {
         return this._tags;
     }
-    public putTags(value: CcMetricDataQueryDefinition.TagsProperty[] | cdktn.IResolvable) {
+    public putTags(value: CcMetricDataQueryDefinition.TagProperty[] | cdktn.IResolvable) {
         this._tags.internalValue = value;
     }
     public resetTags() {
@@ -196,7 +197,7 @@ export class CcMetricDataQueryDefinition extends cdktn.TerraformResource {
         return {
             expression: cdktn.stringToTerraform(this._expression),
             path: cdktn.stringToTerraform(this._path),
-            tags: cdktn.listMapper(ccMetricDataQueryDefinitionTagsPropertyToTerraform, false)(this._tags.internalValue),
+            tags: cdktn.listMapper(ccMetricDataQueryDefinitionTagPropertyToTerraform, false)(this._tags.internalValue),
             type: cdktn.stringToTerraform(this._type),
         };
     }
@@ -216,10 +217,10 @@ export class CcMetricDataQueryDefinition extends cdktn.TerraformResource {
                 storageClassType: "string",
             },
             tags: {
-                value: cdktn.listMapperHcl(ccMetricDataQueryDefinitionTagsPropertyToHclTerraform, false)(this._tags.internalValue),
+                value: cdktn.listMapperHcl(ccMetricDataQueryDefinitionTagPropertyToHclTerraform, false)(this._tags.internalValue),
                 isBlock: true,
                 type: "set",
-                storageClassType: "CcMetricDataQueryDefinition.TagsPropertyList",
+                storageClassType: "CcMetricDataQueryDefinition.TagPropertyList",
             },
             type: {
                 value: cdktn.stringToHclTerraform(this._type),
@@ -234,7 +235,7 @@ export class CcMetricDataQueryDefinition extends cdktn.TerraformResource {
     }
 }
 
-export function ccMetricDataQueryDefinitionTagsPropertyToTerraform(struct?: CcMetricDataQueryDefinition.TagsProperty | cdktn.IResolvable): any {
+export function ccMetricDataQueryDefinitionTagPropertyToTerraform(struct?: CcMetricDataQueryDefinition.TagProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -246,7 +247,7 @@ export function ccMetricDataQueryDefinitionTagsPropertyToTerraform(struct?: CcMe
 }
 
 
-export function ccMetricDataQueryDefinitionTagsPropertyToHclTerraform(struct?: CcMetricDataQueryDefinition.TagsProperty | cdktn.IResolvable): any {
+export function ccMetricDataQueryDefinitionTagPropertyToHclTerraform(struct?: CcMetricDataQueryDefinition.TagProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -272,7 +273,7 @@ export function ccMetricDataQueryDefinitionTagsPropertyToHclTerraform(struct?: C
 
 
 export namespace CcMetricDataQueryDefinition {
-export interface TagsProperty {
+export interface TagProperty {
     /**
     * The key of the tag.
     *
@@ -286,7 +287,7 @@ export interface TagsProperty {
     */
     readonly value?: string;
 }
-export class TagsPropertyOutputReference extends cdktn.ComplexObject {
+export class TagPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -300,7 +301,7 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): TagsProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): TagProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -317,7 +318,7 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: TagsProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: TagProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -369,8 +370,8 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
     }
 }
 
-export class TagsPropertyList extends cdktn.ComplexList {
-    public internalValue? : TagsProperty[] | cdktn.IResolvable
+export class TagPropertyList extends cdktn.ComplexList {
+    public internalValue? : TagProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -384,8 +385,8 @@ export class TagsPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): TagsPropertyOutputReference {
-        return new TagsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): TagPropertyOutputReference {
+        return new TagPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
 }

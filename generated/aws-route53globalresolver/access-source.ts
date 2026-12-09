@@ -77,7 +77,7 @@ export class CcAccessSource extends cdktn.TerraformResource {
 
     /** @internal */
     public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Route53GlobalResolver::AccessSource",l:[
-        {Cidr:1,ClientToken:1,DnsViewId:1,IpAddressType:1,Name:1,Protocol:1,Tags:"[@1]"},
+        {Cidr:1,ClientToken:1,CoreNetworkEndpointId:1,DnsViewId:1,IpAddressType:1,Name:1,Protocol:1,Segment:1,Tags:"[@1]"},
         {Key:1,Value:1}
     ]}; }
     /** @internal */

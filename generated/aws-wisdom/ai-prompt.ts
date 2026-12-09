@@ -22,7 +22,7 @@ export interface CcAIPromptProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/wisdom_ai_prompt#inference_configuration CcAIPrompt#inference_configuration}
     */
-    readonly inferenceConfiguration?: CcAIPrompt.InferenceConfigurationProperty;
+    readonly inferenceConfiguration?: CcAIPrompt.AIPromptInferenceConfigurationProperty;
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/wisdom_ai_prompt#model_id CcAIPrompt#model_id}
     */
@@ -75,8 +75,9 @@ export class CcAIPrompt extends cdktn.TerraformResource {
 
     /** @internal */
     public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Wisdom::AIPrompt",l:[
-        {ApiFormat:1,AssistantId:1,Description:1,ModelId:1,Name:1,Tags:"<s>",TemplateConfiguration:"@1",TemplateType:1,Type:1},
-        {TextFullAIPromptEditTemplateConfiguration:"@2"},
+        {ApiFormat:1,AssistantId:1,Description:1,InferenceConfiguration:"@1",ModelId:1,Name:1,Tags:"<s>",TemplateConfiguration:"@2",TemplateType:1,Type:1},
+        {MaxTokensToSample:"n",Temperature:"n",TopK:"n",TopP:"n"},
+        {TextFullAIPromptEditTemplateConfiguration:"@3"},
         {Text:1}
     ]}; }
     /** @internal */
@@ -198,11 +199,11 @@ export class CcAIPrompt extends cdktn.TerraformResource {
     }
 
     // inference_configuration - computed: true, optional: true, required: false
-    private _inferenceConfiguration = new CcAIPrompt.InferenceConfigurationPropertyOutputReference(this, "inference_configuration");
+    private _inferenceConfiguration = new CcAIPrompt.AIPromptInferenceConfigurationPropertyOutputReference(this, "inference_configuration");
     public get inferenceConfiguration() {
         return this._inferenceConfiguration;
     }
-    public putInferenceConfiguration(value: CcAIPrompt.InferenceConfigurationProperty) {
+    public putInferenceConfiguration(value: CcAIPrompt.AIPromptInferenceConfigurationProperty) {
         this._inferenceConfiguration.internalValue = value;
     }
     public resetInferenceConfiguration() {
@@ -311,7 +312,7 @@ export class CcAIPrompt extends cdktn.TerraformResource {
             api_format: cdktn.stringToTerraform(this._apiFormat),
             assistant_id: cdktn.stringToTerraform(this._assistantId),
             description: cdktn.stringToTerraform(this._description),
-            inference_configuration: ccAIPromptInferenceConfigurationPropertyToTerraform(this._inferenceConfiguration.internalValue),
+            inference_configuration: ccAIPromptAIPromptInferenceConfigurationPropertyToTerraform(this._inferenceConfiguration.internalValue),
             model_id: cdktn.stringToTerraform(this._modelId),
             name: cdktn.stringToTerraform(this._name),
             tags: cdktn.hashMapper(cdktn.stringToTerraform)(this._tags),
@@ -342,10 +343,10 @@ export class CcAIPrompt extends cdktn.TerraformResource {
                 storageClassType: "string",
             },
             inference_configuration: {
-                value: ccAIPromptInferenceConfigurationPropertyToHclTerraform(this._inferenceConfiguration.internalValue),
+                value: ccAIPromptAIPromptInferenceConfigurationPropertyToHclTerraform(this._inferenceConfiguration.internalValue),
                 isBlock: true,
                 type: "struct",
-                storageClassType: "CcAIPrompt.InferenceConfigurationProperty",
+                storageClassType: "CcAIPrompt.AIPromptInferenceConfigurationProperty",
             },
             model_id: {
                 value: cdktn.stringToHclTerraform(this._modelId),
@@ -390,7 +391,7 @@ export class CcAIPrompt extends cdktn.TerraformResource {
     }
 }
 
-export function ccAIPromptInferenceConfigurationPropertyToTerraform(struct?: CcAIPrompt.InferenceConfigurationProperty | cdktn.IResolvable): any {
+export function ccAIPromptAIPromptInferenceConfigurationPropertyToTerraform(struct?: CcAIPrompt.AIPromptInferenceConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -404,7 +405,7 @@ export function ccAIPromptInferenceConfigurationPropertyToTerraform(struct?: CcA
 }
 
 
-export function ccAIPromptInferenceConfigurationPropertyToHclTerraform(struct?: CcAIPrompt.InferenceConfigurationProperty | cdktn.IResolvable): any {
+export function ccAIPromptAIPromptInferenceConfigurationPropertyToHclTerraform(struct?: CcAIPrompt.AIPromptInferenceConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -502,7 +503,7 @@ export function ccAIPromptAIPromptTemplateConfigurationPropertyToHclTerraform(st
 
 
 export namespace CcAIPrompt {
-export interface InferenceConfigurationProperty {
+export interface AIPromptInferenceConfigurationProperty {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/wisdom_ai_prompt#max_tokens_to_sample CcAIPrompt#max_tokens_to_sample}
     */
@@ -520,7 +521,7 @@ export interface InferenceConfigurationProperty {
     */
     readonly topP?: number;
 }
-export class InferenceConfigurationPropertyOutputReference extends cdktn.ComplexObject {
+export class AIPromptInferenceConfigurationPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -532,7 +533,7 @@ export class InferenceConfigurationPropertyOutputReference extends cdktn.Complex
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): InferenceConfigurationProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): AIPromptInferenceConfigurationProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -557,7 +558,7 @@ export class InferenceConfigurationPropertyOutputReference extends cdktn.Complex
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: InferenceConfigurationProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: AIPromptInferenceConfigurationProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;

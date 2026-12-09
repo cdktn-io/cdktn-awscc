@@ -131,10 +131,12 @@ export class CcInfrastructureConfiguration extends cdktn.TerraformResource {
 
     /** @internal */
     public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::ImageBuilder::InfrastructureConfiguration",l:[
-        {Description:1,InstanceMetadataOptions:"@1",InstanceProfileName:1,InstanceTypes:"[s]",KeyPair:1,Logging:"@2",Name:1,Placement:"@4",ResourceTags:"<s>",SecurityGroupIds:"[s]",SnsTopicArn:1,SubnetId:1,Tags:"<s>",TerminateInstanceOnFailure:"b"},
+        {Description:1,InstanceMetadataOptions:"@1",InstanceProfileName:1,InstanceTypes:"[s]",KeyPair:1,Logging:"@2",Name:1,ParentInstance:"@4",Placement:"@6",ResourceTags:"<s>",SecurityGroupIds:"[s]",SnsTopicArn:1,SubnetId:1,Tags:"<s>",TerminateInstanceOnCompletion:"b",TerminateInstanceOnFailure:"b"},
         {HttpPutResponseHopLimit:"n",HttpTokens:1},
         {S3Logs:"@3"},
         {S3BucketName:1,S3KeyPrefix:1},
+        {AutoScalingGroup:"@5"},
+        {CapacityWaitTimeoutSeconds:"n",Name:1},
         {AvailabilityZone:1,HostId:1,HostResourceGroupArn:1,Tenancy:1}
     ]}; }
     /** @internal */

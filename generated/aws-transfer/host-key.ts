@@ -71,7 +71,7 @@ export class CcHostKey extends cdktn.TerraformResource {
 
     /** @internal */
     public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Transfer::HostKey",l:[
-        {Description:1,HostKeyBody:1,ServerId:1,Tags:"[@1]"},
+        {Description:1,HostKeyBody:1,KmsKey:1,ServerId:1,StorageType:1,Tags:"[@1]"},
         {Key:1,Value:1}
     ]}; }
     /** @internal */

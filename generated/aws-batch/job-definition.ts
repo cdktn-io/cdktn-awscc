@@ -97,7 +97,7 @@ export class CcJobDefinition extends cdktn.TerraformResource {
 
     /** @internal */
     public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Batch::JobDefinition",l:[
-        {ConsumableResourceProperties:"@1",ContainerProperties:"@3",EcsProperties:"@23",EksProperties:"@28",JobDefinitionName:1,NodeProperties:"@41",Parameters:"<s>",PlatformCapabilities:"[s]",PropagateTags:"b",ResourceRetentionPolicy:"@46",RetryStrategy:"@47",SchedulingPriority:"n",Tags:"<s>",Timeout:"@49",Type:1},
+        {ConsumableResourceProperties:"@1",ContainerProperties:"@3",EcsProperties:"@23",EksProperties:"@28",JobDefinitionName:1,NodeProperties:"@44",Parameters:"<s>",PlatformCapabilities:"[s]",PropagateTags:"b",ResourceRetentionPolicy:"@49",RetryStrategy:"@50",SchedulingPriority:"n",Tags:"<s>",Timeout:"@52",Type:1},
         {ConsumableResourceList:"[@2]"},
         {ConsumableResource:1,Quantity:"n"},
         {Command:"[s]",EnableExecuteCommand:"b",Environment:"[@4]",EphemeralStorage:"@5",ExecutionRoleArn:1,FargatePlatformConfiguration:"@6",Image:1,InstanceType:0,JobRoleArn:1,LinuxParameters:"@7",LogConfiguration:"@10",Memory:"n",MountPoints:"[@12]",NetworkConfiguration:"@13",Privileged:"b",ReadonlyRootFilesystem:"b",RepositoryCredentials:"@14",ResourceRequirements:"[@15]",RuntimePlatform:"@16",Secrets:"[@11]",Ulimits:"[@17]",User:1,Vcpus:"n",Volumes:"[@18]"},
@@ -126,25 +126,28 @@ export class CcJobDefinition extends cdktn.TerraformResource {
         {Condition:1,ContainerName:1},
         {Options:"<s>",Type:1},
         {PodProperties:"@29"},
-        {Containers:"[@30]",DnsPolicy:1,HostNetwork:"b",ImagePullSecrets:"[@34]",InitContainers:"[@30]",Metadata:"@35",ServiceAccountName:1,ShareProcessNamespace:"b",Volumes:"[@36]"},
-        {Args:"[s]",Command:"[s]",Env:"[@4]",Image:1,ImagePullPolicy:1,Name:1,Resources:"@31",SecurityContext:"@32",VolumeMounts:"[@33]"},
+        {Containers:"[@30]",DnsPolicy:1,HostNetwork:"b",ImagePullSecrets:"[@36]",InitContainers:"[@30]",Metadata:"@37",SecurityContext:"@38",ServiceAccountName:1,ShareProcessNamespace:"b",Volumes:"[@39]"},
+        {Args:"[s]",Command:"[s]",Env:"[@4]",Image:1,ImagePullPolicy:1,Name:1,Resources:"@31",SecurityContext:"@32",VolumeMounts:"[@35]"},
         {Limits:"<s>",Requests:"<s>"},
-        {AllowPrivilegeEscalation:"b",Privileged:"b",ReadOnlyRootFilesystem:"b",RunAsGroup:"n",RunAsNonRoot:"b",RunAsUser:"n"},
+        {AllowPrivilegeEscalation:"b",Capabilities:"@33",Privileged:"b",ReadOnlyRootFilesystem:"b",RunAsGroup:"n",RunAsNonRoot:"b",RunAsUser:"n",SeccompProfile:"@34"},
+        {Add:"[s]",Drop:"[s]"},
+        {LocalhostProfile:1,Type:1},
         {MountPath:1,Name:1,ReadOnly:"b",SubPath:1},
         {Name:1},
         {Annotations:"<s>",Labels:"<s>",Namespace:1},
-        {EmptyDir:"@37",HostPath:"@38",Name:1,PersistentVolumeClaim:"@39",Secret:"@40"},
+        {FsGroup:"n",RunAsGroup:"n",RunAsNonRoot:"b",RunAsUser:"n",SeccompProfile:"@34"},
+        {EmptyDir:"@40",HostPath:"@41",Name:1,PersistentVolumeClaim:"@42",Secret:"@43"},
         {Medium:1,SizeLimit:1},
         {Path:1},
         {ClaimName:1,ReadOnly:"b"},
         {Optional:"b",SecretName:1},
-        {MainNode:"n",NodeRangeProperties:"[@42]",NumNodes:"n"},
-        {ConsumableResourceProperties:"@1",Container:"@43",EcsProperties:"@44",EksProperties:"@28",InstanceTypes:"[s]",TargetNodes:1},
+        {MainNode:"n",NodeRangeProperties:"[@45]",NumNodes:"n"},
+        {ConsumableResourceProperties:"@1",Container:"@46",EcsProperties:"@47",EksProperties:"@28",InstanceTypes:"[s]",TargetNodes:1},
         {Command:"[s]",EnableExecuteCommand:"b",Environment:"[@4]",EphemeralStorage:"@5",ExecutionRoleArn:1,Image:1,InstanceType:1,JobRoleArn:1,LinuxParameters:"@7",LogConfiguration:"@10",Memory:"n",MountPoints:"[@12]",Privileged:"b",ReadonlyRootFilesystem:"b",RepositoryCredentials:"@14",ResourceRequirements:"[@15]",RuntimePlatform:"@16",Secrets:"[@11]",Ulimits:"[@17]",User:1,Vcpus:"n",Volumes:"[@18]"},
-        {TaskProperties:"[@45]"},
+        {TaskProperties:"[@48]"},
         {Containers:"[@25]",EnableExecuteCommand:"b",ExecutionRoleArn:1,IpcMode:1,PidMode:1,TaskRoleArn:1,Volumes:"[@18]"},
         {SkipDeregisterOnUpdate:"b"},
-        {Attempts:"n",EvaluateOnExit:"[@48]"},
+        {Attempts:"n",EvaluateOnExit:"[@51]"},
         {Action:1,OnExitCode:1,OnReason:1,OnStatusReason:1},
         {AttemptDurationSeconds:"n"}
     ]}; }
@@ -2872,7 +2875,7 @@ export function ccJobDefinitionResourcesPropertyToHclTerraform(struct?: CcJobDef
 }
 
 
-export function ccJobDefinitionEksPropertiesPodPropertiesContainersSecurityContextCapabilitiesPropertyToTerraform(struct?: CcJobDefinition.EksPropertiesPodPropertiesContainersSecurityContextCapabilitiesProperty | cdktn.IResolvable): any {
+export function ccJobDefinitionEksContainerLinuxCapabilitiesPropertyToTerraform(struct?: CcJobDefinition.EksContainerLinuxCapabilitiesProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -2884,7 +2887,7 @@ export function ccJobDefinitionEksPropertiesPodPropertiesContainersSecurityConte
 }
 
 
-export function ccJobDefinitionEksPropertiesPodPropertiesContainersSecurityContextCapabilitiesPropertyToHclTerraform(struct?: CcJobDefinition.EksPropertiesPodPropertiesContainersSecurityContextCapabilitiesProperty | cdktn.IResolvable): any {
+export function ccJobDefinitionEksContainerLinuxCapabilitiesPropertyToHclTerraform(struct?: CcJobDefinition.EksContainerLinuxCapabilitiesProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -2909,7 +2912,7 @@ export function ccJobDefinitionEksPropertiesPodPropertiesContainersSecurityConte
 }
 
 
-export function ccJobDefinitionEksPropertiesPodPropertiesContainersSecurityContextSeccompProfilePropertyToTerraform(struct?: CcJobDefinition.EksPropertiesPodPropertiesContainersSecurityContextSeccompProfileProperty | cdktn.IResolvable): any {
+export function ccJobDefinitionEksSeccompProfilePropertyToTerraform(struct?: CcJobDefinition.EksSeccompProfileProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -2921,7 +2924,7 @@ export function ccJobDefinitionEksPropertiesPodPropertiesContainersSecurityConte
 }
 
 
-export function ccJobDefinitionEksPropertiesPodPropertiesContainersSecurityContextSeccompProfilePropertyToHclTerraform(struct?: CcJobDefinition.EksPropertiesPodPropertiesContainersSecurityContextSeccompProfileProperty | cdktn.IResolvable): any {
+export function ccJobDefinitionEksSeccompProfilePropertyToHclTerraform(struct?: CcJobDefinition.EksSeccompProfileProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -2953,13 +2956,13 @@ export function ccJobDefinitionSecurityContextPropertyToTerraform(struct?: CcJob
     }
     return {
         allow_privilege_escalation: cdktn.booleanToTerraform(struct!.allowPrivilegeEscalation),
-        capabilities: ccJobDefinitionEksPropertiesPodPropertiesContainersSecurityContextCapabilitiesPropertyToTerraform(struct!.capabilities),
+        capabilities: ccJobDefinitionEksContainerLinuxCapabilitiesPropertyToTerraform(struct!.capabilities),
         privileged: cdktn.booleanToTerraform(struct!.privileged),
         read_only_root_filesystem: cdktn.booleanToTerraform(struct!.readOnlyRootFilesystem),
         run_as_group: cdktn.numberToTerraform(struct!.runAsGroup),
         run_as_non_root: cdktn.booleanToTerraform(struct!.runAsNonRoot),
         run_as_user: cdktn.numberToTerraform(struct!.runAsUser),
-        seccomp_profile: ccJobDefinitionEksPropertiesPodPropertiesContainersSecurityContextSeccompProfilePropertyToTerraform(struct!.seccompProfile),
+        seccomp_profile: ccJobDefinitionEksSeccompProfilePropertyToTerraform(struct!.seccompProfile),
     }
 }
 
@@ -2977,10 +2980,10 @@ export function ccJobDefinitionSecurityContextPropertyToHclTerraform(struct?: Cc
             storageClassType: "boolean",
         },
         capabilities: {
-            value: ccJobDefinitionEksPropertiesPodPropertiesContainersSecurityContextCapabilitiesPropertyToHclTerraform(struct!.capabilities),
+            value: ccJobDefinitionEksContainerLinuxCapabilitiesPropertyToHclTerraform(struct!.capabilities),
             isBlock: true,
             type: "struct",
-            storageClassType: "EksPropertiesPodPropertiesContainersSecurityContextCapabilitiesProperty",
+            storageClassType: "EksContainerLinuxCapabilitiesProperty",
         },
         privileged: {
             value: cdktn.booleanToHclTerraform(struct!.privileged),
@@ -3013,10 +3016,10 @@ export function ccJobDefinitionSecurityContextPropertyToHclTerraform(struct?: Cc
             storageClassType: "number",
         },
         seccomp_profile: {
-            value: ccJobDefinitionEksPropertiesPodPropertiesContainersSecurityContextSeccompProfilePropertyToHclTerraform(struct!.seccompProfile),
+            value: ccJobDefinitionEksSeccompProfilePropertyToHclTerraform(struct!.seccompProfile),
             isBlock: true,
             type: "struct",
-            storageClassType: "EksPropertiesPodPropertiesContainersSecurityContextSeccompProfileProperty",
+            storageClassType: "EksSeccompProfileProperty",
         },
     };
 
@@ -3637,7 +3640,7 @@ export function ccJobDefinitionEksPropertiesPodPropertiesSecurityContextSeccompP
 }
 
 
-export function ccJobDefinitionEksPropertiesPodPropertiesSecurityContextPropertyToTerraform(struct?: CcJobDefinition.EksPropertiesPodPropertiesSecurityContextProperty | cdktn.IResolvable): any {
+export function ccJobDefinitionEksPodSecurityContextPropertyToTerraform(struct?: CcJobDefinition.EksPodSecurityContextProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -3652,7 +3655,7 @@ export function ccJobDefinitionEksPropertiesPodPropertiesSecurityContextProperty
 }
 
 
-export function ccJobDefinitionEksPropertiesPodPropertiesSecurityContextPropertyToHclTerraform(struct?: CcJobDefinition.EksPropertiesPodPropertiesSecurityContextProperty | cdktn.IResolvable): any {
+export function ccJobDefinitionEksPodSecurityContextPropertyToHclTerraform(struct?: CcJobDefinition.EksPodSecurityContextProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -3906,7 +3909,7 @@ export function ccJobDefinitionPodPropertiesPropertyToTerraform(struct?: CcJobDe
         image_pull_secrets: cdktn.listMapper(ccJobDefinitionImagePullSecretPropertyToTerraform, false)(struct!.imagePullSecrets),
         init_containers: cdktn.listMapper(ccJobDefinitionEksPropertiesPodPropertiesInitContainersPropertyToTerraform, false)(struct!.initContainers),
         metadata: ccJobDefinitionEksMetadataPropertyToTerraform(struct!.metadata),
-        security_context: ccJobDefinitionEksPropertiesPodPropertiesSecurityContextPropertyToTerraform(struct!.securityContext),
+        security_context: ccJobDefinitionEksPodSecurityContextPropertyToTerraform(struct!.securityContext),
         service_account_name: cdktn.stringToTerraform(struct!.serviceAccountName),
         share_process_namespace: cdktn.booleanToTerraform(struct!.shareProcessNamespace),
         volumes: cdktn.listMapper(ccJobDefinitionEksVolumePropertyToTerraform, false)(struct!.volumes),
@@ -3957,10 +3960,10 @@ export function ccJobDefinitionPodPropertiesPropertyToHclTerraform(struct?: CcJo
             storageClassType: "EksMetadataProperty",
         },
         security_context: {
-            value: ccJobDefinitionEksPropertiesPodPropertiesSecurityContextPropertyToHclTerraform(struct!.securityContext),
+            value: ccJobDefinitionEksPodSecurityContextPropertyToHclTerraform(struct!.securityContext),
             isBlock: true,
             type: "struct",
-            storageClassType: "EksPropertiesPodPropertiesSecurityContextProperty",
+            storageClassType: "EksPodSecurityContextProperty",
         },
         service_account_name: {
             value: cdktn.stringToHclTerraform(struct!.serviceAccountName),
@@ -14229,7 +14232,7 @@ export class ResourcesPropertyOutputReference extends cdktn.ComplexObject {
         return this._requests;
     }
 }
-export interface EksPropertiesPodPropertiesContainersSecurityContextCapabilitiesProperty {
+export interface EksContainerLinuxCapabilitiesProperty {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/batch_job_definition#add CcJobDefinition#add}
     */
@@ -14239,7 +14242,7 @@ export interface EksPropertiesPodPropertiesContainersSecurityContextCapabilities
     */
     readonly drop?: string[];
 }
-export class EksPropertiesPodPropertiesContainersSecurityContextCapabilitiesPropertyOutputReference extends cdktn.ComplexObject {
+export class EksContainerLinuxCapabilitiesPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -14251,7 +14254,7 @@ export class EksPropertiesPodPropertiesContainersSecurityContextCapabilitiesProp
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): EksPropertiesPodPropertiesContainersSecurityContextCapabilitiesProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): EksContainerLinuxCapabilitiesProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -14268,7 +14271,7 @@ export class EksPropertiesPodPropertiesContainersSecurityContextCapabilitiesProp
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: EksPropertiesPodPropertiesContainersSecurityContextCapabilitiesProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: EksContainerLinuxCapabilitiesProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -14319,7 +14322,7 @@ export class EksPropertiesPodPropertiesContainersSecurityContextCapabilitiesProp
         return this._drop;
     }
 }
-export interface EksPropertiesPodPropertiesContainersSecurityContextSeccompProfileProperty {
+export interface EksSeccompProfileProperty {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/batch_job_definition#localhost_profile CcJobDefinition#localhost_profile}
     */
@@ -14329,7 +14332,7 @@ export interface EksPropertiesPodPropertiesContainersSecurityContextSeccompProfi
     */
     readonly type?: string;
 }
-export class EksPropertiesPodPropertiesContainersSecurityContextSeccompProfilePropertyOutputReference extends cdktn.ComplexObject {
+export class EksSeccompProfilePropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -14341,7 +14344,7 @@ export class EksPropertiesPodPropertiesContainersSecurityContextSeccompProfilePr
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): EksPropertiesPodPropertiesContainersSecurityContextSeccompProfileProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): EksSeccompProfileProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -14358,7 +14361,7 @@ export class EksPropertiesPodPropertiesContainersSecurityContextSeccompProfilePr
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: EksPropertiesPodPropertiesContainersSecurityContextSeccompProfileProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: EksSeccompProfileProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -14417,7 +14420,7 @@ export interface SecurityContextProperty {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/batch_job_definition#capabilities CcJobDefinition#capabilities}
     */
-    readonly capabilities?: EksPropertiesPodPropertiesContainersSecurityContextCapabilitiesProperty;
+    readonly capabilities?: EksContainerLinuxCapabilitiesProperty;
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/batch_job_definition#privileged CcJobDefinition#privileged}
     */
@@ -14441,7 +14444,7 @@ export interface SecurityContextProperty {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/batch_job_definition#seccomp_profile CcJobDefinition#seccomp_profile}
     */
-    readonly seccompProfile?: EksPropertiesPodPropertiesContainersSecurityContextSeccompProfileProperty;
+    readonly seccompProfile?: EksSeccompProfileProperty;
 }
 export class SecurityContextPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
@@ -14544,11 +14547,11 @@ export class SecurityContextPropertyOutputReference extends cdktn.ComplexObject 
     }
 
     // capabilities - computed: true, optional: true, required: false
-    private _capabilities = new EksPropertiesPodPropertiesContainersSecurityContextCapabilitiesPropertyOutputReference(this, "capabilities");
+    private _capabilities = new EksContainerLinuxCapabilitiesPropertyOutputReference(this, "capabilities");
     public get capabilities() {
         return this._capabilities;
     }
-    public putCapabilities(value: EksPropertiesPodPropertiesContainersSecurityContextCapabilitiesProperty) {
+    public putCapabilities(value: EksContainerLinuxCapabilitiesProperty) {
         this._capabilities.internalValue = value;
     }
     public resetCapabilities() {
@@ -14640,11 +14643,11 @@ export class SecurityContextPropertyOutputReference extends cdktn.ComplexObject 
     }
 
     // seccomp_profile - computed: true, optional: true, required: false
-    private _seccompProfile = new EksPropertiesPodPropertiesContainersSecurityContextSeccompProfilePropertyOutputReference(this, "seccomp_profile");
+    private _seccompProfile = new EksSeccompProfilePropertyOutputReference(this, "seccomp_profile");
     public get seccompProfile() {
         return this._seccompProfile;
     }
-    public putSeccompProfile(value: EksPropertiesPodPropertiesContainersSecurityContextSeccompProfileProperty) {
+    public putSeccompProfile(value: EksSeccompProfileProperty) {
         this._seccompProfile.internalValue = value;
     }
     public resetSeccompProfile() {
@@ -16491,7 +16494,7 @@ export class EksPropertiesPodPropertiesSecurityContextSeccompProfilePropertyOutp
         return this._type;
     }
 }
-export interface EksPropertiesPodPropertiesSecurityContextProperty {
+export interface EksPodSecurityContextProperty {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/batch_job_definition#fs_group CcJobDefinition#fs_group}
     */
@@ -16513,7 +16516,7 @@ export interface EksPropertiesPodPropertiesSecurityContextProperty {
     */
     readonly seccompProfile?: EksPropertiesPodPropertiesSecurityContextSeccompProfileProperty;
 }
-export class EksPropertiesPodPropertiesSecurityContextPropertyOutputReference extends cdktn.ComplexObject {
+export class EksPodSecurityContextPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -16525,7 +16528,7 @@ export class EksPropertiesPodPropertiesSecurityContextPropertyOutputReference ex
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): EksPropertiesPodPropertiesSecurityContextProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): EksPodSecurityContextProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -16554,7 +16557,7 @@ export class EksPropertiesPodPropertiesSecurityContextPropertyOutputReference ex
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: EksPropertiesPodPropertiesSecurityContextProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: EksPodSecurityContextProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -17211,7 +17214,7 @@ export interface PodPropertiesProperty {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/batch_job_definition#security_context CcJobDefinition#security_context}
     */
-    readonly securityContext?: EksPropertiesPodPropertiesSecurityContextProperty;
+    readonly securityContext?: EksPodSecurityContextProperty;
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/batch_job_definition#service_account_name CcJobDefinition#service_account_name}
     */
@@ -17418,11 +17421,11 @@ export class PodPropertiesPropertyOutputReference extends cdktn.ComplexObject {
     }
 
     // security_context - computed: true, optional: true, required: false
-    private _securityContext = new EksPropertiesPodPropertiesSecurityContextPropertyOutputReference(this, "security_context");
+    private _securityContext = new EksPodSecurityContextPropertyOutputReference(this, "security_context");
     public get securityContext() {
         return this._securityContext;
     }
-    public putSecurityContext(value: EksPropertiesPodPropertiesSecurityContextProperty) {
+    public putSecurityContext(value: EksPodSecurityContextProperty) {
         this._securityContext.internalValue = value;
     }
     public resetSecurityContext() {

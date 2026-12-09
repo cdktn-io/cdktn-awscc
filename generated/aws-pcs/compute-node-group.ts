@@ -131,7 +131,7 @@ export class CcComputeNodeGroup extends cdktn.TerraformResource {
 
     /** @internal */
     public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::PCS::ComputeNodeGroup",l:[
-        {AmiId:1,ClusterId:1,CustomLaunchTemplate:"@1",IamInstanceProfileArn:1,InstanceConfigs:"[@2]",Name:1,NodeLifecycleActions:"@3",PurchaseOption:1,ScalingConfiguration:"@7",SlurmConfiguration:"@8",SpotOptions:"@10",SubnetIds:"[s]",Tags:"<s>"},
+        {AmiId:1,ClusterId:1,CustomLaunchTemplate:"@1",IamInstanceProfileArn:1,InstanceConfigs:"[@2]",LaunchTemplateMode:1,Name:1,NodeLifecycleActions:"@3",PurchaseOption:1,ScalingConfiguration:"@7",SecurityGroupIds:"[s]",SlurmConfiguration:"@8",SpotOptions:"@10",SshKeyName:1,SubnetIds:"[s]",Tags:"<s>"},
         {TemplateId:1,Version:1},
         {InstanceType:1},
         {ScriptCachingPolicy:1,Stages:"@4"},

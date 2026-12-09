@@ -149,7 +149,7 @@ export class CcDomain extends cdktn.TerraformResource {
 
     /** @internal */
     public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::OpenSearchService::Domain",l:[
-        {AIMLOptions:"@1",AccessPolicies:"j",AdvancedOptions:"<s>",AdvancedSecurityOptions:"@3",AutomatedSnapshotPauseOptions:"@9",ClusterConfig:"@10",CognitoOptions:"@14",DeploymentStrategyOptions:"@15",DomainArn:0,DomainEndpointOptions:"@16",DomainName:1,EBSOptions:"@17",EncryptionAtRestOptions:"@18",EngineMode:1,EngineVersion:1,IPAddressType:1,IdentityCenterOptions:"@19",LogPublishingOptions:"<@20>",NodeToNodeEncryptionOptions:"@2",OffPeakWindowOptions:"@21",SkipShardMigrationWait:"b",SnapshotOptions:"@24",SoftwareUpdateOptions:"@25",Tags:"[@26]",UseCase:1,VPCOptions:"@27"},
+        {AIMLOptions:"@1",AcceptedWarnings:"[s]",AccessPolicies:"j",AdvancedOptions:"<s>",AdvancedSecurityOptions:"@3",AutomatedSnapshotPauseOptions:"@9",ClusterConfig:"@10",CognitoOptions:"@14",DeploymentStrategyOptions:"@15",DomainArn:0,DomainEndpointOptions:"@16",DomainName:1,EBSOptions:"@17",EncryptionAtRestOptions:"@18",EngineMode:1,EngineVersion:1,IPAddressType:1,IdentityCenterOptions:"@19",LogPublishingOptions:"<@20>",NodeToNodeEncryptionOptions:"@2",OffPeakWindowOptions:"@21",SkipShardMigrationWait:"b",SnapshotOptions:"@24",SoftwareUpdateOptions:"@25",Tags:"[@26]",UseCase:1,VPCOptions:"@27"},
         {S3VectorsEngine:"@2",ServerlessVectorAcceleration:"@2"},
         {Enabled:"b"},
         {AnonymousAuthDisableDate:0,AnonymousAuthEnabled:"b",Enabled:"b",IAMFederationOptions:"@4",InternalUserDatabaseEnabled:"b",JWTOptions:"@5",MasterUserOptions:"@6",SAMLOptions:"@7"},
@@ -167,7 +167,7 @@ export class CcDomain extends cdktn.TerraformResource {
         {DeploymentStrategy:1},
         {CustomEndpoint:1,CustomEndpointCertificateArn:1,CustomEndpointEnabled:"b",EnforceHTTPS:"b",TLSSecurityPolicy:1},
         {EBSEnabled:"b",Iops:"n",Throughput:"n",VolumeSize:"n",VolumeType:1},
-        {Enabled:"b",KmsKeyId:1},
+        {Enabled:"b",EncryptionMode:1,KmsKeyId:1},
         {EnabledAPIAccess:"b",IdentityCenterApplicationARN:0,IdentityCenterInstanceARN:1,IdentityStoreId:0,RolesKey:1,SubjectKey:1},
         {CloudWatchLogsLogGroupArn:["s","cloudwatch_logs_log_group_arn"],Enabled:"b"},
         {Enabled:"b",OffPeakWindow:"@22"},

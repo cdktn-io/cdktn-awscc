@@ -42,6 +42,11 @@ them). `aws-eks-v2` also claims `AWS::EKS`; `aws-eks` still wins by sort order. 
 `.ts` files are unchanged between `a9e6639d` and v2.275.0, so they needed no update for the newer
 `@aws-cdk/service-spec-types` 0.0.288.
 
+**aws-cdk-lib v2.278.0 check** (2026-12-09, spec bump to `@aws-cdk/aws-service-spec` 0.1.234 /
+`@aws-cdk/service-spec-types` 0.0.300, the versions v2.278.0 pins): no re-copy. `scope-map.json` and the
+three vendored spec2cdk `.ts` files are byte-identical between v2.275.0 (`de532360`) and v2.278.0
+(`56ba5621`), so the rows keep their origin commits.
+
 **cdktn v0.25.1 refresh** (2026-12-06, dependency bump to cdktn 0.25.1): the `src/vendored/cdktn/**`
 rows now point at cdk-terrain tag `v0.25.1` (`4c32282398d83ae2fa5a4be74a424201f1c90d13`). Seven
 files changed upstream since `358edc7c3` and were re-copied with

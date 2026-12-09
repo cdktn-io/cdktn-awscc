@@ -2,8 +2,8 @@
   "awsccProviderVersion": "1.112.0",
   "coverage": {
     "attributes": {
-      "mapped": 15,
-      "total": 27
+      "mapped": 16,
+      "total": 31
     },
     "coercions": {
       "byKind": {
@@ -16,11 +16,11 @@
       "total": 28
     },
     "properties": {
-      "entries": 101,
-      "nestedMapped": 49,
-      "nestedTotal": 50,
-      "topLevelMapped": 53,
-      "topLevelTotal": 101
+      "entries": 96,
+      "nestedMapped": 45,
+      "nestedTotal": 46,
+      "topLevelMapped": 52,
+      "topLevelTotal": 99
     },
     "ref": {
       "composite": 6,
@@ -45,7 +45,7 @@
     "aws-events": "aws-events.json",
     "aws-glue": "aws-glue.json",
     "aws-iam": "aws-iam.json",
-    "aws-iotevents": "aws-iotevents.json",
+    "aws-sagemaker": "aws-sagemaker.json",
     "aws-sns": "aws-sns.json",
     "aws-sqs": "aws-sqs.json"
   },
@@ -201,13 +201,6 @@
       "state": "generated",
       "tfType": "awscc_iam_user_policy"
     },
-    "AWS::IoTEvents::AlarmModel": {
-      "binding": "aws_iotevents.CcAlarmModel",
-      "className": "CcAlarmModel",
-      "module": "aws-iotevents",
-      "state": "generated",
-      "tfType": "awscc_iotevents_alarm_model"
-    },
     "AWS::SNS::TopicInlinePolicy": {
       "binding": "aws_sns.CcTopicInlinePolicy",
       "className": "CcTopicInlinePolicy",
@@ -291,6 +284,13 @@
           "tfType": "awscc_sqs_queue_inline_policy"
         }
       ]
+    },
+    "AWS::SageMaker::ExperimentTrialComponent": {
+      "binding": "aws_sagemaker.CcExperimentTrialComponent",
+      "className": "CcExperimentTrialComponent",
+      "module": "aws-sagemaker",
+      "state": "generated",
+      "tfType": "awscc_sagemaker_experiment_trial_component"
     }
   }
 }

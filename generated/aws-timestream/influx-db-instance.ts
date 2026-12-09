@@ -149,7 +149,7 @@ export class CcInfluxDBInstance extends cdktn.TerraformResource {
 
     /** @internal */
     public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Timestream::InfluxDBInstance",l:[
-        {AllocatedStorage:"n",Bucket:1,DbInstanceType:1,DbParameterGroupIdentifier:1,DbStorageType:1,DeploymentType:1,LogDeliveryConfiguration:"@1",MaintenanceSchedule:"@3",Name:1,NetworkType:1,Organization:1,Password:1,Port:"n",PubliclyAccessible:"b",Tags:"(@4)",Username:1,VpcSecurityGroupIds:"[s]",VpcSubnetIds:"[s]"},
+        {AllocatedStorage:"n",Bucket:1,DbInstanceType:1,DbParameterGroupIdentifier:1,DbStorageType:1,DeploymentType:1,KmsKeyId:1,LogDeliveryConfiguration:"@1",MaintenanceSchedule:"@3",Name:1,NetworkType:1,Organization:1,Password:1,Port:"n",PubliclyAccessible:"b",Tags:"(@4)",Username:1,VpcSecurityGroupIds:"[s]",VpcSubnetIds:"[s]"},
         {S3Configuration:"@2"},
         {BucketName:1,Enabled:"b"},
         {PreferredMaintenanceWindow:1,Timezone:1},

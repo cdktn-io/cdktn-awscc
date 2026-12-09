@@ -85,10 +85,11 @@ export class CcWorkflow extends cdktn.TerraformResource {
 
     /** @internal */
     public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::MWAAServerless::Workflow",l:[
-        {Code:"@1",DefinitionS3Location:"@2",Description:1,EncryptionConfiguration:"@3",LoggingConfiguration:"@4",Name:1,NetworkConfiguration:"@5",RoleArn:1,Tags:"<s>",TriggerMode:1},
+        {Code:"@1",DefinitionS3Location:"@2",Description:1,EncryptionConfiguration:"@3",Environment:"@4",LoggingConfiguration:"@5",Name:1,NetworkConfiguration:"@6",RoleArn:1,Tags:"<s>",TriggerMode:1},
         {S3Location:"@2"},
         {Bucket:1,ObjectKey:1,VersionId:1},
         {KmsKeyId:1,Type:1},
+        {Variables:"<s>"},
         {LogGroupName:1},
         {SecurityGroupIds:"[s]",SubnetIds:"[s]"}
     ]}; }

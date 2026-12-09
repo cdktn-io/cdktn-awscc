@@ -95,13 +95,17 @@ export class CcCalculatedAttributeDefinition extends cdktn.TerraformResource {
 
     /** @internal */
     public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::CustomerProfiles::CalculatedAttributeDefinition",l:[
-        {AttributeDetails:"@1",CalculatedAttributeName:1,Conditions:"@3",Description:1,DisplayName:1,DomainName:1,Statistic:1,Tags:"(@7)",UseHistoricalData:"b"},
+        {AttributeDetails:"@1",CalculatedAttributeName:1,Conditions:"@3",Description:1,DisplayName:1,DomainName:1,Filter:"@7",Statistic:1,Tags:"(@11)",UseHistoricalData:"b"},
         {Attributes:"(@2)",Expression:1},
         {Name:1},
         {ObjectCount:"n",Range:"@4",Threshold:"@6"},
         {TimestampFormat:1,TimestampSource:1,Unit:1,Value:"n",ValueRange:"@5"},
         {End:"n",Start:"n"},
         {Operator:1,Value:1},
+        {Groups:"(@8)",Include:1},
+        {Dimensions:"(@9)",Type:1},
+        {Attributes:"<@10>"},
+        {DimensionType:1,Values:"(s)"},
         {Key:1,Value:1}
     ]}; }
     /** @internal */
@@ -662,7 +666,7 @@ export function ccCalculatedAttributeDefinitionConditionsPropertyToHclTerraform(
 }
 
 
-export function ccCalculatedAttributeDefinitionAttributesPropertyToTerraform(struct?: CcCalculatedAttributeDefinition.AttributesProperty | cdktn.IResolvable): any {
+export function ccCalculatedAttributeDefinitionFilterAttributeDimensionPropertyToTerraform(struct?: CcCalculatedAttributeDefinition.FilterAttributeDimensionProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -674,7 +678,7 @@ export function ccCalculatedAttributeDefinitionAttributesPropertyToTerraform(str
 }
 
 
-export function ccCalculatedAttributeDefinitionAttributesPropertyToHclTerraform(struct?: CcCalculatedAttributeDefinition.AttributesProperty | cdktn.IResolvable): any {
+export function ccCalculatedAttributeDefinitionFilterAttributeDimensionPropertyToHclTerraform(struct?: CcCalculatedAttributeDefinition.FilterAttributeDimensionProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -699,28 +703,28 @@ export function ccCalculatedAttributeDefinitionAttributesPropertyToHclTerraform(
 }
 
 
-export function ccCalculatedAttributeDefinitionDimensionsPropertyToTerraform(struct?: CcCalculatedAttributeDefinition.DimensionsProperty | cdktn.IResolvable): any {
+export function ccCalculatedAttributeDefinitionFilterDimensionPropertyToTerraform(struct?: CcCalculatedAttributeDefinition.FilterDimensionProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
-        attributes: cdktn.hashMapper(ccCalculatedAttributeDefinitionAttributesPropertyToTerraform)(struct!.attributes),
+        attributes: cdktn.hashMapper(ccCalculatedAttributeDefinitionFilterAttributeDimensionPropertyToTerraform)(struct!.attributes),
     }
 }
 
 
-export function ccCalculatedAttributeDefinitionDimensionsPropertyToHclTerraform(struct?: CcCalculatedAttributeDefinition.DimensionsProperty | cdktn.IResolvable): any {
+export function ccCalculatedAttributeDefinitionFilterDimensionPropertyToHclTerraform(struct?: CcCalculatedAttributeDefinition.FilterDimensionProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     const attrs = {
         attributes: {
-            value: cdktn.hashMapperHcl(ccCalculatedAttributeDefinitionAttributesPropertyToHclTerraform)(struct!.attributes),
+            value: cdktn.hashMapperHcl(ccCalculatedAttributeDefinitionFilterAttributeDimensionPropertyToHclTerraform)(struct!.attributes),
             isBlock: true,
             type: "map",
-            storageClassType: "AttributesPropertyMap",
+            storageClassType: "FilterAttributeDimensionPropertyMap",
         },
     };
 
@@ -729,29 +733,29 @@ export function ccCalculatedAttributeDefinitionDimensionsPropertyToHclTerraform(
 }
 
 
-export function ccCalculatedAttributeDefinitionGroupsPropertyToTerraform(struct?: CcCalculatedAttributeDefinition.GroupsProperty | cdktn.IResolvable): any {
+export function ccCalculatedAttributeDefinitionFilterGroupPropertyToTerraform(struct?: CcCalculatedAttributeDefinition.FilterGroupProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
-        dimensions: cdktn.listMapper(ccCalculatedAttributeDefinitionDimensionsPropertyToTerraform, false)(struct!.dimensions),
+        dimensions: cdktn.listMapper(ccCalculatedAttributeDefinitionFilterDimensionPropertyToTerraform, false)(struct!.dimensions),
         type: cdktn.stringToTerraform(struct!.type),
     }
 }
 
 
-export function ccCalculatedAttributeDefinitionGroupsPropertyToHclTerraform(struct?: CcCalculatedAttributeDefinition.GroupsProperty | cdktn.IResolvable): any {
+export function ccCalculatedAttributeDefinitionFilterGroupPropertyToHclTerraform(struct?: CcCalculatedAttributeDefinition.FilterGroupProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     const attrs = {
         dimensions: {
-            value: cdktn.listMapperHcl(ccCalculatedAttributeDefinitionDimensionsPropertyToHclTerraform, false)(struct!.dimensions),
+            value: cdktn.listMapperHcl(ccCalculatedAttributeDefinitionFilterDimensionPropertyToHclTerraform, false)(struct!.dimensions),
             isBlock: true,
             type: "set",
-            storageClassType: "DimensionsPropertyList",
+            storageClassType: "FilterDimensionPropertyList",
         },
         type: {
             value: cdktn.stringToHclTerraform(struct!.type),
@@ -772,7 +776,7 @@ export function ccCalculatedAttributeDefinitionFilterPropertyToTerraform(struct?
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
-        groups: cdktn.listMapper(ccCalculatedAttributeDefinitionGroupsPropertyToTerraform, false)(struct!.groups),
+        groups: cdktn.listMapper(ccCalculatedAttributeDefinitionFilterGroupPropertyToTerraform, false)(struct!.groups),
         include: cdktn.stringToTerraform(struct!.include),
     }
 }
@@ -785,10 +789,10 @@ export function ccCalculatedAttributeDefinitionFilterPropertyToHclTerraform(stru
     }
     const attrs = {
         groups: {
-            value: cdktn.listMapperHcl(ccCalculatedAttributeDefinitionGroupsPropertyToHclTerraform, false)(struct!.groups),
+            value: cdktn.listMapperHcl(ccCalculatedAttributeDefinitionFilterGroupPropertyToHclTerraform, false)(struct!.groups),
             isBlock: true,
             type: "set",
-            storageClassType: "GroupsPropertyList",
+            storageClassType: "FilterGroupPropertyList",
         },
         include: {
             value: cdktn.stringToHclTerraform(struct!.include),
@@ -1523,7 +1527,7 @@ export class ConditionsPropertyOutputReference extends cdktn.ComplexObject {
         return this._threshold.internalValue;
     }
 }
-export interface AttributesProperty {
+export interface FilterAttributeDimensionProperty {
     /**
     * The action to filter with.
     *
@@ -1537,7 +1541,7 @@ export interface AttributesProperty {
     */
     readonly values?: string[];
 }
-export class AttributesPropertyOutputReference extends cdktn.ComplexObject {
+export class FilterAttributeDimensionPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -1550,7 +1554,7 @@ export class AttributesPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, false, complexObjectKey);
     }
 
-    public get internalValue(): AttributesProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): FilterAttributeDimensionProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -1567,7 +1571,7 @@ export class AttributesPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: AttributesProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: FilterAttributeDimensionProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -1619,8 +1623,8 @@ export class AttributesPropertyOutputReference extends cdktn.ComplexObject {
     }
 }
 
-export class AttributesPropertyMap extends cdktn.ComplexMap {
-    public internalValue? : { [key: string]: AttributesProperty } | cdktn.IResolvable
+export class FilterAttributeDimensionPropertyMap extends cdktn.ComplexMap {
+    public internalValue? : { [key: string]: FilterAttributeDimensionProperty } | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -1633,19 +1637,19 @@ export class AttributesPropertyMap extends cdktn.ComplexMap {
     /**
     * @param key the key of the item to return
     */
-    public get(key: string): AttributesPropertyOutputReference {
-        return new AttributesPropertyOutputReference(this.terraformResource, this.terraformAttribute, key);
+    public get(key: string): FilterAttributeDimensionPropertyOutputReference {
+        return new FilterAttributeDimensionPropertyOutputReference(this.terraformResource, this.terraformAttribute, key);
     }
 }
-export interface DimensionsProperty {
+export interface FilterDimensionProperty {
     /**
     * Is the attribute within the FilterDimension map
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/customerprofiles_calculated_attribute_definition#attributes CcCalculatedAttributeDefinition#attributes}
     */
-    readonly attributes?: { [key: string]: AttributesProperty } | cdktn.IResolvable;
+    readonly attributes?: { [key: string]: FilterAttributeDimensionProperty } | cdktn.IResolvable;
 }
-export class DimensionsPropertyOutputReference extends cdktn.ComplexObject {
+export class FilterDimensionPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -1659,7 +1663,7 @@ export class DimensionsPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): DimensionsProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): FilterDimensionProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -1672,7 +1676,7 @@ export class DimensionsPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: DimensionsProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: FilterDimensionProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -1690,11 +1694,11 @@ export class DimensionsPropertyOutputReference extends cdktn.ComplexObject {
     }
 
     // attributes - computed: true, optional: true, required: false
-    private _attributes = new AttributesPropertyMap(this, "attributes");
+    private _attributes = new FilterAttributeDimensionPropertyMap(this, "attributes");
     public get attributes() {
         return this._attributes;
     }
-    public putAttributes(value: { [key: string]: AttributesProperty } | cdktn.IResolvable) {
+    public putAttributes(value: { [key: string]: FilterAttributeDimensionProperty } | cdktn.IResolvable) {
         this._attributes.internalValue = value;
     }
     public resetAttributes() {
@@ -1706,8 +1710,8 @@ export class DimensionsPropertyOutputReference extends cdktn.ComplexObject {
     }
 }
 
-export class DimensionsPropertyList extends cdktn.ComplexList {
-    public internalValue? : DimensionsProperty[] | cdktn.IResolvable
+export class FilterDimensionPropertyList extends cdktn.ComplexList {
+    public internalValue? : FilterDimensionProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -1721,17 +1725,17 @@ export class DimensionsPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): DimensionsPropertyOutputReference {
-        return new DimensionsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): FilterDimensionPropertyOutputReference {
+        return new FilterDimensionPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
-export interface GroupsProperty {
+export interface FilterGroupProperty {
     /**
     * Object that holds the attributes to filter on.
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/customerprofiles_calculated_attribute_definition#dimensions CcCalculatedAttributeDefinition#dimensions}
     */
-    readonly dimensions?: DimensionsProperty[] | cdktn.IResolvable;
+    readonly dimensions?: FilterDimensionProperty[] | cdktn.IResolvable;
     /**
     * The type of logical relationship between the dimensions of the Filter group.
     *
@@ -1739,7 +1743,7 @@ export interface GroupsProperty {
     */
     readonly type?: string;
 }
-export class GroupsPropertyOutputReference extends cdktn.ComplexObject {
+export class FilterGroupPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -1753,7 +1757,7 @@ export class GroupsPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): GroupsProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): FilterGroupProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -1770,7 +1774,7 @@ export class GroupsPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: GroupsProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: FilterGroupProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -1790,11 +1794,11 @@ export class GroupsPropertyOutputReference extends cdktn.ComplexObject {
     }
 
     // dimensions - computed: true, optional: true, required: false
-    private _dimensions = new DimensionsPropertyList(this, "dimensions", true);
+    private _dimensions = new FilterDimensionPropertyList(this, "dimensions", true);
     public get dimensions() {
         return this._dimensions;
     }
-    public putDimensions(value: DimensionsProperty[] | cdktn.IResolvable) {
+    public putDimensions(value: FilterDimensionProperty[] | cdktn.IResolvable) {
         this._dimensions.internalValue = value;
     }
     public resetDimensions() {
@@ -1822,8 +1826,8 @@ export class GroupsPropertyOutputReference extends cdktn.ComplexObject {
     }
 }
 
-export class GroupsPropertyList extends cdktn.ComplexList {
-    public internalValue? : GroupsProperty[] | cdktn.IResolvable
+export class FilterGroupPropertyList extends cdktn.ComplexList {
+    public internalValue? : FilterGroupProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -1837,8 +1841,8 @@ export class GroupsPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): GroupsPropertyOutputReference {
-        return new GroupsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): FilterGroupPropertyOutputReference {
+        return new FilterGroupPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
 export interface FilterProperty {
@@ -1847,7 +1851,7 @@ export interface FilterProperty {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/customerprofiles_calculated_attribute_definition#groups CcCalculatedAttributeDefinition#groups}
     */
-    readonly groups?: GroupsProperty[] | cdktn.IResolvable;
+    readonly groups?: FilterGroupProperty[] | cdktn.IResolvable;
     /**
     * Define whether to include or exclude objects for Calculated Attributed calculation that fit the filter groups criteria.
     *
@@ -1904,11 +1908,11 @@ export class FilterPropertyOutputReference extends cdktn.ComplexObject {
     }
 
     // groups - computed: true, optional: true, required: false
-    private _groups = new GroupsPropertyList(this, "groups", true);
+    private _groups = new FilterGroupPropertyList(this, "groups", true);
     public get groups() {
         return this._groups;
     }
-    public putGroups(value: GroupsProperty[] | cdktn.IResolvable) {
+    public putGroups(value: FilterGroupProperty[] | cdktn.IResolvable) {
         this._groups.internalValue = value;
     }
     public resetGroups() {

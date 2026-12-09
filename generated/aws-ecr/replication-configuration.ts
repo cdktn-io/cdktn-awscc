@@ -43,7 +43,8 @@ export class CcReplicationConfiguration extends cdktn.TerraformResource {
     public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::ECR::ReplicationConfiguration",l:[
         {ReplicationConfiguration:"@1"},
         {Rules:"[@2]"},
-        {Destinations:"[@3]",RepositoryFilters:"[@4]"},
+        {DeleteReplication:"@3",Destinations:"[@4]",RepositoryFilters:"[@5]"},
+        {Enabled:"b"},
         {Region:1,RegistryId:1},
         {Filter:1,FilterType:1}
     ]}; }

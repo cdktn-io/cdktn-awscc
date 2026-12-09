@@ -72,7 +72,7 @@ export class CcMembership extends cdktn.TerraformResource {
         {CollaborationIdentifier:1,DefaultJobResultConfiguration:"@1",DefaultResultConfiguration:"@4",IsMetricsEnabled:"b",JobLogStatus:1,PaymentConfiguration:"@7",QueryLogStatus:1,Tags:"(@10)"},
         {OutputConfiguration:"@2",RoleArn:1},
         {S3:"@3"},
-        {Bucket:1,KeyPrefix:1},
+        {Bucket:1,KeyPrefix:1,ResultFormat:1},
         {OutputConfiguration:"@5",RoleArn:1},
         {S3:"@6"},
         {Bucket:1,KeyPrefix:1,ResultFormat:1,SingleFileOutput:"b"},

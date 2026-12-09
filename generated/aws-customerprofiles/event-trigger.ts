@@ -89,12 +89,16 @@ export class CcEventTrigger extends cdktn.TerraformResource {
 
     /** @internal */
     public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::CustomerProfiles::EventTrigger",l:[
-        {Description:1,DomainName:1,EventTriggerConditions:"[@1]",EventTriggerLimits:"@4",EventTriggerName:1,ObjectTypeName:1,SegmentFilter:1,Tags:"(@6)"},
+        {Description:1,DomainName:1,EventTriggerConditions:"[@1]",EventTriggerLimits:"@4",EventTriggerName:1,IntentFilterDefinition:"@6",ObjectTypeName:1,SegmentFilter:1,Tags:"(@10)"},
         {EventTriggerDimensions:"[@2]",LogicalOperator:1},
         {ObjectAttributes:"[@3]"},
         {ComparisonOperator:1,FieldName:1,Source:1,Values:"[s]"},
         {EventExpiration:"n",Periods:"[@5]"},
         {MaxInvocationsPerProfile:"n",Unit:1,Unlimited:"b",Value:"n"},
+        {Groups:"[@7]",LogicalOperator:1},
+        {Conditions:"[@8]",LogicalOperator:1},
+        {ComparisonOperator:1,Intent:"@9",Values:"[s]"},
+        {IntentDomain:1,Type:1},
         {Key:1,Value:1}
     ]}; }
     /** @internal */
@@ -620,7 +624,7 @@ export function ccEventTriggerIntentPropertyToHclTerraform(struct?: CcEventTrigg
 }
 
 
-export function ccEventTriggerConditionsPropertyToTerraform(struct?: CcEventTrigger.ConditionsProperty | cdktn.IResolvable): any {
+export function ccEventTriggerIntentFilterConditionPropertyToTerraform(struct?: CcEventTrigger.IntentFilterConditionProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -633,7 +637,7 @@ export function ccEventTriggerConditionsPropertyToTerraform(struct?: CcEventTrig
 }
 
 
-export function ccEventTriggerConditionsPropertyToHclTerraform(struct?: CcEventTrigger.ConditionsProperty | cdktn.IResolvable): any {
+export function ccEventTriggerIntentFilterConditionPropertyToHclTerraform(struct?: CcEventTrigger.IntentFilterConditionProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -664,29 +668,29 @@ export function ccEventTriggerConditionsPropertyToHclTerraform(struct?: CcEventT
 }
 
 
-export function ccEventTriggerGroupsPropertyToTerraform(struct?: CcEventTrigger.GroupsProperty | cdktn.IResolvable): any {
+export function ccEventTriggerIntentFilterGroupPropertyToTerraform(struct?: CcEventTrigger.IntentFilterGroupProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
-        conditions: cdktn.listMapper(ccEventTriggerConditionsPropertyToTerraform, false)(struct!.conditions),
+        conditions: cdktn.listMapper(ccEventTriggerIntentFilterConditionPropertyToTerraform, false)(struct!.conditions),
         logical_operator: cdktn.stringToTerraform(struct!.logicalOperator),
     }
 }
 
 
-export function ccEventTriggerGroupsPropertyToHclTerraform(struct?: CcEventTrigger.GroupsProperty | cdktn.IResolvable): any {
+export function ccEventTriggerIntentFilterGroupPropertyToHclTerraform(struct?: CcEventTrigger.IntentFilterGroupProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     const attrs = {
         conditions: {
-            value: cdktn.listMapperHcl(ccEventTriggerConditionsPropertyToHclTerraform, false)(struct!.conditions),
+            value: cdktn.listMapperHcl(ccEventTriggerIntentFilterConditionPropertyToHclTerraform, false)(struct!.conditions),
             isBlock: true,
             type: "list",
-            storageClassType: "ConditionsPropertyList",
+            storageClassType: "IntentFilterConditionPropertyList",
         },
         logical_operator: {
             value: cdktn.stringToHclTerraform(struct!.logicalOperator),
@@ -707,7 +711,7 @@ export function ccEventTriggerIntentFilterDefinitionPropertyToTerraform(struct?:
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
-        groups: cdktn.listMapper(ccEventTriggerGroupsPropertyToTerraform, false)(struct!.groups),
+        groups: cdktn.listMapper(ccEventTriggerIntentFilterGroupPropertyToTerraform, false)(struct!.groups),
         logical_operator: cdktn.stringToTerraform(struct!.logicalOperator),
     }
 }
@@ -720,10 +724,10 @@ export function ccEventTriggerIntentFilterDefinitionPropertyToHclTerraform(struc
     }
     const attrs = {
         groups: {
-            value: cdktn.listMapperHcl(ccEventTriggerGroupsPropertyToHclTerraform, false)(struct!.groups),
+            value: cdktn.listMapperHcl(ccEventTriggerIntentFilterGroupPropertyToHclTerraform, false)(struct!.groups),
             isBlock: true,
             type: "list",
-            storageClassType: "GroupsPropertyList",
+            storageClassType: "IntentFilterGroupPropertyList",
         },
         logical_operator: {
             value: cdktn.stringToHclTerraform(struct!.logicalOperator),
@@ -1497,7 +1501,7 @@ export class IntentPropertyOutputReference extends cdktn.ComplexObject {
         return this._type;
     }
 }
-export interface ConditionsProperty {
+export interface IntentFilterConditionProperty {
     /**
     * The operator used to compare the predicted intent against a list of values.
     *
@@ -1517,7 +1521,7 @@ export interface ConditionsProperty {
     */
     readonly values?: string[];
 }
-export class ConditionsPropertyOutputReference extends cdktn.ComplexObject {
+export class IntentFilterConditionPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -1531,7 +1535,7 @@ export class ConditionsPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): ConditionsProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): IntentFilterConditionProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -1552,7 +1556,7 @@ export class ConditionsPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: ConditionsProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: IntentFilterConditionProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -1622,8 +1626,8 @@ export class ConditionsPropertyOutputReference extends cdktn.ComplexObject {
     }
 }
 
-export class ConditionsPropertyList extends cdktn.ComplexList {
-    public internalValue? : ConditionsProperty[] | cdktn.IResolvable
+export class IntentFilterConditionPropertyList extends cdktn.ComplexList {
+    public internalValue? : IntentFilterConditionProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -1637,17 +1641,17 @@ export class ConditionsPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): ConditionsPropertyOutputReference {
-        return new ConditionsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): IntentFilterConditionPropertyOutputReference {
+        return new IntentFilterConditionPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
-export interface GroupsProperty {
+export interface IntentFilterGroupProperty {
     /**
     * A list of intent filter conditions.
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/customerprofiles_event_trigger#conditions CcEventTrigger#conditions}
     */
-    readonly conditions?: ConditionsProperty[] | cdktn.IResolvable;
+    readonly conditions?: IntentFilterConditionProperty[] | cdktn.IResolvable;
     /**
     * The operator used to combine multiple dimensions.
     *
@@ -1655,7 +1659,7 @@ export interface GroupsProperty {
     */
     readonly logicalOperator?: string;
 }
-export class GroupsPropertyOutputReference extends cdktn.ComplexObject {
+export class IntentFilterGroupPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -1669,7 +1673,7 @@ export class GroupsPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): GroupsProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): IntentFilterGroupProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -1686,7 +1690,7 @@ export class GroupsPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: GroupsProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: IntentFilterGroupProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -1706,11 +1710,11 @@ export class GroupsPropertyOutputReference extends cdktn.ComplexObject {
     }
 
     // conditions - computed: true, optional: true, required: false
-    private _conditions = new ConditionsPropertyList(this, "conditions", false);
+    private _conditions = new IntentFilterConditionPropertyList(this, "conditions", false);
     public get conditions() {
         return this._conditions;
     }
-    public putConditions(value: ConditionsProperty[] | cdktn.IResolvable) {
+    public putConditions(value: IntentFilterConditionProperty[] | cdktn.IResolvable) {
         this._conditions.internalValue = value;
     }
     public resetConditions() {
@@ -1738,8 +1742,8 @@ export class GroupsPropertyOutputReference extends cdktn.ComplexObject {
     }
 }
 
-export class GroupsPropertyList extends cdktn.ComplexList {
-    public internalValue? : GroupsProperty[] | cdktn.IResolvable
+export class IntentFilterGroupPropertyList extends cdktn.ComplexList {
+    public internalValue? : IntentFilterGroupProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -1753,8 +1757,8 @@ export class GroupsPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): GroupsPropertyOutputReference {
-        return new GroupsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): IntentFilterGroupPropertyOutputReference {
+        return new IntentFilterGroupPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
 export interface IntentFilterDefinitionProperty {
@@ -1763,7 +1767,7 @@ export interface IntentFilterDefinitionProperty {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/customerprofiles_event_trigger#groups CcEventTrigger#groups}
     */
-    readonly groups?: GroupsProperty[] | cdktn.IResolvable;
+    readonly groups?: IntentFilterGroupProperty[] | cdktn.IResolvable;
     /**
     * The operator used to combine multiple dimensions.
     *
@@ -1820,11 +1824,11 @@ export class IntentFilterDefinitionPropertyOutputReference extends cdktn.Complex
     }
 
     // groups - computed: true, optional: true, required: false
-    private _groups = new GroupsPropertyList(this, "groups", false);
+    private _groups = new IntentFilterGroupPropertyList(this, "groups", false);
     public get groups() {
         return this._groups;
     }
-    public putGroups(value: GroupsProperty[] | cdktn.IResolvable) {
+    public putGroups(value: IntentFilterGroupProperty[] | cdktn.IResolvable) {
         this._groups.internalValue = value;
     }
     public resetGroups() {

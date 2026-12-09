@@ -97,27 +97,34 @@ export class CcRouterInput extends cdktn.TerraformResource {
 
     /** @internal */
     public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::MediaConnect::RouterInput",l:[
-        {AvailabilityZone:1,Configuration:"@1",ContentQualityAnalysisConfiguration:"@17",MaintenanceConfiguration:"@20",MaximumBitrate:"n",Name:1,RegionName:1,RoutingScope:1,Tags:"[@22]",Tier:1,TransitEncryption:"@11"},
-        {Failover:"@2",MediaConnectFlow:"@10",MediaLiveChannel:"@13",Merge:"@14",Standard:"@16"},
-        {NetworkInterfaceArn:1,PrimarySourceIndex:"n",ProtocolConfigurations:"[@3]",SourcePriorityMode:1},
-        {Rist:"@4",Rtp:"@5",SrtCaller:"@6",SrtListener:"@9"},
+        {AvailabilityZone:1,Configuration:"@1",ContentQualityAnalysisConfiguration:"@24",MaintenanceConfiguration:"@27",MaximumBitrate:"n",Name:1,RegionName:1,RoutingScope:1,Tags:"[@29]",Tier:1,TransitEncryption:"@18"},
+        {DestinationEndpoint:"@2",Failover:"@6",MediaConnectFlow:"@17",MediaLiveChannel:"@20",Merge:"@21",Standard:"@23"},
+        {EndpointLifecycleManagement:1,SourceTransitDecryption:"@3",SourceTransitDecryptionType:1},
+        {Automatic:"j",SecretsManager:"@4"},
+        {EncryptionSecret:"@5",EncryptionSecretType:1},
+        {SecretArn:1},
+        {NetworkInterfaceArn:1,PrimarySourceIndex:"n",ProtocolConfigurations:"[@7]",SourcePriorityMode:1},
+        {Rist:"@8",RtmpPush:"@9",Rtp:"@12",SrtCaller:"@13",SrtListener:"@16"},
         {Port:"n",RecoveryLatencyMilliseconds:"n"},
+        {NamingConfiguration:"@10",NamingType:1,Port:"n"},
+        {Automatic:"j",Manual:"@11"},
+        {ApplicationName:1,StreamName:1},
         {ForwardErrorCorrection:1,Port:"n"},
-        {DecryptionConfiguration:"@7",MinimumLatencyMilliseconds:"n",SourceAddress:1,SourcePort:"n",StreamId:1},
-        {EncryptionKey:"@8"},
+        {DecryptionConfiguration:"@14",MinimumLatencyMilliseconds:"n",SourceAddress:1,SourcePort:"n",StreamId:1},
+        {EncryptionKey:"@15"},
         {RoleArn:1,SecretArn:1},
-        {DecryptionConfiguration:"@7",MinimumLatencyMilliseconds:"n",Port:"n"},
-        {FlowArn:1,FlowOutputArn:1,SourceTransitDecryption:"@11"},
-        {EncryptionKeyConfiguration:"@12",EncryptionKeyType:1},
-        {Automatic:"j",SecretsManager:"@8"},
-        {MediaLiveChannelArn:1,MediaLiveChannelOutputName:1,MediaLivePipelineId:1,SourceTransitDecryption:"@11"},
-        {MergeRecoveryWindowMilliseconds:"n",NetworkInterfaceArn:1,ProtocolConfigurations:"[@15]"},
-        {Rist:"@4",Rtp:"@5"},
-        {NetworkInterfaceArn:1,Protocol:1,ProtocolConfiguration:"@3"},
-        {ContentLevel:"@18"},
-        {BlackFrames:"@19",FrozenFrames:"@19",SilentAudio:"@19"},
+        {DecryptionConfiguration:"@14",MinimumLatencyMilliseconds:"n",Port:"n"},
+        {FlowArn:1,FlowOutputArn:1,SourceTransitDecryption:"@18"},
+        {EncryptionKeyConfiguration:"@19",EncryptionKeyType:1},
+        {Automatic:"j",SecretsManager:"@15"},
+        {MediaLiveChannelArn:1,MediaLiveChannelOutputName:1,MediaLivePipelineId:1,SourceTransitDecryption:"@18"},
+        {MergeRecoveryWindowMilliseconds:"n",NetworkInterfaceArn:1,ProtocolConfigurations:"[@22]"},
+        {Rist:"@8",Rtp:"@12",SrtCaller:"@13",SrtListener:"@16"},
+        {NetworkInterfaceArn:1,Protocol:1,ProtocolConfiguration:"@7"},
+        {ContentLevel:"@25"},
+        {BlackFrames:"@26",FrozenFrames:"@26",SilentAudio:"@26"},
         {State:1,ThresholdSeconds:"n"},
-        {Default:"j",PreferredDayTime:"@21"},
+        {Default:"j",PreferredDayTime:"@28"},
         {Day:1,Time:1},
         {Key:1,Value:1}
     ]}; }
@@ -497,7 +504,7 @@ export class CcRouterInput extends cdktn.TerraformResource {
     }
 }
 
-export function ccRouterInputEncryptionSecretPropertyToTerraform(struct?: CcRouterInput.EncryptionSecretProperty | cdktn.IResolvable): any {
+export function ccRouterInputEndpointEncryptionSecretConfigurationPropertyToTerraform(struct?: CcRouterInput.EndpointEncryptionSecretConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -508,7 +515,7 @@ export function ccRouterInputEncryptionSecretPropertyToTerraform(struct?: CcRout
 }
 
 
-export function ccRouterInputEncryptionSecretPropertyToHclTerraform(struct?: CcRouterInput.EncryptionSecretProperty | cdktn.IResolvable): any {
+export function ccRouterInputEndpointEncryptionSecretConfigurationPropertyToHclTerraform(struct?: CcRouterInput.EndpointEncryptionSecretConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -527,29 +534,29 @@ export function ccRouterInputEncryptionSecretPropertyToHclTerraform(struct?: CcR
 }
 
 
-export function ccRouterInputConfigurationDestinationEndpointSourceTransitDecryptionSecretsManagerPropertyToTerraform(struct?: CcRouterInput.ConfigurationDestinationEndpointSourceTransitDecryptionSecretsManagerProperty | cdktn.IResolvable): any {
+export function ccRouterInputSecretsManagerEndpointEncryptionConfigurationPropertyToTerraform(struct?: CcRouterInput.SecretsManagerEndpointEncryptionConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
-        encryption_secret: ccRouterInputEncryptionSecretPropertyToTerraform(struct!.encryptionSecret),
+        encryption_secret: ccRouterInputEndpointEncryptionSecretConfigurationPropertyToTerraform(struct!.encryptionSecret),
         encryption_secret_type: cdktn.stringToTerraform(struct!.encryptionSecretType),
     }
 }
 
 
-export function ccRouterInputConfigurationDestinationEndpointSourceTransitDecryptionSecretsManagerPropertyToHclTerraform(struct?: CcRouterInput.ConfigurationDestinationEndpointSourceTransitDecryptionSecretsManagerProperty | cdktn.IResolvable): any {
+export function ccRouterInputSecretsManagerEndpointEncryptionConfigurationPropertyToHclTerraform(struct?: CcRouterInput.SecretsManagerEndpointEncryptionConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     const attrs = {
         encryption_secret: {
-            value: ccRouterInputEncryptionSecretPropertyToHclTerraform(struct!.encryptionSecret),
+            value: ccRouterInputEndpointEncryptionSecretConfigurationPropertyToHclTerraform(struct!.encryptionSecret),
             isBlock: true,
             type: "struct",
-            storageClassType: "EncryptionSecretProperty",
+            storageClassType: "EndpointEncryptionSecretConfigurationProperty",
         },
         encryption_secret_type: {
             value: cdktn.stringToHclTerraform(struct!.encryptionSecretType),
@@ -564,19 +571,19 @@ export function ccRouterInputConfigurationDestinationEndpointSourceTransitDecryp
 }
 
 
-export function ccRouterInputSourceTransitDecryptionPropertyToTerraform(struct?: CcRouterInput.SourceTransitDecryptionProperty | cdktn.IResolvable): any {
+export function ccRouterInputEndpointEncryptionConfigurationPropertyToTerraform(struct?: CcRouterInput.EndpointEncryptionConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
         automatic: cdktn.stringToTerraform(struct!.automatic),
-        secrets_manager: ccRouterInputConfigurationDestinationEndpointSourceTransitDecryptionSecretsManagerPropertyToTerraform(struct!.secretsManager),
+        secrets_manager: ccRouterInputSecretsManagerEndpointEncryptionConfigurationPropertyToTerraform(struct!.secretsManager),
     }
 }
 
 
-export function ccRouterInputSourceTransitDecryptionPropertyToHclTerraform(struct?: CcRouterInput.SourceTransitDecryptionProperty | cdktn.IResolvable): any {
+export function ccRouterInputEndpointEncryptionConfigurationPropertyToHclTerraform(struct?: CcRouterInput.EndpointEncryptionConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -589,10 +596,10 @@ export function ccRouterInputSourceTransitDecryptionPropertyToHclTerraform(struc
             storageClassType: "string",
         },
         secrets_manager: {
-            value: ccRouterInputConfigurationDestinationEndpointSourceTransitDecryptionSecretsManagerPropertyToHclTerraform(struct!.secretsManager),
+            value: ccRouterInputSecretsManagerEndpointEncryptionConfigurationPropertyToHclTerraform(struct!.secretsManager),
             isBlock: true,
             type: "struct",
-            storageClassType: "ConfigurationDestinationEndpointSourceTransitDecryptionSecretsManagerProperty",
+            storageClassType: "SecretsManagerEndpointEncryptionConfigurationProperty",
         },
     };
 
@@ -601,20 +608,20 @@ export function ccRouterInputSourceTransitDecryptionPropertyToHclTerraform(struc
 }
 
 
-export function ccRouterInputDestinationEndpointPropertyToTerraform(struct?: CcRouterInput.DestinationEndpointProperty | cdktn.IResolvable): any {
+export function ccRouterInputDestinationEndpointRouterInputConfigurationPropertyToTerraform(struct?: CcRouterInput.DestinationEndpointRouterInputConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
         endpoint_lifecycle_management: cdktn.stringToTerraform(struct!.endpointLifecycleManagement),
-        source_transit_decryption: ccRouterInputSourceTransitDecryptionPropertyToTerraform(struct!.sourceTransitDecryption),
+        source_transit_decryption: ccRouterInputEndpointEncryptionConfigurationPropertyToTerraform(struct!.sourceTransitDecryption),
         source_transit_decryption_type: cdktn.stringToTerraform(struct!.sourceTransitDecryptionType),
     }
 }
 
 
-export function ccRouterInputDestinationEndpointPropertyToHclTerraform(struct?: CcRouterInput.DestinationEndpointProperty | cdktn.IResolvable): any {
+export function ccRouterInputDestinationEndpointRouterInputConfigurationPropertyToHclTerraform(struct?: CcRouterInput.DestinationEndpointRouterInputConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -627,10 +634,10 @@ export function ccRouterInputDestinationEndpointPropertyToHclTerraform(struct?: 
             storageClassType: "string",
         },
         source_transit_decryption: {
-            value: ccRouterInputSourceTransitDecryptionPropertyToHclTerraform(struct!.sourceTransitDecryption),
+            value: ccRouterInputEndpointEncryptionConfigurationPropertyToHclTerraform(struct!.sourceTransitDecryption),
             isBlock: true,
             type: "struct",
-            storageClassType: "SourceTransitDecryptionProperty",
+            storageClassType: "EndpointEncryptionConfigurationProperty",
         },
         source_transit_decryption_type: {
             value: cdktn.stringToHclTerraform(struct!.sourceTransitDecryptionType),
@@ -682,7 +689,7 @@ export function ccRouterInputRistRouterInputConfigurationPropertyToHclTerraform(
 }
 
 
-export function ccRouterInputConfigurationFailoverProtocolConfigurationsRtmpPushNamingConfigurationManualPropertyToTerraform(struct?: CcRouterInput.ConfigurationFailoverProtocolConfigurationsRtmpPushNamingConfigurationManualProperty | cdktn.IResolvable): any {
+export function ccRouterInputManualRtmpPushNamingConfigurationPropertyToTerraform(struct?: CcRouterInput.ManualRtmpPushNamingConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -694,7 +701,7 @@ export function ccRouterInputConfigurationFailoverProtocolConfigurationsRtmpPush
 }
 
 
-export function ccRouterInputConfigurationFailoverProtocolConfigurationsRtmpPushNamingConfigurationManualPropertyToHclTerraform(struct?: CcRouterInput.ConfigurationFailoverProtocolConfigurationsRtmpPushNamingConfigurationManualProperty | cdktn.IResolvable): any {
+export function ccRouterInputManualRtmpPushNamingConfigurationPropertyToHclTerraform(struct?: CcRouterInput.ManualRtmpPushNamingConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -719,19 +726,19 @@ export function ccRouterInputConfigurationFailoverProtocolConfigurationsRtmpPush
 }
 
 
-export function ccRouterInputConfigurationFailoverProtocolConfigurationsRtmpPushNamingConfigurationPropertyToTerraform(struct?: CcRouterInput.ConfigurationFailoverProtocolConfigurationsRtmpPushNamingConfigurationProperty | cdktn.IResolvable): any {
+export function ccRouterInputRtmpPushNamingConfigurationPropertyToTerraform(struct?: CcRouterInput.RtmpPushNamingConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
         automatic: cdktn.stringToTerraform(struct!.automatic),
-        manual: ccRouterInputConfigurationFailoverProtocolConfigurationsRtmpPushNamingConfigurationManualPropertyToTerraform(struct!.manual),
+        manual: ccRouterInputManualRtmpPushNamingConfigurationPropertyToTerraform(struct!.manual),
     }
 }
 
 
-export function ccRouterInputConfigurationFailoverProtocolConfigurationsRtmpPushNamingConfigurationPropertyToHclTerraform(struct?: CcRouterInput.ConfigurationFailoverProtocolConfigurationsRtmpPushNamingConfigurationProperty | cdktn.IResolvable): any {
+export function ccRouterInputRtmpPushNamingConfigurationPropertyToHclTerraform(struct?: CcRouterInput.RtmpPushNamingConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -744,10 +751,10 @@ export function ccRouterInputConfigurationFailoverProtocolConfigurationsRtmpPush
             storageClassType: "string",
         },
         manual: {
-            value: ccRouterInputConfigurationFailoverProtocolConfigurationsRtmpPushNamingConfigurationManualPropertyToHclTerraform(struct!.manual),
+            value: ccRouterInputManualRtmpPushNamingConfigurationPropertyToHclTerraform(struct!.manual),
             isBlock: true,
             type: "struct",
-            storageClassType: "ConfigurationFailoverProtocolConfigurationsRtmpPushNamingConfigurationManualProperty",
+            storageClassType: "ManualRtmpPushNamingConfigurationProperty",
         },
     };
 
@@ -756,30 +763,30 @@ export function ccRouterInputConfigurationFailoverProtocolConfigurationsRtmpPush
 }
 
 
-export function ccRouterInputConfigurationFailoverProtocolConfigurationsRtmpPushPropertyToTerraform(struct?: CcRouterInput.ConfigurationFailoverProtocolConfigurationsRtmpPushProperty | cdktn.IResolvable): any {
+export function ccRouterInputRtmpPushRouterInputConfigurationPropertyToTerraform(struct?: CcRouterInput.RtmpPushRouterInputConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
-        naming_configuration: ccRouterInputConfigurationFailoverProtocolConfigurationsRtmpPushNamingConfigurationPropertyToTerraform(struct!.namingConfiguration),
+        naming_configuration: ccRouterInputRtmpPushNamingConfigurationPropertyToTerraform(struct!.namingConfiguration),
         naming_type: cdktn.stringToTerraform(struct!.namingType),
         port: cdktn.numberToTerraform(struct!.port),
     }
 }
 
 
-export function ccRouterInputConfigurationFailoverProtocolConfigurationsRtmpPushPropertyToHclTerraform(struct?: CcRouterInput.ConfigurationFailoverProtocolConfigurationsRtmpPushProperty | cdktn.IResolvable): any {
+export function ccRouterInputRtmpPushRouterInputConfigurationPropertyToHclTerraform(struct?: CcRouterInput.RtmpPushRouterInputConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     const attrs = {
         naming_configuration: {
-            value: ccRouterInputConfigurationFailoverProtocolConfigurationsRtmpPushNamingConfigurationPropertyToHclTerraform(struct!.namingConfiguration),
+            value: ccRouterInputRtmpPushNamingConfigurationPropertyToHclTerraform(struct!.namingConfiguration),
             isBlock: true,
             type: "struct",
-            storageClassType: "ConfigurationFailoverProtocolConfigurationsRtmpPushNamingConfigurationProperty",
+            storageClassType: "RtmpPushNamingConfigurationProperty",
         },
         naming_type: {
             value: cdktn.stringToHclTerraform(struct!.namingType),
@@ -1080,7 +1087,7 @@ export function ccRouterInputFailoverRouterInputProtocolConfigurationPropertyToT
     }
     return {
         rist: ccRouterInputRistRouterInputConfigurationPropertyToTerraform(struct!.rist),
-        rtmp_push: ccRouterInputConfigurationFailoverProtocolConfigurationsRtmpPushPropertyToTerraform(struct!.rtmpPush),
+        rtmp_push: ccRouterInputRtmpPushRouterInputConfigurationPropertyToTerraform(struct!.rtmpPush),
         rtp: ccRouterInputRtpRouterInputConfigurationPropertyToTerraform(struct!.rtp),
         srt_caller: ccRouterInputSrtCallerRouterInputConfigurationPropertyToTerraform(struct!.srtCaller),
         srt_listener: ccRouterInputSrtListenerRouterInputConfigurationPropertyToTerraform(struct!.srtListener),
@@ -1101,10 +1108,10 @@ export function ccRouterInputFailoverRouterInputProtocolConfigurationPropertyToH
             storageClassType: "RistRouterInputConfigurationProperty",
         },
         rtmp_push: {
-            value: ccRouterInputConfigurationFailoverProtocolConfigurationsRtmpPushPropertyToHclTerraform(struct!.rtmpPush),
+            value: ccRouterInputRtmpPushRouterInputConfigurationPropertyToHclTerraform(struct!.rtmpPush),
             isBlock: true,
             type: "struct",
-            storageClassType: "ConfigurationFailoverProtocolConfigurationsRtmpPushProperty",
+            storageClassType: "RtmpPushRouterInputConfigurationProperty",
         },
         rtp: {
             value: ccRouterInputRtpRouterInputConfigurationPropertyToHclTerraform(struct!.rtp),
@@ -1941,7 +1948,7 @@ export function ccRouterInputConfigurationStandardProtocolConfigurationRistPrope
 }
 
 
-export function ccRouterInputConfigurationStandardProtocolConfigurationRtmpPushNamingConfigurationManualPropertyToTerraform(struct?: CcRouterInput.ConfigurationStandardProtocolConfigurationRtmpPushNamingConfigurationManualProperty | cdktn.IResolvable): any {
+export function ccRouterInputManualPropertyToTerraform(struct?: CcRouterInput.ManualProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -1953,7 +1960,7 @@ export function ccRouterInputConfigurationStandardProtocolConfigurationRtmpPushN
 }
 
 
-export function ccRouterInputConfigurationStandardProtocolConfigurationRtmpPushNamingConfigurationManualPropertyToHclTerraform(struct?: CcRouterInput.ConfigurationStandardProtocolConfigurationRtmpPushNamingConfigurationManualProperty | cdktn.IResolvable): any {
+export function ccRouterInputManualPropertyToHclTerraform(struct?: CcRouterInput.ManualProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -1978,19 +1985,19 @@ export function ccRouterInputConfigurationStandardProtocolConfigurationRtmpPushN
 }
 
 
-export function ccRouterInputConfigurationStandardProtocolConfigurationRtmpPushNamingConfigurationPropertyToTerraform(struct?: CcRouterInput.ConfigurationStandardProtocolConfigurationRtmpPushNamingConfigurationProperty | cdktn.IResolvable): any {
+export function ccRouterInputNamingConfigurationPropertyToTerraform(struct?: CcRouterInput.NamingConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
         automatic: cdktn.stringToTerraform(struct!.automatic),
-        manual: ccRouterInputConfigurationStandardProtocolConfigurationRtmpPushNamingConfigurationManualPropertyToTerraform(struct!.manual),
+        manual: ccRouterInputManualPropertyToTerraform(struct!.manual),
     }
 }
 
 
-export function ccRouterInputConfigurationStandardProtocolConfigurationRtmpPushNamingConfigurationPropertyToHclTerraform(struct?: CcRouterInput.ConfigurationStandardProtocolConfigurationRtmpPushNamingConfigurationProperty | cdktn.IResolvable): any {
+export function ccRouterInputNamingConfigurationPropertyToHclTerraform(struct?: CcRouterInput.NamingConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -2003,10 +2010,10 @@ export function ccRouterInputConfigurationStandardProtocolConfigurationRtmpPushN
             storageClassType: "string",
         },
         manual: {
-            value: ccRouterInputConfigurationStandardProtocolConfigurationRtmpPushNamingConfigurationManualPropertyToHclTerraform(struct!.manual),
+            value: ccRouterInputManualPropertyToHclTerraform(struct!.manual),
             isBlock: true,
             type: "struct",
-            storageClassType: "ConfigurationStandardProtocolConfigurationRtmpPushNamingConfigurationManualProperty",
+            storageClassType: "ManualProperty",
         },
     };
 
@@ -2021,7 +2028,7 @@ export function ccRouterInputConfigurationStandardProtocolConfigurationRtmpPushP
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
-        naming_configuration: ccRouterInputConfigurationStandardProtocolConfigurationRtmpPushNamingConfigurationPropertyToTerraform(struct!.namingConfiguration),
+        naming_configuration: ccRouterInputNamingConfigurationPropertyToTerraform(struct!.namingConfiguration),
         naming_type: cdktn.stringToTerraform(struct!.namingType),
         port: cdktn.numberToTerraform(struct!.port),
     }
@@ -2035,10 +2042,10 @@ export function ccRouterInputConfigurationStandardProtocolConfigurationRtmpPushP
     }
     const attrs = {
         naming_configuration: {
-            value: ccRouterInputConfigurationStandardProtocolConfigurationRtmpPushNamingConfigurationPropertyToHclTerraform(struct!.namingConfiguration),
+            value: ccRouterInputNamingConfigurationPropertyToHclTerraform(struct!.namingConfiguration),
             isBlock: true,
             type: "struct",
-            storageClassType: "ConfigurationStandardProtocolConfigurationRtmpPushNamingConfigurationProperty",
+            storageClassType: "NamingConfigurationProperty",
         },
         naming_type: {
             value: cdktn.stringToHclTerraform(struct!.namingType),
@@ -2440,7 +2447,7 @@ export function ccRouterInputRouterInputConfigurationPropertyToTerraform(struct?
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
-        destination_endpoint: ccRouterInputDestinationEndpointPropertyToTerraform(struct!.destinationEndpoint),
+        destination_endpoint: ccRouterInputDestinationEndpointRouterInputConfigurationPropertyToTerraform(struct!.destinationEndpoint),
         failover: ccRouterInputFailoverRouterInputConfigurationPropertyToTerraform(struct!.failover),
         media_connect_flow: ccRouterInputMediaConnectFlowRouterInputConfigurationPropertyToTerraform(struct!.mediaConnectFlow),
         media_live_channel: ccRouterInputMediaLiveChannelRouterInputConfigurationPropertyToTerraform(struct!.mediaLiveChannel),
@@ -2457,10 +2464,10 @@ export function ccRouterInputRouterInputConfigurationPropertyToHclTerraform(stru
     }
     const attrs = {
         destination_endpoint: {
-            value: ccRouterInputDestinationEndpointPropertyToHclTerraform(struct!.destinationEndpoint),
+            value: ccRouterInputDestinationEndpointRouterInputConfigurationPropertyToHclTerraform(struct!.destinationEndpoint),
             isBlock: true,
             type: "struct",
-            storageClassType: "DestinationEndpointProperty",
+            storageClassType: "DestinationEndpointRouterInputConfigurationProperty",
         },
         failover: {
             value: ccRouterInputFailoverRouterInputConfigurationPropertyToHclTerraform(struct!.failover),
@@ -3138,7 +3145,7 @@ export function ccRouterInputRouterInputTransitEncryptionPropertyToHclTerraform(
 
 
 export namespace CcRouterInput {
-export interface EncryptionSecretProperty {
+export interface EndpointEncryptionSecretConfigurationProperty {
     /**
     * The ARN of the Secrets Manager secret that holds the key or passphrase. The secret must be encrypted with a customer managed Amazon Web Services KMS key that is enabled and symmetric; it cannot use the Amazon Web Services managed key aws/secretsmanager. The secret must be in the same Amazon Web Services account and Region as the endpoint.
     *
@@ -3146,7 +3153,7 @@ export interface EncryptionSecretProperty {
     */
     readonly secretArn?: string;
 }
-export class EncryptionSecretPropertyOutputReference extends cdktn.ComplexObject {
+export class EndpointEncryptionSecretConfigurationPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -3158,7 +3165,7 @@ export class EncryptionSecretPropertyOutputReference extends cdktn.ComplexObject
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): EncryptionSecretProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): EndpointEncryptionSecretConfigurationProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -3171,7 +3178,7 @@ export class EncryptionSecretPropertyOutputReference extends cdktn.ComplexObject
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: EncryptionSecretProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: EndpointEncryptionSecretConfigurationProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -3204,19 +3211,19 @@ export class EncryptionSecretPropertyOutputReference extends cdktn.ComplexObject
         return this._secretArn;
     }
 }
-export interface ConfigurationDestinationEndpointSourceTransitDecryptionSecretsManagerProperty {
+export interface SecretsManagerEndpointEncryptionConfigurationProperty {
     /**
     * The configuration for the Secrets Manager secret that holds the key or passphrase used to encrypt an endpoint connection.
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediaconnect_router_input#encryption_secret CcRouterInput#encryption_secret}
     */
-    readonly encryptionSecret?: EncryptionSecretProperty;
+    readonly encryptionSecret?: EndpointEncryptionSecretConfigurationProperty;
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediaconnect_router_input#encryption_secret_type CcRouterInput#encryption_secret_type}
     */
     readonly encryptionSecretType?: string;
 }
-export class ConfigurationDestinationEndpointSourceTransitDecryptionSecretsManagerPropertyOutputReference extends cdktn.ComplexObject {
+export class SecretsManagerEndpointEncryptionConfigurationPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -3228,7 +3235,7 @@ export class ConfigurationDestinationEndpointSourceTransitDecryptionSecretsManag
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): ConfigurationDestinationEndpointSourceTransitDecryptionSecretsManagerProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): SecretsManagerEndpointEncryptionConfigurationProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -3245,7 +3252,7 @@ export class ConfigurationDestinationEndpointSourceTransitDecryptionSecretsManag
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: ConfigurationDestinationEndpointSourceTransitDecryptionSecretsManagerProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: SecretsManagerEndpointEncryptionConfigurationProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -3265,11 +3272,11 @@ export class ConfigurationDestinationEndpointSourceTransitDecryptionSecretsManag
     }
 
     // encryption_secret - computed: true, optional: true, required: false
-    private _encryptionSecret = new EncryptionSecretPropertyOutputReference(this, "encryption_secret");
+    private _encryptionSecret = new EndpointEncryptionSecretConfigurationPropertyOutputReference(this, "encryption_secret");
     public get encryptionSecret() {
         return this._encryptionSecret;
     }
-    public putEncryptionSecret(value: EncryptionSecretProperty) {
+    public putEncryptionSecret(value: EndpointEncryptionSecretConfigurationProperty) {
         this._encryptionSecret.internalValue = value;
     }
     public resetEncryptionSecret() {
@@ -3296,7 +3303,7 @@ export class ConfigurationDestinationEndpointSourceTransitDecryptionSecretsManag
         return this._encryptionSecretType;
     }
 }
-export interface SourceTransitDecryptionProperty {
+export interface EndpointEncryptionConfigurationProperty {
     /**
     * The configuration for automatic endpoint encryption. In this mode, MediaConnect determines the encryption key when the endpoint connects. This type does not require any additional settings.
     *
@@ -3308,9 +3315,9 @@ export interface SourceTransitDecryptionProperty {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediaconnect_router_input#secrets_manager CcRouterInput#secrets_manager}
     */
-    readonly secretsManager?: ConfigurationDestinationEndpointSourceTransitDecryptionSecretsManagerProperty;
+    readonly secretsManager?: SecretsManagerEndpointEncryptionConfigurationProperty;
 }
-export class SourceTransitDecryptionPropertyOutputReference extends cdktn.ComplexObject {
+export class EndpointEncryptionConfigurationPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -3322,7 +3329,7 @@ export class SourceTransitDecryptionPropertyOutputReference extends cdktn.Comple
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): SourceTransitDecryptionProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): EndpointEncryptionConfigurationProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -3339,7 +3346,7 @@ export class SourceTransitDecryptionPropertyOutputReference extends cdktn.Comple
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: SourceTransitDecryptionProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: EndpointEncryptionConfigurationProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -3375,11 +3382,11 @@ export class SourceTransitDecryptionPropertyOutputReference extends cdktn.Comple
     }
 
     // secrets_manager - computed: true, optional: true, required: false
-    private _secretsManager = new ConfigurationDestinationEndpointSourceTransitDecryptionSecretsManagerPropertyOutputReference(this, "secrets_manager");
+    private _secretsManager = new SecretsManagerEndpointEncryptionConfigurationPropertyOutputReference(this, "secrets_manager");
     public get secretsManager() {
         return this._secretsManager;
     }
-    public putSecretsManager(value: ConfigurationDestinationEndpointSourceTransitDecryptionSecretsManagerProperty) {
+    public putSecretsManager(value: SecretsManagerEndpointEncryptionConfigurationProperty) {
         this._secretsManager.internalValue = value;
     }
     public resetSecretsManager() {
@@ -3390,7 +3397,7 @@ export class SourceTransitDecryptionPropertyOutputReference extends cdktn.Comple
         return this._secretsManager.internalValue;
     }
 }
-export interface DestinationEndpointProperty {
+export interface DestinationEndpointRouterInputConfigurationProperty {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediaconnect_router_input#endpoint_lifecycle_management CcRouterInput#endpoint_lifecycle_management}
     */
@@ -3400,13 +3407,13 @@ export interface DestinationEndpointProperty {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediaconnect_router_input#source_transit_decryption CcRouterInput#source_transit_decryption}
     */
-    readonly sourceTransitDecryption?: SourceTransitDecryptionProperty;
+    readonly sourceTransitDecryption?: EndpointEncryptionConfigurationProperty;
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediaconnect_router_input#source_transit_decryption_type CcRouterInput#source_transit_decryption_type}
     */
     readonly sourceTransitDecryptionType?: string;
 }
-export class DestinationEndpointPropertyOutputReference extends cdktn.ComplexObject {
+export class DestinationEndpointRouterInputConfigurationPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -3418,7 +3425,7 @@ export class DestinationEndpointPropertyOutputReference extends cdktn.ComplexObj
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): DestinationEndpointProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): DestinationEndpointRouterInputConfigurationProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -3439,7 +3446,7 @@ export class DestinationEndpointPropertyOutputReference extends cdktn.ComplexObj
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: DestinationEndpointProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: DestinationEndpointRouterInputConfigurationProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -3477,11 +3484,11 @@ export class DestinationEndpointPropertyOutputReference extends cdktn.ComplexObj
     }
 
     // source_transit_decryption - computed: true, optional: true, required: false
-    private _sourceTransitDecryption = new SourceTransitDecryptionPropertyOutputReference(this, "source_transit_decryption");
+    private _sourceTransitDecryption = new EndpointEncryptionConfigurationPropertyOutputReference(this, "source_transit_decryption");
     public get sourceTransitDecryption() {
         return this._sourceTransitDecryption;
     }
-    public putSourceTransitDecryption(value: SourceTransitDecryptionProperty) {
+    public putSourceTransitDecryption(value: EndpointEncryptionConfigurationProperty) {
         this._sourceTransitDecryption.internalValue = value;
     }
     public resetSourceTransitDecryption() {
@@ -3602,7 +3609,7 @@ export class RistRouterInputConfigurationPropertyOutputReference extends cdktn.C
         return this._recoveryLatencyMilliseconds;
     }
 }
-export interface ConfigurationFailoverProtocolConfigurationsRtmpPushNamingConfigurationManualProperty {
+export interface ManualRtmpPushNamingConfigurationProperty {
     /**
     * The name of the RTMP application. Together with the stream name, the application name forms the RTMP URL path, in the pattern rtmp://ingestAddress/applicationName/streamName.
     *
@@ -3616,7 +3623,7 @@ export interface ConfigurationFailoverProtocolConfigurationsRtmpPushNamingConfig
     */
     readonly streamName?: string;
 }
-export class ConfigurationFailoverProtocolConfigurationsRtmpPushNamingConfigurationManualPropertyOutputReference extends cdktn.ComplexObject {
+export class ManualRtmpPushNamingConfigurationPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -3628,7 +3635,7 @@ export class ConfigurationFailoverProtocolConfigurationsRtmpPushNamingConfigurat
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): ConfigurationFailoverProtocolConfigurationsRtmpPushNamingConfigurationManualProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): ManualRtmpPushNamingConfigurationProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -3645,7 +3652,7 @@ export class ConfigurationFailoverProtocolConfigurationsRtmpPushNamingConfigurat
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: ConfigurationFailoverProtocolConfigurationsRtmpPushNamingConfigurationManualProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: ManualRtmpPushNamingConfigurationProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -3696,7 +3703,7 @@ export class ConfigurationFailoverProtocolConfigurationsRtmpPushNamingConfigurat
         return this._streamName;
     }
 }
-export interface ConfigurationFailoverProtocolConfigurationsRtmpPushNamingConfigurationProperty {
+export interface RtmpPushNamingConfigurationProperty {
     /**
     * The automatic RTMP naming configuration, where MediaConnect generates the application and stream names. This type does not require any additional settings.
     *
@@ -3708,9 +3715,9 @@ export interface ConfigurationFailoverProtocolConfigurationsRtmpPushNamingConfig
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediaconnect_router_input#manual CcRouterInput#manual}
     */
-    readonly manual?: ConfigurationFailoverProtocolConfigurationsRtmpPushNamingConfigurationManualProperty;
+    readonly manual?: ManualRtmpPushNamingConfigurationProperty;
 }
-export class ConfigurationFailoverProtocolConfigurationsRtmpPushNamingConfigurationPropertyOutputReference extends cdktn.ComplexObject {
+export class RtmpPushNamingConfigurationPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -3722,7 +3729,7 @@ export class ConfigurationFailoverProtocolConfigurationsRtmpPushNamingConfigurat
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): ConfigurationFailoverProtocolConfigurationsRtmpPushNamingConfigurationProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): RtmpPushNamingConfigurationProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -3739,7 +3746,7 @@ export class ConfigurationFailoverProtocolConfigurationsRtmpPushNamingConfigurat
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: ConfigurationFailoverProtocolConfigurationsRtmpPushNamingConfigurationProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: RtmpPushNamingConfigurationProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -3775,11 +3782,11 @@ export class ConfigurationFailoverProtocolConfigurationsRtmpPushNamingConfigurat
     }
 
     // manual - computed: true, optional: true, required: false
-    private _manual = new ConfigurationFailoverProtocolConfigurationsRtmpPushNamingConfigurationManualPropertyOutputReference(this, "manual");
+    private _manual = new ManualRtmpPushNamingConfigurationPropertyOutputReference(this, "manual");
     public get manual() {
         return this._manual;
     }
-    public putManual(value: ConfigurationFailoverProtocolConfigurationsRtmpPushNamingConfigurationManualProperty) {
+    public putManual(value: ManualRtmpPushNamingConfigurationProperty) {
         this._manual.internalValue = value;
     }
     public resetManual() {
@@ -3790,13 +3797,13 @@ export class ConfigurationFailoverProtocolConfigurationsRtmpPushNamingConfigurat
         return this._manual.internalValue;
     }
 }
-export interface ConfigurationFailoverProtocolConfigurationsRtmpPushProperty {
+export interface RtmpPushRouterInputConfigurationProperty {
     /**
     * The configuration settings for the RTMP (Real-Time Messaging Protocol) application and stream names.
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediaconnect_router_input#naming_configuration CcRouterInput#naming_configuration}
     */
-    readonly namingConfiguration?: ConfigurationFailoverProtocolConfigurationsRtmpPushNamingConfigurationProperty;
+    readonly namingConfiguration?: RtmpPushNamingConfigurationProperty;
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediaconnect_router_input#naming_type CcRouterInput#naming_type}
     */
@@ -3808,7 +3815,7 @@ export interface ConfigurationFailoverProtocolConfigurationsRtmpPushProperty {
     */
     readonly port?: number;
 }
-export class ConfigurationFailoverProtocolConfigurationsRtmpPushPropertyOutputReference extends cdktn.ComplexObject {
+export class RtmpPushRouterInputConfigurationPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -3820,7 +3827,7 @@ export class ConfigurationFailoverProtocolConfigurationsRtmpPushPropertyOutputRe
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): ConfigurationFailoverProtocolConfigurationsRtmpPushProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): RtmpPushRouterInputConfigurationProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -3841,7 +3848,7 @@ export class ConfigurationFailoverProtocolConfigurationsRtmpPushPropertyOutputRe
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: ConfigurationFailoverProtocolConfigurationsRtmpPushProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: RtmpPushRouterInputConfigurationProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -3863,11 +3870,11 @@ export class ConfigurationFailoverProtocolConfigurationsRtmpPushPropertyOutputRe
     }
 
     // naming_configuration - computed: true, optional: true, required: false
-    private _namingConfiguration = new ConfigurationFailoverProtocolConfigurationsRtmpPushNamingConfigurationPropertyOutputReference(this, "naming_configuration");
+    private _namingConfiguration = new RtmpPushNamingConfigurationPropertyOutputReference(this, "naming_configuration");
     public get namingConfiguration() {
         return this._namingConfiguration;
     }
-    public putNamingConfiguration(value: ConfigurationFailoverProtocolConfigurationsRtmpPushNamingConfigurationProperty) {
+    public putNamingConfiguration(value: RtmpPushNamingConfigurationProperty) {
         this._namingConfiguration.internalValue = value;
     }
     public resetNamingConfiguration() {
@@ -4634,7 +4641,7 @@ export interface FailoverRouterInputProtocolConfigurationProperty {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediaconnect_router_input#rtmp_push CcRouterInput#rtmp_push}
     */
-    readonly rtmpPush?: ConfigurationFailoverProtocolConfigurationsRtmpPushProperty;
+    readonly rtmpPush?: RtmpPushRouterInputConfigurationProperty;
     /**
     * The configuration settings for a Router Input using the RTP (Real-Time Transport Protocol) protocol, including the port and forward error correction state.
     *
@@ -4739,11 +4746,11 @@ export class FailoverRouterInputProtocolConfigurationPropertyOutputReference ext
     }
 
     // rtmp_push - computed: true, optional: true, required: false
-    private _rtmpPush = new ConfigurationFailoverProtocolConfigurationsRtmpPushPropertyOutputReference(this, "rtmp_push");
+    private _rtmpPush = new RtmpPushRouterInputConfigurationPropertyOutputReference(this, "rtmp_push");
     public get rtmpPush() {
         return this._rtmpPush;
     }
-    public putRtmpPush(value: ConfigurationFailoverProtocolConfigurationsRtmpPushProperty) {
+    public putRtmpPush(value: RtmpPushRouterInputConfigurationProperty) {
         this._rtmpPush.internalValue = value;
     }
     public resetRtmpPush() {
@@ -6994,7 +7001,7 @@ export class ConfigurationStandardProtocolConfigurationRistPropertyOutputReferen
         return this._recoveryLatencyMilliseconds;
     }
 }
-export interface ConfigurationStandardProtocolConfigurationRtmpPushNamingConfigurationManualProperty {
+export interface ManualProperty {
     /**
     * The name of the RTMP application. Together with the stream name, the application name forms the RTMP URL path, in the pattern rtmp://ingestAddress/applicationName/streamName.
     *
@@ -7008,7 +7015,7 @@ export interface ConfigurationStandardProtocolConfigurationRtmpPushNamingConfigu
     */
     readonly streamName?: string;
 }
-export class ConfigurationStandardProtocolConfigurationRtmpPushNamingConfigurationManualPropertyOutputReference extends cdktn.ComplexObject {
+export class ManualPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -7020,7 +7027,7 @@ export class ConfigurationStandardProtocolConfigurationRtmpPushNamingConfigurati
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): ConfigurationStandardProtocolConfigurationRtmpPushNamingConfigurationManualProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): ManualProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -7037,7 +7044,7 @@ export class ConfigurationStandardProtocolConfigurationRtmpPushNamingConfigurati
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: ConfigurationStandardProtocolConfigurationRtmpPushNamingConfigurationManualProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: ManualProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -7088,7 +7095,7 @@ export class ConfigurationStandardProtocolConfigurationRtmpPushNamingConfigurati
         return this._streamName;
     }
 }
-export interface ConfigurationStandardProtocolConfigurationRtmpPushNamingConfigurationProperty {
+export interface NamingConfigurationProperty {
     /**
     * The automatic RTMP naming configuration, where MediaConnect generates the application and stream names. This type does not require any additional settings.
     *
@@ -7100,9 +7107,9 @@ export interface ConfigurationStandardProtocolConfigurationRtmpPushNamingConfigu
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediaconnect_router_input#manual CcRouterInput#manual}
     */
-    readonly manual?: ConfigurationStandardProtocolConfigurationRtmpPushNamingConfigurationManualProperty;
+    readonly manual?: ManualProperty;
 }
-export class ConfigurationStandardProtocolConfigurationRtmpPushNamingConfigurationPropertyOutputReference extends cdktn.ComplexObject {
+export class NamingConfigurationPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -7114,7 +7121,7 @@ export class ConfigurationStandardProtocolConfigurationRtmpPushNamingConfigurati
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): ConfigurationStandardProtocolConfigurationRtmpPushNamingConfigurationProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): NamingConfigurationProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -7131,7 +7138,7 @@ export class ConfigurationStandardProtocolConfigurationRtmpPushNamingConfigurati
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: ConfigurationStandardProtocolConfigurationRtmpPushNamingConfigurationProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: NamingConfigurationProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -7167,11 +7174,11 @@ export class ConfigurationStandardProtocolConfigurationRtmpPushNamingConfigurati
     }
 
     // manual - computed: true, optional: true, required: false
-    private _manual = new ConfigurationStandardProtocolConfigurationRtmpPushNamingConfigurationManualPropertyOutputReference(this, "manual");
+    private _manual = new ManualPropertyOutputReference(this, "manual");
     public get manual() {
         return this._manual;
     }
-    public putManual(value: ConfigurationStandardProtocolConfigurationRtmpPushNamingConfigurationManualProperty) {
+    public putManual(value: ManualProperty) {
         this._manual.internalValue = value;
     }
     public resetManual() {
@@ -7188,7 +7195,7 @@ export interface ConfigurationStandardProtocolConfigurationRtmpPushProperty {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediaconnect_router_input#naming_configuration CcRouterInput#naming_configuration}
     */
-    readonly namingConfiguration?: ConfigurationStandardProtocolConfigurationRtmpPushNamingConfigurationProperty;
+    readonly namingConfiguration?: NamingConfigurationProperty;
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediaconnect_router_input#naming_type CcRouterInput#naming_type}
     */
@@ -7255,11 +7262,11 @@ export class ConfigurationStandardProtocolConfigurationRtmpPushPropertyOutputRef
     }
 
     // naming_configuration - computed: true, optional: true, required: false
-    private _namingConfiguration = new ConfigurationStandardProtocolConfigurationRtmpPushNamingConfigurationPropertyOutputReference(this, "naming_configuration");
+    private _namingConfiguration = new NamingConfigurationPropertyOutputReference(this, "naming_configuration");
     public get namingConfiguration() {
         return this._namingConfiguration;
     }
-    public putNamingConfiguration(value: ConfigurationStandardProtocolConfigurationRtmpPushNamingConfigurationProperty) {
+    public putNamingConfiguration(value: NamingConfigurationProperty) {
         this._namingConfiguration.internalValue = value;
     }
     public resetNamingConfiguration() {
@@ -8318,7 +8325,7 @@ export interface RouterInputConfigurationProperty {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediaconnect_router_input#destination_endpoint CcRouterInput#destination_endpoint}
     */
-    readonly destinationEndpoint?: DestinationEndpointProperty;
+    readonly destinationEndpoint?: DestinationEndpointRouterInputConfigurationProperty;
     /**
     * Configuration settings for a failover router input that allows switching between two input sources.
     *
@@ -8423,11 +8430,11 @@ export class RouterInputConfigurationPropertyOutputReference extends cdktn.Compl
     }
 
     // destination_endpoint - computed: true, optional: true, required: false
-    private _destinationEndpoint = new DestinationEndpointPropertyOutputReference(this, "destination_endpoint");
+    private _destinationEndpoint = new DestinationEndpointRouterInputConfigurationPropertyOutputReference(this, "destination_endpoint");
     public get destinationEndpoint() {
         return this._destinationEndpoint;
     }
-    public putDestinationEndpoint(value: DestinationEndpointProperty) {
+    public putDestinationEndpoint(value: DestinationEndpointRouterInputConfigurationProperty) {
         this._destinationEndpoint.internalValue = value;
     }
     public resetDestinationEndpoint() {

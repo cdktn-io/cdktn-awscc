@@ -18,7 +18,7 @@ export interface CcSiteToSiteVpnAttachmentProps extends cdktn.TerraformMetaArgum
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkmanager_site_to_site_vpn_attachment#nat_gateway_rules CcSiteToSiteVpnAttachment#nat_gateway_rules}
     */
-    readonly natGatewayRules?: CcSiteToSiteVpnAttachment.NatGatewayRulesProperty[] | cdktn.IResolvable;
+    readonly natGatewayRules?: CcSiteToSiteVpnAttachment.NatRuleProperty[] | cdktn.IResolvable;
     /**
     * Whether NAT gateway support is enabled on the attachment. Required when NatGatewayRules lists rules. Set to DISABLE with NatGatewayRules to keep the rules on the attachment without translating traffic, and set it to ENABLE to activate them again. An attachment that is pending acceptance applies this setting once it is accepted. Only the core network owner can configure or read NAT gateway settings. Not available in AWS GovCloud (US).
     *
@@ -83,7 +83,8 @@ export class CcSiteToSiteVpnAttachment extends cdktn.TerraformResource {
 
     /** @internal */
     public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::NetworkManager::SiteToSiteVpnAttachment",l:[
-        {CoreNetworkId:1,NetworkFunctionGroupName:1,ProposedSegmentChange:0,RoutingPolicyLabel:1,Tags:"(@1)",VpnConnectionArn:1},
+        {CoreNetworkId:1,NatGatewayRules:"(@1)",NatGatewaySupport:1,NatSystemRouteSupport:"b",NetworkFunctionGroupName:1,ProposedSegmentChange:0,RoutingPolicyLabel:1,Tags:"(@2)",VpnConnectionArn:1},
+        {MatchSourceCidr:1,NatCidr:1,RuleNumber:"n"},
         {Key:1,Value:1}
     ]}; }
     /** @internal */
@@ -191,11 +192,11 @@ export class CcSiteToSiteVpnAttachment extends cdktn.TerraformResource {
     }
 
     // nat_gateway_rules - computed: true, optional: true, required: false
-    private _natGatewayRules = new CcSiteToSiteVpnAttachment.NatGatewayRulesPropertyList(this, "nat_gateway_rules", true);
+    private _natGatewayRules = new CcSiteToSiteVpnAttachment.NatRulePropertyList(this, "nat_gateway_rules", true);
     public get natGatewayRules() {
         return this._natGatewayRules;
     }
-    public putNatGatewayRules(value: CcSiteToSiteVpnAttachment.NatGatewayRulesProperty[] | cdktn.IResolvable) {
+    public putNatGatewayRules(value: CcSiteToSiteVpnAttachment.NatRuleProperty[] | cdktn.IResolvable) {
         this._natGatewayRules.internalValue = value;
     }
     public resetNatGatewayRules() {
@@ -343,7 +344,7 @@ export class CcSiteToSiteVpnAttachment extends cdktn.TerraformResource {
     protected synthesizeAttributes(): { [name: string]: any } {
         return {
             core_network_id: cdktn.stringToTerraform(this._coreNetworkId),
-            nat_gateway_rules: cdktn.listMapper(ccSiteToSiteVpnAttachmentNatGatewayRulesPropertyToTerraform, false)(this._natGatewayRules.internalValue),
+            nat_gateway_rules: cdktn.listMapper(ccSiteToSiteVpnAttachmentNatRulePropertyToTerraform, false)(this._natGatewayRules.internalValue),
             nat_gateway_support: cdktn.stringToTerraform(this._natGatewaySupport),
             nat_system_route_support: cdktn.booleanToTerraform(this._natSystemRouteSupport),
             network_function_group_name: cdktn.stringToTerraform(this._networkFunctionGroupName),
@@ -362,10 +363,10 @@ export class CcSiteToSiteVpnAttachment extends cdktn.TerraformResource {
                 storageClassType: "string",
             },
             nat_gateway_rules: {
-                value: cdktn.listMapperHcl(ccSiteToSiteVpnAttachmentNatGatewayRulesPropertyToHclTerraform, false)(this._natGatewayRules.internalValue),
+                value: cdktn.listMapperHcl(ccSiteToSiteVpnAttachmentNatRulePropertyToHclTerraform, false)(this._natGatewayRules.internalValue),
                 isBlock: true,
                 type: "set",
-                storageClassType: "CcSiteToSiteVpnAttachment.NatGatewayRulesPropertyList",
+                storageClassType: "CcSiteToSiteVpnAttachment.NatRulePropertyList",
             },
             nat_gateway_support: {
                 value: cdktn.stringToHclTerraform(this._natGatewaySupport),
@@ -410,7 +411,7 @@ export class CcSiteToSiteVpnAttachment extends cdktn.TerraformResource {
     }
 }
 
-export function ccSiteToSiteVpnAttachmentNatGatewayRulesPropertyToTerraform(struct?: CcSiteToSiteVpnAttachment.NatGatewayRulesProperty | cdktn.IResolvable): any {
+export function ccSiteToSiteVpnAttachmentNatRulePropertyToTerraform(struct?: CcSiteToSiteVpnAttachment.NatRuleProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -423,7 +424,7 @@ export function ccSiteToSiteVpnAttachmentNatGatewayRulesPropertyToTerraform(stru
 }
 
 
-export function ccSiteToSiteVpnAttachmentNatGatewayRulesPropertyToHclTerraform(struct?: CcSiteToSiteVpnAttachment.NatGatewayRulesProperty | cdktn.IResolvable): any {
+export function ccSiteToSiteVpnAttachmentNatRulePropertyToHclTerraform(struct?: CcSiteToSiteVpnAttachment.NatRuleProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -576,7 +577,7 @@ export function ccSiteToSiteVpnAttachmentTagsPropertyToHclTerraform(struct?: CcS
 
 
 export namespace CcSiteToSiteVpnAttachment {
-export interface NatGatewayRulesProperty {
+export interface NatRuleProperty {
     /**
     * The IPv4 CIDR that source traffic is matched against for translation.
     *
@@ -596,7 +597,7 @@ export interface NatGatewayRulesProperty {
     */
     readonly ruleNumber?: number;
 }
-export class NatGatewayRulesPropertyOutputReference extends cdktn.ComplexObject {
+export class NatRulePropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -610,7 +611,7 @@ export class NatGatewayRulesPropertyOutputReference extends cdktn.ComplexObject 
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): NatGatewayRulesProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): NatRuleProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -631,7 +632,7 @@ export class NatGatewayRulesPropertyOutputReference extends cdktn.ComplexObject 
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: NatGatewayRulesProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: NatRuleProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -701,8 +702,8 @@ export class NatGatewayRulesPropertyOutputReference extends cdktn.ComplexObject 
     }
 }
 
-export class NatGatewayRulesPropertyList extends cdktn.ComplexList {
-    public internalValue? : NatGatewayRulesProperty[] | cdktn.IResolvable
+export class NatRulePropertyList extends cdktn.ComplexList {
+    public internalValue? : NatRuleProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -716,8 +717,8 @@ export class NatGatewayRulesPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): NatGatewayRulesPropertyOutputReference {
-        return new NatGatewayRulesPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): NatRulePropertyOutputReference {
+        return new NatRulePropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
 export interface ProposedNetworkFunctionGroupChangeTagsProperty {

@@ -47,9 +47,10 @@ export class CcConnector extends cdktn.TerraformResource {
 
     /** @internal */
     public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Config::Connector",l:[
-        {ConnectorConfiguration:"@1",Tags:"(@3)"},
-        {Azure:"@2"},
+        {ConnectorConfiguration:"@1",Tags:"(@4)"},
+        {Azure:"@2",Gcp:"@3"},
         {ClientIdentifier:1,TenantIdentifier:1},
+        {GcpOrganizationId:1,ServiceAccountEmail:1,WorkloadIdentityPoolProvider:1},
         {Key:1,Value:1}
     ]}; }
     /** @internal */
@@ -215,7 +216,7 @@ export function ccConnectorAzureConnectorConfigurationPropertyToHclTerraform(str
 }
 
 
-export function ccConnectorGcpPropertyToTerraform(struct?: CcConnector.GcpProperty | cdktn.IResolvable): any {
+export function ccConnectorGcpConnectorConfigurationPropertyToTerraform(struct?: CcConnector.GcpConnectorConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -228,7 +229,7 @@ export function ccConnectorGcpPropertyToTerraform(struct?: CcConnector.GcpProper
 }
 
 
-export function ccConnectorGcpPropertyToHclTerraform(struct?: CcConnector.GcpProperty | cdktn.IResolvable): any {
+export function ccConnectorGcpConnectorConfigurationPropertyToHclTerraform(struct?: CcConnector.GcpConnectorConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -266,7 +267,7 @@ export function ccConnectorConnectorConfigurationPropertyToTerraform(struct?: Cc
     }
     return {
         azure: ccConnectorAzureConnectorConfigurationPropertyToTerraform(struct!.azure),
-        gcp: ccConnectorGcpPropertyToTerraform(struct!.gcp),
+        gcp: ccConnectorGcpConnectorConfigurationPropertyToTerraform(struct!.gcp),
     }
 }
 
@@ -284,10 +285,10 @@ export function ccConnectorConnectorConfigurationPropertyToHclTerraform(struct?:
             storageClassType: "AzureConnectorConfigurationProperty",
         },
         gcp: {
-            value: ccConnectorGcpPropertyToHclTerraform(struct!.gcp),
+            value: ccConnectorGcpConnectorConfigurationPropertyToHclTerraform(struct!.gcp),
             isBlock: true,
             type: "struct",
-            storageClassType: "GcpProperty",
+            storageClassType: "GcpConnectorConfigurationProperty",
         },
     };
 
@@ -428,7 +429,7 @@ export class AzureConnectorConfigurationPropertyOutputReference extends cdktn.Co
         return this._tenantIdentifier;
     }
 }
-export interface GcpProperty {
+export interface GcpConnectorConfigurationProperty {
     /**
     * The ID of the Google Cloud organization that contains the connector's management project, which is the project of the service account in ServiceAccountEmail. Required if the management project belongs to an organization. A connector needs an organization ID to record an entire organization or more than one project. Omit it only if the management project doesn't belong to an organization. In that case, the connector can record only the management project.
     *
@@ -448,7 +449,7 @@ export interface GcpProperty {
     */
     readonly workloadIdentityPoolProvider?: string;
 }
-export class GcpPropertyOutputReference extends cdktn.ComplexObject {
+export class GcpConnectorConfigurationPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -460,7 +461,7 @@ export class GcpPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): GcpProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): GcpConnectorConfigurationProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -481,7 +482,7 @@ export class GcpPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: GcpProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: GcpConnectorConfigurationProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -562,7 +563,7 @@ export interface ConnectorConfigurationProperty {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/config_connector#gcp CcConnector#gcp}
     */
-    readonly gcp?: GcpProperty;
+    readonly gcp?: GcpConnectorConfigurationProperty;
 }
 export class ConnectorConfigurationPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
@@ -629,11 +630,11 @@ export class ConnectorConfigurationPropertyOutputReference extends cdktn.Complex
     }
 
     // gcp - computed: true, optional: true, required: false
-    private _gcp = new GcpPropertyOutputReference(this, "gcp");
+    private _gcp = new GcpConnectorConfigurationPropertyOutputReference(this, "gcp");
     public get gcp() {
         return this._gcp;
     }
-    public putGcp(value: GcpProperty) {
+    public putGcp(value: GcpConnectorConfigurationProperty) {
         this._gcp.internalValue = value;
     }
     public resetGcp() {

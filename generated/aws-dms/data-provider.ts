@@ -90,7 +90,7 @@ export class CcDataProvider extends cdktn.TerraformResource {
         {CertificateArn:1,Port:"n",ServerName:1,SslMode:1},
         {CertificateArn:1,DatabaseName:1,Port:"n",S3AccessRoleArn:1,S3Path:1,ServerName:1,SslMode:1},
         {AuthMechanism:1,AuthSource:1,AuthType:1,CertificateArn:1,DatabaseName:1,Port:"n",ServerName:1,SslMode:1},
-        {AsmServer:1,CertificateArn:1,DatabaseName:1,Port:"n",SecretsManagerOracleAsmAccessRoleArn:1,SecretsManagerOracleAsmSecretId:1,SecretsManagerSecurityDbEncryptionAccessRoleArn:1,SecretsManagerSecurityDbEncryptionSecretId:1,ServerName:1,SslMode:1},
+        {AsmServer:1,CertificateArn:1,DatabaseName:1,Port:"n",S3AccessRoleArn:1,S3Path:1,SecretsManagerOracleAsmAccessRoleArn:1,SecretsManagerOracleAsmSecretId:1,SecretsManagerSecurityDbEncryptionAccessRoleArn:1,SecretsManagerSecurityDbEncryptionSecretId:1,ServerName:1,SslMode:1},
         {DatabaseName:1,Port:"n",ServerName:1},
         {CertificateArn:1,DatabaseName:1,EncryptPassword:"b",Port:"n",ServerName:1,SslMode:1},
         {Key:1,Value:1}

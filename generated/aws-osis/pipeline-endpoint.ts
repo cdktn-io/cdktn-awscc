@@ -46,8 +46,9 @@ export class CcPipelineEndpoint extends cdktn.TerraformResource {
       }
 
     /** @internal */
-    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"",l:[
-        {}
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::OSIS::PipelineEndpoint",l:[
+        {PipelineArn:1,VpcOptions:"@1"},
+        {SecurityGroupIds:"[s]",SubnetIds:"[s]"}
     ]}; }
     /** @internal */
     public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcPipelineEndpoint { return cfnRuntime.fromCfn(CcPipelineEndpoint, scope, id, props, options); }

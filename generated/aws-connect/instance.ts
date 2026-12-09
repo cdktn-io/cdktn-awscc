@@ -66,7 +66,7 @@ export class CcInstance extends cdktn.TerraformResource {
     /** @internal */
     public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Connect::Instance",l:[
         {Attributes:"@1",DirectoryId:1,IdentityManagementType:1,InstanceAlias:1,Tags:"(@2)"},
-        {AutoResolveBestVoices:"b",ContactLens:"b",ContactflowLogs:"b",EarlyMedia:"b",EnhancedChatMonitoring:"b",EnhancedContactMonitoring:"b",HighVolumeOutBound:"b",InboundCalls:"b",MessageStreaming:"b",MultiPartyChatConference:"b",MultiPartyConference:"b",OutboundCalls:"b",UseCustomTTSVoices:"b"},
+        {AutoMuteAgentOnHold:"b",AutoResolveBestVoices:"b",ContactLens:"b",ContactflowLogs:"b",EarlyMedia:"b",EnhancedChatMonitoring:"b",EnhancedContactMonitoring:"b",HighVolumeOutBound:"b",InboundCalls:"b",MessageStreaming:"b",MultiPartyChatConference:"b",MultiPartyConference:"b",OutboundCalls:"b",UseCustomTTSVoices:"b"},
         {Key:1,Value:1}
     ]}; }
     /** @internal */

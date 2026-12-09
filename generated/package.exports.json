@@ -639,10 +639,6 @@
     "types": "./generated/aws-kinesisanalytics/index.d.ts",
     "default": "./generated/aws-kinesisanalytics/index.js"
   },
-  "./aws-kinesisanalyticsv2": {
-    "types": "./generated/aws-kinesisanalyticsv2/index.d.ts",
-    "default": "./generated/aws-kinesisanalyticsv2/index.js"
-  },
   "./aws-kinesisfirehose": {
     "types": "./generated/aws-kinesisfirehose/index.d.ts",
     "default": "./generated/aws-kinesisfirehose/index.js"

@@ -161,7 +161,7 @@ export class CcDeploymentGroup extends cdktn.TerraformResource {
 
     /** @internal */
     public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::CodeDeploy::DeploymentGroup",l:[
-        {AlarmConfiguration:"@1",ApplicationName:1,AutoRollbackConfiguration:"@3",AutoScalingGroups:"[s]",BlueGreenDeploymentConfiguration:"@4",Deployment:"@8",DeploymentConfigName:1,DeploymentGroupName:1,DeploymentStyle:"@12",ECSServices:"[@13]",Ec2TagFilters:["[@14]","ec_2_tag_filters"],Ec2TagSet:["@15","ec_2_tag_set"],LoadBalancerInfo:"@17",OnPremisesInstanceTagFilters:"[@14]",OnPremisesTagSet:"@20",OutdatedInstancesStrategy:1,ServiceRoleArn:1,Tags:"[@22]",TerminationHookEnabled:"b",TriggerConfigurations:"[@23]"},
+        {AlarmConfiguration:"@1",ApplicationName:1,AutoRollbackConfiguration:"@3",AutoScalingGroups:"[s]",BlueGreenDeploymentConfiguration:"@4",Deployment:"@8",DeploymentConfigName:1,DeploymentGroupName:1,DeploymentStyle:"@12",ECSServices:"[@13]",Ec2DeploymentOptions:["@14","ec_2_deployment_options"],Ec2TagFilters:["[@15]","ec_2_tag_filters"],Ec2TagSet:["@16","ec_2_tag_set"],LoadBalancerInfo:"@18",OnPremisesInstanceTagFilters:"[@15]",OnPremisesTagSet:"@21",OutdatedInstancesStrategy:1,ServiceRoleArn:1,Tags:"[@23]",TerminationHookEnabled:"b",TriggerConfigurations:"[@24]"},
         {Alarms:"[@2]",Enabled:"b",IgnorePollAlarmFailure:"b"},
         {Name:1},
         {Enabled:"b",Events:"[s]"},
@@ -175,14 +175,15 @@ export class CcDeploymentGroup extends cdktn.TerraformResource {
         {Bucket:1,BundleType:1,ETag:1,Key:1,Version:1},
         {DeploymentOption:1,DeploymentType:1},
         {ClusterName:1,ServiceName:1},
+        {AutoScalingGroupProcessesToSuspend:"(s)"},
         {Key:1,Type:1,Value:1},
-        {Ec2TagSetList:["[@16]","ec_2_tag_set_list"]},
-        {Ec2TagGroup:["[@14]","ec_2_tag_group"]},
-        {ElbInfoList:"[@2]",TargetGroupInfoList:"[@2]",TargetGroupPairInfoList:"[@18]"},
-        {ProdTrafficRoute:"@19",TargetGroups:"[@2]",TestTrafficRoute:"@19"},
+        {Ec2TagSetList:["[@17]","ec_2_tag_set_list"]},
+        {Ec2TagGroup:["[@15]","ec_2_tag_group"]},
+        {ElbInfoList:"[@2]",TargetGroupInfoList:"[@2]",TargetGroupPairInfoList:"[@19]"},
+        {ProdTrafficRoute:"@20",TargetGroups:"[@2]",TestTrafficRoute:"@20"},
         {ListenerArns:"[s]"},
-        {OnPremisesTagSetList:"[@21]"},
-        {OnPremisesTagGroup:"[@14]"},
+        {OnPremisesTagSetList:"[@22]"},
+        {OnPremisesTagGroup:"[@15]"},
         {Key:1,Value:1},
         {TriggerEvents:"[s]",TriggerName:1,TriggerTargetArn:1}
     ]}; }

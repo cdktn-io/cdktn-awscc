@@ -77,7 +77,7 @@ export class CcScraper extends cdktn.TerraformResource {
 
     /** @internal */
     public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::APS::Scraper",l:[
-        {Alias:1,Destination:"@1",RoleConfiguration:"@4",ScrapeConfiguration:"@5",ScraperLoggingConfiguration:"@6",Source:"@11",Tags:"(@14)"},
+        {Alias:1,Destination:"@1",Exporters:0,RoleConfiguration:"@4",ScrapeConfiguration:"@5",ScraperLoggingConfiguration:"@6",Source:"@11",Tags:"(@14)"},
         {AmpConfiguration:"@2",CloudWatchConfiguration:["@3","cloudwatch_configuration"]},
         {WorkspaceArn:1},
         {DatasetArn:1},

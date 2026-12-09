@@ -115,7 +115,7 @@ export class CcMicrovmImage extends cdktn.TerraformResource {
 
     /** @internal */
     public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Lambda::MicrovmImage",l:[
-        {AdditionalOsCapabilities:"(s)",BaseImageArn:1,BaseImageVersion:1,BuildRoleArn:1,CodeArtifact:"@1",CpuConfigurations:"(@2)",Description:1,EgressNetworkConnectors:"(s)",EnvironmentVariables:"(@3)",Hooks:"@4",Logging:"@7",Name:1,Resources:"(@9)",Tags:"(@3)"},
+        {AdditionalOsCapabilities:"(s)",BaseImageArn:1,BaseImageVersion:1,BuildRoleArn:1,CodeArtifact:"@1",CpuConfigurations:"(@2)",Description:1,EgressNetworkConnectors:"(s)",EnvironmentVariables:"(@3)",Hooks:"@4",KmsKeyIdentifier:1,Logging:"@7",Name:1,Resources:"(@9)",Tags:"(@3)"},
         {Uri:1},
         {Architecture:1},
         {Key:1,Value:1},

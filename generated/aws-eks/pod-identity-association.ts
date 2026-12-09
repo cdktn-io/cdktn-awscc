@@ -89,8 +89,9 @@ export class CcPodIdentityAssociation extends cdktn.TerraformResource {
 
     /** @internal */
     public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::EKS::PodIdentityAssociation",l:[
-        {ClusterName:1,DisableSessionTags:"b",Namespace:1,Policy:1,RoleArn:1,ServiceAccount:1,Tags:"(@1)",TargetRoleArn:1},
-        {Key:1,Value:1}
+        {ClusterName:1,DisableSessionTags:"b",Namespace:1,Policy:1,RoleArn:1,ServiceAccount:1,Tags:"(@1)",TargetRoleArn:1,WorkloadIdentityConfig:"@2"},
+        {Key:1,Value:1},
+        {Enabled:"b",ProviderArn:1,TemplateArn:1}
     ]}; }
     /** @internal */
     public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcPodIdentityAssociation { return cfnRuntime.fromCfn(CcPodIdentityAssociation, scope, id, props, options); }
