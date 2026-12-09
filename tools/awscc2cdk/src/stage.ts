@@ -1,7 +1,8 @@
 /**
  * Shared staging logic for `pnpm package` (`tools/awscc2cdk/bin/package.ts`): build the same
  * `{package.json, generated/**}` package root the test suite's own (inline, duplicated-by-design)
- * staging code builds in `step6.full-jsii.test.ts` and `step7.lazify.test.ts` — `generated/`
+ * staging code builds in `step6.full-jsii.test.ts` and `step7.lazify.test.ts` (plus the `bridge-data/` exports,
+ * whose files `pnpm package` writes into the stage) — `generated/`
  * copied under the stage root, `tools/awscc2cdk/jsii/package.json` with `exports` merged in from
  * `generated/package.exports.json`, `node_modules` symlinked back to the repo's own install.
  *
@@ -30,6 +31,12 @@ const EXTRA_FILES = ["README.md", "LICENSE", "NOTICE"];
  */
 export const BRIDGE_EXPORT = { "./bridge": { types: "./generated/_from-cfn.d.ts", default: "./generated/_from-cfn.js" } };
 
+/**
+ * `@cdktn/awscc/bridge-data`: the sidecar bridge data (docs/bridge-data.md) of the same awscc version, under
+ * `bridge-data/` in the package. The bare subpath is `index.json`; `bridge-data/<file>` reaches the module files.
+ */
+export const BRIDGE_DATA_EXPORT = { "./bridge-data": "./bridge-data/index.json", "./bridge-data/*": "./bridge-data/*" };
+
 export function stagePackage({ packageRoot, version, stageDir }: StageOptions): void {
   const jsiiManifestPath = path.join(packageRoot, "tools", "awscc2cdk", "jsii", "package.json");
   const generatedDir = path.join(packageRoot, "generated");
@@ -49,7 +56,7 @@ export function stagePackage({ packageRoot, version, stageDir }: StageOptions): 
   // via the standard `require("<pkg>/package.json")` / `import.meta.resolve` convention (bundlers,
   // doc generators, version probes) don't hit ERR_PACKAGE_PATH_NOT_EXPORTED.
   pkg.exports["./package.json"] = "./package.json";
-  Object.assign(pkg.exports, BRIDGE_EXPORT);
+  Object.assign(pkg.exports, BRIDGE_EXPORT, BRIDGE_DATA_EXPORT);
   fs.writeFileSync(path.join(stageDir, "package.json"), JSON.stringify(pkg, null, 2) + "\n");
 
   for (const file of EXTRA_FILES) {

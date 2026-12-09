@@ -93,11 +93,21 @@ jobs:
           go-version: "^1.22"
           cache: false
 
+      - name: "Setup Terraform (schema fetch: @cdktn/provider-schema shells out to it)"
+        uses: hashicorp/setup-terraform@b9cd54a3c349d3f38e8881555d616ced269862dd # v3.1.2
+        with:
+          terraform_wrapper: false
+
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
       # release.yml never regenerates generated/ — it packages what's already committed (and what
-      # build.yml already proved matches the pinned schema on this ref). No schema fetch needed.
+      # build.yml already proved matches the pinned schema on this ref). The pinned schema is still
+      # fetched: `pnpm package` writes the bridge data (`@cdktn/awscc/bridge-data`) from it. No cache:
+      # a publishing job never restores one.
+      - name: Fetch awscc provider schema (pinned version)
+        run: pnpm schema:fetch
+
       - name: Package all targets
         env:
           PACKAGE_VERSION: ${{ steps.version.outputs.value }}
