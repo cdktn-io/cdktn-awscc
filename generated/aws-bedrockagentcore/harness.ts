@@ -170,7 +170,7 @@ export class CcHarness extends cdktn.TerraformResource {
         {AwsIam:"j",None:"j",Oauth:"@31"},
         {CustomParameters:"<s>",DefaultReturnUrl:1,GrantType:1,ProviderArn:1,Scopes:"[s]"},
         {Description:1,InputSchema:"j"},
-        {Headers:"<s>",Url:1},
+        {Headers:"<s>",OutboundAuth:0,Url:1},
         {Config:"@35",Strategy:1},
         {SlidingWindow:"@36",Summarization:"@37"},
         {MessagesCount:"n"},

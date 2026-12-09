@@ -107,11 +107,12 @@ export class CcApplication extends cdktn.TerraformResource {
 
     /** @internal */
     public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::AppIntegrations::Application",l:[
-        {ApplicationConfig:"@1",ApplicationSourceConfig:"@3",ApplicationType:1,Description:1,IframeConfig:"@5",InitializationTimeout:"n",IsService:"b",Name:1,Namespace:1,Permissions:"[s]",Tags:"[@6]"},
+        {ApplicationConfig:"@1",ApplicationSourceConfig:"@3",ApplicationType:1,AuthConfig:"@5",Description:1,IframeConfig:"@6",InitializationTimeout:"n",IsService:"b",Name:1,Namespace:1,Permissions:"[s]",Tags:"[@7]"},
         {ContactHandling:"@2"},
         {Scope:1},
         {ExternalUrlConfig:"@4"},
         {AccessUrl:1,ApprovedOrigins:"[s]"},
+        {AudienceOverride:1,AuthType:1,CredentialProviderIdentifier:1},
         {Allow:"[s]",Sandbox:"[s]"},
         {Key:1,Value:1}
     ]}; }

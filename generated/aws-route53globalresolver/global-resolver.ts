@@ -71,7 +71,7 @@ export class CcGlobalResolver extends cdktn.TerraformResource {
 
     /** @internal */
     public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Route53GlobalResolver::GlobalResolver",l:[
-        {ClientToken:1,Description:1,IpAddressType:1,Name:1,ObservabilityRegion:1,Regions:"[s]",Tags:"[@1]"},
+        {ClientToken:1,Description:1,IpAddressType:1,Name:1,ObservabilityRegion:1,PublicIpStatus:1,Regions:"[s]",Tags:"[@1]"},
         {Key:1,Value:1}
     ]}; }
     /** @internal */

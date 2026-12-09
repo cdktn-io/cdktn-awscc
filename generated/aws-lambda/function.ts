@@ -235,7 +235,7 @@ export class CcFunction extends cdktn.TerraformResource {
 
     /** @internal */
     public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Lambda::Function",l:[
-        {Architectures:"[s]",CapacityProviderConfig:"@1",Code:"@3",CodeSigningConfigArn:1,DeadLetterConfig:"@4",Description:1,DurableConfig:"@5",Environment:"@6",EphemeralStorage:"@7",FileSystemConfigs:"[@8]",FunctionName:1,FunctionScalingConfig:"@9",Handler:1,ImageConfig:"@10",KmsKeyArn:1,Layers:"[s]",LoggingConfig:"@11",MemorySize:"n",PackageType:1,PublishToLatestPublished:"b",RecursiveLoop:1,ReservedConcurrentExecutions:"n",Role:1,Runtime:1,RuntimeManagementConfig:"@12",SnapStart:"@13",Tags:"(@14)",TenancyConfig:"@15",Timeout:"n",TracingConfig:"@16",VpcConfig:"@17"},
+        {AcceleratorConfig:0,Architectures:"[s]",CapacityProviderConfig:"@1",Code:"@3",CodeSigningConfigArn:1,DeadLetterConfig:"@4",Description:1,DurableConfig:"@5",Environment:"@6",EphemeralStorage:"@7",FileSystemConfigs:"[@8]",FunctionName:1,FunctionScalingConfig:"@9",Handler:1,ImageConfig:"@10",KmsKeyArn:1,Layers:"[s]",LoggingConfig:"@11",MemorySize:"n",PackageType:1,PublishToLatestPublished:"b",RecursiveLoop:1,ReservedConcurrentExecutions:"n",Role:1,Runtime:1,RuntimeConfig:0,RuntimeManagementConfig:"@12",SnapStart:"@13",Tags:"(@14)",TenancyConfig:"@15",Timeout:"n",TracingConfig:"@16",VpcConfig:"@17"},
         {LambdaManagedInstancesCapacityProviderConfig:"@2"},
         {CapacityProviderArn:1,ExecutionEnvironmentMemoryGiBPerVCpu:"n",PerExecutionEnvironmentMaxConcurrency:"n"},
         {ImageUri:1,S3Bucket:1,S3Key:1,S3ObjectStorageMode:1,S3ObjectVersion:1,SourceKMSKeyArn:1,ZipFile:1},

@@ -24,7 +24,7 @@ export interface CcWaveProps extends cdktn.TerraformMetaArguments {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mgn_wave#tags CcWave#tags}
     */
-    readonly tags?: CcWave.TagsProperty[] | cdktn.IResolvable;
+    readonly tags?: CcWave.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
@@ -52,8 +52,9 @@ export class CcWave extends cdktn.TerraformResource {
       }
 
     /** @internal */
-    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"",l:[
-        {}
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::MGN::Wave",l:[
+        {Description:1,Name:1,Tags:"(@1)"},
+        {Key:1,Value:1}
     ]}; }
     /** @internal */
     public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcWave { return cfnRuntime.fromCfn(CcWave, scope, id, props, options); }
@@ -156,11 +157,11 @@ export class CcWave extends cdktn.TerraformResource {
     }
 
     // tags - computed: true, optional: true, required: false
-    private _tags = new CcWave.TagsPropertyList(this, "tags", true);
+    private _tags = new CcWave.TagPropertyList(this, "tags", true);
     public get tags() {
         return this._tags;
     }
-    public putTags(value: CcWave.TagsProperty[] | cdktn.IResolvable) {
+    public putTags(value: CcWave.TagProperty[] | cdktn.IResolvable) {
         this._tags.internalValue = value;
     }
     public resetTags() {
@@ -190,7 +191,7 @@ export class CcWave extends cdktn.TerraformResource {
         return {
             description: cdktn.stringToTerraform(this._description),
             name: cdktn.stringToTerraform(this._name),
-            tags: cdktn.listMapper(ccWaveTagsPropertyToTerraform, false)(this._tags.internalValue),
+            tags: cdktn.listMapper(ccWaveTagPropertyToTerraform, false)(this._tags.internalValue),
         };
     }
 
@@ -209,10 +210,10 @@ export class CcWave extends cdktn.TerraformResource {
                 storageClassType: "string",
             },
             tags: {
-                value: cdktn.listMapperHcl(ccWaveTagsPropertyToHclTerraform, false)(this._tags.internalValue),
+                value: cdktn.listMapperHcl(ccWaveTagPropertyToHclTerraform, false)(this._tags.internalValue),
                 isBlock: true,
                 type: "set",
-                storageClassType: "CcWave.TagsPropertyList",
+                storageClassType: "CcWave.TagPropertyList",
             },
         };
 
@@ -221,7 +222,7 @@ export class CcWave extends cdktn.TerraformResource {
     }
 }
 
-export function ccWaveTagsPropertyToTerraform(struct?: CcWave.TagsProperty | cdktn.IResolvable): any {
+export function ccWaveTagPropertyToTerraform(struct?: CcWave.TagProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -233,7 +234,7 @@ export function ccWaveTagsPropertyToTerraform(struct?: CcWave.TagsProperty | cdk
 }
 
 
-export function ccWaveTagsPropertyToHclTerraform(struct?: CcWave.TagsProperty | cdktn.IResolvable): any {
+export function ccWaveTagPropertyToHclTerraform(struct?: CcWave.TagProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -280,7 +281,7 @@ export function ccWaveWaveAggregatedStatusPropertyToHclTerraform(struct?: CcWave
 
 
 export namespace CcWave {
-export interface TagsProperty {
+export interface TagProperty {
     /**
     * The key name of the tag.
     *
@@ -294,7 +295,7 @@ export interface TagsProperty {
     */
     readonly value?: string;
 }
-export class TagsPropertyOutputReference extends cdktn.ComplexObject {
+export class TagPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -308,7 +309,7 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): TagsProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): TagProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -325,7 +326,7 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: TagsProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: TagProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -377,8 +378,8 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
     }
 }
 
-export class TagsPropertyList extends cdktn.ComplexList {
-    public internalValue? : TagsProperty[] | cdktn.IResolvable
+export class TagPropertyList extends cdktn.ComplexList {
+    public internalValue? : TagProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -392,8 +393,8 @@ export class TagsPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): TagsPropertyOutputReference {
-        return new TagsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): TagPropertyOutputReference {
+        return new TagPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
 export interface WaveAggregatedStatusProperty {

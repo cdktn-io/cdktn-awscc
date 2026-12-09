@@ -116,7 +116,7 @@ export class CcFlow extends cdktn.TerraformResource {
         {Key:1,Value:1},
         {MachineName:1,NdiDiscoveryServers:"[@8]",NdiState:1},
         {DiscoveryServerAddress:1,DiscoveryServerPort:"n",VpcInterfaceAdapter:1},
-        {Decryption:"@10",Description:1,EntitlementArn:1,GatewayBridgeSource:"@11",IngestIp:0,IngestPort:"n",MaxBitrate:"n",MaxLatency:"n",MaxSyncBuffer:"n",MediaStreamSourceConfigurations:"[@13]",MinLatency:"n",Name:1,NdiSourceSettings:"@16",Protocol:1,RouterIntegrationState:1,RouterIntegrationTransitDecryption:"@17",SenderControlPort:"n",SenderIpAddress:1,SourceArn:0,SourceIngestPort:0,SourceListenerAddress:1,SourceListenerPort:"n",StreamId:1,Tags:"[@6]",VpcInterfaceName:1,WhitelistCidr:1},
+        {Decryption:"@10",Description:1,EntitlementArn:1,GatewayBridgeSource:"@11",IngestIp:0,IngestPort:"n",MaxBitrate:"n",MaxLatency:"n",MaxSyncBuffer:"n",MediaStreamSourceConfigurations:"[@13]",MinLatency:"n",Name:1,NdiSourceSettings:"@16",Protocol:1,RouterIntegrationState:1,RouterIntegrationTransitDecryption:"@17",RtmpPushDetails:0,RtmpPushSettings:0,SenderControlPort:"n",SenderIpAddress:1,SourceArn:0,SourceIngestPort:0,SourceListenerAddress:1,SourceListenerPort:"n",StreamId:1,Tags:"[@6]",VpcInterfaceName:1,WhitelistCidr:1},
         {Algorithm:1,ConstantInitializationVector:1,DeviceId:1,KeyType:1,Region:1,ResourceId:1,RoleArn:1,SecretArn:1,Url:1},
         {BridgeArn:1,VpcInterfaceAttachment:"@12"},
         {VpcInterfaceName:1},

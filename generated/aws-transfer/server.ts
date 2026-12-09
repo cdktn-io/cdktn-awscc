@@ -109,14 +109,15 @@ export class CcServer extends cdktn.TerraformResource {
 
     /** @internal */
     public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Transfer::Server",l:[
-        {Certificate:1,CreateWithHostKey:"b",Domain:1,EndpointDetails:"@1",EndpointType:1,IdentityProviderDetails:"@2",IdentityProviderType:1,IpAddressType:1,LoggingRole:1,PostAuthenticationLoginBanner:1,PreAuthenticationLoginBanner:1,ProtocolDetails:"@3",Protocols:"[s]",S3StorageOptions:"@5",SecurityPolicyName:1,StructuredLogDestinations:"[s]",Tags:"[@6]",WorkflowDetails:"@7"},
+        {Certificate:1,CreateWithHostKey:"b",Domain:1,EndpointDetails:"@1",EndpointType:1,IdentityProviderDetails:"@2",IdentityProviderType:1,IpAddressType:1,LoggingRole:1,PostAuthenticationLoginBanner:1,PreAuthenticationLoginBanner:1,ProtocolDetails:"@3",Protocols:"[s]",S3StorageOptions:"@6",SecurityPolicyName:1,StructuredLogDestinations:"[s]",Tags:"[@7]",WorkflowDetails:"@8"},
         {AddressAllocationIds:"[s]",SecurityGroupIds:"[s]",SubnetIds:"[s]",VpcEndpointId:1,VpcId:1},
         {DirectoryId:1,Function:1,InvocationRole:1,SftpAuthenticationMethods:1,Url:1},
-        {As2Transports:["[s]","as_2_transports"],PassiveIp:1,ProxyConfig:"@4",SetStatOption:1,TlsSessionResumptionMode:1},
+        {As2Transports:["[s]","as_2_transports"],PassiveIp:1,ProxyConfig:"@4",SetStatOption:1,SftpPorts:"[@5]",TlsSessionResumptionMode:1},
         {SftpMode:1},
+        {CommunicationMode:1,SftpPort:"n"},
         {DirectoryListingOptimization:1},
         {Key:1,Value:1},
-        {OnPartialUpload:"[@8]",OnUpload:"[@8]"},
+        {OnPartialUpload:"[@9]",OnUpload:"[@9]"},
         {ExecutionRole:1,WorkflowId:1}
     ]}; }
     /** @internal */
@@ -783,7 +784,7 @@ export function ccServerProxyConfigPropertyToHclTerraform(struct?: CcServer.Prox
 }
 
 
-export function ccServerSftpPortsPropertyToTerraform(struct?: CcServer.SftpPortsProperty | cdktn.IResolvable): any {
+export function ccServerSftpPortWithOptionsPropertyToTerraform(struct?: CcServer.SftpPortWithOptionsProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -795,7 +796,7 @@ export function ccServerSftpPortsPropertyToTerraform(struct?: CcServer.SftpPorts
 }
 
 
-export function ccServerSftpPortsPropertyToHclTerraform(struct?: CcServer.SftpPortsProperty | cdktn.IResolvable): any {
+export function ccServerSftpPortWithOptionsPropertyToHclTerraform(struct?: CcServer.SftpPortWithOptionsProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -830,7 +831,7 @@ export function ccServerProtocolDetailsPropertyToTerraform(struct?: CcServer.Pro
         passive_ip: cdktn.stringToTerraform(struct!.passiveIp),
         proxy_config: ccServerProxyConfigPropertyToTerraform(struct!.proxyConfig),
         set_stat_option: cdktn.stringToTerraform(struct!.setStatOption),
-        sftp_ports: cdktn.listMapper(ccServerSftpPortsPropertyToTerraform, false)(struct!.sftpPorts),
+        sftp_ports: cdktn.listMapper(ccServerSftpPortWithOptionsPropertyToTerraform, false)(struct!.sftpPorts),
         tls_session_resumption_mode: cdktn.stringToTerraform(struct!.tlsSessionResumptionMode),
     }
 }
@@ -867,10 +868,10 @@ export function ccServerProtocolDetailsPropertyToHclTerraform(struct?: CcServer.
             storageClassType: "string",
         },
         sftp_ports: {
-            value: cdktn.listMapperHcl(ccServerSftpPortsPropertyToHclTerraform, false)(struct!.sftpPorts),
+            value: cdktn.listMapperHcl(ccServerSftpPortWithOptionsPropertyToHclTerraform, false)(struct!.sftpPorts),
             isBlock: true,
             type: "list",
-            storageClassType: "SftpPortsPropertyList",
+            storageClassType: "SftpPortWithOptionsPropertyList",
         },
         tls_session_resumption_mode: {
             value: cdktn.stringToHclTerraform(struct!.tlsSessionResumptionMode),
@@ -1464,7 +1465,7 @@ export class ProxyConfigPropertyOutputReference extends cdktn.ComplexObject {
         return this._sftpMode;
     }
 }
-export interface SftpPortsProperty {
+export interface SftpPortWithOptionsProperty {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/transfer_server#communication_mode CcServer#communication_mode}
     */
@@ -1474,7 +1475,7 @@ export interface SftpPortsProperty {
     */
     readonly sftpPort?: number;
 }
-export class SftpPortsPropertyOutputReference extends cdktn.ComplexObject {
+export class SftpPortWithOptionsPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -1488,7 +1489,7 @@ export class SftpPortsPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): SftpPortsProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): SftpPortWithOptionsProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -1505,7 +1506,7 @@ export class SftpPortsPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: SftpPortsProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: SftpPortWithOptionsProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -1557,8 +1558,8 @@ export class SftpPortsPropertyOutputReference extends cdktn.ComplexObject {
     }
 }
 
-export class SftpPortsPropertyList extends cdktn.ComplexList {
-    public internalValue? : SftpPortsProperty[] | cdktn.IResolvable
+export class SftpPortWithOptionsPropertyList extends cdktn.ComplexList {
+    public internalValue? : SftpPortWithOptionsProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -1572,8 +1573,8 @@ export class SftpPortsPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): SftpPortsPropertyOutputReference {
-        return new SftpPortsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): SftpPortWithOptionsPropertyOutputReference {
+        return new SftpPortWithOptionsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
 export interface ProtocolDetailsProperty {
@@ -1596,7 +1597,7 @@ export interface ProtocolDetailsProperty {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/transfer_server#sftp_ports CcServer#sftp_ports}
     */
-    readonly sftpPorts?: SftpPortsProperty[] | cdktn.IResolvable;
+    readonly sftpPorts?: SftpPortWithOptionsProperty[] | cdktn.IResolvable;
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/transfer_server#tls_session_resumption_mode CcServer#tls_session_resumption_mode}
     */
@@ -1739,11 +1740,11 @@ export class ProtocolDetailsPropertyOutputReference extends cdktn.ComplexObject 
     }
 
     // sftp_ports - computed: true, optional: true, required: false
-    private _sftpPorts = new SftpPortsPropertyList(this, "sftp_ports", false);
+    private _sftpPorts = new SftpPortWithOptionsPropertyList(this, "sftp_ports", false);
     public get sftpPorts() {
         return this._sftpPorts;
     }
-    public putSftpPorts(value: SftpPortsProperty[] | cdktn.IResolvable) {
+    public putSftpPorts(value: SftpPortWithOptionsProperty[] | cdktn.IResolvable) {
         this._sftpPorts.internalValue = value;
     }
     public resetSftpPorts() {

@@ -52,8 +52,8 @@ export class CcActionTarget extends cdktn.TerraformResource {
       }
 
     /** @internal */
-    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"",l:[
-        {}
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::SecurityHub::ActionTarget",l:[
+        {Description:1,Id:["s","action_target_id"],Name:1}
     ]}; }
     /** @internal */
     public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcActionTarget { return cfnRuntime.fromCfn(CcActionTarget, scope, id, props, options); }

@@ -115,7 +115,7 @@ export class CcGlobalTable extends cdktn.TerraformResource {
 
     /** @internal */
     public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::DynamoDB::GlobalTable",l:[
-        {AttributeDefinitions:"(@1)",BillingMode:1,GlobalSecondaryIndexes:"(@2)",GlobalTableSourceArn:1,GlobalTableWitnesses:"(@12)",KeySchema:"[@3]",LocalSecondaryIndexes:"(@13)",MultiRegionConsistency:1,ReadOnDemandThroughputSettings:"@5",ReadProvisionedThroughputSettings:"@6",Replicas:"(@14)",SSESpecification:"@24",StreamSpecification:"@25",TableName:1,TimeToLiveSpecification:"@26",VectorIndexes:"(@27)",WarmThroughput:"@7",WriteOnDemandThroughputSettings:"@8",WriteProvisionedThroughputSettings:"@9"},
+        {AttributeDefinitions:"(@1)",BillingMode:1,GlobalSecondaryIndexes:"(@2)",GlobalTableSourceArn:1,GlobalTableWitnesses:"(@12)",KeySchema:"[@3]",LocalSecondaryIndexes:"(@13)",MultiRegionConsistency:1,ReadOnDemandThroughputSettings:"@5",ReadProvisionedThroughputSettings:"@6",Replicas:"(@14)",SSESpecification:"@24",StreamSpecification:"@25",TableName:1,TableType:1,TimeToLiveSpecification:"@26",VectorIndexes:"(@27)",WarmThroughput:"@7",WriteOnDemandThroughputSettings:"@8",WriteProvisionedThroughputSettings:"@9"},
         {AttributeName:1,AttributeType:1},
         {IndexName:1,KeySchema:"[@3]",Projection:"@4",ReadOnDemandThroughputSettings:"@5",ReadProvisionedThroughputSettings:"@6",WarmThroughput:"@7",WriteOnDemandThroughputSettings:"@8",WriteProvisionedThroughputSettings:"@9"},
         {AttributeName:1,KeyType:1},
@@ -129,7 +129,7 @@ export class CcGlobalTable extends cdktn.TerraformResource {
         {DisableScaleIn:"b",ScaleInCooldown:"n",ScaleOutCooldown:"n",TargetValue:"n"},
         {Region:1},
         {IndexName:1,KeySchema:"[@3]",Projection:"@4"},
-        {ContributorInsightsSpecification:"@15",DeletionProtectionEnabled:"b",GlobalSecondaryIndexes:"(@16)",GlobalTableSettingsReplicationMode:1,KinesisStreamSpecification:"@18",PointInTimeRecoverySpecification:"@19",ReadOnDemandThroughputSettings:"@5",ReadProvisionedThroughputSettings:"@17",Region:1,ReplicaStreamSpecification:"@20",ResourcePolicy:"@21",SSESpecification:"@23",TableClass:1,Tags:"(@22)"},
+        {ContributorInsightsSpecification:"@15",DeletionProtectionEnabled:"b",DisassociationProtectionEnabled:"b",GlobalSecondaryIndexes:"(@16)",GlobalTableSettingsReplicationMode:1,KinesisStreamSpecification:"@18",PointInTimeRecoverySpecification:"@19",ReadOnDemandThroughputSettings:"@5",ReadProvisionedThroughputSettings:"@17",Region:1,ReplicaStreamSpecification:"@20",ResourcePolicy:"@21",SSESpecification:"@23",TableClass:1,Tags:"(@22)"},
         {Enabled:"b",Mode:1},
         {ContributorInsightsSpecification:"@15",IndexName:1,ReadOnDemandThroughputSettings:"@5",ReadProvisionedThroughputSettings:"@17"},
         {ReadCapacityAutoScalingSettings:"@10",ReadCapacityUnits:"n"},

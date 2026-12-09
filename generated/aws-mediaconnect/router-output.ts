@@ -91,25 +91,29 @@ export class CcRouterOutput extends cdktn.TerraformResource {
 
     /** @internal */
     public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::MediaConnect::RouterOutput",l:[
-        {AvailabilityZone:1,Configuration:"@1",FabricConfiguration:"@17",MaintenanceConfiguration:"@18",MaximumBitrate:"n",Name:1,RegionName:1,RoutingScope:1,Tags:"[@20]",Tier:1},
-        {MediaConnectFlow:"@2",MediaLiveInput:"@6",Standard:"@7"},
+        {AvailabilityZone:1,Configuration:"@1",FabricConfiguration:"@21",MaintenanceConfiguration:"@22",MaximumBitrate:"n",Name:1,RegionName:1,RoutingScope:1,Tags:"[@24]",Tier:1},
+        {MediaConnectFlow:"@2",MediaLiveInput:"@6",SourceEndpoint:"@7",Standard:"@11"},
         {DestinationTransitEncryption:"@3",FlowArn:1,FlowSourceArn:1},
         {EncryptionKeyConfiguration:"@4",EncryptionKeyType:1},
         {Automatic:"j",SecretsManager:"@5"},
         {RoleArn:1,SecretArn:1},
         {DestinationTransitEncryption:"@3",MediaLiveInputArn:1,MediaLivePipelineId:1},
-        {NetworkInterfaceArn:1,Protocol:1,ProtocolConfiguration:"@8"},
-        {Rist:"@9",RtmpPush:"@10",Rtp:"@13",SrtCaller:"@14",SrtListener:"@16"},
+        {DestinationTransitEncryption:"@8",DestinationTransitEncryptionType:1,EndpointLifecycleManagement:1},
+        {Automatic:"j",SecretsManager:"@9"},
+        {EncryptionSecret:"@10",EncryptionSecretType:1},
+        {SecretArn:1},
+        {NetworkInterfaceArn:1,Protocol:1,ProtocolConfiguration:"@12"},
+        {Rist:"@13",RtmpPush:"@14",Rtp:"@17",SrtCaller:"@18",SrtListener:"@20"},
         {DestinationAddress:1,DestinationPort:"n"},
-        {ApplicationName:1,DestinationAddress:1,DestinationPort:"n",StreamName:1,TlsEncryption:"@11"},
-        {EncryptionConfiguration:"@12",EncryptionType:1},
+        {ApplicationName:1,DestinationAddress:1,DestinationPort:"n",StreamName:1,TlsEncryption:"@15"},
+        {EncryptionConfiguration:"@16",EncryptionType:1},
         {Public:"j"},
         {DestinationAddress:1,DestinationPort:"n",ForwardErrorCorrection:1},
-        {DestinationAddress:1,DestinationPort:"n",EncryptionConfiguration:"@15",MinimumLatencyMilliseconds:"n",StreamId:1},
+        {DestinationAddress:1,DestinationPort:"n",EncryptionConfiguration:"@19",MinimumLatencyMilliseconds:"n",StreamId:1},
         {EncryptionKey:"@5"},
-        {EncryptionConfiguration:"@15",MinimumLatencyMilliseconds:"n",Port:"n"},
+        {EncryptionConfiguration:"@19",MinimumLatencyMilliseconds:"n",Port:"n"},
         {RecoveryLatencyMode:1},
-        {Default:"j",PreferredDayTime:"@19"},
+        {Default:"j",PreferredDayTime:"@23"},
         {Day:1,Time:1},
         {Key:1,Value:1}
     ]}; }
@@ -609,7 +613,7 @@ export function ccRouterOutputMediaConnectFlowRouterOutputConfigurationPropertyT
 }
 
 
-export function ccRouterOutputConfigurationMediaLiveInputDestinationTransitEncryptionEncryptionKeyConfigurationSecretsManagerPropertyToTerraform(struct?: CcRouterOutput.ConfigurationMediaLiveInputDestinationTransitEncryptionEncryptionKeyConfigurationSecretsManagerProperty | cdktn.IResolvable): any {
+export function ccRouterOutputSecretsManagerPropertyToTerraform(struct?: CcRouterOutput.SecretsManagerProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -621,7 +625,7 @@ export function ccRouterOutputConfigurationMediaLiveInputDestinationTransitEncry
 }
 
 
-export function ccRouterOutputConfigurationMediaLiveInputDestinationTransitEncryptionEncryptionKeyConfigurationSecretsManagerPropertyToHclTerraform(struct?: CcRouterOutput.ConfigurationMediaLiveInputDestinationTransitEncryptionEncryptionKeyConfigurationSecretsManagerProperty | cdktn.IResolvable): any {
+export function ccRouterOutputSecretsManagerPropertyToHclTerraform(struct?: CcRouterOutput.SecretsManagerProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -653,7 +657,7 @@ export function ccRouterOutputMediaLiveTransitEncryptionKeyConfigurationProperty
     }
     return {
         automatic: cdktn.stringToTerraform(struct!.automatic),
-        secrets_manager: ccRouterOutputConfigurationMediaLiveInputDestinationTransitEncryptionEncryptionKeyConfigurationSecretsManagerPropertyToTerraform(struct!.secretsManager),
+        secrets_manager: ccRouterOutputSecretsManagerPropertyToTerraform(struct!.secretsManager),
     }
 }
 
@@ -671,10 +675,10 @@ export function ccRouterOutputMediaLiveTransitEncryptionKeyConfigurationProperty
             storageClassType: "string",
         },
         secrets_manager: {
-            value: ccRouterOutputConfigurationMediaLiveInputDestinationTransitEncryptionEncryptionKeyConfigurationSecretsManagerPropertyToHclTerraform(struct!.secretsManager),
+            value: ccRouterOutputSecretsManagerPropertyToHclTerraform(struct!.secretsManager),
             isBlock: true,
             type: "struct",
-            storageClassType: "ConfigurationMediaLiveInputDestinationTransitEncryptionEncryptionKeyConfigurationSecretsManagerProperty",
+            storageClassType: "SecretsManagerProperty",
         },
     };
 
@@ -764,7 +768,7 @@ export function ccRouterOutputMediaLiveInputRouterOutputConfigurationPropertyToH
 }
 
 
-export function ccRouterOutputEncryptionSecretPropertyToTerraform(struct?: CcRouterOutput.EncryptionSecretProperty | cdktn.IResolvable): any {
+export function ccRouterOutputEndpointEncryptionSecretConfigurationPropertyToTerraform(struct?: CcRouterOutput.EndpointEncryptionSecretConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -775,7 +779,7 @@ export function ccRouterOutputEncryptionSecretPropertyToTerraform(struct?: CcRou
 }
 
 
-export function ccRouterOutputEncryptionSecretPropertyToHclTerraform(struct?: CcRouterOutput.EncryptionSecretProperty | cdktn.IResolvable): any {
+export function ccRouterOutputEndpointEncryptionSecretConfigurationPropertyToHclTerraform(struct?: CcRouterOutput.EndpointEncryptionSecretConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -794,29 +798,29 @@ export function ccRouterOutputEncryptionSecretPropertyToHclTerraform(struct?: Cc
 }
 
 
-export function ccRouterOutputConfigurationSourceEndpointDestinationTransitEncryptionSecretsManagerPropertyToTerraform(struct?: CcRouterOutput.ConfigurationSourceEndpointDestinationTransitEncryptionSecretsManagerProperty | cdktn.IResolvable): any {
+export function ccRouterOutputSecretsManagerEndpointEncryptionConfigurationPropertyToTerraform(struct?: CcRouterOutput.SecretsManagerEndpointEncryptionConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
-        encryption_secret: ccRouterOutputEncryptionSecretPropertyToTerraform(struct!.encryptionSecret),
+        encryption_secret: ccRouterOutputEndpointEncryptionSecretConfigurationPropertyToTerraform(struct!.encryptionSecret),
         encryption_secret_type: cdktn.stringToTerraform(struct!.encryptionSecretType),
     }
 }
 
 
-export function ccRouterOutputConfigurationSourceEndpointDestinationTransitEncryptionSecretsManagerPropertyToHclTerraform(struct?: CcRouterOutput.ConfigurationSourceEndpointDestinationTransitEncryptionSecretsManagerProperty | cdktn.IResolvable): any {
+export function ccRouterOutputSecretsManagerEndpointEncryptionConfigurationPropertyToHclTerraform(struct?: CcRouterOutput.SecretsManagerEndpointEncryptionConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     const attrs = {
         encryption_secret: {
-            value: ccRouterOutputEncryptionSecretPropertyToHclTerraform(struct!.encryptionSecret),
+            value: ccRouterOutputEndpointEncryptionSecretConfigurationPropertyToHclTerraform(struct!.encryptionSecret),
             isBlock: true,
             type: "struct",
-            storageClassType: "EncryptionSecretProperty",
+            storageClassType: "EndpointEncryptionSecretConfigurationProperty",
         },
         encryption_secret_type: {
             value: cdktn.stringToHclTerraform(struct!.encryptionSecretType),
@@ -831,19 +835,19 @@ export function ccRouterOutputConfigurationSourceEndpointDestinationTransitEncry
 }
 
 
-export function ccRouterOutputDestinationTransitEncryptionPropertyToTerraform(struct?: CcRouterOutput.DestinationTransitEncryptionProperty | cdktn.IResolvable): any {
+export function ccRouterOutputEndpointEncryptionConfigurationPropertyToTerraform(struct?: CcRouterOutput.EndpointEncryptionConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
         automatic: cdktn.stringToTerraform(struct!.automatic),
-        secrets_manager: ccRouterOutputConfigurationSourceEndpointDestinationTransitEncryptionSecretsManagerPropertyToTerraform(struct!.secretsManager),
+        secrets_manager: ccRouterOutputSecretsManagerEndpointEncryptionConfigurationPropertyToTerraform(struct!.secretsManager),
     }
 }
 
 
-export function ccRouterOutputDestinationTransitEncryptionPropertyToHclTerraform(struct?: CcRouterOutput.DestinationTransitEncryptionProperty | cdktn.IResolvable): any {
+export function ccRouterOutputEndpointEncryptionConfigurationPropertyToHclTerraform(struct?: CcRouterOutput.EndpointEncryptionConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -856,10 +860,10 @@ export function ccRouterOutputDestinationTransitEncryptionPropertyToHclTerraform
             storageClassType: "string",
         },
         secrets_manager: {
-            value: ccRouterOutputConfigurationSourceEndpointDestinationTransitEncryptionSecretsManagerPropertyToHclTerraform(struct!.secretsManager),
+            value: ccRouterOutputSecretsManagerEndpointEncryptionConfigurationPropertyToHclTerraform(struct!.secretsManager),
             isBlock: true,
             type: "struct",
-            storageClassType: "ConfigurationSourceEndpointDestinationTransitEncryptionSecretsManagerProperty",
+            storageClassType: "SecretsManagerEndpointEncryptionConfigurationProperty",
         },
     };
 
@@ -868,30 +872,30 @@ export function ccRouterOutputDestinationTransitEncryptionPropertyToHclTerraform
 }
 
 
-export function ccRouterOutputSourceEndpointPropertyToTerraform(struct?: CcRouterOutput.SourceEndpointProperty | cdktn.IResolvable): any {
+export function ccRouterOutputSourceEndpointRouterOutputConfigurationPropertyToTerraform(struct?: CcRouterOutput.SourceEndpointRouterOutputConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
-        destination_transit_encryption: ccRouterOutputDestinationTransitEncryptionPropertyToTerraform(struct!.destinationTransitEncryption),
+        destination_transit_encryption: ccRouterOutputEndpointEncryptionConfigurationPropertyToTerraform(struct!.destinationTransitEncryption),
         destination_transit_encryption_type: cdktn.stringToTerraform(struct!.destinationTransitEncryptionType),
         endpoint_lifecycle_management: cdktn.stringToTerraform(struct!.endpointLifecycleManagement),
     }
 }
 
 
-export function ccRouterOutputSourceEndpointPropertyToHclTerraform(struct?: CcRouterOutput.SourceEndpointProperty | cdktn.IResolvable): any {
+export function ccRouterOutputSourceEndpointRouterOutputConfigurationPropertyToHclTerraform(struct?: CcRouterOutput.SourceEndpointRouterOutputConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     const attrs = {
         destination_transit_encryption: {
-            value: ccRouterOutputDestinationTransitEncryptionPropertyToHclTerraform(struct!.destinationTransitEncryption),
+            value: ccRouterOutputEndpointEncryptionConfigurationPropertyToHclTerraform(struct!.destinationTransitEncryption),
             isBlock: true,
             type: "struct",
-            storageClassType: "DestinationTransitEncryptionProperty",
+            storageClassType: "EndpointEncryptionConfigurationProperty",
         },
         destination_transit_encryption_type: {
             value: cdktn.stringToHclTerraform(struct!.destinationTransitEncryptionType),
@@ -1464,7 +1468,7 @@ export function ccRouterOutputRouterOutputConfigurationPropertyToTerraform(struc
     return {
         media_connect_flow: ccRouterOutputMediaConnectFlowRouterOutputConfigurationPropertyToTerraform(struct!.mediaConnectFlow),
         media_live_input: ccRouterOutputMediaLiveInputRouterOutputConfigurationPropertyToTerraform(struct!.mediaLiveInput),
-        source_endpoint: ccRouterOutputSourceEndpointPropertyToTerraform(struct!.sourceEndpoint),
+        source_endpoint: ccRouterOutputSourceEndpointRouterOutputConfigurationPropertyToTerraform(struct!.sourceEndpoint),
         standard: ccRouterOutputStandardRouterOutputConfigurationPropertyToTerraform(struct!.standard),
     }
 }
@@ -1489,10 +1493,10 @@ export function ccRouterOutputRouterOutputConfigurationPropertyToHclTerraform(st
             storageClassType: "MediaLiveInputRouterOutputConfigurationProperty",
         },
         source_endpoint: {
-            value: ccRouterOutputSourceEndpointPropertyToHclTerraform(struct!.sourceEndpoint),
+            value: ccRouterOutputSourceEndpointRouterOutputConfigurationPropertyToHclTerraform(struct!.sourceEndpoint),
             isBlock: true,
             type: "struct",
-            storageClassType: "SourceEndpointProperty",
+            storageClassType: "SourceEndpointRouterOutputConfigurationProperty",
         },
         standard: {
             value: ccRouterOutputStandardRouterOutputConfigurationPropertyToHclTerraform(struct!.standard),
@@ -2051,7 +2055,7 @@ export class MediaConnectFlowRouterOutputConfigurationPropertyOutputReference ex
         return this._flowSourceArn;
     }
 }
-export interface ConfigurationMediaLiveInputDestinationTransitEncryptionEncryptionKeyConfigurationSecretsManagerProperty {
+export interface SecretsManagerProperty {
     /**
     * The ARN of the IAM role assumed by MediaConnect to access the Secrets Manager secret.
     *
@@ -2065,7 +2069,7 @@ export interface ConfigurationMediaLiveInputDestinationTransitEncryptionEncrypti
     */
     readonly secretArn?: string;
 }
-export class ConfigurationMediaLiveInputDestinationTransitEncryptionEncryptionKeyConfigurationSecretsManagerPropertyOutputReference extends cdktn.ComplexObject {
+export class SecretsManagerPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -2077,7 +2081,7 @@ export class ConfigurationMediaLiveInputDestinationTransitEncryptionEncryptionKe
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): ConfigurationMediaLiveInputDestinationTransitEncryptionEncryptionKeyConfigurationSecretsManagerProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): SecretsManagerProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -2094,7 +2098,7 @@ export class ConfigurationMediaLiveInputDestinationTransitEncryptionEncryptionKe
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: ConfigurationMediaLiveInputDestinationTransitEncryptionEncryptionKeyConfigurationSecretsManagerProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: SecretsManagerProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -2157,7 +2161,7 @@ export interface MediaLiveTransitEncryptionKeyConfigurationProperty {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediaconnect_router_output#secrets_manager CcRouterOutput#secrets_manager}
     */
-    readonly secretsManager?: ConfigurationMediaLiveInputDestinationTransitEncryptionEncryptionKeyConfigurationSecretsManagerProperty;
+    readonly secretsManager?: SecretsManagerProperty;
 }
 export class MediaLiveTransitEncryptionKeyConfigurationPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
@@ -2224,11 +2228,11 @@ export class MediaLiveTransitEncryptionKeyConfigurationPropertyOutputReference e
     }
 
     // secrets_manager - computed: true, optional: true, required: false
-    private _secretsManager = new ConfigurationMediaLiveInputDestinationTransitEncryptionEncryptionKeyConfigurationSecretsManagerPropertyOutputReference(this, "secrets_manager");
+    private _secretsManager = new SecretsManagerPropertyOutputReference(this, "secrets_manager");
     public get secretsManager() {
         return this._secretsManager;
     }
-    public putSecretsManager(value: ConfigurationMediaLiveInputDestinationTransitEncryptionEncryptionKeyConfigurationSecretsManagerProperty) {
+    public putSecretsManager(value: SecretsManagerProperty) {
         this._secretsManager.internalValue = value;
     }
     public resetSecretsManager() {
@@ -2451,7 +2455,7 @@ export class MediaLiveInputRouterOutputConfigurationPropertyOutputReference exte
         return this._mediaLivePipelineId;
     }
 }
-export interface EncryptionSecretProperty {
+export interface EndpointEncryptionSecretConfigurationProperty {
     /**
     * The ARN of the Secrets Manager secret that holds the key or passphrase. The secret must be encrypted with a customer managed Amazon Web Services KMS key that is enabled and symmetric; it cannot use the Amazon Web Services managed key aws/secretsmanager. The secret must be in the same Amazon Web Services account and Region as the endpoint.
     *
@@ -2459,7 +2463,7 @@ export interface EncryptionSecretProperty {
     */
     readonly secretArn?: string;
 }
-export class EncryptionSecretPropertyOutputReference extends cdktn.ComplexObject {
+export class EndpointEncryptionSecretConfigurationPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -2471,7 +2475,7 @@ export class EncryptionSecretPropertyOutputReference extends cdktn.ComplexObject
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): EncryptionSecretProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): EndpointEncryptionSecretConfigurationProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -2484,7 +2488,7 @@ export class EncryptionSecretPropertyOutputReference extends cdktn.ComplexObject
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: EncryptionSecretProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: EndpointEncryptionSecretConfigurationProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -2517,19 +2521,19 @@ export class EncryptionSecretPropertyOutputReference extends cdktn.ComplexObject
         return this._secretArn;
     }
 }
-export interface ConfigurationSourceEndpointDestinationTransitEncryptionSecretsManagerProperty {
+export interface SecretsManagerEndpointEncryptionConfigurationProperty {
     /**
     * The configuration for the Secrets Manager secret that holds the key or passphrase used to encrypt an endpoint connection.
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediaconnect_router_output#encryption_secret CcRouterOutput#encryption_secret}
     */
-    readonly encryptionSecret?: EncryptionSecretProperty;
+    readonly encryptionSecret?: EndpointEncryptionSecretConfigurationProperty;
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediaconnect_router_output#encryption_secret_type CcRouterOutput#encryption_secret_type}
     */
     readonly encryptionSecretType?: string;
 }
-export class ConfigurationSourceEndpointDestinationTransitEncryptionSecretsManagerPropertyOutputReference extends cdktn.ComplexObject {
+export class SecretsManagerEndpointEncryptionConfigurationPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -2541,7 +2545,7 @@ export class ConfigurationSourceEndpointDestinationTransitEncryptionSecretsManag
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): ConfigurationSourceEndpointDestinationTransitEncryptionSecretsManagerProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): SecretsManagerEndpointEncryptionConfigurationProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -2558,7 +2562,7 @@ export class ConfigurationSourceEndpointDestinationTransitEncryptionSecretsManag
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: ConfigurationSourceEndpointDestinationTransitEncryptionSecretsManagerProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: SecretsManagerEndpointEncryptionConfigurationProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -2578,11 +2582,11 @@ export class ConfigurationSourceEndpointDestinationTransitEncryptionSecretsManag
     }
 
     // encryption_secret - computed: true, optional: true, required: false
-    private _encryptionSecret = new EncryptionSecretPropertyOutputReference(this, "encryption_secret");
+    private _encryptionSecret = new EndpointEncryptionSecretConfigurationPropertyOutputReference(this, "encryption_secret");
     public get encryptionSecret() {
         return this._encryptionSecret;
     }
-    public putEncryptionSecret(value: EncryptionSecretProperty) {
+    public putEncryptionSecret(value: EndpointEncryptionSecretConfigurationProperty) {
         this._encryptionSecret.internalValue = value;
     }
     public resetEncryptionSecret() {
@@ -2609,7 +2613,7 @@ export class ConfigurationSourceEndpointDestinationTransitEncryptionSecretsManag
         return this._encryptionSecretType;
     }
 }
-export interface DestinationTransitEncryptionProperty {
+export interface EndpointEncryptionConfigurationProperty {
     /**
     * The configuration for automatic endpoint encryption. In this mode, MediaConnect determines the encryption key when the endpoint connects. This type does not require any additional settings.
     *
@@ -2621,9 +2625,9 @@ export interface DestinationTransitEncryptionProperty {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediaconnect_router_output#secrets_manager CcRouterOutput#secrets_manager}
     */
-    readonly secretsManager?: ConfigurationSourceEndpointDestinationTransitEncryptionSecretsManagerProperty;
+    readonly secretsManager?: SecretsManagerEndpointEncryptionConfigurationProperty;
 }
-export class DestinationTransitEncryptionPropertyOutputReference extends cdktn.ComplexObject {
+export class EndpointEncryptionConfigurationPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -2635,7 +2639,7 @@ export class DestinationTransitEncryptionPropertyOutputReference extends cdktn.C
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): DestinationTransitEncryptionProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): EndpointEncryptionConfigurationProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -2652,7 +2656,7 @@ export class DestinationTransitEncryptionPropertyOutputReference extends cdktn.C
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: DestinationTransitEncryptionProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: EndpointEncryptionConfigurationProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -2688,11 +2692,11 @@ export class DestinationTransitEncryptionPropertyOutputReference extends cdktn.C
     }
 
     // secrets_manager - computed: true, optional: true, required: false
-    private _secretsManager = new ConfigurationSourceEndpointDestinationTransitEncryptionSecretsManagerPropertyOutputReference(this, "secrets_manager");
+    private _secretsManager = new SecretsManagerEndpointEncryptionConfigurationPropertyOutputReference(this, "secrets_manager");
     public get secretsManager() {
         return this._secretsManager;
     }
-    public putSecretsManager(value: ConfigurationSourceEndpointDestinationTransitEncryptionSecretsManagerProperty) {
+    public putSecretsManager(value: SecretsManagerEndpointEncryptionConfigurationProperty) {
         this._secretsManager.internalValue = value;
     }
     public resetSecretsManager() {
@@ -2703,13 +2707,13 @@ export class DestinationTransitEncryptionPropertyOutputReference extends cdktn.C
         return this._secretsManager.internalValue;
     }
 }
-export interface SourceEndpointProperty {
+export interface SourceEndpointRouterOutputConfigurationProperty {
     /**
     * The encryption settings for an endpoint connection. This is a union type, so exactly one of its members is set: secretsManager when you store the encryption key or passphrase in Secrets Manager, or automatic when you let MediaConnect determine the encryption key when the endpoint connects.
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediaconnect_router_output#destination_transit_encryption CcRouterOutput#destination_transit_encryption}
     */
-    readonly destinationTransitEncryption?: DestinationTransitEncryptionProperty;
+    readonly destinationTransitEncryption?: EndpointEncryptionConfigurationProperty;
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediaconnect_router_output#destination_transit_encryption_type CcRouterOutput#destination_transit_encryption_type}
     */
@@ -2719,7 +2723,7 @@ export interface SourceEndpointProperty {
     */
     readonly endpointLifecycleManagement?: string;
 }
-export class SourceEndpointPropertyOutputReference extends cdktn.ComplexObject {
+export class SourceEndpointRouterOutputConfigurationPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -2731,7 +2735,7 @@ export class SourceEndpointPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): SourceEndpointProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): SourceEndpointRouterOutputConfigurationProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -2752,7 +2756,7 @@ export class SourceEndpointPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: SourceEndpointProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: SourceEndpointRouterOutputConfigurationProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -2774,11 +2778,11 @@ export class SourceEndpointPropertyOutputReference extends cdktn.ComplexObject {
     }
 
     // destination_transit_encryption - computed: true, optional: true, required: false
-    private _destinationTransitEncryption = new DestinationTransitEncryptionPropertyOutputReference(this, "destination_transit_encryption");
+    private _destinationTransitEncryption = new EndpointEncryptionConfigurationPropertyOutputReference(this, "destination_transit_encryption");
     public get destinationTransitEncryption() {
         return this._destinationTransitEncryption;
     }
-    public putDestinationTransitEncryption(value: DestinationTransitEncryptionProperty) {
+    public putDestinationTransitEncryption(value: EndpointEncryptionConfigurationProperty) {
         this._destinationTransitEncryption.internalValue = value;
     }
     public resetDestinationTransitEncryption() {
@@ -4307,7 +4311,7 @@ export interface RouterOutputConfigurationProperty {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediaconnect_router_output#source_endpoint CcRouterOutput#source_endpoint}
     */
-    readonly sourceEndpoint?: SourceEndpointProperty;
+    readonly sourceEndpoint?: SourceEndpointRouterOutputConfigurationProperty;
     /**
     * The configuration settings for a standard router output, including the protocol, protocol-specific configuration, network interface, and availability zone.
     *
@@ -4408,11 +4412,11 @@ export class RouterOutputConfigurationPropertyOutputReference extends cdktn.Comp
     }
 
     // source_endpoint - computed: true, optional: true, required: false
-    private _sourceEndpoint = new SourceEndpointPropertyOutputReference(this, "source_endpoint");
+    private _sourceEndpoint = new SourceEndpointRouterOutputConfigurationPropertyOutputReference(this, "source_endpoint");
     public get sourceEndpoint() {
         return this._sourceEndpoint;
     }
-    public putSourceEndpoint(value: SourceEndpointProperty) {
+    public putSourceEndpoint(value: SourceEndpointRouterOutputConfigurationProperty) {
         this._sourceEndpoint.internalValue = value;
     }
     public resetSourceEndpoint() {

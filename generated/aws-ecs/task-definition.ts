@@ -190,8 +190,8 @@ export class CcTaskDefinition extends cdktn.TerraformResource {
 
     /** @internal */
     public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::ECS::TaskDefinition",l:[
-        {ContainerDefinitions:"(@1)",Cpu:1,EnableFaultInjection:"b",EphemeralStorage:"@21",ExecutionRoleArn:1,Family:1,InferenceAccelerators:"(@22)",IpcMode:1,Memory:1,NetworkMode:1,PidMode:1,PlacementConstraints:"(@23)",ProxyConfiguration:"@24",RequiresCompatibilities:"(s)",RuntimePlatform:"@25",Tags:"[@26]",TaskRoleArn:1,Volumes:"(@27)"},
-        {Command:"[s]",Cpu:"n",CredentialSpecs:"[s]",DependsOn:"[@2]",DisableNetworking:"b",DnsSearchDomains:"[s]",DnsServers:"[s]",DockerLabels:"<s>",DockerSecurityOptions:"[s]",EntryPoint:"[s]",Environment:"(@3)",EnvironmentFiles:"[@4]",Essential:"b",ExtraHosts:"[@5]",FirelensConfiguration:"@6",HealthCheck:"@7",Hostname:1,Image:1,Interactive:"b",Links:"(s)",LinuxParameters:"@8",LogConfiguration:"@12",Memory:"n",MemoryReservation:"n",MountPoints:"[@14]",Name:1,PortMappings:"(@15)",Privileged:"b",PseudoTerminal:"b",ReadonlyRootFilesystem:"b",RepositoryCredentials:"@16",ResourceRequirements:"[@4]",RestartPolicy:"@17",Secrets:"[@13]",StartTimeout:"n",StopTimeout:"n",SystemControls:"[@18]",Ulimits:"[@19]",User:1,VersionConsistency:1,VolumesFrom:"(@20)",WorkingDirectory:1},
+        {ContainerDefinitions:"(@1)",Cpu:1,EnableFaultInjection:"b",EphemeralStorage:"@24",ExecutionRoleArn:1,Family:1,InferenceAccelerators:"(@25)",IpcMode:1,Memory:1,NetworkMode:1,PidMode:1,PlacementConstraints:"(@26)",ProxyConfiguration:"@27",RequiresCompatibilities:"(s)",RuntimePlatform:"@28",Tags:"[@29]",TaskRoleArn:1,TrustedExecutionConfiguration:"@30",Volumes:"(@31)"},
+        {Command:"[s]",Cpu:"n",CredentialSpecs:"[s]",DependsOn:"[@2]",DisableNetworking:"b",DnsSearchDomains:"[s]",DnsServers:"[s]",DockerLabels:"<s>",DockerSecurityOptions:"[s]",EntryPoint:"[s]",Environment:"(@3)",EnvironmentFiles:"[@4]",Essential:"b",ExtraHosts:"[@5]",FirelensConfiguration:"@6",HealthCheck:"@7",Hostname:1,Image:1,Interactive:"b",Links:"(s)",LinuxParameters:"@8",LogConfiguration:"@12",Memory:"n",MemoryReservation:"n",MountPoints:"[@14]",Name:1,PortMappings:"(@15)",Privileged:"b",PseudoTerminal:"b",ReadonlyRootFilesystem:"b",RepositoryCredentials:"@16",ResourceRequirements:"[@17]",RestartPolicy:"@20",Secrets:"[@13]",StartTimeout:"n",StopTimeout:"n",SystemControls:"[@21]",Ulimits:"[@22]",User:1,VersionConsistency:1,VolumesFrom:"(@23)",WorkingDirectory:1},
         {Condition:1,ContainerName:1},
         {Name:1,Value:1},
         {Type:1,Value:1},
@@ -207,6 +207,9 @@ export class CcTaskDefinition extends cdktn.TerraformResource {
         {ContainerPath:1,ReadOnly:"b",SourceVolume:1},
         {AppProtocol:1,ContainerPort:"n",ContainerPortRange:1,HostPort:"n",Name:1,Protocol:1},
         {CredentialsParameter:1},
+        {SharingStrategy:"@18",Type:1,Value:1},
+        {NvidiaMps:"@19"},
+        {MaxComputePercent:"n",Memory:"n"},
         {Enabled:"b",IgnoredExitCodes:"[n]",RestartAttemptPeriod:"n"},
         {Namespace:1,Value:1},
         {HardLimit:"n",Name:1,SoftLimit:"n"},
@@ -217,11 +220,12 @@ export class CcTaskDefinition extends cdktn.TerraformResource {
         {ContainerName:1,ProxyConfigurationProperties:"(@3)",Type:1},
         {CpuArchitecture:1,OperatingSystemFamily:1},
         {Key:1,Value:1},
-        {ConfiguredAtLaunch:"b",DockerVolumeConfiguration:"@28",EFSVolumeConfiguration:"@29",FSxWindowsFileServerVolumeConfiguration:["@31","fsx_windows_file_server_volume_configuration"],Host:"@33",Name:1,S3FilesVolumeConfiguration:"@34"},
+        {AttestationPolicy:1,IsolationMode:1},
+        {ConfiguredAtLaunch:"b",DockerVolumeConfiguration:"@32",EFSVolumeConfiguration:"@33",FSxWindowsFileServerVolumeConfiguration:["@35","fsx_windows_file_server_volume_configuration"],Host:"@37",Name:1,S3FilesVolumeConfiguration:"@38"},
         {Autoprovision:"b",Driver:1,DriverOpts:"<s>",Labels:"<s>",Scope:1},
-        {AuthorizationConfig:"@30",FilesystemId:1,RootDirectory:1,TransitEncryption:1,TransitEncryptionPort:"n"},
+        {AuthorizationConfig:"@34",FilesystemId:1,RootDirectory:1,TransitEncryption:1,TransitEncryptionPort:"n"},
         {AccessPointId:1,IAM:1},
-        {AuthorizationConfig:"@32",FileSystemId:1,RootDirectory:1},
+        {AuthorizationConfig:"@36",FileSystemId:1,RootDirectory:1},
         {CredentialsParameter:1,Domain:1},
         {SourcePath:1},
         {AccessPointArn:1,FileSystemArn:1,RootDirectory:1,TransitEncryptionPort:"n"}
@@ -1413,7 +1417,7 @@ export function ccTaskDefinitionRepositoryCredentialsPropertyToHclTerraform(stru
 }
 
 
-export function ccTaskDefinitionNvidiaMpsPropertyToTerraform(struct?: CcTaskDefinition.NvidiaMpsProperty | cdktn.IResolvable): any {
+export function ccTaskDefinitionNvidiaMpsAllocationPropertyToTerraform(struct?: CcTaskDefinition.NvidiaMpsAllocationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -1425,7 +1429,7 @@ export function ccTaskDefinitionNvidiaMpsPropertyToTerraform(struct?: CcTaskDefi
 }
 
 
-export function ccTaskDefinitionNvidiaMpsPropertyToHclTerraform(struct?: CcTaskDefinition.NvidiaMpsProperty | cdktn.IResolvable): any {
+export function ccTaskDefinitionNvidiaMpsAllocationPropertyToHclTerraform(struct?: CcTaskDefinition.NvidiaMpsAllocationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -1456,7 +1460,7 @@ export function ccTaskDefinitionSharingStrategyPropertyToTerraform(struct?: CcTa
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
-        nvidia_mps: ccTaskDefinitionNvidiaMpsPropertyToTerraform(struct!.nvidiaMps),
+        nvidia_mps: ccTaskDefinitionNvidiaMpsAllocationPropertyToTerraform(struct!.nvidiaMps),
     }
 }
 
@@ -1468,10 +1472,10 @@ export function ccTaskDefinitionSharingStrategyPropertyToHclTerraform(struct?: C
     }
     const attrs = {
         nvidia_mps: {
-            value: ccTaskDefinitionNvidiaMpsPropertyToHclTerraform(struct!.nvidiaMps),
+            value: ccTaskDefinitionNvidiaMpsAllocationPropertyToHclTerraform(struct!.nvidiaMps),
             isBlock: true,
             type: "struct",
-            storageClassType: "NvidiaMpsProperty",
+            storageClassType: "NvidiaMpsAllocationProperty",
         },
     };
 
@@ -4829,7 +4833,7 @@ export class RepositoryCredentialsPropertyOutputReference extends cdktn.ComplexO
         return this._credentialsParameter;
     }
 }
-export interface NvidiaMpsProperty {
+export interface NvidiaMpsAllocationProperty {
     /**
     * The maximum percentage of the GPU's compute capacity that the container can use.
     *
@@ -4843,7 +4847,7 @@ export interface NvidiaMpsProperty {
     */
     readonly memory?: number;
 }
-export class NvidiaMpsPropertyOutputReference extends cdktn.ComplexObject {
+export class NvidiaMpsAllocationPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -4855,7 +4859,7 @@ export class NvidiaMpsPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): NvidiaMpsProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): NvidiaMpsAllocationProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -4872,7 +4876,7 @@ export class NvidiaMpsPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: NvidiaMpsProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: NvidiaMpsAllocationProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -4927,7 +4931,7 @@ export interface SharingStrategyProperty {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ecs_task_definition#nvidia_mps CcTaskDefinition#nvidia_mps}
     */
-    readonly nvidiaMps?: NvidiaMpsProperty;
+    readonly nvidiaMps?: NvidiaMpsAllocationProperty;
 }
 export class SharingStrategyPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
@@ -4972,11 +4976,11 @@ export class SharingStrategyPropertyOutputReference extends cdktn.ComplexObject 
     }
 
     // nvidia_mps - computed: true, optional: true, required: false
-    private _nvidiaMps = new NvidiaMpsPropertyOutputReference(this, "nvidia_mps");
+    private _nvidiaMps = new NvidiaMpsAllocationPropertyOutputReference(this, "nvidia_mps");
     public get nvidiaMps() {
         return this._nvidiaMps;
     }
-    public putNvidiaMps(value: NvidiaMpsProperty) {
+    public putNvidiaMps(value: NvidiaMpsAllocationProperty) {
         this._nvidiaMps.internalValue = value;
     }
     public resetNvidiaMps() {

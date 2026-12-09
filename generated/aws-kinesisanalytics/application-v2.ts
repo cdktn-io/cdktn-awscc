@@ -95,7 +95,7 @@ export class CcApplicationV2 extends cdktn.TerraformResource {
         {S3ContentLocation:"@4",TextContent:1,ZipFileContent:1},
         {BucketARN:1,FileKey:1,ObjectVersion:1},
         {KeyId:1,KeyType:1},
-        {SnapshotsEnabled:"b"},
+        {SnapshotMode:1,SnapshotsEnabled:"b"},
         {RollbackEnabled:"b"},
         {PropertyGroups:"[@9]"},
         {PropertyGroupId:1,PropertyMap:"<s>"},
@@ -114,7 +114,7 @@ export class CcApplicationV2 extends cdktn.TerraformResource {
         {LogLevel:1},
         {ApplicationMaintenanceWindowStartTime:1},
         {ApplicationRestoreConfiguration:"@25",FlinkRunConfiguration:"@26"},
-        {ApplicationRestoreType:1,SnapshotName:1},
+        {ApplicationRestoreType:1,SnapshotArn:1,SnapshotName:1},
         {AllowNonRestoredState:"b"},
         {Key:1,Value:1}
     ]}; }

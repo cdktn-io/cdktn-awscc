@@ -83,11 +83,14 @@ export class CcTableBucket extends cdktn.TerraformResource {
 
     /** @internal */
     public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::S3Tables::TableBucket",l:[
-        {EncryptionConfiguration:"@1",MetricsConfiguration:"@2",ReplicationConfiguration:"@3",StorageClassConfiguration:"@6",TableBucketName:1,Tags:"(@7)",UnreferencedFileRemoval:"@8"},
+        {EncryptionConfiguration:"@1",LoggingConfiguration:"@2",MetricsConfiguration:"@5",ReplicationConfiguration:"@6",StorageClassConfiguration:"@9",TableBucketName:1,Tags:"(@10)",UnreferencedFileRemoval:"@11"},
         {KMSKeyArn:1,SSEAlgorithm:1},
+        {TargetBucket:1,TargetObjectKeyFormat:"@3",TargetPrefix:1},
+        {PartitionedPrefix:"@4"},
+        {PartitionDateSource:1},
         {Status:1},
-        {Role:1,Rules:"[@4]"},
-        {Destinations:"[@5]"},
+        {Role:1,Rules:"[@7]"},
+        {Destinations:"[@8]"},
         {DestinationTableBucketARN:1},
         {StorageClass:1},
         {Key:1,Value:1},

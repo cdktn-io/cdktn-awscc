@@ -30,13 +30,13 @@ export interface CcDomainAccessGrantForOrganizationProps extends cdktn.Terraform
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_domain_access_grant_for_organization#principal CcDomainAccessGrantForOrganization#principal}
     */
-    readonly principal: CcDomainAccessGrantForOrganization.PrincipalProperty;
+    readonly principal: CcDomainAccessGrantForOrganization.OrganizationAccessGrantPrincipalProperty;
     /**
     * An array of key-value pairs to apply to this resource.
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_domain_access_grant_for_organization#tags CcDomainAccessGrantForOrganization#tags}
     */
-    readonly tags?: CcDomainAccessGrantForOrganization.TagsProperty[] | cdktn.IResolvable;
+    readonly tags?: CcDomainAccessGrantForOrganization.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
@@ -64,8 +64,10 @@ export class CcDomainAccessGrantForOrganization extends cdktn.TerraformResource 
       }
 
     /** @internal */
-    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"",l:[
-        {}
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::CloudWatch::DomainAccessGrantForOrganization",l:[
+        {DomainId:1,Name:1,Permission:1,Principal:"@1",Tags:"(@2)"},
+        {PrincipalAttributes:"(@2)",PrincipalId:1,PrincipalType:1},
+        {Key:1,Value:1}
     ]}; }
     /** @internal */
     public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcDomainAccessGrantForOrganization { return cfnRuntime.fromCfn(CcDomainAccessGrantForOrganization, scope, id, props, options); }
@@ -185,11 +187,11 @@ export class CcDomainAccessGrantForOrganization extends cdktn.TerraformResource 
     }
 
     // principal - computed: false, optional: false, required: true
-    private _principal = new CcDomainAccessGrantForOrganization.PrincipalPropertyOutputReference(this, "principal");
+    private _principal = new CcDomainAccessGrantForOrganization.OrganizationAccessGrantPrincipalPropertyOutputReference(this, "principal");
     public get principal() {
         return this._principal;
     }
-    public putPrincipal(value: CcDomainAccessGrantForOrganization.PrincipalProperty) {
+    public putPrincipal(value: CcDomainAccessGrantForOrganization.OrganizationAccessGrantPrincipalProperty) {
         this._principal.internalValue = value;
     }
     // Temporarily expose input value. Use with caution.
@@ -198,11 +200,11 @@ export class CcDomainAccessGrantForOrganization extends cdktn.TerraformResource 
     }
 
     // tags - computed: true, optional: true, required: false
-    private _tags = new CcDomainAccessGrantForOrganization.TagsPropertyList(this, "tags", true);
+    private _tags = new CcDomainAccessGrantForOrganization.TagPropertyList(this, "tags", true);
     public get tags() {
         return this._tags;
     }
-    public putTags(value: CcDomainAccessGrantForOrganization.TagsProperty[] | cdktn.IResolvable) {
+    public putTags(value: CcDomainAccessGrantForOrganization.TagProperty[] | cdktn.IResolvable) {
         this._tags.internalValue = value;
     }
     public resetTags() {
@@ -227,8 +229,8 @@ export class CcDomainAccessGrantForOrganization extends cdktn.TerraformResource 
             domain_id: cdktn.stringToTerraform(this._domainId),
             name: cdktn.stringToTerraform(this._name),
             permission: cdktn.stringToTerraform(this._permission),
-            principal: ccDomainAccessGrantForOrganizationPrincipalPropertyToTerraform(this._principal.internalValue),
-            tags: cdktn.listMapper(ccDomainAccessGrantForOrganizationTagsPropertyToTerraform, false)(this._tags.internalValue),
+            principal: ccDomainAccessGrantForOrganizationOrganizationAccessGrantPrincipalPropertyToTerraform(this._principal.internalValue),
+            tags: cdktn.listMapper(ccDomainAccessGrantForOrganizationTagPropertyToTerraform, false)(this._tags.internalValue),
         };
     }
 
@@ -253,16 +255,16 @@ export class CcDomainAccessGrantForOrganization extends cdktn.TerraformResource 
                 storageClassType: "string",
             },
             principal: {
-                value: ccDomainAccessGrantForOrganizationPrincipalPropertyToHclTerraform(this._principal.internalValue),
+                value: ccDomainAccessGrantForOrganizationOrganizationAccessGrantPrincipalPropertyToHclTerraform(this._principal.internalValue),
                 isBlock: true,
                 type: "struct",
-                storageClassType: "CcDomainAccessGrantForOrganization.PrincipalProperty",
+                storageClassType: "CcDomainAccessGrantForOrganization.OrganizationAccessGrantPrincipalProperty",
             },
             tags: {
-                value: cdktn.listMapperHcl(ccDomainAccessGrantForOrganizationTagsPropertyToHclTerraform, false)(this._tags.internalValue),
+                value: cdktn.listMapperHcl(ccDomainAccessGrantForOrganizationTagPropertyToHclTerraform, false)(this._tags.internalValue),
                 isBlock: true,
                 type: "set",
-                storageClassType: "CcDomainAccessGrantForOrganization.TagsPropertyList",
+                storageClassType: "CcDomainAccessGrantForOrganization.TagPropertyList",
             },
         };
 
@@ -271,7 +273,7 @@ export class CcDomainAccessGrantForOrganization extends cdktn.TerraformResource 
     }
 }
 
-export function ccDomainAccessGrantForOrganizationPrincipalAttributesPropertyToTerraform(struct?: CcDomainAccessGrantForOrganization.PrincipalAttributesProperty | cdktn.IResolvable): any {
+export function ccDomainAccessGrantForOrganizationPrincipalAttributePropertyToTerraform(struct?: CcDomainAccessGrantForOrganization.PrincipalAttributeProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -283,7 +285,7 @@ export function ccDomainAccessGrantForOrganizationPrincipalAttributesPropertyToT
 }
 
 
-export function ccDomainAccessGrantForOrganizationPrincipalAttributesPropertyToHclTerraform(struct?: CcDomainAccessGrantForOrganization.PrincipalAttributesProperty | cdktn.IResolvable): any {
+export function ccDomainAccessGrantForOrganizationPrincipalAttributePropertyToHclTerraform(struct?: CcDomainAccessGrantForOrganization.PrincipalAttributeProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -308,30 +310,30 @@ export function ccDomainAccessGrantForOrganizationPrincipalAttributesPropertyToH
 }
 
 
-export function ccDomainAccessGrantForOrganizationPrincipalPropertyToTerraform(struct?: CcDomainAccessGrantForOrganization.PrincipalProperty | cdktn.IResolvable): any {
+export function ccDomainAccessGrantForOrganizationOrganizationAccessGrantPrincipalPropertyToTerraform(struct?: CcDomainAccessGrantForOrganization.OrganizationAccessGrantPrincipalProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
-        principal_attributes: cdktn.listMapper(ccDomainAccessGrantForOrganizationPrincipalAttributesPropertyToTerraform, false)(struct!.principalAttributes),
+        principal_attributes: cdktn.listMapper(ccDomainAccessGrantForOrganizationPrincipalAttributePropertyToTerraform, false)(struct!.principalAttributes),
         principal_id: cdktn.stringToTerraform(struct!.principalId),
         principal_type: cdktn.stringToTerraform(struct!.principalType),
     }
 }
 
 
-export function ccDomainAccessGrantForOrganizationPrincipalPropertyToHclTerraform(struct?: CcDomainAccessGrantForOrganization.PrincipalProperty | cdktn.IResolvable): any {
+export function ccDomainAccessGrantForOrganizationOrganizationAccessGrantPrincipalPropertyToHclTerraform(struct?: CcDomainAccessGrantForOrganization.OrganizationAccessGrantPrincipalProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     const attrs = {
         principal_attributes: {
-            value: cdktn.listMapperHcl(ccDomainAccessGrantForOrganizationPrincipalAttributesPropertyToHclTerraform, false)(struct!.principalAttributes),
+            value: cdktn.listMapperHcl(ccDomainAccessGrantForOrganizationPrincipalAttributePropertyToHclTerraform, false)(struct!.principalAttributes),
             isBlock: true,
             type: "set",
-            storageClassType: "PrincipalAttributesPropertyList",
+            storageClassType: "PrincipalAttributePropertyList",
         },
         principal_id: {
             value: cdktn.stringToHclTerraform(struct!.principalId),
@@ -352,7 +354,7 @@ export function ccDomainAccessGrantForOrganizationPrincipalPropertyToHclTerrafor
 }
 
 
-export function ccDomainAccessGrantForOrganizationTagsPropertyToTerraform(struct?: CcDomainAccessGrantForOrganization.TagsProperty | cdktn.IResolvable): any {
+export function ccDomainAccessGrantForOrganizationTagPropertyToTerraform(struct?: CcDomainAccessGrantForOrganization.TagProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -364,7 +366,7 @@ export function ccDomainAccessGrantForOrganizationTagsPropertyToTerraform(struct
 }
 
 
-export function ccDomainAccessGrantForOrganizationTagsPropertyToHclTerraform(struct?: CcDomainAccessGrantForOrganization.TagsProperty | cdktn.IResolvable): any {
+export function ccDomainAccessGrantForOrganizationTagPropertyToHclTerraform(struct?: CcDomainAccessGrantForOrganization.TagProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -390,7 +392,7 @@ export function ccDomainAccessGrantForOrganizationTagsPropertyToHclTerraform(str
 
 
 export namespace CcDomainAccessGrantForOrganization {
-export interface PrincipalAttributesProperty {
+export interface PrincipalAttributeProperty {
     /**
     * The attribute name.
     *
@@ -404,7 +406,7 @@ export interface PrincipalAttributesProperty {
     */
     readonly value?: string;
 }
-export class PrincipalAttributesPropertyOutputReference extends cdktn.ComplexObject {
+export class PrincipalAttributePropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -418,7 +420,7 @@ export class PrincipalAttributesPropertyOutputReference extends cdktn.ComplexObj
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): PrincipalAttributesProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): PrincipalAttributeProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -435,7 +437,7 @@ export class PrincipalAttributesPropertyOutputReference extends cdktn.ComplexObj
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: PrincipalAttributesProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: PrincipalAttributeProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -487,8 +489,8 @@ export class PrincipalAttributesPropertyOutputReference extends cdktn.ComplexObj
     }
 }
 
-export class PrincipalAttributesPropertyList extends cdktn.ComplexList {
-    public internalValue? : PrincipalAttributesProperty[] | cdktn.IResolvable
+export class PrincipalAttributePropertyList extends cdktn.ComplexList {
+    public internalValue? : PrincipalAttributeProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -502,17 +504,17 @@ export class PrincipalAttributesPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): PrincipalAttributesPropertyOutputReference {
-        return new PrincipalAttributesPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): PrincipalAttributePropertyOutputReference {
+        return new PrincipalAttributePropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
-export interface PrincipalProperty {
+export interface OrganizationAccessGrantPrincipalProperty {
     /**
     * Attribute key-value pairs that select the principals the grant applies to.
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_domain_access_grant_for_organization#principal_attributes CcDomainAccessGrantForOrganization#principal_attributes}
     */
-    readonly principalAttributes?: PrincipalAttributesProperty[] | cdktn.IResolvable;
+    readonly principalAttributes?: PrincipalAttributeProperty[] | cdktn.IResolvable;
     /**
     * The identifier of the principal, such as an IAM role ARN or an Identity Center user ID.
     *
@@ -526,7 +528,7 @@ export interface PrincipalProperty {
     */
     readonly principalType: string;
 }
-export class PrincipalPropertyOutputReference extends cdktn.ComplexObject {
+export class OrganizationAccessGrantPrincipalPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -538,7 +540,7 @@ export class PrincipalPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): PrincipalProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): OrganizationAccessGrantPrincipalProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -559,7 +561,7 @@ export class PrincipalPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: PrincipalProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: OrganizationAccessGrantPrincipalProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -581,11 +583,11 @@ export class PrincipalPropertyOutputReference extends cdktn.ComplexObject {
     }
 
     // principal_attributes - computed: true, optional: true, required: false
-    private _principalAttributes = new PrincipalAttributesPropertyList(this, "principal_attributes", true);
+    private _principalAttributes = new PrincipalAttributePropertyList(this, "principal_attributes", true);
     public get principalAttributes() {
         return this._principalAttributes;
     }
-    public putPrincipalAttributes(value: PrincipalAttributesProperty[] | cdktn.IResolvable) {
+    public putPrincipalAttributes(value: PrincipalAttributeProperty[] | cdktn.IResolvable) {
         this._principalAttributes.internalValue = value;
     }
     public resetPrincipalAttributes() {
@@ -625,7 +627,7 @@ export class PrincipalPropertyOutputReference extends cdktn.ComplexObject {
         return this._principalType;
     }
 }
-export interface TagsProperty {
+export interface TagProperty {
     /**
     * The key name of the tag.
     *
@@ -639,7 +641,7 @@ export interface TagsProperty {
     */
     readonly value?: string;
 }
-export class TagsPropertyOutputReference extends cdktn.ComplexObject {
+export class TagPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -653,7 +655,7 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): TagsProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): TagProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -670,7 +672,7 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: TagsProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: TagProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -722,8 +724,8 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
     }
 }
 
-export class TagsPropertyList extends cdktn.ComplexList {
-    public internalValue? : TagsProperty[] | cdktn.IResolvable
+export class TagPropertyList extends cdktn.ComplexList {
+    public internalValue? : TagProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -737,8 +739,8 @@ export class TagsPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): TagsPropertyOutputReference {
-        return new TagsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): TagPropertyOutputReference {
+        return new TagPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
 }

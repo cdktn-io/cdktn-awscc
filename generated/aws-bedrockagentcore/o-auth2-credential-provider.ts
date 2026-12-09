@@ -59,21 +59,24 @@ export class CcOAuth2CredentialProvider extends cdktn.TerraformResource {
 
     /** @internal */
     public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::BedrockAgentCore::OAuth2CredentialProvider",l:[
-        {CredentialProviderVendor:1,Name:1,Oauth2ProviderConfigInput:["@1","oauth_2_provider_config_input"],Tags:"[@18]"},
-        {AtlassianOauth2ProviderConfig:["@2","atlassian_oauth_2_provider_config"],CustomOauth2ProviderConfig:["@4","custom_oauth_2_provider_config"],GithubOauth2ProviderConfig:["@2","github_oauth_2_provider_config"],GoogleOauth2ProviderConfig:["@2","google_oauth_2_provider_config"],IncludedOauth2ProviderConfig:["@16","included_oauth_2_provider_config"],LinkedinOauth2ProviderConfig:["@2","linkedin_oauth_2_provider_config"],MicrosoftOauth2ProviderConfig:["@17","microsoft_oauth_2_provider_config"],SalesforceOauth2ProviderConfig:["@2","salesforce_oauth_2_provider_config"],SlackOauth2ProviderConfig:["@2","slack_oauth_2_provider_config"]},
+        {CredentialProviderVendor:1,Name:1,Oauth2ProviderConfigInput:["@1","oauth_2_provider_config_input"],Tags:"[@21]"},
+        {AtlassianOauth2ProviderConfig:["@2","atlassian_oauth_2_provider_config"],CustomOauth2ProviderConfig:["@4","custom_oauth_2_provider_config"],GithubOauth2ProviderConfig:["@2","github_oauth_2_provider_config"],GoogleOauth2ProviderConfig:["@2","google_oauth_2_provider_config"],IncludedOauth2ProviderConfig:["@19","included_oauth_2_provider_config"],LinkedinOauth2ProviderConfig:["@2","linkedin_oauth_2_provider_config"],MicrosoftOauth2ProviderConfig:["@20","microsoft_oauth_2_provider_config"],SalesforceOauth2ProviderConfig:["@2","salesforce_oauth_2_provider_config"],SlackOauth2ProviderConfig:["@2","slack_oauth_2_provider_config"]},
         {ClientId:1,ClientSecret:1,ClientSecretConfig:"@3",ClientSecretSource:1},
         {JsonKey:1,SecretId:1},
-        {ClientAuthenticationMethod:1,ClientId:1,ClientSecret:1,ClientSecretConfig:"@3",ClientSecretSource:1,OauthDiscovery:"@5",OnBehalfOfTokenExchangeConfig:"@7",PrivateEndpoint:"@9",PrivateEndpointOverrides:"[@12]",PrivateKeyJwtConfig:"@13"},
-        {AuthorizationServerMetadata:"@6",DiscoveryUrl:1},
+        {CertificateConfigurations:"[@5]",ClientAuthenticationMethod:1,ClientId:1,ClientSecret:1,ClientSecretConfig:"@3",ClientSecretSource:1,OauthDiscovery:"@8",OnBehalfOfTokenExchangeConfig:"@10",PrivateEndpoint:"@12",PrivateEndpointOverrides:"[@15]",PrivateKeyJwtConfig:"@16"},
+        {S3:"@6",SecretsManager:"@7"},
+        {BucketOwnerAccountId:1,Uri:1},
+        {SecretArn:1},
+        {AuthorizationServerMetadata:"@9",DiscoveryUrl:1},
         {AuthorizationEndpoint:1,Issuer:1,ResponseTypes:"[s]",TokenEndpoint:1},
-        {GrantType:1,TokenExchangeGrantTypeConfig:"@8"},
+        {GrantType:1,TokenExchangeGrantTypeConfig:"@11"},
         {ActorTokenContent:1,ActorTokenScopes:"[s]"},
-        {ManagedVpcResource:"@10",SelfManagedLatticeResource:"@11"},
+        {ManagedVpcResource:"@13",SelfManagedLatticeResource:"@14"},
         {EndpointIpAddressType:1,RoutingDomain:1,SecurityGroupIds:"[s]",SubnetIds:"[s]",Tags:"<s>",VpcIdentifier:1},
         {ResourceConfigurationIdentifier:1},
-        {Domain:1,PrivateEndpoint:"@9"},
-        {AdditionalHeaderClaims:"<s>",AdditionalPayloadClaims:"<s>",PrivateKeySource:"@14",SigningAlgorithm:1},
-        {KmsKeySource:"@15"},
+        {Domain:1,PrivateEndpoint:"@12"},
+        {AdditionalHeaderClaims:"<s>",AdditionalPayloadClaims:"<s>",PrivateKeySource:"@17",SigningAlgorithm:1},
+        {KmsKeySource:"@18"},
         {KmsKeyArn:1},
         {AuthorizationEndpoint:1,ClientId:1,ClientSecret:1,ClientSecretConfig:"@3",ClientSecretSource:1,Issuer:1,TokenEndpoint:1},
         {ClientId:1,ClientSecret:1,ClientSecretConfig:"@3",ClientSecretSource:1,TenantId:1},
@@ -391,7 +394,7 @@ export function ccOAuth2CredentialProviderAtlassianOauth2ProviderConfigInputProp
 }
 
 
-export function ccOAuth2CredentialProviderOauth2ProviderConfigInputCustomOauth2ProviderConfigCertificateConfigurationsS3PropertyToTerraform(struct?: CcOAuth2CredentialProvider.Oauth2ProviderConfigInputCustomOauth2ProviderConfigCertificateConfigurationsS3Property | cdktn.IResolvable): any {
+export function ccOAuth2CredentialProviderS3CertificateConfigurationPropertyToTerraform(struct?: CcOAuth2CredentialProvider.S3CertificateConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -403,7 +406,7 @@ export function ccOAuth2CredentialProviderOauth2ProviderConfigInputCustomOauth2P
 }
 
 
-export function ccOAuth2CredentialProviderOauth2ProviderConfigInputCustomOauth2ProviderConfigCertificateConfigurationsS3PropertyToHclTerraform(struct?: CcOAuth2CredentialProvider.Oauth2ProviderConfigInputCustomOauth2ProviderConfigCertificateConfigurationsS3Property | cdktn.IResolvable): any {
+export function ccOAuth2CredentialProviderS3CertificateConfigurationPropertyToHclTerraform(struct?: CcOAuth2CredentialProvider.S3CertificateConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -428,7 +431,7 @@ export function ccOAuth2CredentialProviderOauth2ProviderConfigInputCustomOauth2P
 }
 
 
-export function ccOAuth2CredentialProviderOauth2ProviderConfigInputCustomOauth2ProviderConfigCertificateConfigurationsSecretsManagerPropertyToTerraform(struct?: CcOAuth2CredentialProvider.Oauth2ProviderConfigInputCustomOauth2ProviderConfigCertificateConfigurationsSecretsManagerProperty | cdktn.IResolvable): any {
+export function ccOAuth2CredentialProviderSecretsManagerCertificateConfigurationPropertyToTerraform(struct?: CcOAuth2CredentialProvider.SecretsManagerCertificateConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -439,7 +442,7 @@ export function ccOAuth2CredentialProviderOauth2ProviderConfigInputCustomOauth2P
 }
 
 
-export function ccOAuth2CredentialProviderOauth2ProviderConfigInputCustomOauth2ProviderConfigCertificateConfigurationsSecretsManagerPropertyToHclTerraform(struct?: CcOAuth2CredentialProvider.Oauth2ProviderConfigInputCustomOauth2ProviderConfigCertificateConfigurationsSecretsManagerProperty | cdktn.IResolvable): any {
+export function ccOAuth2CredentialProviderSecretsManagerCertificateConfigurationPropertyToHclTerraform(struct?: CcOAuth2CredentialProvider.SecretsManagerCertificateConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -458,35 +461,35 @@ export function ccOAuth2CredentialProviderOauth2ProviderConfigInputCustomOauth2P
 }
 
 
-export function ccOAuth2CredentialProviderOauth2ProviderConfigInputCustomOauth2ProviderConfigCertificateConfigurationsPropertyToTerraform(struct?: CcOAuth2CredentialProvider.Oauth2ProviderConfigInputCustomOauth2ProviderConfigCertificateConfigurationsProperty | cdktn.IResolvable): any {
+export function ccOAuth2CredentialProviderCertificateConfigurationPropertyToTerraform(struct?: CcOAuth2CredentialProvider.CertificateConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
-        s3: ccOAuth2CredentialProviderOauth2ProviderConfigInputCustomOauth2ProviderConfigCertificateConfigurationsS3PropertyToTerraform(struct!.s3),
-        secrets_manager: ccOAuth2CredentialProviderOauth2ProviderConfigInputCustomOauth2ProviderConfigCertificateConfigurationsSecretsManagerPropertyToTerraform(struct!.secretsManager),
+        s3: ccOAuth2CredentialProviderS3CertificateConfigurationPropertyToTerraform(struct!.s3),
+        secrets_manager: ccOAuth2CredentialProviderSecretsManagerCertificateConfigurationPropertyToTerraform(struct!.secretsManager),
     }
 }
 
 
-export function ccOAuth2CredentialProviderOauth2ProviderConfigInputCustomOauth2ProviderConfigCertificateConfigurationsPropertyToHclTerraform(struct?: CcOAuth2CredentialProvider.Oauth2ProviderConfigInputCustomOauth2ProviderConfigCertificateConfigurationsProperty | cdktn.IResolvable): any {
+export function ccOAuth2CredentialProviderCertificateConfigurationPropertyToHclTerraform(struct?: CcOAuth2CredentialProvider.CertificateConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     const attrs = {
         s3: {
-            value: ccOAuth2CredentialProviderOauth2ProviderConfigInputCustomOauth2ProviderConfigCertificateConfigurationsS3PropertyToHclTerraform(struct!.s3),
+            value: ccOAuth2CredentialProviderS3CertificateConfigurationPropertyToHclTerraform(struct!.s3),
             isBlock: true,
             type: "struct",
-            storageClassType: "Oauth2ProviderConfigInputCustomOauth2ProviderConfigCertificateConfigurationsS3Property",
+            storageClassType: "S3CertificateConfigurationProperty",
         },
         secrets_manager: {
-            value: ccOAuth2CredentialProviderOauth2ProviderConfigInputCustomOauth2ProviderConfigCertificateConfigurationsSecretsManagerPropertyToHclTerraform(struct!.secretsManager),
+            value: ccOAuth2CredentialProviderSecretsManagerCertificateConfigurationPropertyToHclTerraform(struct!.secretsManager),
             isBlock: true,
             type: "struct",
-            storageClassType: "Oauth2ProviderConfigInputCustomOauth2ProviderConfigCertificateConfigurationsSecretsManagerProperty",
+            storageClassType: "SecretsManagerCertificateConfigurationProperty",
         },
     };
 
@@ -1112,7 +1115,7 @@ export function ccOAuth2CredentialProviderCustomOauth2ProviderConfigInputPropert
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
-        certificate_configurations: cdktn.listMapper(ccOAuth2CredentialProviderOauth2ProviderConfigInputCustomOauth2ProviderConfigCertificateConfigurationsPropertyToTerraform, false)(struct!.certificateConfigurations),
+        certificate_configurations: cdktn.listMapper(ccOAuth2CredentialProviderCertificateConfigurationPropertyToTerraform, false)(struct!.certificateConfigurations),
         client_authentication_method: cdktn.stringToTerraform(struct!.clientAuthenticationMethod),
         client_id: cdktn.stringToTerraform(struct!.clientId),
         client_secret: cdktn.stringToTerraform(struct!.clientSecret),
@@ -1134,10 +1137,10 @@ export function ccOAuth2CredentialProviderCustomOauth2ProviderConfigInputPropert
     }
     const attrs = {
         certificate_configurations: {
-            value: cdktn.listMapperHcl(ccOAuth2CredentialProviderOauth2ProviderConfigInputCustomOauth2ProviderConfigCertificateConfigurationsPropertyToHclTerraform, false)(struct!.certificateConfigurations),
+            value: cdktn.listMapperHcl(ccOAuth2CredentialProviderCertificateConfigurationPropertyToHclTerraform, false)(struct!.certificateConfigurations),
             isBlock: true,
             type: "list",
-            storageClassType: "Oauth2ProviderConfigInputCustomOauth2ProviderConfigCertificateConfigurationsPropertyList",
+            storageClassType: "CertificateConfigurationPropertyList",
         },
         client_authentication_method: {
             value: cdktn.stringToHclTerraform(struct!.clientAuthenticationMethod),
@@ -1936,7 +1939,7 @@ export function ccOAuth2CredentialProviderOauth2ProviderConfigInputPropertyToHcl
 }
 
 
-export function ccOAuth2CredentialProviderOauth2ProviderConfigOutputCertificateConfigurationsS3PropertyToTerraform(struct?: CcOAuth2CredentialProvider.Oauth2ProviderConfigOutputCertificateConfigurationsS3Property): any {
+export function ccOAuth2CredentialProviderS3PropertyToTerraform(struct?: CcOAuth2CredentialProvider.S3Property): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -1946,7 +1949,7 @@ export function ccOAuth2CredentialProviderOauth2ProviderConfigOutputCertificateC
 }
 
 
-export function ccOAuth2CredentialProviderOauth2ProviderConfigOutputCertificateConfigurationsS3PropertyToHclTerraform(struct?: CcOAuth2CredentialProvider.Oauth2ProviderConfigOutputCertificateConfigurationsS3Property): any {
+export function ccOAuth2CredentialProviderS3PropertyToHclTerraform(struct?: CcOAuth2CredentialProvider.S3Property): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -1957,7 +1960,7 @@ export function ccOAuth2CredentialProviderOauth2ProviderConfigOutputCertificateC
 }
 
 
-export function ccOAuth2CredentialProviderOauth2ProviderConfigOutputCertificateConfigurationsSecretsManagerPropertyToTerraform(struct?: CcOAuth2CredentialProvider.Oauth2ProviderConfigOutputCertificateConfigurationsSecretsManagerProperty): any {
+export function ccOAuth2CredentialProviderSecretsManagerPropertyToTerraform(struct?: CcOAuth2CredentialProvider.SecretsManagerProperty): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -1967,7 +1970,7 @@ export function ccOAuth2CredentialProviderOauth2ProviderConfigOutputCertificateC
 }
 
 
-export function ccOAuth2CredentialProviderOauth2ProviderConfigOutputCertificateConfigurationsSecretsManagerPropertyToHclTerraform(struct?: CcOAuth2CredentialProvider.Oauth2ProviderConfigOutputCertificateConfigurationsSecretsManagerProperty): any {
+export function ccOAuth2CredentialProviderSecretsManagerPropertyToHclTerraform(struct?: CcOAuth2CredentialProvider.SecretsManagerProperty): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -1978,7 +1981,7 @@ export function ccOAuth2CredentialProviderOauth2ProviderConfigOutputCertificateC
 }
 
 
-export function ccOAuth2CredentialProviderOauth2ProviderConfigOutputCertificateConfigurationsPropertyToTerraform(struct?: CcOAuth2CredentialProvider.Oauth2ProviderConfigOutputCertificateConfigurationsProperty): any {
+export function ccOAuth2CredentialProviderCertificateConfigurationsPropertyToTerraform(struct?: CcOAuth2CredentialProvider.CertificateConfigurationsProperty): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -1988,7 +1991,7 @@ export function ccOAuth2CredentialProviderOauth2ProviderConfigOutputCertificateC
 }
 
 
-export function ccOAuth2CredentialProviderOauth2ProviderConfigOutputCertificateConfigurationsPropertyToHclTerraform(struct?: CcOAuth2CredentialProvider.Oauth2ProviderConfigOutputCertificateConfigurationsProperty): any {
+export function ccOAuth2CredentialProviderCertificateConfigurationsPropertyToHclTerraform(struct?: CcOAuth2CredentialProvider.CertificateConfigurationsProperty): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -2623,7 +2626,7 @@ export class AtlassianOauth2ProviderConfigInputPropertyOutputReference extends c
         return this._clientSecretSource;
     }
 }
-export interface Oauth2ProviderConfigInputCustomOauth2ProviderConfigCertificateConfigurationsS3Property {
+export interface S3CertificateConfigurationProperty {
     /**
     * The account ID of the Amazon S3 bucket owner, used for cross-account access to the bucket
     *
@@ -2637,7 +2640,7 @@ export interface Oauth2ProviderConfigInputCustomOauth2ProviderConfigCertificateC
     */
     readonly uri?: string;
 }
-export class Oauth2ProviderConfigInputCustomOauth2ProviderConfigCertificateConfigurationsS3PropertyOutputReference extends cdktn.ComplexObject {
+export class S3CertificateConfigurationPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -2649,7 +2652,7 @@ export class Oauth2ProviderConfigInputCustomOauth2ProviderConfigCertificateConfi
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): Oauth2ProviderConfigInputCustomOauth2ProviderConfigCertificateConfigurationsS3Property | cdktn.IResolvable | undefined {
+    public get internalValue(): S3CertificateConfigurationProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -2666,7 +2669,7 @@ export class Oauth2ProviderConfigInputCustomOauth2ProviderConfigCertificateConfi
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: Oauth2ProviderConfigInputCustomOauth2ProviderConfigCertificateConfigurationsS3Property | cdktn.IResolvable | undefined) {
+    public set internalValue(value: S3CertificateConfigurationProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -2717,7 +2720,7 @@ export class Oauth2ProviderConfigInputCustomOauth2ProviderConfigCertificateConfi
         return this._uri;
     }
 }
-export interface Oauth2ProviderConfigInputCustomOauth2ProviderConfigCertificateConfigurationsSecretsManagerProperty {
+export interface SecretsManagerCertificateConfigurationProperty {
     /**
     * The ARN of the AWS Secrets Manager secret that contains the PEM-encoded certificate
     *
@@ -2725,7 +2728,7 @@ export interface Oauth2ProviderConfigInputCustomOauth2ProviderConfigCertificateC
     */
     readonly secretArn?: string;
 }
-export class Oauth2ProviderConfigInputCustomOauth2ProviderConfigCertificateConfigurationsSecretsManagerPropertyOutputReference extends cdktn.ComplexObject {
+export class SecretsManagerCertificateConfigurationPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -2737,7 +2740,7 @@ export class Oauth2ProviderConfigInputCustomOauth2ProviderConfigCertificateConfi
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): Oauth2ProviderConfigInputCustomOauth2ProviderConfigCertificateConfigurationsSecretsManagerProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): SecretsManagerCertificateConfigurationProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -2750,7 +2753,7 @@ export class Oauth2ProviderConfigInputCustomOauth2ProviderConfigCertificateConfi
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: Oauth2ProviderConfigInputCustomOauth2ProviderConfigCertificateConfigurationsSecretsManagerProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: SecretsManagerCertificateConfigurationProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -2783,21 +2786,21 @@ export class Oauth2ProviderConfigInputCustomOauth2ProviderConfigCertificateConfi
         return this._secretArn;
     }
 }
-export interface Oauth2ProviderConfigInputCustomOauth2ProviderConfigCertificateConfigurationsProperty {
+export interface CertificateConfigurationProperty {
     /**
     * A reference to a PEM-encoded private CA certificate stored as an Amazon S3 object
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#s3 CcOAuth2CredentialProvider#s3}
     */
-    readonly s3?: Oauth2ProviderConfigInputCustomOauth2ProviderConfigCertificateConfigurationsS3Property;
+    readonly s3?: S3CertificateConfigurationProperty;
     /**
     * A reference to a PEM-encoded private CA certificate stored in an AWS Secrets Manager secret
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#secrets_manager CcOAuth2CredentialProvider#secrets_manager}
     */
-    readonly secretsManager?: Oauth2ProviderConfigInputCustomOauth2ProviderConfigCertificateConfigurationsSecretsManagerProperty;
+    readonly secretsManager?: SecretsManagerCertificateConfigurationProperty;
 }
-export class Oauth2ProviderConfigInputCustomOauth2ProviderConfigCertificateConfigurationsPropertyOutputReference extends cdktn.ComplexObject {
+export class CertificateConfigurationPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -2811,7 +2814,7 @@ export class Oauth2ProviderConfigInputCustomOauth2ProviderConfigCertificateConfi
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): Oauth2ProviderConfigInputCustomOauth2ProviderConfigCertificateConfigurationsProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): CertificateConfigurationProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -2828,7 +2831,7 @@ export class Oauth2ProviderConfigInputCustomOauth2ProviderConfigCertificateConfi
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: Oauth2ProviderConfigInputCustomOauth2ProviderConfigCertificateConfigurationsProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: CertificateConfigurationProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -2848,11 +2851,11 @@ export class Oauth2ProviderConfigInputCustomOauth2ProviderConfigCertificateConfi
     }
 
     // s3 - computed: true, optional: true, required: false
-    private _s3 = new Oauth2ProviderConfigInputCustomOauth2ProviderConfigCertificateConfigurationsS3PropertyOutputReference(this, "s3");
+    private _s3 = new S3CertificateConfigurationPropertyOutputReference(this, "s3");
     public get s3() {
         return this._s3;
     }
-    public putS3(value: Oauth2ProviderConfigInputCustomOauth2ProviderConfigCertificateConfigurationsS3Property) {
+    public putS3(value: S3CertificateConfigurationProperty) {
         this._s3.internalValue = value;
     }
     public resetS3() {
@@ -2864,11 +2867,11 @@ export class Oauth2ProviderConfigInputCustomOauth2ProviderConfigCertificateConfi
     }
 
     // secrets_manager - computed: true, optional: true, required: false
-    private _secretsManager = new Oauth2ProviderConfigInputCustomOauth2ProviderConfigCertificateConfigurationsSecretsManagerPropertyOutputReference(this, "secrets_manager");
+    private _secretsManager = new SecretsManagerCertificateConfigurationPropertyOutputReference(this, "secrets_manager");
     public get secretsManager() {
         return this._secretsManager;
     }
-    public putSecretsManager(value: Oauth2ProviderConfigInputCustomOauth2ProviderConfigCertificateConfigurationsSecretsManagerProperty) {
+    public putSecretsManager(value: SecretsManagerCertificateConfigurationProperty) {
         this._secretsManager.internalValue = value;
     }
     public resetSecretsManager() {
@@ -2880,8 +2883,8 @@ export class Oauth2ProviderConfigInputCustomOauth2ProviderConfigCertificateConfi
     }
 }
 
-export class Oauth2ProviderConfigInputCustomOauth2ProviderConfigCertificateConfigurationsPropertyList extends cdktn.ComplexList {
-    public internalValue? : Oauth2ProviderConfigInputCustomOauth2ProviderConfigCertificateConfigurationsProperty[] | cdktn.IResolvable
+export class CertificateConfigurationPropertyList extends cdktn.ComplexList {
+    public internalValue? : CertificateConfigurationProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -2895,8 +2898,8 @@ export class Oauth2ProviderConfigInputCustomOauth2ProviderConfigCertificateConfi
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): Oauth2ProviderConfigInputCustomOauth2ProviderConfigCertificateConfigurationsPropertyOutputReference {
-        return new Oauth2ProviderConfigInputCustomOauth2ProviderConfigCertificateConfigurationsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): CertificateConfigurationPropertyOutputReference {
+        return new CertificateConfigurationPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
 export interface Oauth2ProviderConfigInputCustomOauth2ProviderConfigClientSecretConfigProperty {
@@ -4561,7 +4564,7 @@ export interface CustomOauth2ProviderConfigInputProperty {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#certificate_configurations CcOAuth2CredentialProvider#certificate_configurations}
     */
-    readonly certificateConfigurations?: Oauth2ProviderConfigInputCustomOauth2ProviderConfigCertificateConfigurationsProperty[] | cdktn.IResolvable;
+    readonly certificateConfigurations?: CertificateConfigurationProperty[] | cdktn.IResolvable;
     /**
     * The client authentication method to use when authenticating with the token endpoint
     *
@@ -4726,11 +4729,11 @@ export class CustomOauth2ProviderConfigInputPropertyOutputReference extends cdkt
     }
 
     // certificate_configurations - computed: true, optional: true, required: false
-    private _certificateConfigurations = new Oauth2ProviderConfigInputCustomOauth2ProviderConfigCertificateConfigurationsPropertyList(this, "certificate_configurations", false);
+    private _certificateConfigurations = new CertificateConfigurationPropertyList(this, "certificate_configurations", false);
     public get certificateConfigurations() {
         return this._certificateConfigurations;
     }
-    public putCertificateConfigurations(value: Oauth2ProviderConfigInputCustomOauth2ProviderConfigCertificateConfigurationsProperty[] | cdktn.IResolvable) {
+    public putCertificateConfigurations(value: CertificateConfigurationProperty[] | cdktn.IResolvable) {
         this._certificateConfigurations.internalValue = value;
     }
     public resetCertificateConfigurations() {
@@ -6969,9 +6972,9 @@ export class Oauth2ProviderConfigInputPropertyOutputReference extends cdktn.Comp
         return this._slackOauth2ProviderConfig.internalValue;
     }
 }
-export interface Oauth2ProviderConfigOutputCertificateConfigurationsS3Property {
+export interface S3Property {
 }
-export class Oauth2ProviderConfigOutputCertificateConfigurationsS3PropertyOutputReference extends cdktn.ComplexObject {
+export class S3PropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
 
     /**
@@ -6982,13 +6985,13 @@ export class Oauth2ProviderConfigOutputCertificateConfigurationsS3PropertyOutput
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): Oauth2ProviderConfigOutputCertificateConfigurationsS3Property | undefined {
+    public get internalValue(): S3Property | undefined {
         let hasAnyValues = this.isEmptyObject;
         const internalValueResult: any = {};
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: Oauth2ProviderConfigOutputCertificateConfigurationsS3Property | undefined) {
+    public set internalValue(value: S3Property | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
         }
@@ -7007,9 +7010,9 @@ export class Oauth2ProviderConfigOutputCertificateConfigurationsS3PropertyOutput
         return this.getStringAttribute('uri');
     }
 }
-export interface Oauth2ProviderConfigOutputCertificateConfigurationsSecretsManagerProperty {
+export interface SecretsManagerProperty {
 }
-export class Oauth2ProviderConfigOutputCertificateConfigurationsSecretsManagerPropertyOutputReference extends cdktn.ComplexObject {
+export class SecretsManagerPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
 
     /**
@@ -7020,13 +7023,13 @@ export class Oauth2ProviderConfigOutputCertificateConfigurationsSecretsManagerPr
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): Oauth2ProviderConfigOutputCertificateConfigurationsSecretsManagerProperty | undefined {
+    public get internalValue(): SecretsManagerProperty | undefined {
         let hasAnyValues = this.isEmptyObject;
         const internalValueResult: any = {};
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: Oauth2ProviderConfigOutputCertificateConfigurationsSecretsManagerProperty | undefined) {
+    public set internalValue(value: SecretsManagerProperty | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
         }
@@ -7040,9 +7043,9 @@ export class Oauth2ProviderConfigOutputCertificateConfigurationsSecretsManagerPr
         return this.getStringAttribute('secret_arn');
     }
 }
-export interface Oauth2ProviderConfigOutputCertificateConfigurationsProperty {
+export interface CertificateConfigurationsProperty {
 }
-export class Oauth2ProviderConfigOutputCertificateConfigurationsPropertyOutputReference extends cdktn.ComplexObject {
+export class CertificateConfigurationsPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
 
     /**
@@ -7055,13 +7058,13 @@ export class Oauth2ProviderConfigOutputCertificateConfigurationsPropertyOutputRe
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): Oauth2ProviderConfigOutputCertificateConfigurationsProperty | undefined {
+    public get internalValue(): CertificateConfigurationsProperty | undefined {
         let hasAnyValues = this.isEmptyObject;
         const internalValueResult: any = {};
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: Oauth2ProviderConfigOutputCertificateConfigurationsProperty | undefined) {
+    public set internalValue(value: CertificateConfigurationsProperty | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
         }
@@ -7071,19 +7074,19 @@ export class Oauth2ProviderConfigOutputCertificateConfigurationsPropertyOutputRe
     }
 
     // s3 - computed: true, optional: false, required: false
-    private _s3 = new Oauth2ProviderConfigOutputCertificateConfigurationsS3PropertyOutputReference(this, "s3");
+    private _s3 = new S3PropertyOutputReference(this, "s3");
     public get s3() {
         return this._s3;
     }
 
     // secrets_manager - computed: true, optional: false, required: false
-    private _secretsManager = new Oauth2ProviderConfigOutputCertificateConfigurationsSecretsManagerPropertyOutputReference(this, "secrets_manager");
+    private _secretsManager = new SecretsManagerPropertyOutputReference(this, "secrets_manager");
     public get secretsManager() {
         return this._secretsManager;
     }
 }
 
-export class Oauth2ProviderConfigOutputCertificateConfigurationsPropertyList extends cdktn.ComplexList {
+export class CertificateConfigurationsPropertyList extends cdktn.ComplexList {
 
     /**
     * @param terraformResource The parent resource
@@ -7097,8 +7100,8 @@ export class Oauth2ProviderConfigOutputCertificateConfigurationsPropertyList ext
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): Oauth2ProviderConfigOutputCertificateConfigurationsPropertyOutputReference {
-        return new Oauth2ProviderConfigOutputCertificateConfigurationsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): CertificateConfigurationsPropertyOutputReference {
+        return new CertificateConfigurationsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
 export interface AuthorizationServerMetadataProperty {
@@ -7736,7 +7739,7 @@ export class Oauth2ProviderConfigOutputPropertyOutputReference extends cdktn.Com
     }
 
     // certificate_configurations - computed: true, optional: false, required: false
-    private _certificateConfigurations = new Oauth2ProviderConfigOutputCertificateConfigurationsPropertyList(this, "certificate_configurations", false);
+    private _certificateConfigurations = new CertificateConfigurationsPropertyList(this, "certificate_configurations", false);
     public get certificateConfigurations() {
         return this._certificateConfigurations;
     }

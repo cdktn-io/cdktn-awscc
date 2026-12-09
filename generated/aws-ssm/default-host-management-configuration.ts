@@ -46,8 +46,8 @@ export class CcDefaultHostManagementConfiguration extends cdktn.TerraformResourc
       }
 
     /** @internal */
-    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"",l:[
-        {}
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::SSM::DefaultHostManagementConfiguration",l:[
+        {CustomerManagedRoleArn:1,PermissionModel:1}
     ]}; }
     /** @internal */
     public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcDefaultHostManagementConfiguration { return cfnRuntime.fromCfn(CcDefaultHostManagementConfiguration, scope, id, props, options); }

@@ -46,8 +46,8 @@ export class CcAgentProfilePolicy extends cdktn.TerraformResource {
       }
 
     /** @internal */
-    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"",l:[
-        {}
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::WellArchitected::AgentProfilePolicy",l:[
+        {Policy:1,ProfileArn:1}
     ]}; }
     /** @internal */
     public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcAgentProfilePolicy { return cfnRuntime.fromCfn(CcAgentProfilePolicy, scope, id, props, options); }

@@ -58,8 +58,8 @@ export class CcRuntimeVersion extends cdktn.TerraformResource {
       }
 
     /** @internal */
-    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"",l:[
-        {}
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Lambda::RuntimeVersion",l:[
+        {ImageUri:1,Name:1,ReleaseNotes:1,RuntimeName:1}
     ]}; }
     /** @internal */
     public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcRuntimeVersion { return cfnRuntime.fromCfn(CcRuntimeVersion, scope, id, props, options); }

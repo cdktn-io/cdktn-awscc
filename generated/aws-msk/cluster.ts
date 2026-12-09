@@ -94,7 +94,7 @@ export class CcCluster extends cdktn.TerraformResource {
     /** @internal */
     public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::MSK::Cluster",l:[
         {BrokerNodeGroupInfo:"@1",ClientAuthentication:"@11",ClusterName:1,ConfigurationInfo:"@13",CurrentVersion:0,EncryptionInfo:"@14",EnhancedMonitoring:1,KafkaVersion:1,LoggingInfo:"@17",NumberOfBrokerNodes:"n",OpenMonitoring:"@22",Rebalancing:"@25",StorageMode:1,Tags:"<s>",ZookeeperAccess:"@7"},
-        {BrokerAZDistribution:1,ClientSubnets:"[s]",ConnectivityInfo:"@2",InstanceType:1,SecurityGroups:"[s]",StorageInfo:"@8"},
+        {BrokerAZDistribution:1,ClientSubnets:"[s]",ConnectivityInfo:"@2",InstanceType:1,SecurityGroups:"[s]",StorageInfo:"@8",TopicReassignment:1},
         {NetworkType:1,PublicAccess:"@3",VpcConnectivity:"@4"},
         {Type:1},
         {ClientAuthentication:"@5"},

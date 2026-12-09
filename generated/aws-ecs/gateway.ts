@@ -12,7 +12,7 @@ export interface CcGatewayProps extends cdktn.TerraformMetaArguments {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ecs_gateway#configuration CcGateway#configuration}
     */
-    readonly configuration: CcGateway.ConfigurationProperty;
+    readonly configuration: CcGateway.GatewayConfigurationProperty;
     /**
     * Whether deletion protection is enabled for the gateway.
     *
@@ -42,7 +42,7 @@ export interface CcGatewayProps extends cdktn.TerraformMetaArguments {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ecs_gateway#tags CcGateway#tags}
     */
-    readonly tags?: CcGateway.TagsProperty[] | cdktn.IResolvable;
+    readonly tags?: CcGateway.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
@@ -70,8 +70,17 @@ export class CcGateway extends cdktn.TerraformResource {
       }
 
     /** @internal */
-    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"",l:[
-        {}
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::ECS::Gateway",l:[
+        {Configuration:"@1",DeletionProtection:"b",GatewayName:1,InfrastructureRoleArn:1,PropagateTags:1,Tags:"[@9]"},
+        {HostSharedAlb:"@2"},
+        {AccessLogs:"@3",CurrentAlbCount:0,HttpDesync:1,MaxAlbCount:"n",NetworkConfiguration:"@6",Port:"n",Protocol:1,Scheme:1,TestTrafficRules:"@7",WebACLArn:1},
+        {Destination:"@4"},
+        {S3:"@5"},
+        {Bucket:1,Prefix:1},
+        {InboundSecurityGroup:1,IpAddressType:1,Subnets:"[s]"},
+        {Header:"@8"},
+        {Name:1,Values:"[s]"},
+        {Key:1,Value:1}
     ]}; }
     /** @internal */
     public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcGateway { return cfnRuntime.fromCfn(CcGateway, scope, id, props, options); }
@@ -133,11 +142,11 @@ export class CcGateway extends cdktn.TerraformResource {
     }
 
     // configuration - computed: false, optional: false, required: true
-    private _configuration = new CcGateway.ConfigurationPropertyOutputReference(this, "configuration");
+    private _configuration = new CcGateway.GatewayConfigurationPropertyOutputReference(this, "configuration");
     public get configuration() {
         return this._configuration;
     }
-    public putConfiguration(value: CcGateway.ConfigurationProperty) {
+    public putConfiguration(value: CcGateway.GatewayConfigurationProperty) {
         this._configuration.internalValue = value;
     }
     // Temporarily expose input value. Use with caution.
@@ -219,11 +228,11 @@ export class CcGateway extends cdktn.TerraformResource {
     }
 
     // tags - computed: true, optional: true, required: false
-    private _tags = new CcGateway.TagsPropertyList(this, "tags", false);
+    private _tags = new CcGateway.TagPropertyList(this, "tags", false);
     public get tags() {
         return this._tags;
     }
-    public putTags(value: CcGateway.TagsProperty[] | cdktn.IResolvable) {
+    public putTags(value: CcGateway.TagProperty[] | cdktn.IResolvable) {
         this._tags.internalValue = value;
     }
     public resetTags() {
@@ -245,22 +254,22 @@ export class CcGateway extends cdktn.TerraformResource {
 
     protected synthesizeAttributes(): { [name: string]: any } {
         return {
-            configuration: ccGatewayConfigurationPropertyToTerraform(this._configuration.internalValue),
+            configuration: ccGatewayGatewayConfigurationPropertyToTerraform(this._configuration.internalValue),
             deletion_protection: cdktn.booleanToTerraform(this._deletionProtection),
             gateway_name: cdktn.stringToTerraform(this._gatewayName),
             infrastructure_role_arn: cdktn.stringToTerraform(this._infrastructureRoleArn),
             propagate_tags: cdktn.stringToTerraform(this._propagateTags),
-            tags: cdktn.listMapper(ccGatewayTagsPropertyToTerraform, false)(this._tags.internalValue),
+            tags: cdktn.listMapper(ccGatewayTagPropertyToTerraform, false)(this._tags.internalValue),
         };
     }
 
     protected synthesizeHclAttributes(): { [name: string]: any } {
         const attrs = {
             configuration: {
-                value: ccGatewayConfigurationPropertyToHclTerraform(this._configuration.internalValue),
+                value: ccGatewayGatewayConfigurationPropertyToHclTerraform(this._configuration.internalValue),
                 isBlock: true,
                 type: "struct",
-                storageClassType: "CcGateway.ConfigurationProperty",
+                storageClassType: "CcGateway.GatewayConfigurationProperty",
             },
             deletion_protection: {
                 value: cdktn.booleanToHclTerraform(this._deletionProtection),
@@ -287,10 +296,10 @@ export class CcGateway extends cdktn.TerraformResource {
                 storageClassType: "string",
             },
             tags: {
-                value: cdktn.listMapperHcl(ccGatewayTagsPropertyToHclTerraform, false)(this._tags.internalValue),
+                value: cdktn.listMapperHcl(ccGatewayTagPropertyToHclTerraform, false)(this._tags.internalValue),
                 isBlock: true,
                 type: "list",
-                storageClassType: "CcGateway.TagsPropertyList",
+                storageClassType: "CcGateway.TagPropertyList",
             },
         };
 
@@ -299,7 +308,7 @@ export class CcGateway extends cdktn.TerraformResource {
     }
 }
 
-export function ccGatewayS3PropertyToTerraform(struct?: CcGateway.S3Property | cdktn.IResolvable): any {
+export function ccGatewayGatewayElbAccessLogS3DestinationPropertyToTerraform(struct?: CcGateway.GatewayElbAccessLogS3DestinationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -311,7 +320,7 @@ export function ccGatewayS3PropertyToTerraform(struct?: CcGateway.S3Property | c
 }
 
 
-export function ccGatewayS3PropertyToHclTerraform(struct?: CcGateway.S3Property | cdktn.IResolvable): any {
+export function ccGatewayGatewayElbAccessLogS3DestinationPropertyToHclTerraform(struct?: CcGateway.GatewayElbAccessLogS3DestinationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -336,28 +345,28 @@ export function ccGatewayS3PropertyToHclTerraform(struct?: CcGateway.S3Property 
 }
 
 
-export function ccGatewayDestinationPropertyToTerraform(struct?: CcGateway.DestinationProperty | cdktn.IResolvable): any {
+export function ccGatewayGatewayElbAccessLogDestinationPropertyToTerraform(struct?: CcGateway.GatewayElbAccessLogDestinationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
-        s3: ccGatewayS3PropertyToTerraform(struct!.s3),
+        s3: ccGatewayGatewayElbAccessLogS3DestinationPropertyToTerraform(struct!.s3),
     }
 }
 
 
-export function ccGatewayDestinationPropertyToHclTerraform(struct?: CcGateway.DestinationProperty | cdktn.IResolvable): any {
+export function ccGatewayGatewayElbAccessLogDestinationPropertyToHclTerraform(struct?: CcGateway.GatewayElbAccessLogDestinationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     const attrs = {
         s3: {
-            value: ccGatewayS3PropertyToHclTerraform(struct!.s3),
+            value: ccGatewayGatewayElbAccessLogS3DestinationPropertyToHclTerraform(struct!.s3),
             isBlock: true,
             type: "struct",
-            storageClassType: "S3Property",
+            storageClassType: "GatewayElbAccessLogS3DestinationProperty",
         },
     };
 
@@ -366,28 +375,28 @@ export function ccGatewayDestinationPropertyToHclTerraform(struct?: CcGateway.De
 }
 
 
-export function ccGatewayAccessLogsPropertyToTerraform(struct?: CcGateway.AccessLogsProperty | cdktn.IResolvable): any {
+export function ccGatewayGatewayElbAccessLogConfigurationPropertyToTerraform(struct?: CcGateway.GatewayElbAccessLogConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
-        destination: ccGatewayDestinationPropertyToTerraform(struct!.destination),
+        destination: ccGatewayGatewayElbAccessLogDestinationPropertyToTerraform(struct!.destination),
     }
 }
 
 
-export function ccGatewayAccessLogsPropertyToHclTerraform(struct?: CcGateway.AccessLogsProperty | cdktn.IResolvable): any {
+export function ccGatewayGatewayElbAccessLogConfigurationPropertyToHclTerraform(struct?: CcGateway.GatewayElbAccessLogConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     const attrs = {
         destination: {
-            value: ccGatewayDestinationPropertyToHclTerraform(struct!.destination),
+            value: ccGatewayGatewayElbAccessLogDestinationPropertyToHclTerraform(struct!.destination),
             isBlock: true,
             type: "struct",
-            storageClassType: "DestinationProperty",
+            storageClassType: "GatewayElbAccessLogDestinationProperty",
         },
     };
 
@@ -396,7 +405,7 @@ export function ccGatewayAccessLogsPropertyToHclTerraform(struct?: CcGateway.Acc
 }
 
 
-export function ccGatewayNetworkConfigurationPropertyToTerraform(struct?: CcGateway.NetworkConfigurationProperty | cdktn.IResolvable): any {
+export function ccGatewayGatewayElbNetworkConfigurationPropertyToTerraform(struct?: CcGateway.GatewayElbNetworkConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -409,7 +418,7 @@ export function ccGatewayNetworkConfigurationPropertyToTerraform(struct?: CcGate
 }
 
 
-export function ccGatewayNetworkConfigurationPropertyToHclTerraform(struct?: CcGateway.NetworkConfigurationProperty | cdktn.IResolvable): any {
+export function ccGatewayGatewayElbNetworkConfigurationPropertyToHclTerraform(struct?: CcGateway.GatewayElbNetworkConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -440,7 +449,7 @@ export function ccGatewayNetworkConfigurationPropertyToHclTerraform(struct?: CcG
 }
 
 
-export function ccGatewayHeaderPropertyToTerraform(struct?: CcGateway.HeaderProperty | cdktn.IResolvable): any {
+export function ccGatewayGatewayTestTrafficHeaderPropertyToTerraform(struct?: CcGateway.GatewayTestTrafficHeaderProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -452,7 +461,7 @@ export function ccGatewayHeaderPropertyToTerraform(struct?: CcGateway.HeaderProp
 }
 
 
-export function ccGatewayHeaderPropertyToHclTerraform(struct?: CcGateway.HeaderProperty | cdktn.IResolvable): any {
+export function ccGatewayGatewayTestTrafficHeaderPropertyToHclTerraform(struct?: CcGateway.GatewayTestTrafficHeaderProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -477,28 +486,28 @@ export function ccGatewayHeaderPropertyToHclTerraform(struct?: CcGateway.HeaderP
 }
 
 
-export function ccGatewayTestTrafficRulesPropertyToTerraform(struct?: CcGateway.TestTrafficRulesProperty | cdktn.IResolvable): any {
+export function ccGatewayGatewayAlbTestTrafficRulesPropertyToTerraform(struct?: CcGateway.GatewayAlbTestTrafficRulesProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
-        header: ccGatewayHeaderPropertyToTerraform(struct!.header),
+        header: ccGatewayGatewayTestTrafficHeaderPropertyToTerraform(struct!.header),
     }
 }
 
 
-export function ccGatewayTestTrafficRulesPropertyToHclTerraform(struct?: CcGateway.TestTrafficRulesProperty | cdktn.IResolvable): any {
+export function ccGatewayGatewayAlbTestTrafficRulesPropertyToHclTerraform(struct?: CcGateway.GatewayAlbTestTrafficRulesProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     const attrs = {
         header: {
-            value: ccGatewayHeaderPropertyToHclTerraform(struct!.header),
+            value: ccGatewayGatewayTestTrafficHeaderPropertyToHclTerraform(struct!.header),
             isBlock: true,
             type: "struct",
-            storageClassType: "HeaderProperty",
+            storageClassType: "GatewayTestTrafficHeaderProperty",
         },
     };
 
@@ -507,36 +516,36 @@ export function ccGatewayTestTrafficRulesPropertyToHclTerraform(struct?: CcGatew
 }
 
 
-export function ccGatewayHostSharedAlbPropertyToTerraform(struct?: CcGateway.HostSharedAlbProperty | cdktn.IResolvable): any {
+export function ccGatewayHostSharedAlbConfigurationPropertyToTerraform(struct?: CcGateway.HostSharedAlbConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
-        access_logs: ccGatewayAccessLogsPropertyToTerraform(struct!.accessLogs),
+        access_logs: ccGatewayGatewayElbAccessLogConfigurationPropertyToTerraform(struct!.accessLogs),
         http_desync: cdktn.stringToTerraform(struct!.httpDesync),
         max_alb_count: cdktn.numberToTerraform(struct!.maxAlbCount),
-        network_configuration: ccGatewayNetworkConfigurationPropertyToTerraform(struct!.networkConfiguration),
+        network_configuration: ccGatewayGatewayElbNetworkConfigurationPropertyToTerraform(struct!.networkConfiguration),
         port: cdktn.numberToTerraform(struct!.port),
         protocol: cdktn.stringToTerraform(struct!.protocol),
         scheme: cdktn.stringToTerraform(struct!.scheme),
-        test_traffic_rules: ccGatewayTestTrafficRulesPropertyToTerraform(struct!.testTrafficRules),
+        test_traffic_rules: ccGatewayGatewayAlbTestTrafficRulesPropertyToTerraform(struct!.testTrafficRules),
         web_acl_arn: cdktn.stringToTerraform(struct!.webAclArn),
     }
 }
 
 
-export function ccGatewayHostSharedAlbPropertyToHclTerraform(struct?: CcGateway.HostSharedAlbProperty | cdktn.IResolvable): any {
+export function ccGatewayHostSharedAlbConfigurationPropertyToHclTerraform(struct?: CcGateway.HostSharedAlbConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     const attrs = {
         access_logs: {
-            value: ccGatewayAccessLogsPropertyToHclTerraform(struct!.accessLogs),
+            value: ccGatewayGatewayElbAccessLogConfigurationPropertyToHclTerraform(struct!.accessLogs),
             isBlock: true,
             type: "struct",
-            storageClassType: "AccessLogsProperty",
+            storageClassType: "GatewayElbAccessLogConfigurationProperty",
         },
         http_desync: {
             value: cdktn.stringToHclTerraform(struct!.httpDesync),
@@ -551,10 +560,10 @@ export function ccGatewayHostSharedAlbPropertyToHclTerraform(struct?: CcGateway.
             storageClassType: "number",
         },
         network_configuration: {
-            value: ccGatewayNetworkConfigurationPropertyToHclTerraform(struct!.networkConfiguration),
+            value: ccGatewayGatewayElbNetworkConfigurationPropertyToHclTerraform(struct!.networkConfiguration),
             isBlock: true,
             type: "struct",
-            storageClassType: "NetworkConfigurationProperty",
+            storageClassType: "GatewayElbNetworkConfigurationProperty",
         },
         port: {
             value: cdktn.numberToHclTerraform(struct!.port),
@@ -575,10 +584,10 @@ export function ccGatewayHostSharedAlbPropertyToHclTerraform(struct?: CcGateway.
             storageClassType: "string",
         },
         test_traffic_rules: {
-            value: ccGatewayTestTrafficRulesPropertyToHclTerraform(struct!.testTrafficRules),
+            value: ccGatewayGatewayAlbTestTrafficRulesPropertyToHclTerraform(struct!.testTrafficRules),
             isBlock: true,
             type: "struct",
-            storageClassType: "TestTrafficRulesProperty",
+            storageClassType: "GatewayAlbTestTrafficRulesProperty",
         },
         web_acl_arn: {
             value: cdktn.stringToHclTerraform(struct!.webAclArn),
@@ -593,28 +602,28 @@ export function ccGatewayHostSharedAlbPropertyToHclTerraform(struct?: CcGateway.
 }
 
 
-export function ccGatewayConfigurationPropertyToTerraform(struct?: CcGateway.ConfigurationProperty | cdktn.IResolvable): any {
+export function ccGatewayGatewayConfigurationPropertyToTerraform(struct?: CcGateway.GatewayConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
-        host_shared_alb: ccGatewayHostSharedAlbPropertyToTerraform(struct!.hostSharedAlb),
+        host_shared_alb: ccGatewayHostSharedAlbConfigurationPropertyToTerraform(struct!.hostSharedAlb),
     }
 }
 
 
-export function ccGatewayConfigurationPropertyToHclTerraform(struct?: CcGateway.ConfigurationProperty | cdktn.IResolvable): any {
+export function ccGatewayGatewayConfigurationPropertyToHclTerraform(struct?: CcGateway.GatewayConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     const attrs = {
         host_shared_alb: {
-            value: ccGatewayHostSharedAlbPropertyToHclTerraform(struct!.hostSharedAlb),
+            value: ccGatewayHostSharedAlbConfigurationPropertyToHclTerraform(struct!.hostSharedAlb),
             isBlock: true,
             type: "struct",
-            storageClassType: "HostSharedAlbProperty",
+            storageClassType: "HostSharedAlbConfigurationProperty",
         },
     };
 
@@ -623,7 +632,7 @@ export function ccGatewayConfigurationPropertyToHclTerraform(struct?: CcGateway.
 }
 
 
-export function ccGatewayTagsPropertyToTerraform(struct?: CcGateway.TagsProperty | cdktn.IResolvable): any {
+export function ccGatewayTagPropertyToTerraform(struct?: CcGateway.TagProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -635,7 +644,7 @@ export function ccGatewayTagsPropertyToTerraform(struct?: CcGateway.TagsProperty
 }
 
 
-export function ccGatewayTagsPropertyToHclTerraform(struct?: CcGateway.TagsProperty | cdktn.IResolvable): any {
+export function ccGatewayTagPropertyToHclTerraform(struct?: CcGateway.TagProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -661,7 +670,7 @@ export function ccGatewayTagsPropertyToHclTerraform(struct?: CcGateway.TagsPrope
 
 
 export namespace CcGateway {
-export interface S3Property {
+export interface GatewayElbAccessLogS3DestinationProperty {
     /**
     * The S3 bucket for access logs.
     *
@@ -675,7 +684,7 @@ export interface S3Property {
     */
     readonly prefix?: string;
 }
-export class S3PropertyOutputReference extends cdktn.ComplexObject {
+export class GatewayElbAccessLogS3DestinationPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -687,7 +696,7 @@ export class S3PropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): S3Property | cdktn.IResolvable | undefined {
+    public get internalValue(): GatewayElbAccessLogS3DestinationProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -704,7 +713,7 @@ export class S3PropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: S3Property | cdktn.IResolvable | undefined) {
+    public set internalValue(value: GatewayElbAccessLogS3DestinationProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -755,15 +764,15 @@ export class S3PropertyOutputReference extends cdktn.ComplexObject {
         return this._prefix;
     }
 }
-export interface DestinationProperty {
+export interface GatewayElbAccessLogDestinationProperty {
     /**
     * The S3 destination for gateway ALB access logs.
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ecs_gateway#s3 CcGateway#s3}
     */
-    readonly s3?: S3Property;
+    readonly s3?: GatewayElbAccessLogS3DestinationProperty;
 }
-export class DestinationPropertyOutputReference extends cdktn.ComplexObject {
+export class GatewayElbAccessLogDestinationPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -775,7 +784,7 @@ export class DestinationPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): DestinationProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): GatewayElbAccessLogDestinationProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -788,7 +797,7 @@ export class DestinationPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: DestinationProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: GatewayElbAccessLogDestinationProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -806,11 +815,11 @@ export class DestinationPropertyOutputReference extends cdktn.ComplexObject {
     }
 
     // s3 - computed: true, optional: true, required: false
-    private _s3 = new S3PropertyOutputReference(this, "s3");
+    private _s3 = new GatewayElbAccessLogS3DestinationPropertyOutputReference(this, "s3");
     public get s3() {
         return this._s3;
     }
-    public putS3(value: S3Property) {
+    public putS3(value: GatewayElbAccessLogS3DestinationProperty) {
         this._s3.internalValue = value;
     }
     public resetS3() {
@@ -821,15 +830,15 @@ export class DestinationPropertyOutputReference extends cdktn.ComplexObject {
         return this._s3.internalValue;
     }
 }
-export interface AccessLogsProperty {
+export interface GatewayElbAccessLogConfigurationProperty {
     /**
     * The destination for gateway ALB access logs. Exactly one destination type must be specified.
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ecs_gateway#destination CcGateway#destination}
     */
-    readonly destination?: DestinationProperty;
+    readonly destination?: GatewayElbAccessLogDestinationProperty;
 }
-export class AccessLogsPropertyOutputReference extends cdktn.ComplexObject {
+export class GatewayElbAccessLogConfigurationPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -841,7 +850,7 @@ export class AccessLogsPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): AccessLogsProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): GatewayElbAccessLogConfigurationProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -854,7 +863,7 @@ export class AccessLogsPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: AccessLogsProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: GatewayElbAccessLogConfigurationProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -872,11 +881,11 @@ export class AccessLogsPropertyOutputReference extends cdktn.ComplexObject {
     }
 
     // destination - computed: true, optional: true, required: false
-    private _destination = new DestinationPropertyOutputReference(this, "destination");
+    private _destination = new GatewayElbAccessLogDestinationPropertyOutputReference(this, "destination");
     public get destination() {
         return this._destination;
     }
-    public putDestination(value: DestinationProperty) {
+    public putDestination(value: GatewayElbAccessLogDestinationProperty) {
         this._destination.internalValue = value;
     }
     public resetDestination() {
@@ -887,7 +896,7 @@ export class AccessLogsPropertyOutputReference extends cdktn.ComplexObject {
         return this._destination.internalValue;
     }
 }
-export interface NetworkConfigurationProperty {
+export interface GatewayElbNetworkConfigurationProperty {
     /**
     * The inbound security group for the ALB.
     *
@@ -907,7 +916,7 @@ export interface NetworkConfigurationProperty {
     */
     readonly subnets?: string[];
 }
-export class NetworkConfigurationPropertyOutputReference extends cdktn.ComplexObject {
+export class GatewayElbNetworkConfigurationPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -919,7 +928,7 @@ export class NetworkConfigurationPropertyOutputReference extends cdktn.ComplexOb
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): NetworkConfigurationProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): GatewayElbNetworkConfigurationProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -940,7 +949,7 @@ export class NetworkConfigurationPropertyOutputReference extends cdktn.ComplexOb
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: NetworkConfigurationProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: GatewayElbNetworkConfigurationProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -1009,7 +1018,7 @@ export class NetworkConfigurationPropertyOutputReference extends cdktn.ComplexOb
         return this._subnets;
     }
 }
-export interface HeaderProperty {
+export interface GatewayTestTrafficHeaderProperty {
     /**
     * The name of the header.
     *
@@ -1023,7 +1032,7 @@ export interface HeaderProperty {
     */
     readonly values?: string[];
 }
-export class HeaderPropertyOutputReference extends cdktn.ComplexObject {
+export class GatewayTestTrafficHeaderPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -1035,7 +1044,7 @@ export class HeaderPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): HeaderProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): GatewayTestTrafficHeaderProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -1052,7 +1061,7 @@ export class HeaderPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: HeaderProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: GatewayTestTrafficHeaderProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -1103,15 +1112,15 @@ export class HeaderPropertyOutputReference extends cdktn.ComplexObject {
         return this._values;
     }
 }
-export interface TestTrafficRulesProperty {
+export interface GatewayAlbTestTrafficRulesProperty {
     /**
     * The header configuration for test traffic routing.
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ecs_gateway#header CcGateway#header}
     */
-    readonly header?: HeaderProperty;
+    readonly header?: GatewayTestTrafficHeaderProperty;
 }
-export class TestTrafficRulesPropertyOutputReference extends cdktn.ComplexObject {
+export class GatewayAlbTestTrafficRulesPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -1123,7 +1132,7 @@ export class TestTrafficRulesPropertyOutputReference extends cdktn.ComplexObject
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): TestTrafficRulesProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): GatewayAlbTestTrafficRulesProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -1136,7 +1145,7 @@ export class TestTrafficRulesPropertyOutputReference extends cdktn.ComplexObject
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: TestTrafficRulesProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: GatewayAlbTestTrafficRulesProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -1154,11 +1163,11 @@ export class TestTrafficRulesPropertyOutputReference extends cdktn.ComplexObject
     }
 
     // header - computed: true, optional: true, required: false
-    private _header = new HeaderPropertyOutputReference(this, "header");
+    private _header = new GatewayTestTrafficHeaderPropertyOutputReference(this, "header");
     public get header() {
         return this._header;
     }
-    public putHeader(value: HeaderProperty) {
+    public putHeader(value: GatewayTestTrafficHeaderProperty) {
         this._header.internalValue = value;
     }
     public resetHeader() {
@@ -1169,13 +1178,13 @@ export class TestTrafficRulesPropertyOutputReference extends cdktn.ComplexObject
         return this._header.internalValue;
     }
 }
-export interface HostSharedAlbProperty {
+export interface HostSharedAlbConfigurationProperty {
     /**
     * The access log configuration for the gateway ALB. Access logging is enabled by the presence of a destination.
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ecs_gateway#access_logs CcGateway#access_logs}
     */
-    readonly accessLogs?: AccessLogsProperty;
+    readonly accessLogs?: GatewayElbAccessLogConfigurationProperty;
     /**
     * The HTTP desync mitigation mode for the ALB.
     *
@@ -1193,7 +1202,7 @@ export interface HostSharedAlbProperty {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ecs_gateway#network_configuration CcGateway#network_configuration}
     */
-    readonly networkConfiguration?: NetworkConfigurationProperty;
+    readonly networkConfiguration?: GatewayElbNetworkConfigurationProperty;
     /**
     * The port on which the ALB listens.
     *
@@ -1217,7 +1226,7 @@ export interface HostSharedAlbProperty {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ecs_gateway#test_traffic_rules CcGateway#test_traffic_rules}
     */
-    readonly testTrafficRules?: TestTrafficRulesProperty;
+    readonly testTrafficRules?: GatewayAlbTestTrafficRulesProperty;
     /**
     * The ARN of the WAFv2 web ACL to associate with the ALB.
     *
@@ -1225,7 +1234,7 @@ export interface HostSharedAlbProperty {
     */
     readonly webAclArn?: string;
 }
-export class HostSharedAlbPropertyOutputReference extends cdktn.ComplexObject {
+export class HostSharedAlbConfigurationPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -1237,7 +1246,7 @@ export class HostSharedAlbPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): HostSharedAlbProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): HostSharedAlbConfigurationProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -1282,7 +1291,7 @@ export class HostSharedAlbPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: HostSharedAlbProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: HostSharedAlbConfigurationProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -1316,11 +1325,11 @@ export class HostSharedAlbPropertyOutputReference extends cdktn.ComplexObject {
     }
 
     // access_logs - computed: true, optional: true, required: false
-    private _accessLogs = new AccessLogsPropertyOutputReference(this, "access_logs");
+    private _accessLogs = new GatewayElbAccessLogConfigurationPropertyOutputReference(this, "access_logs");
     public get accessLogs() {
         return this._accessLogs;
     }
-    public putAccessLogs(value: AccessLogsProperty) {
+    public putAccessLogs(value: GatewayElbAccessLogConfigurationProperty) {
         this._accessLogs.internalValue = value;
     }
     public resetAccessLogs() {
@@ -1369,11 +1378,11 @@ export class HostSharedAlbPropertyOutputReference extends cdktn.ComplexObject {
     }
 
     // network_configuration - computed: true, optional: true, required: false
-    private _networkConfiguration = new NetworkConfigurationPropertyOutputReference(this, "network_configuration");
+    private _networkConfiguration = new GatewayElbNetworkConfigurationPropertyOutputReference(this, "network_configuration");
     public get networkConfiguration() {
         return this._networkConfiguration;
     }
-    public putNetworkConfiguration(value: NetworkConfigurationProperty) {
+    public putNetworkConfiguration(value: GatewayElbNetworkConfigurationProperty) {
         this._networkConfiguration.internalValue = value;
     }
     public resetNetworkConfiguration() {
@@ -1433,11 +1442,11 @@ export class HostSharedAlbPropertyOutputReference extends cdktn.ComplexObject {
     }
 
     // test_traffic_rules - computed: true, optional: true, required: false
-    private _testTrafficRules = new TestTrafficRulesPropertyOutputReference(this, "test_traffic_rules");
+    private _testTrafficRules = new GatewayAlbTestTrafficRulesPropertyOutputReference(this, "test_traffic_rules");
     public get testTrafficRules() {
         return this._testTrafficRules;
     }
-    public putTestTrafficRules(value: TestTrafficRulesProperty) {
+    public putTestTrafficRules(value: GatewayAlbTestTrafficRulesProperty) {
         this._testTrafficRules.internalValue = value;
     }
     public resetTestTrafficRules() {
@@ -1464,15 +1473,15 @@ export class HostSharedAlbPropertyOutputReference extends cdktn.ComplexObject {
         return this._webAclArn;
     }
 }
-export interface ConfigurationProperty {
+export interface GatewayConfigurationProperty {
     /**
     * The host shared ALB configuration for the gateway.
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ecs_gateway#host_shared_alb CcGateway#host_shared_alb}
     */
-    readonly hostSharedAlb: HostSharedAlbProperty;
+    readonly hostSharedAlb: HostSharedAlbConfigurationProperty;
 }
-export class ConfigurationPropertyOutputReference extends cdktn.ComplexObject {
+export class GatewayConfigurationPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -1484,7 +1493,7 @@ export class ConfigurationPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): ConfigurationProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): GatewayConfigurationProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -1497,7 +1506,7 @@ export class ConfigurationPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: ConfigurationProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: GatewayConfigurationProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -1515,11 +1524,11 @@ export class ConfigurationPropertyOutputReference extends cdktn.ComplexObject {
     }
 
     // host_shared_alb - computed: false, optional: false, required: true
-    private _hostSharedAlb = new HostSharedAlbPropertyOutputReference(this, "host_shared_alb");
+    private _hostSharedAlb = new HostSharedAlbConfigurationPropertyOutputReference(this, "host_shared_alb");
     public get hostSharedAlb() {
         return this._hostSharedAlb;
     }
-    public putHostSharedAlb(value: HostSharedAlbProperty) {
+    public putHostSharedAlb(value: HostSharedAlbConfigurationProperty) {
         this._hostSharedAlb.internalValue = value;
     }
     // Temporarily expose input value. Use with caution.
@@ -1527,7 +1536,7 @@ export class ConfigurationPropertyOutputReference extends cdktn.ComplexObject {
         return this._hostSharedAlb.internalValue;
     }
 }
-export interface TagsProperty {
+export interface TagProperty {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ecs_gateway#key CcGateway#key}
     */
@@ -1537,7 +1546,7 @@ export interface TagsProperty {
     */
     readonly value?: string;
 }
-export class TagsPropertyOutputReference extends cdktn.ComplexObject {
+export class TagPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -1551,7 +1560,7 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): TagsProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): TagProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -1568,7 +1577,7 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: TagsProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: TagProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -1620,8 +1629,8 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
     }
 }
 
-export class TagsPropertyList extends cdktn.ComplexList {
-    public internalValue? : TagsProperty[] | cdktn.IResolvable
+export class TagPropertyList extends cdktn.ComplexList {
+    public internalValue? : TagProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -1635,8 +1644,8 @@ export class TagsPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): TagsPropertyOutputReference {
-        return new TagsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): TagPropertyOutputReference {
+        return new TagPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
 }

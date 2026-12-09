@@ -91,7 +91,7 @@ export class CcGateway extends cdktn.TerraformResource {
 
     /** @internal */
     public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::BedrockAgentCore::Gateway",l:[
-        {AuthorizerConfiguration:"@1",AuthorizerType:1,Description:1,ExceptionLevel:1,InterceptorConfigurations:"[@9]",KmsKeyArn:1,Name:1,PolicyEngineConfiguration:"@15",ProtocolConfiguration:"@16",ProtocolType:1,RoleArn:1,Tags:"<s>",WafConfiguration:"@20"},
+        {AuthorizerConfiguration:"@1",AuthorizerType:1,Description:1,DomainOverride:"@9",ExceptionLevel:1,InterceptorConfigurations:"[@10]",KmsKeyArn:1,Name:1,PolicyEngineConfiguration:"@16",ProtocolConfiguration:"@17",ProtocolType:1,RoleArn:1,Tags:"<s>",WafConfiguration:"@21"},
         {CustomJWTAuthorizer:"@2"},
         {AdvertisedScopeMapping:"<s>",AllowedAudience:"[s]",AllowedClients:"[s]",AllowedScopes:"[s]",CustomClaims:"[@3]",DiscoveryUrl:1,PrivateEndpoint:"@6"},
         {AuthorizingClaimMatchValue:"@4",InboundTokenClaimName:1,InboundTokenClaimValueType:1},
@@ -100,15 +100,16 @@ export class CcGateway extends cdktn.TerraformResource {
         {ManagedVpcResource:"@7",SelfManagedLatticeResource:"@8"},
         {EndpointIpAddressType:1,RoutingDomain:1,SecurityGroupIds:"[s]",SubnetIds:"[s]",Tags:"<s>",VpcIdentifier:1},
         {ResourceConfigurationIdentifier:1},
-        {InputConfiguration:"@10",InterceptionPoints:"[s]",Interceptor:"@13"},
-        {PassRequestHeaders:"b",PayloadFilter:"@11"},
-        {Exclude:"[@12]"},
+        {AlternateDomains:"[s]",DefaultDomain:1},
+        {InputConfiguration:"@11",InterceptionPoints:"[s]",Interceptor:"@14"},
+        {PassRequestHeaders:"b",PayloadFilter:"@12"},
+        {Exclude:"[@13]"},
         {Field:1},
-        {Lambda:"@14"},
+        {Lambda:"@15"},
         {Arn:1},
         {Arn:1,Mode:1},
-        {Mcp:"@17"},
-        {Instructions:1,SearchType:1,SessionConfiguration:"@18",StreamingConfiguration:"@19",SupportedVersions:"[s]"},
+        {Mcp:"@18"},
+        {DisableMcpListToolsPagination:"b",Instructions:1,SearchType:1,SessionConfiguration:"@19",StreamingConfiguration:"@20",SupportedVersions:"[s]"},
         {SessionTimeoutInSeconds:"n"},
         {EnableResponseStreaming:"b"},
         {FailureMode:1}

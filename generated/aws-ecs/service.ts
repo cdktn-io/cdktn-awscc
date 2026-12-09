@@ -74,7 +74,7 @@ export interface CcServiceProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ecs_service#gateway_connectors CcService#gateway_connectors}
     */
-    readonly gatewayConnectors?: CcService.GatewayConnectorsProperty[] | cdktn.IResolvable;
+    readonly gatewayConnectors?: CcService.GatewayConnectorProperty[] | cdktn.IResolvable;
     /**
     * The period of time, in seconds, that the Amazon ECS service scheduler ignores unhealthy Elastic Load Balancing, VPC Lattice, and container health checks after a task has first started. If you do not specify a health check grace period value, the default value of 0 is used. If you do not use any of the health checks, then ``healthCheckGracePeriodSeconds`` is unused.
     *  If your service has more running tasks than desired, unhealthy tasks in the grace period might be stopped to reach the desired count.
@@ -239,7 +239,7 @@ export class CcService extends cdktn.TerraformResource {
 
     /** @internal */
     public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::ECS::Service",l:[
-        {AvailabilityZoneRebalancing:1,CapacityProviderStrategy:"[@1]",Cluster:1,DeploymentConfiguration:"@2",DeploymentController:"@11",DesiredCount:"n",EnableECSManagedTags:"b",EnableExecuteCommand:"b",ForceNewDeployment:"@12",HealthCheckGracePeriodSeconds:"n",LaunchType:1,LoadBalancers:"[@13]",Monitoring:"@15",NetworkConfiguration:"@17",PlacementConstraints:"[@19]",PlacementStrategies:"[@20]",PlatformVersion:1,PropagateTags:1,Role:1,SchedulingStrategy:1,ServiceConnectConfiguration:"@21",ServiceName:1,ServiceRegistries:"[@33]",Tags:"[@34]",TaskDefinition:1,VolumeConfigurations:"[@35]",VpcLatticeConfigurations:"[@38]"},
+        {AvailabilityZoneRebalancing:1,CapacityProviderStrategy:"[@1]",Cluster:1,DeploymentConfiguration:"@2",DeploymentController:"@11",DesiredCount:"n",EnableECSManagedTags:"b",EnableExecuteCommand:"b",ForceNewDeployment:"@12",GatewayConnectors:"[@13]",HealthCheckGracePeriodSeconds:"n",LaunchType:1,LoadBalancers:"[@18]",Monitoring:"@20",NetworkConfiguration:"@22",PlacementConstraints:"[@24]",PlacementStrategies:"[@25]",PlatformVersion:1,PropagateTags:1,Role:1,SchedulingStrategy:1,ServiceConnectConfiguration:"@26",ServiceName:1,ServiceRegistries:"[@39]",Tags:"[@40]",TaskDefinition:1,VolumeConfigurations:"[@41]",VpcLatticeConfigurations:"[@44]"},
         {Base:"n",CapacityProvider:1,Weight:"n"},
         {Alarms:"@3",BakeTimeInMinutes:"n",CanaryConfiguration:"@4",DeploymentCircuitBreaker:"@5",EarlySuccessCriteria:"@7",LifecycleHooks:"[@8]",LinearConfiguration:"@10",MaximumPercent:"n",MinimumHealthyPercent:"n",Strategy:1},
         {AlarmNames:"[s]",Enable:"b",Rollback:"b"},
@@ -252,32 +252,38 @@ export class CcService extends cdktn.TerraformResource {
         {StepBakeTimeInMinutes:"n",StepPercent:"n"},
         {Type:1},
         {EnableForceNewDeployment:"b",ForceNewDeploymentNonce:1},
-        {AdvancedConfiguration:"@14",ContainerName:1,ContainerPort:"n",LoadBalancerName:1,TargetGroupArn:1},
+        {DeregistrationDelay:"@14",Filters:"@15",HealthCheck:"@16",PortName:1},
+        {TimeoutSeconds:"n"},
+        {AccessTypes:"[s]"},
+        {HealthCheckIntervalSeconds:"n",HealthCheckPath:1,HealthCheckPort:"n",HealthCheckProtocol:1,HealthCheckTimeoutSeconds:"n",HealthyThresholdCount:"n",Matcher:"@17",UnhealthyThresholdCount:"n"},
+        {GrpcCode:1,HttpCode:1},
+        {AdvancedConfiguration:"@19",ContainerName:1,ContainerPort:"n",LoadBalancerName:1,TargetGroupArn:1},
         {AlternateTargetGroupArn:1,ProductionListenerRule:1,RoleArn:1,TestListenerRule:1},
-        {MetricConfigurations:"[@16]"},
+        {MetricConfigurations:"[@21]"},
         {MetricNames:"[s]",ResolutionSeconds:"n"},
-        {AwsvpcConfiguration:"@18"},
+        {AwsvpcConfiguration:"@23"},
         {AssignPublicIp:1,SecurityGroups:"[s]",Subnets:"[s]"},
         {Expression:1,Type:1},
         {Field:1,Type:1},
-        {AccessLogConfiguration:"@22",Enabled:"b",LogConfiguration:"@23",Namespace:1,Services:"[@25]"},
+        {AccessLogConfiguration:"@27",ContainerConfigurations:"[@28]",Enabled:"b",LogConfiguration:"@29",Namespace:1,Services:"[@31]"},
         {Format:1,IncludeQueryParameters:1},
-        {LogDriver:1,Options:"<s>",SecretOptions:"[@24]"},
+        {LogLevel:1},
+        {LogDriver:1,Options:"<s>",SecretOptions:"[@30]"},
         {Name:1,ValueFrom:1},
-        {ClientAliases:"[@26]",DiscoveryName:1,IngressPortOverride:"n",PortName:1,Timeout:"@30",Tls:"@31"},
-        {DnsName:1,Port:"n",TestTrafficRules:"@27"},
-        {Header:"@28"},
-        {Name:1,Value:"@29"},
+        {ClientAliases:"[@32]",DiscoveryName:1,IngressPortOverride:"n",PortName:1,Timeout:"@36",Tls:"@37"},
+        {DnsName:1,Port:"n",TestTrafficRules:"@33"},
+        {Header:"@34"},
+        {Name:1,Value:"@35"},
         {Exact:1},
         {IdleTimeoutSeconds:"n",PerRequestTimeoutSeconds:"n"},
-        {IssuerCertificateAuthority:"@32",KmsKey:1,RoleArn:1},
+        {IssuerCertificateAuthority:"@38",KmsKey:1,RoleArn:1},
         {AwsPcaAuthorityArn:1},
         {ContainerName:1,ContainerPort:"n",Port:"n",RegistryArn:1},
         {Key:1,Value:1},
-        {ManagedEBSVolume:"@36",Name:1},
-        {Encrypted:"b",FilesystemType:1,Iops:"n",KmsKeyId:1,RoleArn:1,SizeInGiB:"n",SnapshotId:1,TagSpecifications:"[@37]",Throughput:"n",VolumeInitializationRate:"n",VolumeType:1},
-        {PropagateTags:1,ResourceType:1,Tags:"[@34]"},
-        {AdvancedConfiguration:"@39",PortName:1,RoleArn:1,TargetGroupArn:1},
+        {ManagedEBSVolume:"@42",Name:1},
+        {Encrypted:"b",FilesystemType:1,Iops:"n",KmsKeyId:1,RoleArn:1,SizeInGiB:"n",SnapshotId:1,TagSpecifications:"[@43]",Throughput:"n",VolumeInitializationRate:"n",VolumeType:1},
+        {PropagateTags:1,ResourceType:1,Tags:"[@40]"},
+        {AdvancedConfiguration:"@45",PortName:1,RoleArn:1,TargetGroupArn:1},
         {AlternateTargetGroupArn:1,ProductionListenerRule:1,TestListenerRule:1}
     ]}; }
     /** @internal */
@@ -496,11 +502,11 @@ export class CcService extends cdktn.TerraformResource {
     }
 
     // gateway_connectors - computed: true, optional: true, required: false
-    private _gatewayConnectors = new CcService.GatewayConnectorsPropertyList(this, "gateway_connectors", false);
+    private _gatewayConnectors = new CcService.GatewayConnectorPropertyList(this, "gateway_connectors", false);
     public get gatewayConnectors() {
         return this._gatewayConnectors;
     }
-    public putGatewayConnectors(value: CcService.GatewayConnectorsProperty[] | cdktn.IResolvable) {
+    public putGatewayConnectors(value: CcService.GatewayConnectorProperty[] | cdktn.IResolvable) {
         this._gatewayConnectors.internalValue = value;
     }
     public resetGatewayConnectors() {
@@ -829,7 +835,7 @@ export class CcService extends cdktn.TerraformResource {
             enable_ecs_managed_tags: cdktn.booleanToTerraform(this._enableEcsManagedTags),
             enable_execute_command: cdktn.booleanToTerraform(this._enableExecuteCommand),
             force_new_deployment: ccServiceForceNewDeploymentPropertyToTerraform(this._forceNewDeployment.internalValue),
-            gateway_connectors: cdktn.listMapper(ccServiceGatewayConnectorsPropertyToTerraform, false)(this._gatewayConnectors.internalValue),
+            gateway_connectors: cdktn.listMapper(ccServiceGatewayConnectorPropertyToTerraform, false)(this._gatewayConnectors.internalValue),
             health_check_grace_period_seconds: cdktn.numberToTerraform(this._healthCheckGracePeriodSeconds),
             launch_type: cdktn.stringToTerraform(this._launchType),
             load_balancers: cdktn.listMapper(ccServiceLoadBalancerPropertyToTerraform, false)(this._loadBalancers.internalValue),
@@ -908,10 +914,10 @@ export class CcService extends cdktn.TerraformResource {
                 storageClassType: "CcService.ForceNewDeploymentProperty",
             },
             gateway_connectors: {
-                value: cdktn.listMapperHcl(ccServiceGatewayConnectorsPropertyToHclTerraform, false)(this._gatewayConnectors.internalValue),
+                value: cdktn.listMapperHcl(ccServiceGatewayConnectorPropertyToHclTerraform, false)(this._gatewayConnectors.internalValue),
                 isBlock: true,
                 type: "list",
-                storageClassType: "CcService.GatewayConnectorsPropertyList",
+                storageClassType: "CcService.GatewayConnectorPropertyList",
             },
             health_check_grace_period_seconds: {
                 value: cdktn.numberToHclTerraform(this._healthCheckGracePeriodSeconds),
@@ -1584,7 +1590,7 @@ export function ccServiceForceNewDeploymentPropertyToHclTerraform(struct?: CcSer
 }
 
 
-export function ccServiceDeregistrationDelayPropertyToTerraform(struct?: CcService.DeregistrationDelayProperty | cdktn.IResolvable): any {
+export function ccServiceGatewayConnectorDeregistrationDelayPropertyToTerraform(struct?: CcService.GatewayConnectorDeregistrationDelayProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -1595,7 +1601,7 @@ export function ccServiceDeregistrationDelayPropertyToTerraform(struct?: CcServi
 }
 
 
-export function ccServiceDeregistrationDelayPropertyToHclTerraform(struct?: CcService.DeregistrationDelayProperty | cdktn.IResolvable): any {
+export function ccServiceGatewayConnectorDeregistrationDelayPropertyToHclTerraform(struct?: CcService.GatewayConnectorDeregistrationDelayProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -1614,7 +1620,7 @@ export function ccServiceDeregistrationDelayPropertyToHclTerraform(struct?: CcSe
 }
 
 
-export function ccServiceFiltersPropertyToTerraform(struct?: CcService.FiltersProperty | cdktn.IResolvable): any {
+export function ccServiceGatewayConnectorFiltersPropertyToTerraform(struct?: CcService.GatewayConnectorFiltersProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -1625,7 +1631,7 @@ export function ccServiceFiltersPropertyToTerraform(struct?: CcService.FiltersPr
 }
 
 
-export function ccServiceFiltersPropertyToHclTerraform(struct?: CcService.FiltersProperty | cdktn.IResolvable): any {
+export function ccServiceGatewayConnectorFiltersPropertyToHclTerraform(struct?: CcService.GatewayConnectorFiltersProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -1644,7 +1650,7 @@ export function ccServiceFiltersPropertyToHclTerraform(struct?: CcService.Filter
 }
 
 
-export function ccServiceMatcherPropertyToTerraform(struct?: CcService.MatcherProperty | cdktn.IResolvable): any {
+export function ccServiceGatewayConnectorHealthCheckMatcherPropertyToTerraform(struct?: CcService.GatewayConnectorHealthCheckMatcherProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -1656,7 +1662,7 @@ export function ccServiceMatcherPropertyToTerraform(struct?: CcService.MatcherPr
 }
 
 
-export function ccServiceMatcherPropertyToHclTerraform(struct?: CcService.MatcherProperty | cdktn.IResolvable): any {
+export function ccServiceGatewayConnectorHealthCheckMatcherPropertyToHclTerraform(struct?: CcService.GatewayConnectorHealthCheckMatcherProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -1681,7 +1687,7 @@ export function ccServiceMatcherPropertyToHclTerraform(struct?: CcService.Matche
 }
 
 
-export function ccServiceHealthCheckPropertyToTerraform(struct?: CcService.HealthCheckProperty | cdktn.IResolvable): any {
+export function ccServiceGatewayConnectorHealthCheckPropertyToTerraform(struct?: CcService.GatewayConnectorHealthCheckProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -1693,13 +1699,13 @@ export function ccServiceHealthCheckPropertyToTerraform(struct?: CcService.Healt
         health_check_protocol: cdktn.stringToTerraform(struct!.healthCheckProtocol),
         health_check_timeout_seconds: cdktn.numberToTerraform(struct!.healthCheckTimeoutSeconds),
         healthy_threshold_count: cdktn.numberToTerraform(struct!.healthyThresholdCount),
-        matcher: ccServiceMatcherPropertyToTerraform(struct!.matcher),
+        matcher: ccServiceGatewayConnectorHealthCheckMatcherPropertyToTerraform(struct!.matcher),
         unhealthy_threshold_count: cdktn.numberToTerraform(struct!.unhealthyThresholdCount),
     }
 }
 
 
-export function ccServiceHealthCheckPropertyToHclTerraform(struct?: CcService.HealthCheckProperty | cdktn.IResolvable): any {
+export function ccServiceGatewayConnectorHealthCheckPropertyToHclTerraform(struct?: CcService.GatewayConnectorHealthCheckProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -1742,10 +1748,10 @@ export function ccServiceHealthCheckPropertyToHclTerraform(struct?: CcService.He
             storageClassType: "number",
         },
         matcher: {
-            value: ccServiceMatcherPropertyToHclTerraform(struct!.matcher),
+            value: ccServiceGatewayConnectorHealthCheckMatcherPropertyToHclTerraform(struct!.matcher),
             isBlock: true,
             type: "struct",
-            storageClassType: "MatcherProperty",
+            storageClassType: "GatewayConnectorHealthCheckMatcherProperty",
         },
         unhealthy_threshold_count: {
             value: cdktn.numberToHclTerraform(struct!.unhealthyThresholdCount),
@@ -1760,43 +1766,43 @@ export function ccServiceHealthCheckPropertyToHclTerraform(struct?: CcService.He
 }
 
 
-export function ccServiceGatewayConnectorsPropertyToTerraform(struct?: CcService.GatewayConnectorsProperty | cdktn.IResolvable): any {
+export function ccServiceGatewayConnectorPropertyToTerraform(struct?: CcService.GatewayConnectorProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
-        deregistration_delay: ccServiceDeregistrationDelayPropertyToTerraform(struct!.deregistrationDelay),
-        filters: ccServiceFiltersPropertyToTerraform(struct!.filters),
-        health_check: ccServiceHealthCheckPropertyToTerraform(struct!.healthCheck),
+        deregistration_delay: ccServiceGatewayConnectorDeregistrationDelayPropertyToTerraform(struct!.deregistrationDelay),
+        filters: ccServiceGatewayConnectorFiltersPropertyToTerraform(struct!.filters),
+        health_check: ccServiceGatewayConnectorHealthCheckPropertyToTerraform(struct!.healthCheck),
         port_name: cdktn.stringToTerraform(struct!.portName),
     }
 }
 
 
-export function ccServiceGatewayConnectorsPropertyToHclTerraform(struct?: CcService.GatewayConnectorsProperty | cdktn.IResolvable): any {
+export function ccServiceGatewayConnectorPropertyToHclTerraform(struct?: CcService.GatewayConnectorProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     const attrs = {
         deregistration_delay: {
-            value: ccServiceDeregistrationDelayPropertyToHclTerraform(struct!.deregistrationDelay),
+            value: ccServiceGatewayConnectorDeregistrationDelayPropertyToHclTerraform(struct!.deregistrationDelay),
             isBlock: true,
             type: "struct",
-            storageClassType: "DeregistrationDelayProperty",
+            storageClassType: "GatewayConnectorDeregistrationDelayProperty",
         },
         filters: {
-            value: ccServiceFiltersPropertyToHclTerraform(struct!.filters),
+            value: ccServiceGatewayConnectorFiltersPropertyToHclTerraform(struct!.filters),
             isBlock: true,
             type: "struct",
-            storageClassType: "FiltersProperty",
+            storageClassType: "GatewayConnectorFiltersProperty",
         },
         health_check: {
-            value: ccServiceHealthCheckPropertyToHclTerraform(struct!.healthCheck),
+            value: ccServiceGatewayConnectorHealthCheckPropertyToHclTerraform(struct!.healthCheck),
             isBlock: true,
             type: "struct",
-            storageClassType: "HealthCheckProperty",
+            storageClassType: "GatewayConnectorHealthCheckProperty",
         },
         port_name: {
             value: cdktn.stringToHclTerraform(struct!.portName),
@@ -2172,7 +2178,7 @@ export function ccServiceServiceConnectAccessLogConfigurationPropertyToHclTerraf
 }
 
 
-export function ccServiceContainerConfigurationsPropertyToTerraform(struct?: CcService.ContainerConfigurationsProperty | cdktn.IResolvable): any {
+export function ccServiceServiceConnectContainerConfigurationPropertyToTerraform(struct?: CcService.ServiceConnectContainerConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -2183,7 +2189,7 @@ export function ccServiceContainerConfigurationsPropertyToTerraform(struct?: CcS
 }
 
 
-export function ccServiceContainerConfigurationsPropertyToHclTerraform(struct?: CcService.ContainerConfigurationsProperty | cdktn.IResolvable): any {
+export function ccServiceServiceConnectContainerConfigurationPropertyToHclTerraform(struct?: CcService.ServiceConnectContainerConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -2607,7 +2613,7 @@ export function ccServiceServiceConnectConfigurationPropertyToTerraform(struct?:
     }
     return {
         access_log_configuration: ccServiceServiceConnectAccessLogConfigurationPropertyToTerraform(struct!.accessLogConfiguration),
-        container_configurations: cdktn.listMapper(ccServiceContainerConfigurationsPropertyToTerraform, false)(struct!.containerConfigurations),
+        container_configurations: cdktn.listMapper(ccServiceServiceConnectContainerConfigurationPropertyToTerraform, false)(struct!.containerConfigurations),
         enabled: cdktn.booleanToTerraform(struct!.enabled),
         log_configuration: ccServiceLogConfigurationPropertyToTerraform(struct!.logConfiguration),
         namespace: cdktn.stringToTerraform(struct!.namespace),
@@ -2629,10 +2635,10 @@ export function ccServiceServiceConnectConfigurationPropertyToHclTerraform(struc
             storageClassType: "ServiceConnectAccessLogConfigurationProperty",
         },
         container_configurations: {
-            value: cdktn.listMapperHcl(ccServiceContainerConfigurationsPropertyToHclTerraform, false)(struct!.containerConfigurations),
+            value: cdktn.listMapperHcl(ccServiceServiceConnectContainerConfigurationPropertyToHclTerraform, false)(struct!.containerConfigurations),
             isBlock: true,
             type: "list",
-            storageClassType: "ContainerConfigurationsPropertyList",
+            storageClassType: "ServiceConnectContainerConfigurationPropertyList",
         },
         enabled: {
             value: cdktn.booleanToHclTerraform(struct!.enabled),
@@ -4804,13 +4810,13 @@ export class ForceNewDeploymentPropertyOutputReference extends cdktn.ComplexObje
         return this._forceNewDeploymentNonce;
     }
 }
-export interface DeregistrationDelayProperty {
+export interface GatewayConnectorDeregistrationDelayProperty {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ecs_service#timeout_seconds CcService#timeout_seconds}
     */
     readonly timeoutSeconds?: number;
 }
-export class DeregistrationDelayPropertyOutputReference extends cdktn.ComplexObject {
+export class GatewayConnectorDeregistrationDelayPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -4822,7 +4828,7 @@ export class DeregistrationDelayPropertyOutputReference extends cdktn.ComplexObj
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): DeregistrationDelayProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): GatewayConnectorDeregistrationDelayProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -4835,7 +4841,7 @@ export class DeregistrationDelayPropertyOutputReference extends cdktn.ComplexObj
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: DeregistrationDelayProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: GatewayConnectorDeregistrationDelayProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -4868,13 +4874,13 @@ export class DeregistrationDelayPropertyOutputReference extends cdktn.ComplexObj
         return this._timeoutSeconds;
     }
 }
-export interface FiltersProperty {
+export interface GatewayConnectorFiltersProperty {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ecs_service#access_types CcService#access_types}
     */
     readonly accessTypes?: string[];
 }
-export class FiltersPropertyOutputReference extends cdktn.ComplexObject {
+export class GatewayConnectorFiltersPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -4886,7 +4892,7 @@ export class FiltersPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): FiltersProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): GatewayConnectorFiltersProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -4899,7 +4905,7 @@ export class FiltersPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: FiltersProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: GatewayConnectorFiltersProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -4932,7 +4938,7 @@ export class FiltersPropertyOutputReference extends cdktn.ComplexObject {
         return this._accessTypes;
     }
 }
-export interface MatcherProperty {
+export interface GatewayConnectorHealthCheckMatcherProperty {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ecs_service#grpc_code CcService#grpc_code}
     */
@@ -4942,7 +4948,7 @@ export interface MatcherProperty {
     */
     readonly httpCode?: string;
 }
-export class MatcherPropertyOutputReference extends cdktn.ComplexObject {
+export class GatewayConnectorHealthCheckMatcherPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -4954,7 +4960,7 @@ export class MatcherPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): MatcherProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): GatewayConnectorHealthCheckMatcherProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -4971,7 +4977,7 @@ export class MatcherPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: MatcherProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: GatewayConnectorHealthCheckMatcherProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -5022,7 +5028,7 @@ export class MatcherPropertyOutputReference extends cdktn.ComplexObject {
         return this._httpCode;
     }
 }
-export interface HealthCheckProperty {
+export interface GatewayConnectorHealthCheckProperty {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ecs_service#health_check_interval_seconds CcService#health_check_interval_seconds}
     */
@@ -5050,13 +5056,13 @@ export interface HealthCheckProperty {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ecs_service#matcher CcService#matcher}
     */
-    readonly matcher?: MatcherProperty;
+    readonly matcher?: GatewayConnectorHealthCheckMatcherProperty;
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ecs_service#unhealthy_threshold_count CcService#unhealthy_threshold_count}
     */
     readonly unhealthyThresholdCount?: number;
 }
-export class HealthCheckPropertyOutputReference extends cdktn.ComplexObject {
+export class GatewayConnectorHealthCheckPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -5068,7 +5074,7 @@ export class HealthCheckPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): HealthCheckProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): GatewayConnectorHealthCheckProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -5109,7 +5115,7 @@ export class HealthCheckPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: HealthCheckProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: GatewayConnectorHealthCheckProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -5237,11 +5243,11 @@ export class HealthCheckPropertyOutputReference extends cdktn.ComplexObject {
     }
 
     // matcher - computed: true, optional: true, required: false
-    private _matcher = new MatcherPropertyOutputReference(this, "matcher");
+    private _matcher = new GatewayConnectorHealthCheckMatcherPropertyOutputReference(this, "matcher");
     public get matcher() {
         return this._matcher;
     }
-    public putMatcher(value: MatcherProperty) {
+    public putMatcher(value: GatewayConnectorHealthCheckMatcherProperty) {
         this._matcher.internalValue = value;
     }
     public resetMatcher() {
@@ -5268,25 +5274,25 @@ export class HealthCheckPropertyOutputReference extends cdktn.ComplexObject {
         return this._unhealthyThresholdCount;
     }
 }
-export interface GatewayConnectorsProperty {
+export interface GatewayConnectorProperty {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ecs_service#deregistration_delay CcService#deregistration_delay}
     */
-    readonly deregistrationDelay?: DeregistrationDelayProperty;
+    readonly deregistrationDelay?: GatewayConnectorDeregistrationDelayProperty;
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ecs_service#filters CcService#filters}
     */
-    readonly filters?: FiltersProperty;
+    readonly filters?: GatewayConnectorFiltersProperty;
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ecs_service#health_check CcService#health_check}
     */
-    readonly healthCheck?: HealthCheckProperty;
+    readonly healthCheck?: GatewayConnectorHealthCheckProperty;
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ecs_service#port_name CcService#port_name}
     */
     readonly portName?: string;
 }
-export class GatewayConnectorsPropertyOutputReference extends cdktn.ComplexObject {
+export class GatewayConnectorPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -5300,7 +5306,7 @@ export class GatewayConnectorsPropertyOutputReference extends cdktn.ComplexObjec
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): GatewayConnectorsProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): GatewayConnectorProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -5325,7 +5331,7 @@ export class GatewayConnectorsPropertyOutputReference extends cdktn.ComplexObjec
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: GatewayConnectorsProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: GatewayConnectorProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -5349,11 +5355,11 @@ export class GatewayConnectorsPropertyOutputReference extends cdktn.ComplexObjec
     }
 
     // deregistration_delay - computed: true, optional: true, required: false
-    private _deregistrationDelay = new DeregistrationDelayPropertyOutputReference(this, "deregistration_delay");
+    private _deregistrationDelay = new GatewayConnectorDeregistrationDelayPropertyOutputReference(this, "deregistration_delay");
     public get deregistrationDelay() {
         return this._deregistrationDelay;
     }
-    public putDeregistrationDelay(value: DeregistrationDelayProperty) {
+    public putDeregistrationDelay(value: GatewayConnectorDeregistrationDelayProperty) {
         this._deregistrationDelay.internalValue = value;
     }
     public resetDeregistrationDelay() {
@@ -5365,11 +5371,11 @@ export class GatewayConnectorsPropertyOutputReference extends cdktn.ComplexObjec
     }
 
     // filters - computed: true, optional: true, required: false
-    private _filters = new FiltersPropertyOutputReference(this, "filters");
+    private _filters = new GatewayConnectorFiltersPropertyOutputReference(this, "filters");
     public get filters() {
         return this._filters;
     }
-    public putFilters(value: FiltersProperty) {
+    public putFilters(value: GatewayConnectorFiltersProperty) {
         this._filters.internalValue = value;
     }
     public resetFilters() {
@@ -5381,11 +5387,11 @@ export class GatewayConnectorsPropertyOutputReference extends cdktn.ComplexObjec
     }
 
     // health_check - computed: true, optional: true, required: false
-    private _healthCheck = new HealthCheckPropertyOutputReference(this, "health_check");
+    private _healthCheck = new GatewayConnectorHealthCheckPropertyOutputReference(this, "health_check");
     public get healthCheck() {
         return this._healthCheck;
     }
-    public putHealthCheck(value: HealthCheckProperty) {
+    public putHealthCheck(value: GatewayConnectorHealthCheckProperty) {
         this._healthCheck.internalValue = value;
     }
     public resetHealthCheck() {
@@ -5413,8 +5419,8 @@ export class GatewayConnectorsPropertyOutputReference extends cdktn.ComplexObjec
     }
 }
 
-export class GatewayConnectorsPropertyList extends cdktn.ComplexList {
-    public internalValue? : GatewayConnectorsProperty[] | cdktn.IResolvable
+export class GatewayConnectorPropertyList extends cdktn.ComplexList {
+    public internalValue? : GatewayConnectorProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -5428,8 +5434,8 @@ export class GatewayConnectorsPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): GatewayConnectorsPropertyOutputReference {
-        return new GatewayConnectorsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): GatewayConnectorPropertyOutputReference {
+        return new GatewayConnectorPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
 export interface AdvancedConfigurationProperty {
@@ -6491,13 +6497,13 @@ export class ServiceConnectAccessLogConfigurationPropertyOutputReference extends
         return this._includeQueryParameters;
     }
 }
-export interface ContainerConfigurationsProperty {
+export interface ServiceConnectContainerConfigurationProperty {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ecs_service#log_level CcService#log_level}
     */
     readonly logLevel?: string;
 }
-export class ContainerConfigurationsPropertyOutputReference extends cdktn.ComplexObject {
+export class ServiceConnectContainerConfigurationPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -6511,7 +6517,7 @@ export class ContainerConfigurationsPropertyOutputReference extends cdktn.Comple
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): ContainerConfigurationsProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): ServiceConnectContainerConfigurationProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -6524,7 +6530,7 @@ export class ContainerConfigurationsPropertyOutputReference extends cdktn.Comple
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: ContainerConfigurationsProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: ServiceConnectContainerConfigurationProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -6558,8 +6564,8 @@ export class ContainerConfigurationsPropertyOutputReference extends cdktn.Comple
     }
 }
 
-export class ContainerConfigurationsPropertyList extends cdktn.ComplexList {
-    public internalValue? : ContainerConfigurationsProperty[] | cdktn.IResolvable
+export class ServiceConnectContainerConfigurationPropertyList extends cdktn.ComplexList {
+    public internalValue? : ServiceConnectContainerConfigurationProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -6573,8 +6579,8 @@ export class ContainerConfigurationsPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): ContainerConfigurationsPropertyOutputReference {
-        return new ContainerConfigurationsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): ServiceConnectContainerConfigurationPropertyOutputReference {
+        return new ServiceConnectContainerConfigurationPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
 export interface SecretProperty {
@@ -7729,7 +7735,7 @@ export interface ServiceConnectConfigurationProperty {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ecs_service#container_configurations CcService#container_configurations}
     */
-    readonly containerConfigurations?: ContainerConfigurationsProperty[] | cdktn.IResolvable;
+    readonly containerConfigurations?: ServiceConnectContainerConfigurationProperty[] | cdktn.IResolvable;
     /**
     * Specifies whether to use Service Connect with this service.
     *
@@ -7854,11 +7860,11 @@ export class ServiceConnectConfigurationPropertyOutputReference extends cdktn.Co
     }
 
     // container_configurations - computed: true, optional: true, required: false
-    private _containerConfigurations = new ContainerConfigurationsPropertyList(this, "container_configurations", false);
+    private _containerConfigurations = new ServiceConnectContainerConfigurationPropertyList(this, "container_configurations", false);
     public get containerConfigurations() {
         return this._containerConfigurations;
     }
-    public putContainerConfigurations(value: ContainerConfigurationsProperty[] | cdktn.IResolvable) {
+    public putContainerConfigurations(value: ServiceConnectContainerConfigurationProperty[] | cdktn.IResolvable) {
         this._containerConfigurations.internalValue = value;
     }
     public resetContainerConfigurations() {

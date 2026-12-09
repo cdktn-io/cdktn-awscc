@@ -18,7 +18,7 @@ export interface CcHealthCheckSourceProps extends cdktn.TerraformMetaArguments {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/route53_health_check_source#tags CcHealthCheckSource#tags}
     */
-    readonly tags?: CcHealthCheckSource.TagsProperty[] | cdktn.IResolvable;
+    readonly tags?: CcHealthCheckSource.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
@@ -46,8 +46,11 @@ export class CcHealthCheckSource extends cdktn.TerraformResource {
       }
 
     /** @internal */
-    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"",l:[
-        {}
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Route53::HealthCheckSource",l:[
+        {HealthCheckSourceConfig:"@1",Tags:"(@3)"},
+        {SubnetConfigurationList:"[@2]",VpcId:1},
+        {AvailabilityZoneId:1,SecurityGroupIdList:"[s]",SubnetId:1},
+        {Key:1,Value:1}
     ]}; }
     /** @internal */
     public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcHealthCheckSource { return cfnRuntime.fromCfn(CcHealthCheckSource, scope, id, props, options); }
@@ -128,11 +131,11 @@ export class CcHealthCheckSource extends cdktn.TerraformResource {
     }
 
     // tags - computed: true, optional: true, required: false
-    private _tags = new CcHealthCheckSource.TagsPropertyList(this, "tags", true);
+    private _tags = new CcHealthCheckSource.TagPropertyList(this, "tags", true);
     public get tags() {
         return this._tags;
     }
-    public putTags(value: CcHealthCheckSource.TagsProperty[] | cdktn.IResolvable) {
+    public putTags(value: CcHealthCheckSource.TagProperty[] | cdktn.IResolvable) {
         this._tags.internalValue = value;
     }
     public resetTags() {
@@ -150,7 +153,7 @@ export class CcHealthCheckSource extends cdktn.TerraformResource {
     protected synthesizeAttributes(): { [name: string]: any } {
         return {
             health_check_source_config: ccHealthCheckSourceHealthCheckSourceConfigPropertyToTerraform(this._healthCheckSourceConfig.internalValue),
-            tags: cdktn.listMapper(ccHealthCheckSourceTagsPropertyToTerraform, false)(this._tags.internalValue),
+            tags: cdktn.listMapper(ccHealthCheckSourceTagPropertyToTerraform, false)(this._tags.internalValue),
         };
     }
 
@@ -163,10 +166,10 @@ export class CcHealthCheckSource extends cdktn.TerraformResource {
                 storageClassType: "CcHealthCheckSource.HealthCheckSourceConfigProperty",
             },
             tags: {
-                value: cdktn.listMapperHcl(ccHealthCheckSourceTagsPropertyToHclTerraform, false)(this._tags.internalValue),
+                value: cdktn.listMapperHcl(ccHealthCheckSourceTagPropertyToHclTerraform, false)(this._tags.internalValue),
                 isBlock: true,
                 type: "set",
-                storageClassType: "CcHealthCheckSource.TagsPropertyList",
+                storageClassType: "CcHealthCheckSource.TagPropertyList",
             },
         };
 
@@ -175,7 +178,7 @@ export class CcHealthCheckSource extends cdktn.TerraformResource {
     }
 }
 
-export function ccHealthCheckSourceSubnetConfigurationListPropertyToTerraform(struct?: CcHealthCheckSource.SubnetConfigurationListProperty | cdktn.IResolvable): any {
+export function ccHealthCheckSourceSubnetConfigurationPropertyToTerraform(struct?: CcHealthCheckSource.SubnetConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -188,7 +191,7 @@ export function ccHealthCheckSourceSubnetConfigurationListPropertyToTerraform(st
 }
 
 
-export function ccHealthCheckSourceSubnetConfigurationListPropertyToHclTerraform(struct?: CcHealthCheckSource.SubnetConfigurationListProperty | cdktn.IResolvable): any {
+export function ccHealthCheckSourceSubnetConfigurationPropertyToHclTerraform(struct?: CcHealthCheckSource.SubnetConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -225,7 +228,7 @@ export function ccHealthCheckSourceHealthCheckSourceConfigPropertyToTerraform(st
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
-        subnet_configuration_list: cdktn.listMapper(ccHealthCheckSourceSubnetConfigurationListPropertyToTerraform, false)(struct!.subnetConfigurationList),
+        subnet_configuration_list: cdktn.listMapper(ccHealthCheckSourceSubnetConfigurationPropertyToTerraform, false)(struct!.subnetConfigurationList),
         vpc_id: cdktn.stringToTerraform(struct!.vpcId),
     }
 }
@@ -238,10 +241,10 @@ export function ccHealthCheckSourceHealthCheckSourceConfigPropertyToHclTerraform
     }
     const attrs = {
         subnet_configuration_list: {
-            value: cdktn.listMapperHcl(ccHealthCheckSourceSubnetConfigurationListPropertyToHclTerraform, false)(struct!.subnetConfigurationList),
+            value: cdktn.listMapperHcl(ccHealthCheckSourceSubnetConfigurationPropertyToHclTerraform, false)(struct!.subnetConfigurationList),
             isBlock: true,
             type: "list",
-            storageClassType: "SubnetConfigurationListPropertyList",
+            storageClassType: "SubnetConfigurationPropertyList",
         },
         vpc_id: {
             value: cdktn.stringToHclTerraform(struct!.vpcId),
@@ -256,7 +259,7 @@ export function ccHealthCheckSourceHealthCheckSourceConfigPropertyToHclTerraform
 }
 
 
-export function ccHealthCheckSourceTagsPropertyToTerraform(struct?: CcHealthCheckSource.TagsProperty | cdktn.IResolvable): any {
+export function ccHealthCheckSourceTagPropertyToTerraform(struct?: CcHealthCheckSource.TagProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -268,7 +271,7 @@ export function ccHealthCheckSourceTagsPropertyToTerraform(struct?: CcHealthChec
 }
 
 
-export function ccHealthCheckSourceTagsPropertyToHclTerraform(struct?: CcHealthCheckSource.TagsProperty | cdktn.IResolvable): any {
+export function ccHealthCheckSourceTagPropertyToHclTerraform(struct?: CcHealthCheckSource.TagProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -294,7 +297,7 @@ export function ccHealthCheckSourceTagsPropertyToHclTerraform(struct?: CcHealthC
 
 
 export namespace CcHealthCheckSource {
-export interface SubnetConfigurationListProperty {
+export interface SubnetConfigurationProperty {
     /**
     * <p>The ID of the Availability Zone that contains the subnet, for example <code>use1-az1</code>. Specify the Availability Zone ID, not the Availability Zone name. Each subnet in a health check source must be in a different Availability Zone.</p>
     *
@@ -314,7 +317,7 @@ export interface SubnetConfigurationListProperty {
     */
     readonly subnetId: string;
 }
-export class SubnetConfigurationListPropertyOutputReference extends cdktn.ComplexObject {
+export class SubnetConfigurationPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -328,7 +331,7 @@ export class SubnetConfigurationListPropertyOutputReference extends cdktn.Comple
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): SubnetConfigurationListProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): SubnetConfigurationProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -349,7 +352,7 @@ export class SubnetConfigurationListPropertyOutputReference extends cdktn.Comple
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: SubnetConfigurationListProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: SubnetConfigurationProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -410,8 +413,8 @@ export class SubnetConfigurationListPropertyOutputReference extends cdktn.Comple
     }
 }
 
-export class SubnetConfigurationListPropertyList extends cdktn.ComplexList {
-    public internalValue? : SubnetConfigurationListProperty[] | cdktn.IResolvable
+export class SubnetConfigurationPropertyList extends cdktn.ComplexList {
+    public internalValue? : SubnetConfigurationProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -425,8 +428,8 @@ export class SubnetConfigurationListPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): SubnetConfigurationListPropertyOutputReference {
-        return new SubnetConfigurationListPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): SubnetConfigurationPropertyOutputReference {
+        return new SubnetConfigurationPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
 export interface HealthCheckSourceConfigProperty {
@@ -435,7 +438,7 @@ export interface HealthCheckSourceConfigProperty {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/route53_health_check_source#subnet_configuration_list CcHealthCheckSource#subnet_configuration_list}
     */
-    readonly subnetConfigurationList: SubnetConfigurationListProperty[] | cdktn.IResolvable;
+    readonly subnetConfigurationList: SubnetConfigurationProperty[] | cdktn.IResolvable;
     /**
     * <p>The ID of the VPC that contains the subnets for the health check source. All subnets in <code>SubnetConfigurationList</code> must belong to this VPC.</p>
     *
@@ -492,11 +495,11 @@ export class HealthCheckSourceConfigPropertyOutputReference extends cdktn.Comple
     }
 
     // subnet_configuration_list - computed: false, optional: false, required: true
-    private _subnetConfigurationList = new SubnetConfigurationListPropertyList(this, "subnet_configuration_list", false);
+    private _subnetConfigurationList = new SubnetConfigurationPropertyList(this, "subnet_configuration_list", false);
     public get subnetConfigurationList() {
         return this._subnetConfigurationList;
     }
-    public putSubnetConfigurationList(value: SubnetConfigurationListProperty[] | cdktn.IResolvable) {
+    public putSubnetConfigurationList(value: SubnetConfigurationProperty[] | cdktn.IResolvable) {
         this._subnetConfigurationList.internalValue = value;
     }
     // Temporarily expose input value. Use with caution.
@@ -517,7 +520,7 @@ export class HealthCheckSourceConfigPropertyOutputReference extends cdktn.Comple
         return this._vpcId;
     }
 }
-export interface TagsProperty {
+export interface TagProperty {
     /**
     * The key name of the tag.
     *
@@ -531,7 +534,7 @@ export interface TagsProperty {
     */
     readonly value?: string;
 }
-export class TagsPropertyOutputReference extends cdktn.ComplexObject {
+export class TagPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -545,7 +548,7 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): TagsProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): TagProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -562,7 +565,7 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: TagsProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: TagProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -614,8 +617,8 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
     }
 }
 
-export class TagsPropertyList extends cdktn.ComplexList {
-    public internalValue? : TagsProperty[] | cdktn.IResolvable
+export class TagPropertyList extends cdktn.ComplexList {
+    public internalValue? : TagProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -629,8 +632,8 @@ export class TagsPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): TagsPropertyOutputReference {
-        return new TagsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): TagPropertyOutputReference {
+        return new TagPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
 }

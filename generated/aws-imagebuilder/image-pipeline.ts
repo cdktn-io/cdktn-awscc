@@ -131,14 +131,15 @@ export class CcImagePipeline extends cdktn.TerraformResource {
 
     /** @internal */
     public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::ImageBuilder::ImagePipeline",l:[
-        {ContainerRecipeArn:1,Description:1,DistributionConfigurationArn:1,EnhancedImageMetadataEnabled:"b",ExecutionRole:1,ImageRecipeArn:1,ImageScanningConfiguration:"@1",ImageTags:"<s>",ImageTestsConfiguration:"@3",InfrastructureConfigurationArn:1,LoggingConfiguration:"@4",Name:1,Schedule:"@5",Status:1,Tags:"<s>",Workflows:"[@7]"},
-        {EcrConfiguration:"@2",ImageScanningEnabled:"b"},
+        {ContainerRecipeArn:1,Description:1,DistributionConfigurationArn:1,EnhancedImageMetadataEnabled:"b",ExecutionRole:1,ImageRecipeArn:1,ImageScanningConfiguration:"@1",ImageTags:"<s>",ImageTestsConfiguration:"@4",InfrastructureConfigurationArn:1,LoggingConfiguration:"@5",Name:1,Schedule:"@6",Status:1,Tags:"<s>",Workflows:"[@8]"},
+        {EcrConfiguration:"@2",ImageScanningEnabled:"b",ImageScanningTypes:"[s]",ScanResultCondition:"@3"},
         {ContainerTags:"[s]",RepositoryName:1},
+        {FixAvailable:"b",MaximumSeverityLabel:1},
         {ImageTestsEnabled:"b",TimeoutMinutes:"n"},
         {ImageLogGroupName:1,PipelineLogGroupName:1},
-        {AutoDisablePolicy:"@6",PipelineExecutionStartCondition:1,ScheduleExpression:1,Timezone:1},
+        {AutoDisablePolicy:"@7",PipelineExecutionStartCondition:1,ScheduleExpression:1,Timezone:1},
         {FailureCount:"n"},
-        {OnFailure:1,ParallelGroup:1,Parameters:"[@8]",WorkflowArn:1},
+        {OnFailure:1,ParallelGroup:1,Parameters:"[@9]",WorkflowArn:1},
         {Name:1,Value:"[s]"}
     ]}; }
     /** @internal */

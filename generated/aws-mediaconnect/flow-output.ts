@@ -177,7 +177,7 @@ export class CcFlowOutput extends cdktn.TerraformResource {
 
     /** @internal */
     public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::MediaConnect::FlowOutput",l:[
-        {CidrAllowList:"[s]",Description:1,Destination:1,Encryption:"@1",FlowArn:1,MaxLatency:"n",MediaStreamOutputConfigurations:"[@2]",MinLatency:"n",Name:1,NdiAudioReferenceLevel:"n",NdiOutputTimecodeSource:1,NdiProgramName:1,NdiSpeedHqQuality:"n",OutputStatus:1,Port:"n",Protocol:1,RemoteId:1,RouterIntegrationState:1,RouterIntegrationTransitEncryption:"@6",SmoothingLatency:"n",StreamId:1,Tags:"(@9)",VpcInterfaceAttachment:"@10"},
+        {CidrAllowList:"[s]",Description:1,Destination:1,Encryption:"@1",FlowArn:1,MaxLatency:"n",MediaStreamOutputConfigurations:"[@2]",MinLatency:"n",Name:1,NdiAudioReferenceLevel:"n",NdiOutputTimecodeSource:1,NdiProgramName:1,NdiSpeedHqQuality:"n",OutputStatus:1,Port:"n",Protocol:1,RemoteId:1,RouterIntegrationState:1,RouterIntegrationTransitEncryption:"@6",RtmpPushSettings:"@9",SmoothingLatency:"n",StreamId:1,Tags:"(@12)",VpcInterfaceAttachment:"@13"},
         {Algorithm:1,KeyType:1,RoleArn:1,SecretArn:1},
         {DestinationConfigurations:"[@3]",EncodingName:1,EncodingParameters:"@5",MediaStreamName:1},
         {DestinationIp:1,DestinationPort:"n",Interface:"@4"},
@@ -186,6 +186,9 @@ export class CcFlowOutput extends cdktn.TerraformResource {
         {EncryptionKeyConfiguration:"@7",EncryptionKeyType:1},
         {Automatic:"j",SecretsManager:"@8"},
         {RoleArn:1,SecretArn:1},
+        {ApplicationName:1,StreamName:1,TlsEncryption:"@10"},
+        {EncryptionConfiguration:"@11",EncryptionType:1},
+        {Public:"j"},
         {Key:1,Value:1},
         {VpcInterfaceName:1}
     ]}; }
@@ -1157,7 +1160,7 @@ export function ccFlowOutputFlowTransitEncryptionPropertyToHclTerraform(struct?:
 }
 
 
-export function ccFlowOutputEncryptionConfigurationPropertyToTerraform(struct?: CcFlowOutput.EncryptionConfigurationProperty | cdktn.IResolvable): any {
+export function ccFlowOutputTlsEncryptionConfigurationPropertyToTerraform(struct?: CcFlowOutput.TlsEncryptionConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -1168,7 +1171,7 @@ export function ccFlowOutputEncryptionConfigurationPropertyToTerraform(struct?: 
 }
 
 
-export function ccFlowOutputEncryptionConfigurationPropertyToHclTerraform(struct?: CcFlowOutput.EncryptionConfigurationProperty | cdktn.IResolvable): any {
+export function ccFlowOutputTlsEncryptionConfigurationPropertyToHclTerraform(struct?: CcFlowOutput.TlsEncryptionConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -1193,7 +1196,7 @@ export function ccFlowOutputTlsEncryptionPropertyToTerraform(struct?: CcFlowOutp
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
-        encryption_configuration: ccFlowOutputEncryptionConfigurationPropertyToTerraform(struct!.encryptionConfiguration),
+        encryption_configuration: ccFlowOutputTlsEncryptionConfigurationPropertyToTerraform(struct!.encryptionConfiguration),
         encryption_type: cdktn.stringToTerraform(struct!.encryptionType),
     }
 }
@@ -1206,10 +1209,10 @@ export function ccFlowOutputTlsEncryptionPropertyToHclTerraform(struct?: CcFlowO
     }
     const attrs = {
         encryption_configuration: {
-            value: ccFlowOutputEncryptionConfigurationPropertyToHclTerraform(struct!.encryptionConfiguration),
+            value: ccFlowOutputTlsEncryptionConfigurationPropertyToHclTerraform(struct!.encryptionConfiguration),
             isBlock: true,
             type: "struct",
-            storageClassType: "EncryptionConfigurationProperty",
+            storageClassType: "TlsEncryptionConfigurationProperty",
         },
         encryption_type: {
             value: cdktn.stringToHclTerraform(struct!.encryptionType),
@@ -2242,7 +2245,7 @@ export class FlowTransitEncryptionPropertyOutputReference extends cdktn.ComplexO
         return this._encryptionKeyType;
     }
 }
-export interface EncryptionConfigurationProperty {
+export interface TlsEncryptionConfigurationProperty {
     /**
     * The TLS encryption configuration for destinations that present a certificate from a publicly trusted certificate authority. This type does not require any additional settings.
     *
@@ -2250,7 +2253,7 @@ export interface EncryptionConfigurationProperty {
     */
     readonly public?: string;
 }
-export class EncryptionConfigurationPropertyOutputReference extends cdktn.ComplexObject {
+export class TlsEncryptionConfigurationPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -2262,7 +2265,7 @@ export class EncryptionConfigurationPropertyOutputReference extends cdktn.Comple
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): EncryptionConfigurationProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): TlsEncryptionConfigurationProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -2275,7 +2278,7 @@ export class EncryptionConfigurationPropertyOutputReference extends cdktn.Comple
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: EncryptionConfigurationProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: TlsEncryptionConfigurationProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -2314,7 +2317,7 @@ export interface TlsEncryptionProperty {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediaconnect_flow_output#encryption_configuration CcFlowOutput#encryption_configuration}
     */
-    readonly encryptionConfiguration?: EncryptionConfigurationProperty;
+    readonly encryptionConfiguration?: TlsEncryptionConfigurationProperty;
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediaconnect_flow_output#encryption_type CcFlowOutput#encryption_type}
     */
@@ -2369,11 +2372,11 @@ export class TlsEncryptionPropertyOutputReference extends cdktn.ComplexObject {
     }
 
     // encryption_configuration - computed: true, optional: true, required: false
-    private _encryptionConfiguration = new EncryptionConfigurationPropertyOutputReference(this, "encryption_configuration");
+    private _encryptionConfiguration = new TlsEncryptionConfigurationPropertyOutputReference(this, "encryption_configuration");
     public get encryptionConfiguration() {
         return this._encryptionConfiguration;
     }
-    public putEncryptionConfiguration(value: EncryptionConfigurationProperty) {
+    public putEncryptionConfiguration(value: TlsEncryptionConfigurationProperty) {
         this._encryptionConfiguration.internalValue = value;
     }
     public resetEncryptionConfiguration() {

@@ -65,7 +65,7 @@ export class CcWorkflow extends cdktn.TerraformResource {
 
     /** @internal */
     public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Transfer::Workflow",l:[
-        {Description:1,OnExceptionSteps:"[@1]",Steps:"[@1]",Tags:"(@11)"},
+        {Description:1,OnExceptionSteps:"[@1]",Steps:"[@1]",StructuredLogDestinations:"[s]",Tags:"(@11)"},
         {CopyStepDetails:"@2",CustomStepDetails:"@5",DecryptStepDetails:"@6",DeleteStepDetails:"@9",TagStepDetails:"@10",Type:1},
         {DestinationFileLocation:"@3",Name:1,OverwriteExisting:1,SourceFileLocation:1},
         {S3FileLocation:"@4"},

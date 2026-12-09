@@ -17,7 +17,7 @@ import {
   vendoredDocPath,
 } from "./helpers/paths";
 
-/** aws/aws-cdk tag v2.275.0: the aws-cdk-lib the bridge serves (same spec pin, aws-service-spec 0.1.222) */
+/** aws/aws-cdk tag v2.275.0; byte-identical at v2.278.0, the aws-cdk-lib the bridge serves (spec pin aws-service-spec 0.1.234) */
 const SCOPE_MAP_SHA = "de532360ea9203cfe43029d3f33083932576fba5";
 const SCOPE_MAP_ENTRIES = 319;
 
@@ -154,10 +154,10 @@ full("over the full awscc schema (RUN_FULL=1)", () => {
     expect(new Set(namespaces).size).toBeGreaterThan(200);
   });
 
-  // aws-service-spec 0.1.222 (aws-cdk-lib v2.275.0's pin) has no CFN type for these: 90 registry types
-  // newer than the spec (41 of them first in awscc 1.111.0, 19 in 1.112.0), plus awscc_dynamodb_backup, whose
-  // AWS::DynamoDB::Backup the spec dropped (aws-cdk #38864). They emit from their awscc names, with no CFN property/attribute map.
-  it("has exactly these 91 unmatched awscc resources", () => {
+  // aws-service-spec 0.1.234 (aws-cdk-lib v2.278.0's pin) has no CFN type for these: 40 registry types
+  // newer than the spec, plus awscc_dynamodb_backup, whose AWS::DynamoDB::Backup the spec dropped (aws-cdk #38864).
+  // They emit from their awscc names, with no CFN property/attribute map. (0.1.222 left 91 unmatched.)
+  it("has exactly these 41 unmatched awscc resources", () => {
     expect(report.unmatched).toEqual([
       "awscc_agentregistry_publisher",
       "awscc_amplifygen3_app",
@@ -178,78 +178,28 @@ full("over the full awscc schema (RUN_FULL=1)", () => {
       "awscc_apiportal_product_managed_api_association",
       "awscc_apiportal_product_page",
       "awscc_apiportal_product_sharing_policy",
-      "awscc_appfabric_app_bundle",
-      "awscc_appfabric_ingestion",
       "awscc_assurance_environment",
-      "awscc_athena_system_tables",
-      "awscc_backup_backup_access_point",
-      "awscc_bcmpricingcalculator_bill_estimate",
-      "awscc_bedrock_retrieval_instruction",
       "awscc_cloudextensions_profile",
       "awscc_cloudextensions_profile_entry",
-      "awscc_cloudwatch_access_profile",
-      "awscc_cloudwatch_alert",
-      "awscc_cloudwatch_domain",
-      "awscc_cloudwatch_domain_access_grant_for_organization",
-      "awscc_cloudwatch_domain_for_organization",
       "awscc_cloudwatch_experiment",
-      "awscc_cloudwatch_metric_data_query_definition",
-      "awscc_cloudwatch_omni_dashboard",
-      "awscc_cloudwatch_space",
       "awscc_cognito_cimd_policy",
-      "awscc_cognito_user_pool_client_session_configuration_attachment",
-      "awscc_cognito_user_pool_session_configuration_attachment",
       "awscc_credentialbroker_credential_provider",
       "awscc_credentialbroker_credential_provider_pool",
       "awscc_datasync_storage_system",
-      "awscc_directconnect_resiliency_group",
       "awscc_dynamodb_backup",
-      "awscc_ec2_fca_policy",
-      "awscc_ec2_fca_policy_association",
-      "awscc_ec2_snapshot",
-      "awscc_ec2_transit_gateway_attachment_nat_configuration",
-      "awscc_ec2_transit_gateway_network_function_attachment",
       "awscc_ecr_public_premium_repository",
-      "awscc_ecs_gateway",
-      "awscc_ecs_gateway_cluster_associations",
       "awscc_elasticloadbalancingproxy_certificate_association",
       "awscc_elasticloadbalancingproxy_proxy",
-      "awscc_iot_ota_update",
       "awscc_kinesis_queue",
-      "awscc_kinesisanalyticsv2_snapshot",
-      "awscc_lambda_runtime",
-      "awscc_lambda_runtime_alias",
-      "awscc_lambda_runtime_version",
-      "awscc_mediaconnect_destination_endpoint",
-      "awscc_mediaconnect_source_endpoint",
-      "awscc_mgn_application",
-      "awscc_mgn_replication_configuration_template",
-      "awscc_mgn_wave",
-      "awscc_networkflowmonitor_performance_monitor",
-      "awscc_networkmanager_context_store",
-      "awscc_networkmanager_context_store_association",
       "awscc_networkmanager_sse_connect",
       "awscc_networkmanager_sse_connect_transit_gateway_attachment",
-      "awscc_networkmonitor_probe",
       "awscc_opensearchmemory_space",
       "awscc_opensearchservice_replication_peer",
-      "awscc_osis_pipeline_endpoint",
-      "awscc_personalize_recommender",
       "awscc_redshiftserverless_express_configuration",
-      "awscc_route53_health_check_source",
-      "awscc_route53_record_set_protection",
       "awscc_route53globalresolver_core_network_endpoint",
-      "awscc_route53resolver_firewall_config",
       "awscc_s3tables_storage_lens",
-      "awscc_sagemaker_compute_quota",
       "awscc_sagemaker_endpoint_policy",
-      "awscc_sagemaker_extension",
       "awscc_sagemaker_inference_router",
-      "awscc_securityagent_private_connection",
-      "awscc_securityhub_action_target",
-      "awscc_ssm_default_host_management_configuration",
-      "awscc_wellarchitected_agent_organizational_profile",
-      "awscc_wellarchitected_agent_profile_policy",
     ]);
   });
 });

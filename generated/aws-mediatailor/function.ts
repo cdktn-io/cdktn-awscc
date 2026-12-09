@@ -95,13 +95,14 @@ export class CcFunction extends cdktn.TerraformResource {
 
     /** @internal */
     public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::MediaTailor::Function",l:[
-        {AwsServiceRequestConfiguration:"@1",ConcurrentExecutorConfiguration:"@2",CustomOutputConfiguration:"@4",Description:1,FunctionId:1,FunctionType:1,HttpRequestConfiguration:"@5",SequentialExecutorConfiguration:"@6",Tags:"(@7)",VastRequestConfiguration:"@5"},
-        {Body:1,Headers:"<s>",MethodType:1,Output:"<s>",RequestTimeoutMilliseconds:"n",Runtime:1,TargetRegion:1,TargetService:1,Url:1},
-        {FunctionList:"[@3]",MaxConcurrency:"n",Output:"<s>",Runtime:1,TimeoutMilliseconds:"n"},
+        {AwsServiceRequestConfiguration:"@1",ConcurrentExecutorConfiguration:"@3",CustomOutputConfiguration:"@5",Description:1,FunctionId:1,FunctionType:1,HttpRequestConfiguration:"@6",SequentialExecutorConfiguration:"@7",Tags:"(@8)",VastRequestConfiguration:"@6"},
+        {Body:1,Cache:"@2",Headers:"<s>",MethodType:1,Output:"<s>",RequestTimeoutMilliseconds:"n",Runtime:1,TargetRegion:1,TargetService:1,Url:1},
+        {Key:1,TtlMaximumSeconds:"n",TtlMinimumSeconds:"n"},
+        {FunctionList:"[@4]",MaxConcurrency:"n",Output:"<s>",Runtime:1,TimeoutMilliseconds:"n"},
         {Alias:1,FunctionId:1,RunCondition:1},
         {Output:"<s>",Runtime:1},
-        {Body:1,Headers:"<s>",MethodType:1,Output:"<s>",RequestTimeoutMilliseconds:"n",Runtime:1,Url:1},
-        {FunctionList:"[@3]",Output:"<s>",Runtime:1,TimeoutMilliseconds:"n"},
+        {Body:1,Cache:"@2",Headers:"<s>",MethodType:1,Output:"<s>",RequestTimeoutMilliseconds:"n",Runtime:1,Url:1},
+        {FunctionList:"[@4]",Output:"<s>",Runtime:1,TimeoutMilliseconds:"n"},
         {Key:1,Value:1}
     ]}; }
     /** @internal */
@@ -409,7 +410,7 @@ export class CcFunction extends cdktn.TerraformResource {
     }
 }
 
-export function ccFunctionAwsServiceRequestConfigurationCachePropertyToTerraform(struct?: CcFunction.AwsServiceRequestConfigurationCacheProperty | cdktn.IResolvable): any {
+export function ccFunctionHttpRequestCacheConfigurationPropertyToTerraform(struct?: CcFunction.HttpRequestCacheConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -422,7 +423,7 @@ export function ccFunctionAwsServiceRequestConfigurationCachePropertyToTerraform
 }
 
 
-export function ccFunctionAwsServiceRequestConfigurationCachePropertyToHclTerraform(struct?: CcFunction.AwsServiceRequestConfigurationCacheProperty | cdktn.IResolvable): any {
+export function ccFunctionHttpRequestCacheConfigurationPropertyToHclTerraform(struct?: CcFunction.HttpRequestCacheConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -460,7 +461,7 @@ export function ccFunctionAwsServiceRequestConfigurationPropertyToTerraform(stru
     }
     return {
         body: cdktn.stringToTerraform(struct!.body),
-        cache: ccFunctionAwsServiceRequestConfigurationCachePropertyToTerraform(struct!.cache),
+        cache: ccFunctionHttpRequestCacheConfigurationPropertyToTerraform(struct!.cache),
         headers: cdktn.hashMapper(cdktn.stringToTerraform)(struct!.headers),
         method_type: cdktn.stringToTerraform(struct!.methodType),
         output: cdktn.hashMapper(cdktn.stringToTerraform)(struct!.output),
@@ -486,10 +487,10 @@ export function ccFunctionAwsServiceRequestConfigurationPropertyToHclTerraform(s
             storageClassType: "string",
         },
         cache: {
-            value: ccFunctionAwsServiceRequestConfigurationCachePropertyToHclTerraform(struct!.cache),
+            value: ccFunctionHttpRequestCacheConfigurationPropertyToHclTerraform(struct!.cache),
             isBlock: true,
             type: "struct",
-            storageClassType: "AwsServiceRequestConfigurationCacheProperty",
+            storageClassType: "HttpRequestCacheConfigurationProperty",
         },
         headers: {
             value: cdktn.hashMapperHcl(cdktn.stringToHclTerraform)(struct!.headers),
@@ -1064,7 +1065,7 @@ export function ccFunctionVastRequestConfigurationPropertyToHclTerraform(struct?
 
 
 export namespace CcFunction {
-export interface AwsServiceRequestConfigurationCacheProperty {
+export interface HttpRequestCacheConfigurationProperty {
     /**
     * A JSONata expression that MediaTailor evaluates to a custom cache key. By default, the cache key is a hash of the HTTP URL, request body, and HTTP method; request headers are not included. The evaluated key must be smaller than 1 KB.
     *
@@ -1084,7 +1085,7 @@ export interface AwsServiceRequestConfigurationCacheProperty {
     */
     readonly ttlMinimumSeconds?: number;
 }
-export class AwsServiceRequestConfigurationCachePropertyOutputReference extends cdktn.ComplexObject {
+export class HttpRequestCacheConfigurationPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -1096,7 +1097,7 @@ export class AwsServiceRequestConfigurationCachePropertyOutputReference extends 
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): AwsServiceRequestConfigurationCacheProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): HttpRequestCacheConfigurationProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -1117,7 +1118,7 @@ export class AwsServiceRequestConfigurationCachePropertyOutputReference extends 
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: AwsServiceRequestConfigurationCacheProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: HttpRequestCacheConfigurationProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -1198,7 +1199,7 @@ export interface AwsServiceRequestConfigurationProperty {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediatailor_function#cache CcFunction#cache}
     */
-    readonly cache?: AwsServiceRequestConfigurationCacheProperty;
+    readonly cache?: HttpRequestCacheConfigurationProperty;
     /**
     * A map of HTTP header names to expression values. MediaTailor evaluates each header value expression at runtime and includes the result in the outbound request to the AWS service. Use this to pass any headers required by the target service operation. You can include a maximum of 50 headers.
     *
@@ -1359,11 +1360,11 @@ export class AwsServiceRequestConfigurationPropertyOutputReference extends cdktn
     }
 
     // cache - computed: true, optional: true, required: false
-    private _cache = new AwsServiceRequestConfigurationCachePropertyOutputReference(this, "cache");
+    private _cache = new HttpRequestCacheConfigurationPropertyOutputReference(this, "cache");
     public get cache() {
         return this._cache;
     }
-    public putCache(value: AwsServiceRequestConfigurationCacheProperty) {
+    public putCache(value: HttpRequestCacheConfigurationProperty) {
         this._cache.internalValue = value;
     }
     public resetCache() {

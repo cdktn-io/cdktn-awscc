@@ -52,8 +52,9 @@ export class CcUserPoolSessionConfigurationAttachment extends cdktn.TerraformRes
       }
 
     /** @internal */
-    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"",l:[
-        {}
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Cognito::UserPoolSessionConfigurationAttachment",l:[
+        {TokenSession:"@1",UserPoolId:1,UserSessionTracking:1},
+        {MaxPerUser:"n"}
     ]}; }
     /** @internal */
     public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcUserPoolSessionConfigurationAttachment { return cfnRuntime.fromCfn(CcUserPoolSessionConfigurationAttachment, scope, id, props, options); }

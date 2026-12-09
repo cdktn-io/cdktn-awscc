@@ -6,55 +6,55 @@
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
 import * as cfnRuntime from '../_from-cfn';
-export interface CcSnapshotProps extends cdktn.TerraformMetaArguments {
+export interface CcSnapshotV2Props extends cdktn.TerraformMetaArguments {
     /**
     * The name of the Managed Service for Apache Flink application to snapshot. Used only at create time to select the source application; immutable after create. Specify either ApplicationName or ImportSourceConfiguration, not both.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/kinesisanalyticsv2_snapshot#application_name CcSnapshot#application_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/kinesisanalyticsv2_snapshot#application_name CcSnapshotV2#application_name}
     */
     readonly applicationName?: string;
     /**
     * The Amazon S3 location and role to import the snapshot from, with ImportSnapshot. Used only at create time; immutable after create. Specify either ApplicationName or ImportSourceConfiguration, not both.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/kinesisanalyticsv2_snapshot#import_source_configuration CcSnapshot#import_source_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/kinesisanalyticsv2_snapshot#import_source_configuration CcSnapshotV2#import_source_configuration}
     */
-    readonly importSourceConfiguration?: CcSnapshot.ImportSourceConfigurationProperty;
+    readonly importSourceConfiguration?: CcSnapshotV2.ImportSourceConfigurationProperty;
     /**
     * Optional customer-supplied description of the snapshot. Immutable after create.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/kinesisanalyticsv2_snapshot#snapshot_description CcSnapshot#snapshot_description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/kinesisanalyticsv2_snapshot#snapshot_description CcSnapshotV2#snapshot_description}
     */
     readonly snapshotDescription?: string;
     /**
     * The encryption of the snapshot. Can be set only with ImportSourceConfiguration (sent as the ImportSnapshot DestinationEncryptionConfiguration; the AWS owned key when omitted). A snapshot taken from ApplicationName uses the application's encryption: DescribeSnapshot returns it for such snapshots, but it must not be set with ApplicationName. Immutable after create.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/kinesisanalyticsv2_snapshot#snapshot_encryption_configuration_description CcSnapshot#snapshot_encryption_configuration_description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/kinesisanalyticsv2_snapshot#snapshot_encryption_configuration_description CcSnapshotV2#snapshot_encryption_configuration_description}
     */
-    readonly snapshotEncryptionConfigurationDescription?: CcSnapshot.SnapshotEncryptionConfigurationDescriptionProperty;
+    readonly snapshotEncryptionConfigurationDescription?: CcSnapshotV2.SnapshotEncryptionConfigurationDescriptionProperty;
     /**
     * The format of the snapshot (CANONICAL). Sent to ImportSnapshot with ImportSourceConfiguration; with ApplicationName it may only be CANONICAL, the format CreateSnapshot produces. Returned by DescribeSnapshot. Immutable after create.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/kinesisanalyticsv2_snapshot#snapshot_format CcSnapshot#snapshot_format}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/kinesisanalyticsv2_snapshot#snapshot_format CcSnapshotV2#snapshot_format}
     */
     readonly snapshotFormat?: string;
     /**
     * The customer-chosen name of the snapshot, unique within the account. Immutable after create.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/kinesisanalyticsv2_snapshot#snapshot_name CcSnapshot#snapshot_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/kinesisanalyticsv2_snapshot#snapshot_name CcSnapshotV2#snapshot_name}
     */
     readonly snapshotName: string;
     /**
     * Tags to apply to the snapshot. Applied at create time (with CreateSnapshot, or with TagResource right after ImportSnapshot) and updated in place with TagResource and UntagResource. Tag keys must not start with aws:.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/kinesisanalyticsv2_snapshot#tags CcSnapshot#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/kinesisanalyticsv2_snapshot#tags CcSnapshotV2#tags}
     */
-    readonly tags?: CcSnapshot.TagsProperty[] | cdktn.IResolvable;
+    readonly tags?: CcSnapshotV2.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
 * Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/kinesisanalyticsv2_snapshot awscc_kinesisanalyticsv2_snapshot}
 */
-export class CcSnapshot extends cdktn.TerraformResource {
+export class CcSnapshotV2 extends cdktn.TerraformResource {
 
     // =================
     // STATIC PROPERTIES
@@ -65,22 +65,26 @@ export class CcSnapshot extends cdktn.TerraformResource {
     // STATIC Methods
     // ==============
     /**
-    * Generates CDKTN code for importing a CcSnapshot resource upon running "cdktn plan <stack-name>"
+    * Generates CDKTN code for importing a CcSnapshotV2 resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
-    * @param importToId The construct id used in the generated config for the CcSnapshot to import
-    * @param importFromId The id of the existing CcSnapshot that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/kinesisanalyticsv2_snapshot#import import section} in the documentation of this resource for the id to use
-    * @param provider? Optional instance of the provider where the CcSnapshot to import is found
+    * @param importToId The construct id used in the generated config for the CcSnapshotV2 to import
+    * @param importFromId The id of the existing CcSnapshotV2 that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/kinesisanalyticsv2_snapshot#import import section} in the documentation of this resource for the id to use
+    * @param provider? Optional instance of the provider where the CcSnapshotV2 to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_kinesisanalyticsv2_snapshot", importId: importFromId, provider });
       }
 
     /** @internal */
-    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"",l:[
-        {}
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::KinesisAnalyticsV2::Snapshot",l:[
+        {ApplicationName:1,ImportSourceConfiguration:"@1",SnapshotDescription:1,SnapshotEncryptionConfigurationDescription:"@2",SnapshotFormat:1,SnapshotName:1,Tags:"(@4)"},
+        {ImportRoleArn:1,SourceEncryptionConfiguration:"@2",SourceS3PrefixLocation:"@3",SourceType:1},
+        {KeyId:1,KeyType:1},
+        {BucketARN:1,KeyPrefix:1},
+        {Key:1,Value:1}
     ]}; }
     /** @internal */
-    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcSnapshot { return cfnRuntime.fromCfn(CcSnapshot, scope, id, props, options); }
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcSnapshotV2 { return cfnRuntime.fromCfn(CcSnapshotV2, scope, id, props, options); }
 
     // ===========
     // INITIALIZER
@@ -91,9 +95,9 @@ export class CcSnapshot extends cdktn.TerraformResource {
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
-    * @param options CcSnapshotProps
+    * @param options CcSnapshotV2Props
     */
-    public constructor(scope: Construct, id: string, config: CcSnapshotProps) {
+    public constructor(scope: Construct, id: string, config: CcSnapshotV2Props) {
         super(scope, id, {
             terraformResourceType: 'awscc_kinesisanalyticsv2_snapshot',
             terraformGeneratorMetadata: {
@@ -112,7 +116,7 @@ export class CcSnapshot extends cdktn.TerraformResource {
     }
 
     /** @internal */
-    public _hydrate(config: CcSnapshotProps) {
+    public _hydrate(config: CcSnapshotV2Props) {
         if (config.applicationName !== undefined) { this._applicationName = config.applicationName; }
         if (config.importSourceConfiguration !== undefined) { this._importSourceConfiguration.internalValue = config.importSourceConfiguration; }
         if (config.snapshotDescription !== undefined) { this._snapshotDescription = config.snapshotDescription; }
@@ -151,11 +155,11 @@ export class CcSnapshot extends cdktn.TerraformResource {
     }
 
     // import_source_configuration - computed: true, optional: true, required: false
-    private _importSourceConfiguration = new CcSnapshot.ImportSourceConfigurationPropertyOutputReference(this, "import_source_configuration");
+    private _importSourceConfiguration = new CcSnapshotV2.ImportSourceConfigurationPropertyOutputReference(this, "import_source_configuration");
     public get importSourceConfiguration() {
         return this._importSourceConfiguration;
     }
-    public putImportSourceConfiguration(value: CcSnapshot.ImportSourceConfigurationProperty) {
+    public putImportSourceConfiguration(value: CcSnapshotV2.ImportSourceConfigurationProperty) {
         this._importSourceConfiguration.internalValue = value;
     }
     public resetImportSourceConfiguration() {
@@ -198,11 +202,11 @@ export class CcSnapshot extends cdktn.TerraformResource {
     }
 
     // snapshot_encryption_configuration_description - computed: true, optional: true, required: false
-    private _snapshotEncryptionConfigurationDescription = new CcSnapshot.SnapshotEncryptionConfigurationDescriptionPropertyOutputReference(this, "snapshot_encryption_configuration_description");
+    private _snapshotEncryptionConfigurationDescription = new CcSnapshotV2.SnapshotEncryptionConfigurationDescriptionPropertyOutputReference(this, "snapshot_encryption_configuration_description");
     public get snapshotEncryptionConfigurationDescription() {
         return this._snapshotEncryptionConfigurationDescription;
     }
-    public putSnapshotEncryptionConfigurationDescription(value: CcSnapshot.SnapshotEncryptionConfigurationDescriptionProperty) {
+    public putSnapshotEncryptionConfigurationDescription(value: CcSnapshotV2.SnapshotEncryptionConfigurationDescriptionProperty) {
         this._snapshotEncryptionConfigurationDescription.internalValue = value;
     }
     public resetSnapshotEncryptionConfigurationDescription() {
@@ -258,7 +262,7 @@ export class CcSnapshot extends cdktn.TerraformResource {
     }
 
     // snapshot_source_description - computed: true, optional: false, required: false
-    private _snapshotSourceDescription = new CcSnapshot.SnapshotSourceDescriptionPropertyOutputReference(this, "snapshot_source_description");
+    private _snapshotSourceDescription = new CcSnapshotV2.SnapshotSourceDescriptionPropertyOutputReference(this, "snapshot_source_description");
     public get snapshotSourceDescription() {
         return this._snapshotSourceDescription;
     }
@@ -269,11 +273,11 @@ export class CcSnapshot extends cdktn.TerraformResource {
     }
 
     // tags - computed: true, optional: true, required: false
-    private _tags = new CcSnapshot.TagsPropertyList(this, "tags", true);
+    private _tags = new CcSnapshotV2.TagPropertyList(this, "tags", true);
     public get tags() {
         return this._tags;
     }
-    public putTags(value: CcSnapshot.TagsProperty[] | cdktn.IResolvable) {
+    public putTags(value: CcSnapshotV2.TagProperty[] | cdktn.IResolvable) {
         this._tags.internalValue = value;
     }
     public resetTags() {
@@ -291,12 +295,12 @@ export class CcSnapshot extends cdktn.TerraformResource {
     protected synthesizeAttributes(): { [name: string]: any } {
         return {
             application_name: cdktn.stringToTerraform(this._applicationName),
-            import_source_configuration: ccSnapshotImportSourceConfigurationPropertyToTerraform(this._importSourceConfiguration.internalValue),
+            import_source_configuration: ccSnapshotV2ImportSourceConfigurationPropertyToTerraform(this._importSourceConfiguration.internalValue),
             snapshot_description: cdktn.stringToTerraform(this._snapshotDescription),
-            snapshot_encryption_configuration_description: ccSnapshotSnapshotEncryptionConfigurationDescriptionPropertyToTerraform(this._snapshotEncryptionConfigurationDescription.internalValue),
+            snapshot_encryption_configuration_description: ccSnapshotV2SnapshotEncryptionConfigurationDescriptionPropertyToTerraform(this._snapshotEncryptionConfigurationDescription.internalValue),
             snapshot_format: cdktn.stringToTerraform(this._snapshotFormat),
             snapshot_name: cdktn.stringToTerraform(this._snapshotName),
-            tags: cdktn.listMapper(ccSnapshotTagsPropertyToTerraform, false)(this._tags.internalValue),
+            tags: cdktn.listMapper(ccSnapshotV2TagPropertyToTerraform, false)(this._tags.internalValue),
         };
     }
 
@@ -309,10 +313,10 @@ export class CcSnapshot extends cdktn.TerraformResource {
                 storageClassType: "string",
             },
             import_source_configuration: {
-                value: ccSnapshotImportSourceConfigurationPropertyToHclTerraform(this._importSourceConfiguration.internalValue),
+                value: ccSnapshotV2ImportSourceConfigurationPropertyToHclTerraform(this._importSourceConfiguration.internalValue),
                 isBlock: true,
                 type: "struct",
-                storageClassType: "CcSnapshot.ImportSourceConfigurationProperty",
+                storageClassType: "CcSnapshotV2.ImportSourceConfigurationProperty",
             },
             snapshot_description: {
                 value: cdktn.stringToHclTerraform(this._snapshotDescription),
@@ -321,10 +325,10 @@ export class CcSnapshot extends cdktn.TerraformResource {
                 storageClassType: "string",
             },
             snapshot_encryption_configuration_description: {
-                value: ccSnapshotSnapshotEncryptionConfigurationDescriptionPropertyToHclTerraform(this._snapshotEncryptionConfigurationDescription.internalValue),
+                value: ccSnapshotV2SnapshotEncryptionConfigurationDescriptionPropertyToHclTerraform(this._snapshotEncryptionConfigurationDescription.internalValue),
                 isBlock: true,
                 type: "struct",
-                storageClassType: "CcSnapshot.SnapshotEncryptionConfigurationDescriptionProperty",
+                storageClassType: "CcSnapshotV2.SnapshotEncryptionConfigurationDescriptionProperty",
             },
             snapshot_format: {
                 value: cdktn.stringToHclTerraform(this._snapshotFormat),
@@ -339,10 +343,10 @@ export class CcSnapshot extends cdktn.TerraformResource {
                 storageClassType: "string",
             },
             tags: {
-                value: cdktn.listMapperHcl(ccSnapshotTagsPropertyToHclTerraform, false)(this._tags.internalValue),
+                value: cdktn.listMapperHcl(ccSnapshotV2TagPropertyToHclTerraform, false)(this._tags.internalValue),
                 isBlock: true,
                 type: "set",
-                storageClassType: "CcSnapshot.TagsPropertyList",
+                storageClassType: "CcSnapshotV2.TagPropertyList",
             },
         };
 
@@ -351,7 +355,7 @@ export class CcSnapshot extends cdktn.TerraformResource {
     }
 }
 
-export function ccSnapshotSourceEncryptionConfigurationPropertyToTerraform(struct?: CcSnapshot.SourceEncryptionConfigurationProperty | cdktn.IResolvable): any {
+export function ccSnapshotV2SourceEncryptionConfigurationPropertyToTerraform(struct?: CcSnapshotV2.SourceEncryptionConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -363,7 +367,7 @@ export function ccSnapshotSourceEncryptionConfigurationPropertyToTerraform(struc
 }
 
 
-export function ccSnapshotSourceEncryptionConfigurationPropertyToHclTerraform(struct?: CcSnapshot.SourceEncryptionConfigurationProperty | cdktn.IResolvable): any {
+export function ccSnapshotV2SourceEncryptionConfigurationPropertyToHclTerraform(struct?: CcSnapshotV2.SourceEncryptionConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -388,7 +392,7 @@ export function ccSnapshotSourceEncryptionConfigurationPropertyToHclTerraform(st
 }
 
 
-export function ccSnapshotSourceS3PrefixLocationPropertyToTerraform(struct?: CcSnapshot.SourceS3PrefixLocationProperty | cdktn.IResolvable): any {
+export function ccSnapshotV2S3PrefixLocationPropertyToTerraform(struct?: CcSnapshotV2.S3PrefixLocationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -400,7 +404,7 @@ export function ccSnapshotSourceS3PrefixLocationPropertyToTerraform(struct?: CcS
 }
 
 
-export function ccSnapshotSourceS3PrefixLocationPropertyToHclTerraform(struct?: CcSnapshot.SourceS3PrefixLocationProperty | cdktn.IResolvable): any {
+export function ccSnapshotV2S3PrefixLocationPropertyToHclTerraform(struct?: CcSnapshotV2.S3PrefixLocationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -425,21 +429,21 @@ export function ccSnapshotSourceS3PrefixLocationPropertyToHclTerraform(struct?: 
 }
 
 
-export function ccSnapshotImportSourceConfigurationPropertyToTerraform(struct?: CcSnapshot.ImportSourceConfigurationProperty | cdktn.IResolvable): any {
+export function ccSnapshotV2ImportSourceConfigurationPropertyToTerraform(struct?: CcSnapshotV2.ImportSourceConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
         import_role_arn: cdktn.stringToTerraform(struct!.importRoleArn),
-        source_encryption_configuration: ccSnapshotSourceEncryptionConfigurationPropertyToTerraform(struct!.sourceEncryptionConfiguration),
-        source_s3_prefix_location: ccSnapshotSourceS3PrefixLocationPropertyToTerraform(struct!.sourceS3PrefixLocation),
+        source_encryption_configuration: ccSnapshotV2SourceEncryptionConfigurationPropertyToTerraform(struct!.sourceEncryptionConfiguration),
+        source_s3_prefix_location: ccSnapshotV2S3PrefixLocationPropertyToTerraform(struct!.sourceS3PrefixLocation),
         source_type: cdktn.stringToTerraform(struct!.sourceType),
     }
 }
 
 
-export function ccSnapshotImportSourceConfigurationPropertyToHclTerraform(struct?: CcSnapshot.ImportSourceConfigurationProperty | cdktn.IResolvable): any {
+export function ccSnapshotV2ImportSourceConfigurationPropertyToHclTerraform(struct?: CcSnapshotV2.ImportSourceConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -452,16 +456,16 @@ export function ccSnapshotImportSourceConfigurationPropertyToHclTerraform(struct
             storageClassType: "string",
         },
         source_encryption_configuration: {
-            value: ccSnapshotSourceEncryptionConfigurationPropertyToHclTerraform(struct!.sourceEncryptionConfiguration),
+            value: ccSnapshotV2SourceEncryptionConfigurationPropertyToHclTerraform(struct!.sourceEncryptionConfiguration),
             isBlock: true,
             type: "struct",
             storageClassType: "SourceEncryptionConfigurationProperty",
         },
         source_s3_prefix_location: {
-            value: ccSnapshotSourceS3PrefixLocationPropertyToHclTerraform(struct!.sourceS3PrefixLocation),
+            value: ccSnapshotV2S3PrefixLocationPropertyToHclTerraform(struct!.sourceS3PrefixLocation),
             isBlock: true,
             type: "struct",
-            storageClassType: "SourceS3PrefixLocationProperty",
+            storageClassType: "S3PrefixLocationProperty",
         },
         source_type: {
             value: cdktn.stringToHclTerraform(struct!.sourceType),
@@ -476,7 +480,7 @@ export function ccSnapshotImportSourceConfigurationPropertyToHclTerraform(struct
 }
 
 
-export function ccSnapshotSnapshotEncryptionConfigurationDescriptionPropertyToTerraform(struct?: CcSnapshot.SnapshotEncryptionConfigurationDescriptionProperty | cdktn.IResolvable): any {
+export function ccSnapshotV2SnapshotEncryptionConfigurationDescriptionPropertyToTerraform(struct?: CcSnapshotV2.SnapshotEncryptionConfigurationDescriptionProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -488,7 +492,7 @@ export function ccSnapshotSnapshotEncryptionConfigurationDescriptionPropertyToTe
 }
 
 
-export function ccSnapshotSnapshotEncryptionConfigurationDescriptionPropertyToHclTerraform(struct?: CcSnapshot.SnapshotEncryptionConfigurationDescriptionProperty | cdktn.IResolvable): any {
+export function ccSnapshotV2SnapshotEncryptionConfigurationDescriptionPropertyToHclTerraform(struct?: CcSnapshotV2.SnapshotEncryptionConfigurationDescriptionProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -513,7 +517,7 @@ export function ccSnapshotSnapshotEncryptionConfigurationDescriptionPropertyToHc
 }
 
 
-export function ccSnapshotS3PrefixLocationPropertyToTerraform(struct?: CcSnapshot.S3PrefixLocationProperty): any {
+export function ccSnapshotV2SnapshotSourceDescriptionS3PrefixLocationPropertyToTerraform(struct?: CcSnapshotV2.SnapshotSourceDescriptionS3PrefixLocationProperty): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -523,7 +527,7 @@ export function ccSnapshotS3PrefixLocationPropertyToTerraform(struct?: CcSnapsho
 }
 
 
-export function ccSnapshotS3PrefixLocationPropertyToHclTerraform(struct?: CcSnapshot.S3PrefixLocationProperty): any {
+export function ccSnapshotV2SnapshotSourceDescriptionS3PrefixLocationPropertyToHclTerraform(struct?: CcSnapshotV2.SnapshotSourceDescriptionS3PrefixLocationProperty): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -534,7 +538,7 @@ export function ccSnapshotS3PrefixLocationPropertyToHclTerraform(struct?: CcSnap
 }
 
 
-export function ccSnapshotSourceApplicationDescriptionPropertyToTerraform(struct?: CcSnapshot.SourceApplicationDescriptionProperty): any {
+export function ccSnapshotV2SourceApplicationDescriptionPropertyToTerraform(struct?: CcSnapshotV2.SourceApplicationDescriptionProperty): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -544,7 +548,7 @@ export function ccSnapshotSourceApplicationDescriptionPropertyToTerraform(struct
 }
 
 
-export function ccSnapshotSourceApplicationDescriptionPropertyToHclTerraform(struct?: CcSnapshot.SourceApplicationDescriptionProperty): any {
+export function ccSnapshotV2SourceApplicationDescriptionPropertyToHclTerraform(struct?: CcSnapshotV2.SourceApplicationDescriptionProperty): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -555,7 +559,7 @@ export function ccSnapshotSourceApplicationDescriptionPropertyToHclTerraform(str
 }
 
 
-export function ccSnapshotSnapshotSourceDescriptionPropertyToTerraform(struct?: CcSnapshot.SnapshotSourceDescriptionProperty): any {
+export function ccSnapshotV2SnapshotSourceDescriptionPropertyToTerraform(struct?: CcSnapshotV2.SnapshotSourceDescriptionProperty): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -565,7 +569,7 @@ export function ccSnapshotSnapshotSourceDescriptionPropertyToTerraform(struct?: 
 }
 
 
-export function ccSnapshotSnapshotSourceDescriptionPropertyToHclTerraform(struct?: CcSnapshot.SnapshotSourceDescriptionProperty): any {
+export function ccSnapshotV2SnapshotSourceDescriptionPropertyToHclTerraform(struct?: CcSnapshotV2.SnapshotSourceDescriptionProperty): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -576,7 +580,7 @@ export function ccSnapshotSnapshotSourceDescriptionPropertyToHclTerraform(struct
 }
 
 
-export function ccSnapshotTagsPropertyToTerraform(struct?: CcSnapshot.TagsProperty | cdktn.IResolvable): any {
+export function ccSnapshotV2TagPropertyToTerraform(struct?: CcSnapshotV2.TagProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -588,7 +592,7 @@ export function ccSnapshotTagsPropertyToTerraform(struct?: CcSnapshot.TagsProper
 }
 
 
-export function ccSnapshotTagsPropertyToHclTerraform(struct?: CcSnapshot.TagsProperty | cdktn.IResolvable): any {
+export function ccSnapshotV2TagPropertyToHclTerraform(struct?: CcSnapshotV2.TagProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -613,18 +617,18 @@ export function ccSnapshotTagsPropertyToHclTerraform(struct?: CcSnapshot.TagsPro
 }
 
 
-export namespace CcSnapshot {
+export namespace CcSnapshotV2 {
 export interface SourceEncryptionConfigurationProperty {
     /**
     * The ARN of the customer managed KMS key. Required when KeyType is CUSTOMER_MANAGED_KEY; must be omitted for AWS_OWNED_KEY.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/kinesisanalyticsv2_snapshot#key_id CcSnapshot#key_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/kinesisanalyticsv2_snapshot#key_id CcSnapshotV2#key_id}
     */
     readonly keyId?: string;
     /**
     * The type of KMS key: AWS_OWNED_KEY or CUSTOMER_MANAGED_KEY.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/kinesisanalyticsv2_snapshot#key_type CcSnapshot#key_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/kinesisanalyticsv2_snapshot#key_type CcSnapshotV2#key_type}
     */
     readonly keyType?: string;
 }
@@ -708,21 +712,21 @@ export class SourceEncryptionConfigurationPropertyOutputReference extends cdktn.
         return this._keyType;
     }
 }
-export interface SourceS3PrefixLocationProperty {
+export interface S3PrefixLocationProperty {
     /**
     * The ARN of the S3 bucket.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/kinesisanalyticsv2_snapshot#bucket_arn CcSnapshot#bucket_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/kinesisanalyticsv2_snapshot#bucket_arn CcSnapshotV2#bucket_arn}
     */
     readonly bucketArn?: string;
     /**
     * The S3 key prefix.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/kinesisanalyticsv2_snapshot#key_prefix CcSnapshot#key_prefix}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/kinesisanalyticsv2_snapshot#key_prefix CcSnapshotV2#key_prefix}
     */
     readonly keyPrefix?: string;
 }
-export class SourceS3PrefixLocationPropertyOutputReference extends cdktn.ComplexObject {
+export class S3PrefixLocationPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -734,7 +738,7 @@ export class SourceS3PrefixLocationPropertyOutputReference extends cdktn.Complex
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): SourceS3PrefixLocationProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): S3PrefixLocationProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -751,7 +755,7 @@ export class SourceS3PrefixLocationPropertyOutputReference extends cdktn.Complex
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: SourceS3PrefixLocationProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: S3PrefixLocationProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -806,25 +810,25 @@ export interface ImportSourceConfigurationProperty {
     /**
     * The ARN of the IAM role that the service assumes to read the snapshot files from Amazon S3 (and to decrypt them, if they are encrypted with a customer managed key).
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/kinesisanalyticsv2_snapshot#import_role_arn CcSnapshot#import_role_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/kinesisanalyticsv2_snapshot#import_role_arn CcSnapshotV2#import_role_arn}
     */
     readonly importRoleArn?: string;
     /**
     * The encryption of the snapshot files in Amazon S3.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/kinesisanalyticsv2_snapshot#source_encryption_configuration CcSnapshot#source_encryption_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/kinesisanalyticsv2_snapshot#source_encryption_configuration CcSnapshotV2#source_encryption_configuration}
     */
     readonly sourceEncryptionConfiguration?: SourceEncryptionConfigurationProperty;
     /**
     * The Amazon S3 bucket and key prefix that hold the snapshot files, for example the prefix an ExportSnapshot operation wrote them to.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/kinesisanalyticsv2_snapshot#source_s3_prefix_location CcSnapshot#source_s3_prefix_location}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/kinesisanalyticsv2_snapshot#source_s3_prefix_location CcSnapshotV2#source_s3_prefix_location}
     */
-    readonly sourceS3PrefixLocation?: SourceS3PrefixLocationProperty;
+    readonly sourceS3PrefixLocation?: S3PrefixLocationProperty;
     /**
     * The type of storage the snapshot is imported from.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/kinesisanalyticsv2_snapshot#source_type CcSnapshot#source_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/kinesisanalyticsv2_snapshot#source_type CcSnapshotV2#source_type}
     */
     readonly sourceType?: string;
 }
@@ -921,11 +925,11 @@ export class ImportSourceConfigurationPropertyOutputReference extends cdktn.Comp
     }
 
     // source_s3_prefix_location - computed: true, optional: true, required: false
-    private _sourceS3PrefixLocation = new SourceS3PrefixLocationPropertyOutputReference(this, "source_s3_prefix_location");
+    private _sourceS3PrefixLocation = new S3PrefixLocationPropertyOutputReference(this, "source_s3_prefix_location");
     public get sourceS3PrefixLocation() {
         return this._sourceS3PrefixLocation;
     }
-    public putSourceS3PrefixLocation(value: SourceS3PrefixLocationProperty) {
+    public putSourceS3PrefixLocation(value: S3PrefixLocationProperty) {
         this._sourceS3PrefixLocation.internalValue = value;
     }
     public resetSourceS3PrefixLocation() {
@@ -956,13 +960,13 @@ export interface SnapshotEncryptionConfigurationDescriptionProperty {
     /**
     * The ARN of the customer managed KMS key. Required when KeyType is CUSTOMER_MANAGED_KEY; must be omitted for AWS_OWNED_KEY.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/kinesisanalyticsv2_snapshot#key_id CcSnapshot#key_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/kinesisanalyticsv2_snapshot#key_id CcSnapshotV2#key_id}
     */
     readonly keyId?: string;
     /**
     * The type of KMS key: AWS_OWNED_KEY or CUSTOMER_MANAGED_KEY.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/kinesisanalyticsv2_snapshot#key_type CcSnapshot#key_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/kinesisanalyticsv2_snapshot#key_type CcSnapshotV2#key_type}
     */
     readonly keyType?: string;
 }
@@ -1046,9 +1050,9 @@ export class SnapshotEncryptionConfigurationDescriptionPropertyOutputReference e
         return this._keyType;
     }
 }
-export interface S3PrefixLocationProperty {
+export interface SnapshotSourceDescriptionS3PrefixLocationProperty {
 }
-export class S3PrefixLocationPropertyOutputReference extends cdktn.ComplexObject {
+export class SnapshotSourceDescriptionS3PrefixLocationPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
 
     /**
@@ -1059,13 +1063,13 @@ export class S3PrefixLocationPropertyOutputReference extends cdktn.ComplexObject
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): S3PrefixLocationProperty | undefined {
+    public get internalValue(): SnapshotSourceDescriptionS3PrefixLocationProperty | undefined {
         let hasAnyValues = this.isEmptyObject;
         const internalValueResult: any = {};
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: S3PrefixLocationProperty | undefined) {
+    public set internalValue(value: SnapshotSourceDescriptionS3PrefixLocationProperty | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
         }
@@ -1156,7 +1160,7 @@ export class SnapshotSourceDescriptionPropertyOutputReference extends cdktn.Comp
     }
 
     // s3_prefix_location - computed: true, optional: false, required: false
-    private _s3PrefixLocation = new S3PrefixLocationPropertyOutputReference(this, "s3_prefix_location");
+    private _s3PrefixLocation = new SnapshotSourceDescriptionS3PrefixLocationPropertyOutputReference(this, "s3_prefix_location");
     public get s3PrefixLocation() {
         return this._s3PrefixLocation;
     }
@@ -1167,21 +1171,21 @@ export class SnapshotSourceDescriptionPropertyOutputReference extends cdktn.Comp
         return this._sourceApplicationDescription;
     }
 }
-export interface TagsProperty {
+export interface TagProperty {
     /**
     * The key of the tag.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/kinesisanalyticsv2_snapshot#key CcSnapshot#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/kinesisanalyticsv2_snapshot#key CcSnapshotV2#key}
     */
     readonly key?: string;
     /**
     * The value of the tag.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/kinesisanalyticsv2_snapshot#value CcSnapshot#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/kinesisanalyticsv2_snapshot#value CcSnapshotV2#value}
     */
     readonly value?: string;
 }
-export class TagsPropertyOutputReference extends cdktn.ComplexObject {
+export class TagPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -1195,7 +1199,7 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): TagsProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): TagProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -1212,7 +1216,7 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: TagsProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: TagProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -1264,8 +1268,8 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
     }
 }
 
-export class TagsPropertyList extends cdktn.ComplexList {
-    public internalValue? : TagsProperty[] | cdktn.IResolvable
+export class TagPropertyList extends cdktn.ComplexList {
+    public internalValue? : TagProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -1279,8 +1283,8 @@ export class TagsPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): TagsPropertyOutputReference {
-        return new TagsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): TagPropertyOutputReference {
+        return new TagPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
 }

@@ -51,17 +51,19 @@ export class CcFirewallPolicy extends cdktn.TerraformResource {
 
     /** @internal */
     public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::NetworkFirewall::FirewallPolicy",l:[
-        {Description:1,FirewallPolicy:"@1",FirewallPolicyName:1,Tags:"(@13)"},
-        {EnableTLSSessionHolding:"b",PolicyVariables:"@2",StatefulDefaultActions:"[s]",StatefulEngineOptions:"@4",StatefulRuleGroupReferences:"[@6]",StatelessCustomActions:"[@8]",StatelessDefaultActions:"[s]",StatelessFragmentDefaultActions:"[s]",StatelessRuleGroupReferences:"[@12]",TLSInspectionConfigurationArn:1},
+        {Description:1,FirewallPolicy:"@1",FirewallPolicyName:1,Tags:"(@15)"},
+        {EnableTLSSessionHolding:"b",PolicyVariables:"@2",Route53ResolvedIPValidation:["@4","route_53_resolved_ip_validation"],StatefulDefaultActions:"[s]",StatefulEngineOptions:"@6",StatefulRuleGroupReferences:"[@8]",StatelessCustomActions:"[@10]",StatelessDefaultActions:"[s]",StatelessFragmentDefaultActions:"[s]",StatelessRuleGroupReferences:"[@14]",TLSInspectionConfigurationArn:1},
         {RuleVariables:"<@3>"},
         {Definition:"[s]"},
-        {FlowTimeouts:"@5",RuleOrder:1,StreamExceptionPolicy:1},
+        {Action:1,BypassDestinationValidationIPRanges:"[@5]",DNSExpiryExceptionPolicy:1,DNSFirewallRuleGroupId:1,SourceIPRanges:"[@5]"},
+        {AddressDefinition:1},
+        {FlowTimeouts:"@7",RuleOrder:1,StreamExceptionPolicy:1},
         {TcpIdleTimeoutSeconds:"n"},
-        {DeepThreatInspection:"b",Override:"@7",Priority:"n",ResourceArn:1},
+        {DeepThreatInspection:"b",Override:"@9",Priority:"n",ResourceArn:1},
         {Action:1},
-        {ActionDefinition:"@9",ActionName:1},
-        {PublishMetricAction:"@10"},
-        {Dimensions:"[@11]"},
+        {ActionDefinition:"@11",ActionName:1},
+        {PublishMetricAction:"@12"},
+        {Dimensions:"[@13]"},
         {Value:1},
         {Priority:"n",ResourceArn:1},
         {Key:1,Value:1}
@@ -292,7 +294,7 @@ export function ccFirewallPolicyPolicyVariablesPropertyToHclTerraform(struct?: C
 }
 
 
-export function ccFirewallPolicyBypassDestinationValidationIpRangesPropertyToTerraform(struct?: CcFirewallPolicy.BypassDestinationValidationIpRangesProperty | cdktn.IResolvable): any {
+export function ccFirewallPolicyAddressPropertyToTerraform(struct?: CcFirewallPolicy.AddressProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -303,7 +305,7 @@ export function ccFirewallPolicyBypassDestinationValidationIpRangesPropertyToTer
 }
 
 
-export function ccFirewallPolicyBypassDestinationValidationIpRangesPropertyToHclTerraform(struct?: CcFirewallPolicy.BypassDestinationValidationIpRangesProperty | cdktn.IResolvable): any {
+export function ccFirewallPolicyAddressPropertyToHclTerraform(struct?: CcFirewallPolicy.AddressProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -352,14 +354,14 @@ export function ccFirewallPolicySourceIpRangesPropertyToHclTerraform(struct?: Cc
 }
 
 
-export function ccFirewallPolicyRoute53ResolvedIpValidationPropertyToTerraform(struct?: CcFirewallPolicy.Route53ResolvedIpValidationProperty | cdktn.IResolvable): any {
+export function ccFirewallPolicyRoute53ResolvedIPValidationPropertyToTerraform(struct?: CcFirewallPolicy.Route53ResolvedIPValidationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
         action: cdktn.stringToTerraform(struct!.action),
-        bypass_destination_validation_ip_ranges: cdktn.listMapper(ccFirewallPolicyBypassDestinationValidationIpRangesPropertyToTerraform, false)(struct!.bypassDestinationValidationIpRanges),
+        bypass_destination_validation_ip_ranges: cdktn.listMapper(ccFirewallPolicyAddressPropertyToTerraform, false)(struct!.bypassDestinationValidationIpRanges),
         dns_expiry_exception_policy: cdktn.stringToTerraform(struct!.dnsExpiryExceptionPolicy),
         dns_firewall_rule_group_id: cdktn.stringToTerraform(struct!.dnsFirewallRuleGroupId),
         source_ip_ranges: cdktn.listMapper(ccFirewallPolicySourceIpRangesPropertyToTerraform, false)(struct!.sourceIpRanges),
@@ -367,7 +369,7 @@ export function ccFirewallPolicyRoute53ResolvedIpValidationPropertyToTerraform(s
 }
 
 
-export function ccFirewallPolicyRoute53ResolvedIpValidationPropertyToHclTerraform(struct?: CcFirewallPolicy.Route53ResolvedIpValidationProperty | cdktn.IResolvable): any {
+export function ccFirewallPolicyRoute53ResolvedIPValidationPropertyToHclTerraform(struct?: CcFirewallPolicy.Route53ResolvedIPValidationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -380,10 +382,10 @@ export function ccFirewallPolicyRoute53ResolvedIpValidationPropertyToHclTerrafor
             storageClassType: "string",
         },
         bypass_destination_validation_ip_ranges: {
-            value: cdktn.listMapperHcl(ccFirewallPolicyBypassDestinationValidationIpRangesPropertyToHclTerraform, false)(struct!.bypassDestinationValidationIpRanges),
+            value: cdktn.listMapperHcl(ccFirewallPolicyAddressPropertyToHclTerraform, false)(struct!.bypassDestinationValidationIpRanges),
             isBlock: true,
             type: "list",
-            storageClassType: "BypassDestinationValidationIpRangesPropertyList",
+            storageClassType: "AddressPropertyList",
         },
         dns_expiry_exception_policy: {
             value: cdktn.stringToHclTerraform(struct!.dnsExpiryExceptionPolicy),
@@ -737,7 +739,7 @@ export function ccFirewallPolicyFirewallPolicyPropertyToTerraform(struct?: CcFir
     return {
         enable_tls_session_holding: cdktn.booleanToTerraform(struct!.enableTlsSessionHolding),
         policy_variables: ccFirewallPolicyPolicyVariablesPropertyToTerraform(struct!.policyVariables),
-        route_53_resolved_ip_validation: ccFirewallPolicyRoute53ResolvedIpValidationPropertyToTerraform(struct!.route53ResolvedIpValidation),
+        route_53_resolved_ip_validation: ccFirewallPolicyRoute53ResolvedIPValidationPropertyToTerraform(struct!.route53ResolvedIpValidation),
         stateful_default_actions: cdktn.listMapper(cdktn.stringToTerraform, false)(struct!.statefulDefaultActions),
         stateful_engine_options: ccFirewallPolicyStatefulEngineOptionsPropertyToTerraform(struct!.statefulEngineOptions),
         stateful_rule_group_references: cdktn.listMapper(ccFirewallPolicyStatefulRuleGroupReferencePropertyToTerraform, false)(struct!.statefulRuleGroupReferences),
@@ -769,10 +771,10 @@ export function ccFirewallPolicyFirewallPolicyPropertyToHclTerraform(struct?: Cc
             storageClassType: "PolicyVariablesProperty",
         },
         route_53_resolved_ip_validation: {
-            value: ccFirewallPolicyRoute53ResolvedIpValidationPropertyToHclTerraform(struct!.route53ResolvedIpValidation),
+            value: ccFirewallPolicyRoute53ResolvedIPValidationPropertyToHclTerraform(struct!.route53ResolvedIpValidation),
             isBlock: true,
             type: "struct",
-            storageClassType: "Route53ResolvedIpValidationProperty",
+            storageClassType: "Route53ResolvedIPValidationProperty",
         },
         stateful_default_actions: {
             value: cdktn.listMapperHcl(cdktn.stringToHclTerraform, false)(struct!.statefulDefaultActions),
@@ -1015,13 +1017,13 @@ export class PolicyVariablesPropertyOutputReference extends cdktn.ComplexObject 
         return this._ruleVariables.internalValue;
     }
 }
-export interface BypassDestinationValidationIpRangesProperty {
+export interface AddressProperty {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkfirewall_firewall_policy#address_definition CcFirewallPolicy#address_definition}
     */
     readonly addressDefinition?: string;
 }
-export class BypassDestinationValidationIpRangesPropertyOutputReference extends cdktn.ComplexObject {
+export class AddressPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -1035,7 +1037,7 @@ export class BypassDestinationValidationIpRangesPropertyOutputReference extends 
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): BypassDestinationValidationIpRangesProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): AddressProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -1048,7 +1050,7 @@ export class BypassDestinationValidationIpRangesPropertyOutputReference extends 
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: BypassDestinationValidationIpRangesProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: AddressProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -1082,8 +1084,8 @@ export class BypassDestinationValidationIpRangesPropertyOutputReference extends 
     }
 }
 
-export class BypassDestinationValidationIpRangesPropertyList extends cdktn.ComplexList {
-    public internalValue? : BypassDestinationValidationIpRangesProperty[] | cdktn.IResolvable
+export class AddressPropertyList extends cdktn.ComplexList {
+    public internalValue? : AddressProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -1097,8 +1099,8 @@ export class BypassDestinationValidationIpRangesPropertyList extends cdktn.Compl
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): BypassDestinationValidationIpRangesPropertyOutputReference {
-        return new BypassDestinationValidationIpRangesPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): AddressPropertyOutputReference {
+        return new AddressPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
 export interface SourceIpRangesProperty {
@@ -1187,7 +1189,7 @@ export class SourceIpRangesPropertyList extends cdktn.ComplexList {
         return new SourceIpRangesPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
-export interface Route53ResolvedIpValidationProperty {
+export interface Route53ResolvedIPValidationProperty {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkfirewall_firewall_policy#action CcFirewallPolicy#action}
     */
@@ -1195,7 +1197,7 @@ export interface Route53ResolvedIpValidationProperty {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkfirewall_firewall_policy#bypass_destination_validation_ip_ranges CcFirewallPolicy#bypass_destination_validation_ip_ranges}
     */
-    readonly bypassDestinationValidationIpRanges?: BypassDestinationValidationIpRangesProperty[] | cdktn.IResolvable;
+    readonly bypassDestinationValidationIpRanges?: AddressProperty[] | cdktn.IResolvable;
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkfirewall_firewall_policy#dns_expiry_exception_policy CcFirewallPolicy#dns_expiry_exception_policy}
     */
@@ -1209,7 +1211,7 @@ export interface Route53ResolvedIpValidationProperty {
     */
     readonly sourceIpRanges?: SourceIpRangesProperty[] | cdktn.IResolvable;
 }
-export class Route53ResolvedIpValidationPropertyOutputReference extends cdktn.ComplexObject {
+export class Route53ResolvedIPValidationPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -1221,7 +1223,7 @@ export class Route53ResolvedIpValidationPropertyOutputReference extends cdktn.Co
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): Route53ResolvedIpValidationProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): Route53ResolvedIPValidationProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -1250,7 +1252,7 @@ export class Route53ResolvedIpValidationPropertyOutputReference extends cdktn.Co
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: Route53ResolvedIpValidationProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: Route53ResolvedIPValidationProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -1292,11 +1294,11 @@ export class Route53ResolvedIpValidationPropertyOutputReference extends cdktn.Co
     }
 
     // bypass_destination_validation_ip_ranges - computed: true, optional: true, required: false
-    private _bypassDestinationValidationIpRanges = new BypassDestinationValidationIpRangesPropertyList(this, "bypass_destination_validation_ip_ranges", false);
+    private _bypassDestinationValidationIpRanges = new AddressPropertyList(this, "bypass_destination_validation_ip_ranges", false);
     public get bypassDestinationValidationIpRanges() {
         return this._bypassDestinationValidationIpRanges;
     }
-    public putBypassDestinationValidationIpRanges(value: BypassDestinationValidationIpRangesProperty[] | cdktn.IResolvable) {
+    public putBypassDestinationValidationIpRanges(value: AddressProperty[] | cdktn.IResolvable) {
         this._bypassDestinationValidationIpRanges.internalValue = value;
     }
     public resetBypassDestinationValidationIpRanges() {
@@ -2217,7 +2219,7 @@ export interface FirewallPolicyProperty {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkfirewall_firewall_policy#route_53_resolved_ip_validation CcFirewallPolicy#route_53_resolved_ip_validation}
     */
-    readonly route53ResolvedIpValidation?: Route53ResolvedIpValidationProperty;
+    readonly route53ResolvedIpValidation?: Route53ResolvedIPValidationProperty;
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkfirewall_firewall_policy#stateful_default_actions CcFirewallPolicy#stateful_default_actions}
     */
@@ -2388,11 +2390,11 @@ export class FirewallPolicyPropertyOutputReference extends cdktn.ComplexObject {
     }
 
     // route_53_resolved_ip_validation - computed: true, optional: true, required: false
-    private _route53ResolvedIpValidation = new Route53ResolvedIpValidationPropertyOutputReference(this, "route_53_resolved_ip_validation");
+    private _route53ResolvedIpValidation = new Route53ResolvedIPValidationPropertyOutputReference(this, "route_53_resolved_ip_validation");
     public get route53ResolvedIpValidation() {
         return this._route53ResolvedIpValidation;
     }
-    public putRoute53ResolvedIpValidation(value: Route53ResolvedIpValidationProperty) {
+    public putRoute53ResolvedIpValidation(value: Route53ResolvedIPValidationProperty) {
         this._route53ResolvedIpValidation.internalValue = value;
     }
     public resetRoute53ResolvedIpValidation() {

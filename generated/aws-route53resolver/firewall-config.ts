@@ -46,8 +46,8 @@ export class CcFirewallConfig extends cdktn.TerraformResource {
       }
 
     /** @internal */
-    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"",l:[
-        {}
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Route53Resolver::FirewallConfig",l:[
+        {FirewallFailOpen:1,ResourceId:1}
     ]}; }
     /** @internal */
     public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcFirewallConfig { return cfnRuntime.fromCfn(CcFirewallConfig, scope, id, props, options); }

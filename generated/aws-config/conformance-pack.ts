@@ -95,8 +95,10 @@ export class CcConformancePack extends cdktn.TerraformResource {
 
     /** @internal */
     public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Config::ConformancePack",l:[
-        {ConformancePackInputParameters:"[@1]",ConformancePackName:1,DeliveryS3Bucket:1,DeliveryS3KeyPrefix:1,Tags:"[@2]",TemplateBody:1,TemplateS3Uri:1,TemplateSSMDocumentDetails:"@3"},
+        {ConformancePackInputParameters:"[@1]",ConformancePackName:1,DeliveryS3Bucket:1,DeliveryS3KeyPrefix:1,Scope:"@2",Source:"@3",Tags:"[@4]",TemplateBody:1,TemplateS3Uri:1,TemplateSSMDocumentDetails:"@5"},
         {ParameterName:1,ParameterValue:1},
+        {TagKey:1,TagValue:1},
+        {SourceIdentifier:1},
         {Key:1,Value:1},
         {DocumentName:1,DocumentVersion:1}
     ]}; }

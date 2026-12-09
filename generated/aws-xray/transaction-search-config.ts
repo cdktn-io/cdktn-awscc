@@ -12,7 +12,7 @@ export interface CcTransactionSearchConfigProps extends cdktn.TerraformMetaArgum
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/xray_transaction_search_config#cloudwatch_logs_configuration CcTransactionSearchConfig#cloudwatch_logs_configuration}
     */
-    readonly cloudwatchLogsConfiguration?: CcTransactionSearchConfig.CloudwatchLogsConfigurationProperty;
+    readonly cloudwatchLogsConfiguration?: CcTransactionSearchConfig.CloudWatchLogsConfigurationProperty;
     /**
     * Determines the percentage of traces indexed from CloudWatch Logs to X-Ray
     *
@@ -47,7 +47,8 @@ export class CcTransactionSearchConfig extends cdktn.TerraformResource {
 
     /** @internal */
     public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::XRay::TransactionSearchConfig",l:[
-        {IndexingPercentage:"n"}
+        {CloudWatchLogsConfiguration:["@1","cloudwatch_logs_configuration"],IndexingPercentage:"n"},
+        {SpansLogGroupKmsKeyId:1}
     ]}; }
     /** @internal */
     public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcTransactionSearchConfig { return cfnRuntime.fromCfn(CcTransactionSearchConfig, scope, id, props, options); }
@@ -100,11 +101,11 @@ export class CcTransactionSearchConfig extends cdktn.TerraformResource {
     }
 
     // cloudwatch_logs_configuration - computed: true, optional: true, required: false
-    private _cloudwatchLogsConfiguration = new CcTransactionSearchConfig.CloudwatchLogsConfigurationPropertyOutputReference(this, "cloudwatch_logs_configuration");
+    private _cloudwatchLogsConfiguration = new CcTransactionSearchConfig.CloudWatchLogsConfigurationPropertyOutputReference(this, "cloudwatch_logs_configuration");
     public get cloudwatchLogsConfiguration() {
         return this._cloudwatchLogsConfiguration;
     }
-    public putCloudwatchLogsConfiguration(value: CcTransactionSearchConfig.CloudwatchLogsConfigurationProperty) {
+    public putCloudwatchLogsConfiguration(value: CcTransactionSearchConfig.CloudWatchLogsConfigurationProperty) {
         this._cloudwatchLogsConfiguration.internalValue = value;
     }
     public resetCloudwatchLogsConfiguration() {
@@ -142,7 +143,7 @@ export class CcTransactionSearchConfig extends cdktn.TerraformResource {
 
     protected synthesizeAttributes(): { [name: string]: any } {
         return {
-            cloudwatch_logs_configuration: ccTransactionSearchConfigCloudwatchLogsConfigurationPropertyToTerraform(this._cloudwatchLogsConfiguration.internalValue),
+            cloudwatch_logs_configuration: ccTransactionSearchConfigCloudWatchLogsConfigurationPropertyToTerraform(this._cloudwatchLogsConfiguration.internalValue),
             indexing_percentage: cdktn.numberToTerraform(this._indexingPercentage),
         };
     }
@@ -150,10 +151,10 @@ export class CcTransactionSearchConfig extends cdktn.TerraformResource {
     protected synthesizeHclAttributes(): { [name: string]: any } {
         const attrs = {
             cloudwatch_logs_configuration: {
-                value: ccTransactionSearchConfigCloudwatchLogsConfigurationPropertyToHclTerraform(this._cloudwatchLogsConfiguration.internalValue),
+                value: ccTransactionSearchConfigCloudWatchLogsConfigurationPropertyToHclTerraform(this._cloudwatchLogsConfiguration.internalValue),
                 isBlock: true,
                 type: "struct",
-                storageClassType: "CcTransactionSearchConfig.CloudwatchLogsConfigurationProperty",
+                storageClassType: "CcTransactionSearchConfig.CloudWatchLogsConfigurationProperty",
             },
             indexing_percentage: {
                 value: cdktn.numberToHclTerraform(this._indexingPercentage),
@@ -168,7 +169,7 @@ export class CcTransactionSearchConfig extends cdktn.TerraformResource {
     }
 }
 
-export function ccTransactionSearchConfigCloudwatchLogsConfigurationPropertyToTerraform(struct?: CcTransactionSearchConfig.CloudwatchLogsConfigurationProperty | cdktn.IResolvable): any {
+export function ccTransactionSearchConfigCloudWatchLogsConfigurationPropertyToTerraform(struct?: CcTransactionSearchConfig.CloudWatchLogsConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -179,7 +180,7 @@ export function ccTransactionSearchConfigCloudwatchLogsConfigurationPropertyToTe
 }
 
 
-export function ccTransactionSearchConfigCloudwatchLogsConfigurationPropertyToHclTerraform(struct?: CcTransactionSearchConfig.CloudwatchLogsConfigurationProperty | cdktn.IResolvable): any {
+export function ccTransactionSearchConfigCloudWatchLogsConfigurationPropertyToHclTerraform(struct?: CcTransactionSearchConfig.CloudWatchLogsConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -199,7 +200,7 @@ export function ccTransactionSearchConfigCloudwatchLogsConfigurationPropertyToHc
 
 
 export namespace CcTransactionSearchConfig {
-export interface CloudwatchLogsConfigurationProperty {
+export interface CloudWatchLogsConfigurationProperty {
     /**
     * The ARN of a symmetric customer managed AWS KMS key in the same account and Region, used to encrypt the aws/spans log group. Key IDs and alias ARNs are not supported, so for an AWS::KMS::Key use Fn::GetAtt Arn, not Ref. X-Ray applies the key only when it creates aws/spans while enabling Transaction Search. If aws/spans already exists, for example from an earlier enablement or an earlier create that failed partway, the create fails and X-Ray does not enable Transaction Search or change the log group. Remove this property to use the existing log group with its current encryption, and use the CloudWatch Logs AssociateKmsKey API to change its key. The caller needs kms:DescribeKey on the key, and the key policy must allow CloudWatch Logs to use it. Adding, changing or removing this property replaces the resource, which fails while Transaction Search is enabled
     *
@@ -207,7 +208,7 @@ export interface CloudwatchLogsConfigurationProperty {
     */
     readonly spansLogGroupKmsKeyId?: string;
 }
-export class CloudwatchLogsConfigurationPropertyOutputReference extends cdktn.ComplexObject {
+export class CloudWatchLogsConfigurationPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -219,7 +220,7 @@ export class CloudwatchLogsConfigurationPropertyOutputReference extends cdktn.Co
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): CloudwatchLogsConfigurationProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): CloudWatchLogsConfigurationProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -232,7 +233,7 @@ export class CloudwatchLogsConfigurationPropertyOutputReference extends cdktn.Co
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: CloudwatchLogsConfigurationProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: CloudWatchLogsConfigurationProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;

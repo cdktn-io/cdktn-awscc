@@ -69,7 +69,7 @@ export class CcConfiguredTable extends cdktn.TerraformResource {
 
     /** @internal */
     public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::CleanRooms::ConfiguredTable",l:[
-        {AllowedColumns:"[s]",AnalysisMethod:1,AnalysisRules:"[@1]",Description:1,Name:1,SelectedAnalysisMethods:"[s]",TableReference:"@14",Tags:"(@20)"},
+        {AllowedColumns:"[s]",AnalysisMethod:1,AnalysisRules:"[@1]",Description:1,Name:1,SelectedAnalysisMethods:"[s]",TableReference:"@14",Tags:"(@23)"},
         {Policy:"@2",Type:1},
         {V1:"@3"},
         {Aggregation:"@4",Custom:"@7",List:"@13"},
@@ -83,11 +83,14 @@ export class CcConfiguredTable extends cdktn.TerraformResource {
         {Columns:"[@12]"},
         {Name:1},
         {AdditionalAnalyses:1,AllowedJoinOperators:"[s]",JoinColumns:"[s]",ListColumns:"[s]"},
-        {Athena:"@15",Glue:"@16",Snowflake:"@17"},
+        {Athena:"@15",Databricks:"@16",Glue:"@19",Snowflake:"@20"},
         {CatalogName:1,DatabaseName:1,OutputLocation:1,Region:1,TableName:1,WorkGroup:1},
+        {ConnectionType:"@17",SchemaName:1,TableName:1,WorkspaceUrl:1},
+        {DeltaSharing:"@18"},
+        {DeltaShareEndpoint:1,ShareName:1},
         {DatabaseName:1,Region:1,TableName:1},
-        {AccountIdentifier:1,DatabaseName:1,SchemaName:1,SecretArn:1,TableName:1,TableSchema:"@18"},
-        {V1:"[@19]"},
+        {AccountIdentifier:1,DatabaseName:1,SchemaName:1,SecretArn:1,TableName:1,TableSchema:"@21"},
+        {V1:"[@22]"},
         {ColumnName:1,ColumnType:1},
         {Key:1,Value:1}
     ]}; }
@@ -998,7 +1001,7 @@ export function ccConfiguredTableAthenaTableReferencePropertyToHclTerraform(stru
 }
 
 
-export function ccConfiguredTableDeltaSharingPropertyToTerraform(struct?: CcConfiguredTable.DeltaSharingProperty | cdktn.IResolvable): any {
+export function ccConfiguredTableDatabricksDeltaSharingConnectionPropertyToTerraform(struct?: CcConfiguredTable.DatabricksDeltaSharingConnectionProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -1010,7 +1013,7 @@ export function ccConfiguredTableDeltaSharingPropertyToTerraform(struct?: CcConf
 }
 
 
-export function ccConfiguredTableDeltaSharingPropertyToHclTerraform(struct?: CcConfiguredTable.DeltaSharingProperty | cdktn.IResolvable): any {
+export function ccConfiguredTableDatabricksDeltaSharingConnectionPropertyToHclTerraform(struct?: CcConfiguredTable.DatabricksDeltaSharingConnectionProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -1035,28 +1038,28 @@ export function ccConfiguredTableDeltaSharingPropertyToHclTerraform(struct?: CcC
 }
 
 
-export function ccConfiguredTableConnectionTypePropertyToTerraform(struct?: CcConfiguredTable.ConnectionTypeProperty | cdktn.IResolvable): any {
+export function ccConfiguredTableDatabricksConnectionTypePropertyToTerraform(struct?: CcConfiguredTable.DatabricksConnectionTypeProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
-        delta_sharing: ccConfiguredTableDeltaSharingPropertyToTerraform(struct!.deltaSharing),
+        delta_sharing: ccConfiguredTableDatabricksDeltaSharingConnectionPropertyToTerraform(struct!.deltaSharing),
     }
 }
 
 
-export function ccConfiguredTableConnectionTypePropertyToHclTerraform(struct?: CcConfiguredTable.ConnectionTypeProperty | cdktn.IResolvable): any {
+export function ccConfiguredTableDatabricksConnectionTypePropertyToHclTerraform(struct?: CcConfiguredTable.DatabricksConnectionTypeProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     const attrs = {
         delta_sharing: {
-            value: ccConfiguredTableDeltaSharingPropertyToHclTerraform(struct!.deltaSharing),
+            value: ccConfiguredTableDatabricksDeltaSharingConnectionPropertyToHclTerraform(struct!.deltaSharing),
             isBlock: true,
             type: "struct",
-            storageClassType: "DeltaSharingProperty",
+            storageClassType: "DatabricksDeltaSharingConnectionProperty",
         },
     };
 
@@ -1065,13 +1068,13 @@ export function ccConfiguredTableConnectionTypePropertyToHclTerraform(struct?: C
 }
 
 
-export function ccConfiguredTableDatabricksPropertyToTerraform(struct?: CcConfiguredTable.DatabricksProperty | cdktn.IResolvable): any {
+export function ccConfiguredTableDatabricksTableReferencePropertyToTerraform(struct?: CcConfiguredTable.DatabricksTableReferenceProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
-        connection_type: ccConfiguredTableConnectionTypePropertyToTerraform(struct!.connectionType),
+        connection_type: ccConfiguredTableDatabricksConnectionTypePropertyToTerraform(struct!.connectionType),
         schema_name: cdktn.stringToTerraform(struct!.schemaName),
         table_name: cdktn.stringToTerraform(struct!.tableName),
         workspace_url: cdktn.stringToTerraform(struct!.workspaceUrl),
@@ -1079,17 +1082,17 @@ export function ccConfiguredTableDatabricksPropertyToTerraform(struct?: CcConfig
 }
 
 
-export function ccConfiguredTableDatabricksPropertyToHclTerraform(struct?: CcConfiguredTable.DatabricksProperty | cdktn.IResolvable): any {
+export function ccConfiguredTableDatabricksTableReferencePropertyToHclTerraform(struct?: CcConfiguredTable.DatabricksTableReferenceProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     const attrs = {
         connection_type: {
-            value: ccConfiguredTableConnectionTypePropertyToHclTerraform(struct!.connectionType),
+            value: ccConfiguredTableDatabricksConnectionTypePropertyToHclTerraform(struct!.connectionType),
             isBlock: true,
             type: "struct",
-            storageClassType: "ConnectionTypeProperty",
+            storageClassType: "DatabricksConnectionTypeProperty",
         },
         schema_name: {
             value: cdktn.stringToHclTerraform(struct!.schemaName),
@@ -1299,7 +1302,7 @@ export function ccConfiguredTableTableReferencePropertyToTerraform(struct?: CcCo
     }
     return {
         athena: ccConfiguredTableAthenaTableReferencePropertyToTerraform(struct!.athena),
-        databricks: ccConfiguredTableDatabricksPropertyToTerraform(struct!.databricks),
+        databricks: ccConfiguredTableDatabricksTableReferencePropertyToTerraform(struct!.databricks),
         glue: ccConfiguredTableGlueTableReferencePropertyToTerraform(struct!.glue),
         snowflake: ccConfiguredTableSnowflakeTableReferencePropertyToTerraform(struct!.snowflake),
     }
@@ -1319,10 +1322,10 @@ export function ccConfiguredTableTableReferencePropertyToHclTerraform(struct?: C
             storageClassType: "AthenaTableReferenceProperty",
         },
         databricks: {
-            value: ccConfiguredTableDatabricksPropertyToHclTerraform(struct!.databricks),
+            value: ccConfiguredTableDatabricksTableReferencePropertyToHclTerraform(struct!.databricks),
             isBlock: true,
             type: "struct",
-            storageClassType: "DatabricksProperty",
+            storageClassType: "DatabricksTableReferenceProperty",
         },
         glue: {
             value: ccConfiguredTableGlueTableReferencePropertyToHclTerraform(struct!.glue),
@@ -3267,7 +3270,7 @@ export class AthenaTableReferencePropertyOutputReference extends cdktn.ComplexOb
         return this._workGroup;
     }
 }
-export interface DeltaSharingProperty {
+export interface DatabricksDeltaSharingConnectionProperty {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cleanrooms_configured_table#delta_share_endpoint CcConfiguredTable#delta_share_endpoint}
     */
@@ -3277,7 +3280,7 @@ export interface DeltaSharingProperty {
     */
     readonly shareName?: string;
 }
-export class DeltaSharingPropertyOutputReference extends cdktn.ComplexObject {
+export class DatabricksDeltaSharingConnectionPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -3289,7 +3292,7 @@ export class DeltaSharingPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): DeltaSharingProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): DatabricksDeltaSharingConnectionProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -3306,7 +3309,7 @@ export class DeltaSharingPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: DeltaSharingProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: DatabricksDeltaSharingConnectionProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -3357,13 +3360,13 @@ export class DeltaSharingPropertyOutputReference extends cdktn.ComplexObject {
         return this._shareName;
     }
 }
-export interface ConnectionTypeProperty {
+export interface DatabricksConnectionTypeProperty {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cleanrooms_configured_table#delta_sharing CcConfiguredTable#delta_sharing}
     */
-    readonly deltaSharing?: DeltaSharingProperty;
+    readonly deltaSharing?: DatabricksDeltaSharingConnectionProperty;
 }
-export class ConnectionTypePropertyOutputReference extends cdktn.ComplexObject {
+export class DatabricksConnectionTypePropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -3375,7 +3378,7 @@ export class ConnectionTypePropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): ConnectionTypeProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): DatabricksConnectionTypeProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -3388,7 +3391,7 @@ export class ConnectionTypePropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: ConnectionTypeProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: DatabricksConnectionTypeProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -3406,11 +3409,11 @@ export class ConnectionTypePropertyOutputReference extends cdktn.ComplexObject {
     }
 
     // delta_sharing - computed: true, optional: true, required: false
-    private _deltaSharing = new DeltaSharingPropertyOutputReference(this, "delta_sharing");
+    private _deltaSharing = new DatabricksDeltaSharingConnectionPropertyOutputReference(this, "delta_sharing");
     public get deltaSharing() {
         return this._deltaSharing;
     }
-    public putDeltaSharing(value: DeltaSharingProperty) {
+    public putDeltaSharing(value: DatabricksDeltaSharingConnectionProperty) {
         this._deltaSharing.internalValue = value;
     }
     public resetDeltaSharing() {
@@ -3421,11 +3424,11 @@ export class ConnectionTypePropertyOutputReference extends cdktn.ComplexObject {
         return this._deltaSharing.internalValue;
     }
 }
-export interface DatabricksProperty {
+export interface DatabricksTableReferenceProperty {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cleanrooms_configured_table#connection_type CcConfiguredTable#connection_type}
     */
-    readonly connectionType?: ConnectionTypeProperty;
+    readonly connectionType?: DatabricksConnectionTypeProperty;
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cleanrooms_configured_table#schema_name CcConfiguredTable#schema_name}
     */
@@ -3439,7 +3442,7 @@ export interface DatabricksProperty {
     */
     readonly workspaceUrl?: string;
 }
-export class DatabricksPropertyOutputReference extends cdktn.ComplexObject {
+export class DatabricksTableReferencePropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -3451,7 +3454,7 @@ export class DatabricksPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): DatabricksProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): DatabricksTableReferenceProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -3476,7 +3479,7 @@ export class DatabricksPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: DatabricksProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: DatabricksTableReferenceProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -3500,11 +3503,11 @@ export class DatabricksPropertyOutputReference extends cdktn.ComplexObject {
     }
 
     // connection_type - computed: true, optional: true, required: false
-    private _connectionType = new ConnectionTypePropertyOutputReference(this, "connection_type");
+    private _connectionType = new DatabricksConnectionTypePropertyOutputReference(this, "connection_type");
     public get connectionType() {
         return this._connectionType;
     }
-    public putConnectionType(value: ConnectionTypeProperty) {
+    public putConnectionType(value: DatabricksConnectionTypeProperty) {
         this._connectionType.internalValue = value;
     }
     public resetConnectionType() {
@@ -4057,7 +4060,7 @@ export interface TableReferenceProperty {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cleanrooms_configured_table#databricks CcConfiguredTable#databricks}
     */
-    readonly databricks?: DatabricksProperty;
+    readonly databricks?: DatabricksTableReferenceProperty;
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cleanrooms_configured_table#glue CcConfiguredTable#glue}
     */
@@ -4144,11 +4147,11 @@ export class TableReferencePropertyOutputReference extends cdktn.ComplexObject {
     }
 
     // databricks - computed: true, optional: true, required: false
-    private _databricks = new DatabricksPropertyOutputReference(this, "databricks");
+    private _databricks = new DatabricksTableReferencePropertyOutputReference(this, "databricks");
     public get databricks() {
         return this._databricks;
     }
-    public putDatabricks(value: DatabricksProperty) {
+    public putDatabricks(value: DatabricksTableReferenceProperty) {
         this._databricks.internalValue = value;
     }
     public resetDatabricks() {

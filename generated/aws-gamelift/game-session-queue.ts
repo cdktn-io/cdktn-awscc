@@ -95,9 +95,11 @@ export class CcGameSessionQueue extends cdktn.TerraformResource {
 
     /** @internal */
     public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::GameLift::GameSessionQueue",l:[
-        {CustomEventData:1,Destinations:"[@1]",FilterConfiguration:"@2",Name:1,NotificationTarget:1,PlayerLatencyPolicies:"[@3]",PriorityConfiguration:"@4",Tags:"(@5)",TimeoutInSeconds:"n"},
+        {CustomEventData:1,Destinations:"[@1]",FilterConfiguration:"@2",LogConfiguration:"@3",Name:1,NotificationTarget:1,PlayerLatencyPolicies:"[@5]",PriorityConfiguration:"@6",Tags:"(@7)",TimeoutInSeconds:"n"},
         {DestinationArn:1},
         {AllowedLocations:"[s]"},
+        {DeliveryDestinations:"(@4)"},
+        {DestinationArn:1,LogDestination:1},
         {MaximumIndividualPlayerLatencyMilliseconds:"n",PolicyDurationSeconds:"n"},
         {LocationOrder:"[s]",PriorityOrder:"[s]"},
         {Key:1,Value:1}
@@ -470,7 +472,7 @@ export function ccGameSessionQueueFilterConfigurationPropertyToHclTerraform(stru
 }
 
 
-export function ccGameSessionQueueDeliveryDestinationsPropertyToTerraform(struct?: CcGameSessionQueue.DeliveryDestinationsProperty | cdktn.IResolvable): any {
+export function ccGameSessionQueueDeliveryDestinationPropertyToTerraform(struct?: CcGameSessionQueue.DeliveryDestinationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -482,7 +484,7 @@ export function ccGameSessionQueueDeliveryDestinationsPropertyToTerraform(struct
 }
 
 
-export function ccGameSessionQueueDeliveryDestinationsPropertyToHclTerraform(struct?: CcGameSessionQueue.DeliveryDestinationsProperty | cdktn.IResolvable): any {
+export function ccGameSessionQueueDeliveryDestinationPropertyToHclTerraform(struct?: CcGameSessionQueue.DeliveryDestinationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -513,7 +515,7 @@ export function ccGameSessionQueueLogConfigurationPropertyToTerraform(struct?: C
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
-        delivery_destinations: cdktn.listMapper(ccGameSessionQueueDeliveryDestinationsPropertyToTerraform, false)(struct!.deliveryDestinations),
+        delivery_destinations: cdktn.listMapper(ccGameSessionQueueDeliveryDestinationPropertyToTerraform, false)(struct!.deliveryDestinations),
     }
 }
 
@@ -525,10 +527,10 @@ export function ccGameSessionQueueLogConfigurationPropertyToHclTerraform(struct?
     }
     const attrs = {
         delivery_destinations: {
-            value: cdktn.listMapperHcl(ccGameSessionQueueDeliveryDestinationsPropertyToHclTerraform, false)(struct!.deliveryDestinations),
+            value: cdktn.listMapperHcl(ccGameSessionQueueDeliveryDestinationPropertyToHclTerraform, false)(struct!.deliveryDestinations),
             isBlock: true,
             type: "set",
-            storageClassType: "DeliveryDestinationsPropertyList",
+            storageClassType: "DeliveryDestinationPropertyList",
         },
     };
 
@@ -801,7 +803,7 @@ export class FilterConfigurationPropertyOutputReference extends cdktn.ComplexObj
         return this._allowedLocations;
     }
 }
-export interface DeliveryDestinationsProperty {
+export interface DeliveryDestinationProperty {
     /**
     * The Amazon Resource Name (ARN) of the resource that receives the placement logs. The resource type must match LogDestination (a CloudWatch Logs log group, S3 bucket, or Firehose delivery stream). Required for FIREHOSE; optional for CLOUDWATCH and S3.
     *
@@ -815,7 +817,7 @@ export interface DeliveryDestinationsProperty {
     */
     readonly logDestination?: string;
 }
-export class DeliveryDestinationsPropertyOutputReference extends cdktn.ComplexObject {
+export class DeliveryDestinationPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -829,7 +831,7 @@ export class DeliveryDestinationsPropertyOutputReference extends cdktn.ComplexOb
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): DeliveryDestinationsProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): DeliveryDestinationProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -846,7 +848,7 @@ export class DeliveryDestinationsPropertyOutputReference extends cdktn.ComplexOb
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: DeliveryDestinationsProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: DeliveryDestinationProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -898,8 +900,8 @@ export class DeliveryDestinationsPropertyOutputReference extends cdktn.ComplexOb
     }
 }
 
-export class DeliveryDestinationsPropertyList extends cdktn.ComplexList {
-    public internalValue? : DeliveryDestinationsProperty[] | cdktn.IResolvable
+export class DeliveryDestinationPropertyList extends cdktn.ComplexList {
+    public internalValue? : DeliveryDestinationProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -913,8 +915,8 @@ export class DeliveryDestinationsPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): DeliveryDestinationsPropertyOutputReference {
-        return new DeliveryDestinationsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): DeliveryDestinationPropertyOutputReference {
+        return new DeliveryDestinationPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
 export interface LogConfigurationProperty {
@@ -923,7 +925,7 @@ export interface LogConfigurationProperty {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/gamelift_game_session_queue#delivery_destinations CcGameSessionQueue#delivery_destinations}
     */
-    readonly deliveryDestinations?: DeliveryDestinationsProperty[] | cdktn.IResolvable;
+    readonly deliveryDestinations?: DeliveryDestinationProperty[] | cdktn.IResolvable;
 }
 export class LogConfigurationPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
@@ -968,11 +970,11 @@ export class LogConfigurationPropertyOutputReference extends cdktn.ComplexObject
     }
 
     // delivery_destinations - computed: true, optional: true, required: false
-    private _deliveryDestinations = new DeliveryDestinationsPropertyList(this, "delivery_destinations", true);
+    private _deliveryDestinations = new DeliveryDestinationPropertyList(this, "delivery_destinations", true);
     public get deliveryDestinations() {
         return this._deliveryDestinations;
     }
-    public putDeliveryDestinations(value: DeliveryDestinationsProperty[] | cdktn.IResolvable) {
+    public putDeliveryDestinations(value: DeliveryDestinationProperty[] | cdktn.IResolvable) {
         this._deliveryDestinations.internalValue = value;
     }
     public resetDeliveryDestinations() {

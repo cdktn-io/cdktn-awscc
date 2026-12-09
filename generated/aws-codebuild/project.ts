@@ -150,7 +150,7 @@ export class CcProject extends cdktn.TerraformResource {
         {Artifacts:"@1",AutoRetryLimit:"n",BadgeEnabled:"b",BuildBatchConfig:"@2",Cache:"@4",ConcurrentBuildLimit:"n",Description:1,EncryptionKey:1,Environment:"@5",FileSystemLocations:"[@10]",LogsConfig:"@11",Name:1,QueuedTimeoutInMinutes:"n",ResourceAccessRole:1,SecondaryArtifacts:"[@1]",SecondarySourceVersions:"[@14]",SecondarySources:"[@15]",ServiceRole:1,Source:"@15",SourceVersion:1,Tags:"[@19]",TimeoutInMinutes:"n",Triggers:"@20",Visibility:1,VpcConfig:"@24"},
         {ArtifactIdentifier:1,EncryptionDisabled:"b",Location:1,Name:1,NamespaceType:1,OverrideArtifactName:"b",Packaging:1,Path:1,Type:1},
         {BatchReportMode:1,CombineArtifacts:"b",Restrictions:"@3",ServiceRole:1,TimeoutInMins:"n"},
-        {ComputeTypesAllowed:"[s]",MaximumBuildsAllowed:"n"},
+        {ComputeTypesAllowed:"[s]",FleetsAllowed:"[s]",MaximumBuildsAllowed:"n"},
         {CacheNamespace:1,Location:1,Modes:"[s]",Type:1},
         {Certificate:1,ComputeType:1,DockerServer:"@6",EnvironmentVariables:"[@7]",Fleet:"@8",HostKernel:1,Image:1,ImagePullCredentialsType:1,PrivilegedMode:"b",RegistryCredential:"@9",Type:1},
         {ComputeType:1,SecurityGroupIds:"[s]"},

@@ -24,7 +24,7 @@ export interface CcConnectAttachmentProps extends cdktn.TerraformMetaArguments {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkmanager_connect_attachment#nat_gateway_rules CcConnectAttachment#nat_gateway_rules}
     */
-    readonly natGatewayRules?: CcConnectAttachment.NatGatewayRulesProperty[] | cdktn.IResolvable;
+    readonly natGatewayRules?: CcConnectAttachment.NatRuleProperty[] | cdktn.IResolvable;
     /**
     * Whether NAT gateway support is enabled on the attachment. Required when NatGatewayRules lists rules. Set to DISABLE with NatGatewayRules to keep the rules on the attachment without translating traffic, and set it to ENABLE to activate them again. An attachment that is pending acceptance applies this setting once it is accepted. Only the core network owner can configure or read NAT gateway settings. Not available in AWS GovCloud (US).
     *
@@ -89,7 +89,8 @@ export class CcConnectAttachment extends cdktn.TerraformResource {
 
     /** @internal */
     public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::NetworkManager::ConnectAttachment",l:[
-        {CoreNetworkId:1,EdgeLocation:1,NetworkFunctionGroupName:1,Options:"@1",ProposedSegmentChange:0,RoutingPolicyLabel:1,Tags:"(@2)",TransportAttachmentId:1},
+        {CoreNetworkId:1,EdgeLocation:1,NatGatewayRules:"(@1)",NatGatewaySupport:1,NetworkFunctionGroupName:1,Options:"@2",ProposedSegmentChange:0,RoutingPolicyLabel:1,Tags:"(@3)",TransportAttachmentId:1},
+        {MatchSourceCidr:1,NatCidr:1,RuleNumber:"n"},
         {Protocol:1},
         {Key:1,Value:1}
     ]}; }
@@ -207,11 +208,11 @@ export class CcConnectAttachment extends cdktn.TerraformResource {
     }
 
     // nat_gateway_rules - computed: true, optional: true, required: false
-    private _natGatewayRules = new CcConnectAttachment.NatGatewayRulesPropertyList(this, "nat_gateway_rules", true);
+    private _natGatewayRules = new CcConnectAttachment.NatRulePropertyList(this, "nat_gateway_rules", true);
     public get natGatewayRules() {
         return this._natGatewayRules;
     }
-    public putNatGatewayRules(value: CcConnectAttachment.NatGatewayRulesProperty[] | cdktn.IResolvable) {
+    public putNatGatewayRules(value: CcConnectAttachment.NatRuleProperty[] | cdktn.IResolvable) {
         this._natGatewayRules.internalValue = value;
     }
     public resetNatGatewayRules() {
@@ -362,7 +363,7 @@ export class CcConnectAttachment extends cdktn.TerraformResource {
         return {
             core_network_id: cdktn.stringToTerraform(this._coreNetworkId),
             edge_location: cdktn.stringToTerraform(this._edgeLocation),
-            nat_gateway_rules: cdktn.listMapper(ccConnectAttachmentNatGatewayRulesPropertyToTerraform, false)(this._natGatewayRules.internalValue),
+            nat_gateway_rules: cdktn.listMapper(ccConnectAttachmentNatRulePropertyToTerraform, false)(this._natGatewayRules.internalValue),
             nat_gateway_support: cdktn.stringToTerraform(this._natGatewaySupport),
             network_function_group_name: cdktn.stringToTerraform(this._networkFunctionGroupName),
             options: ccConnectAttachmentConnectAttachmentOptionsPropertyToTerraform(this._options.internalValue),
@@ -387,10 +388,10 @@ export class CcConnectAttachment extends cdktn.TerraformResource {
                 storageClassType: "string",
             },
             nat_gateway_rules: {
-                value: cdktn.listMapperHcl(ccConnectAttachmentNatGatewayRulesPropertyToHclTerraform, false)(this._natGatewayRules.internalValue),
+                value: cdktn.listMapperHcl(ccConnectAttachmentNatRulePropertyToHclTerraform, false)(this._natGatewayRules.internalValue),
                 isBlock: true,
                 type: "set",
-                storageClassType: "CcConnectAttachment.NatGatewayRulesPropertyList",
+                storageClassType: "CcConnectAttachment.NatRulePropertyList",
             },
             nat_gateway_support: {
                 value: cdktn.stringToHclTerraform(this._natGatewaySupport),
@@ -435,7 +436,7 @@ export class CcConnectAttachment extends cdktn.TerraformResource {
     }
 }
 
-export function ccConnectAttachmentNatGatewayRulesPropertyToTerraform(struct?: CcConnectAttachment.NatGatewayRulesProperty | cdktn.IResolvable): any {
+export function ccConnectAttachmentNatRulePropertyToTerraform(struct?: CcConnectAttachment.NatRuleProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -448,7 +449,7 @@ export function ccConnectAttachmentNatGatewayRulesPropertyToTerraform(struct?: C
 }
 
 
-export function ccConnectAttachmentNatGatewayRulesPropertyToHclTerraform(struct?: CcConnectAttachment.NatGatewayRulesProperty | cdktn.IResolvable): any {
+export function ccConnectAttachmentNatRulePropertyToHclTerraform(struct?: CcConnectAttachment.NatRuleProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -631,7 +632,7 @@ export function ccConnectAttachmentTagsPropertyToHclTerraform(struct?: CcConnect
 
 
 export namespace CcConnectAttachment {
-export interface NatGatewayRulesProperty {
+export interface NatRuleProperty {
     /**
     * The IPv4 CIDR that source traffic is matched against for translation.
     *
@@ -651,7 +652,7 @@ export interface NatGatewayRulesProperty {
     */
     readonly ruleNumber?: number;
 }
-export class NatGatewayRulesPropertyOutputReference extends cdktn.ComplexObject {
+export class NatRulePropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -665,7 +666,7 @@ export class NatGatewayRulesPropertyOutputReference extends cdktn.ComplexObject 
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): NatGatewayRulesProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): NatRuleProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -686,7 +687,7 @@ export class NatGatewayRulesPropertyOutputReference extends cdktn.ComplexObject 
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: NatGatewayRulesProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: NatRuleProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -756,8 +757,8 @@ export class NatGatewayRulesPropertyOutputReference extends cdktn.ComplexObject 
     }
 }
 
-export class NatGatewayRulesPropertyList extends cdktn.ComplexList {
-    public internalValue? : NatGatewayRulesProperty[] | cdktn.IResolvable
+export class NatRulePropertyList extends cdktn.ComplexList {
+    public internalValue? : NatRuleProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -771,8 +772,8 @@ export class NatGatewayRulesPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): NatGatewayRulesPropertyOutputReference {
-        return new NatGatewayRulesPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): NatRulePropertyOutputReference {
+        return new NatRulePropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
 export interface ConnectAttachmentOptionsProperty {

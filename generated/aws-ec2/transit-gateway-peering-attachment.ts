@@ -12,7 +12,7 @@ export interface CcTransitGatewayPeeringAttachmentProps extends cdktn.TerraformM
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_transit_gateway_peering_attachment#options CcTransitGatewayPeeringAttachment#options}
     */
-    readonly options?: CcTransitGatewayPeeringAttachment.OptionsProperty;
+    readonly options?: CcTransitGatewayPeeringAttachment.TransitGatewayPeeringAttachmentOptionsProperty;
     /**
     * The ID of the peer account
     *
@@ -71,7 +71,8 @@ export class CcTransitGatewayPeeringAttachment extends cdktn.TerraformResource {
 
     /** @internal */
     public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::EC2::TransitGatewayPeeringAttachment",l:[
-        {PeerAccountId:1,PeerRegion:1,PeerTransitGatewayId:1,Tags:"[@1]",TransitGatewayId:1},
+        {Options:"@1",PeerAccountId:1,PeerRegion:1,PeerTransitGatewayId:1,Tags:"[@2]",TransitGatewayId:1},
+        {AllowMultipathResilience:"b",MultipathResilienceMode:1},
         {Key:1,Value:1}
     ]}; }
     /** @internal */
@@ -144,11 +145,11 @@ export class CcTransitGatewayPeeringAttachment extends cdktn.TerraformResource {
     }
 
     // options - computed: true, optional: true, required: false
-    private _options = new CcTransitGatewayPeeringAttachment.OptionsPropertyOutputReference(this, "options");
+    private _options = new CcTransitGatewayPeeringAttachment.TransitGatewayPeeringAttachmentOptionsPropertyOutputReference(this, "options");
     public get options() {
         return this._options;
     }
-    public putOptions(value: CcTransitGatewayPeeringAttachment.OptionsProperty) {
+    public putOptions(value: CcTransitGatewayPeeringAttachment.TransitGatewayPeeringAttachmentOptionsProperty) {
         this._options.internalValue = value;
     }
     public resetOptions() {
@@ -259,7 +260,7 @@ export class CcTransitGatewayPeeringAttachment extends cdktn.TerraformResource {
 
     protected synthesizeAttributes(): { [name: string]: any } {
         return {
-            options: ccTransitGatewayPeeringAttachmentOptionsPropertyToTerraform(this._options.internalValue),
+            options: ccTransitGatewayPeeringAttachmentTransitGatewayPeeringAttachmentOptionsPropertyToTerraform(this._options.internalValue),
             peer_account_id: cdktn.stringToTerraform(this._peerAccountId),
             peer_region: cdktn.stringToTerraform(this._peerRegion),
             peer_transit_gateway_id: cdktn.stringToTerraform(this._peerTransitGatewayId),
@@ -271,10 +272,10 @@ export class CcTransitGatewayPeeringAttachment extends cdktn.TerraformResource {
     protected synthesizeHclAttributes(): { [name: string]: any } {
         const attrs = {
             options: {
-                value: ccTransitGatewayPeeringAttachmentOptionsPropertyToHclTerraform(this._options.internalValue),
+                value: ccTransitGatewayPeeringAttachmentTransitGatewayPeeringAttachmentOptionsPropertyToHclTerraform(this._options.internalValue),
                 isBlock: true,
                 type: "struct",
-                storageClassType: "CcTransitGatewayPeeringAttachment.OptionsProperty",
+                storageClassType: "CcTransitGatewayPeeringAttachment.TransitGatewayPeeringAttachmentOptionsProperty",
             },
             peer_account_id: {
                 value: cdktn.stringToHclTerraform(this._peerAccountId),
@@ -313,7 +314,7 @@ export class CcTransitGatewayPeeringAttachment extends cdktn.TerraformResource {
     }
 }
 
-export function ccTransitGatewayPeeringAttachmentOptionsPropertyToTerraform(struct?: CcTransitGatewayPeeringAttachment.OptionsProperty | cdktn.IResolvable): any {
+export function ccTransitGatewayPeeringAttachmentTransitGatewayPeeringAttachmentOptionsPropertyToTerraform(struct?: CcTransitGatewayPeeringAttachment.TransitGatewayPeeringAttachmentOptionsProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -325,7 +326,7 @@ export function ccTransitGatewayPeeringAttachmentOptionsPropertyToTerraform(stru
 }
 
 
-export function ccTransitGatewayPeeringAttachmentOptionsPropertyToHclTerraform(struct?: CcTransitGatewayPeeringAttachment.OptionsProperty | cdktn.IResolvable): any {
+export function ccTransitGatewayPeeringAttachmentTransitGatewayPeeringAttachmentOptionsPropertyToHclTerraform(struct?: CcTransitGatewayPeeringAttachment.TransitGatewayPeeringAttachmentOptionsProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -409,7 +410,7 @@ export function ccTransitGatewayPeeringAttachmentTagPropertyToHclTerraform(struc
 
 
 export namespace CcTransitGatewayPeeringAttachment {
-export interface OptionsProperty {
+export interface TransitGatewayPeeringAttachmentOptionsProperty {
     /**
     * Whether to enable MultipathResilience on this side of the peering attachment.
     *
@@ -423,7 +424,7 @@ export interface OptionsProperty {
     */
     readonly multipathResilienceMode?: string;
 }
-export class OptionsPropertyOutputReference extends cdktn.ComplexObject {
+export class TransitGatewayPeeringAttachmentOptionsPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -435,7 +436,7 @@ export class OptionsPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): OptionsProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): TransitGatewayPeeringAttachmentOptionsProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -452,7 +453,7 @@ export class OptionsPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: OptionsProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: TransitGatewayPeeringAttachmentOptionsProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;

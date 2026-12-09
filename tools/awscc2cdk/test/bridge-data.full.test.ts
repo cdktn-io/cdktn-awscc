@@ -111,9 +111,14 @@ full("bridge data over the full awscc schema", () => {
     // now resolves must be deleted here, so the list never claims a gap that no longer exists.
     const KNOWN_NOT_RESOLVED: Record<string, string> = {
       "AWS::Events::Rule": "conditional",
+      // IoTEvents and LookoutVision: discontinued services whose primaryIdentifier aws-service-spec 0.1.234 dropped
+      "AWS::IoTEvents::AlarmModel": "no-primary-identifier",
+      "AWS::IoTEvents::DetectorModel": "no-primary-identifier",
+      "AWS::IoTEvents::Input": "no-primary-identifier",
       "AWS::IoTFleetHub::Application": "no-primary-identifier",
       "AWS::LookoutMetrics::Alert": "no-primary-identifier",
       "AWS::LookoutMetrics::AnomalyDetector": "no-primary-identifier",
+      "AWS::LookoutVision::Project": "no-primary-identifier",
       "AWS::NimbleStudio::LaunchProfile": "no-primary-identifier",
       "AWS::NimbleStudio::StreamingImage": "no-primary-identifier",
       "AWS::NimbleStudio::StudioComponent": "no-primary-identifier",

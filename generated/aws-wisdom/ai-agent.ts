@@ -74,7 +74,7 @@ export class CcAIAgent extends cdktn.TerraformResource {
         {AssociationConfigurations:"[@3]",EmailQueryReformulationAIPromptId:1,EmailResponseAIPromptId:1,Locale:1},
         {AnswerGenerationAIGuardrailId:1,AnswerGenerationAIPromptId:1,AssociationConfigurations:"[@3]",Locale:1},
         {Locale:1,NoteTakingAIGuardrailId:1,NoteTakingAIPromptId:1},
-        {ConnectInstanceArn:1,Locale:1,OrchestrationAIGuardrailId:1,OrchestrationAIPromptId:1,ToolConfigurations:"[@16]"},
+        {ConnectInstanceArn:1,InputSchemas:0,Locale:1,MultiAgentConfigurations:0,OrchestrationAIGuardrailId:1,OrchestrationAIPromptId:1,OutputSchemas:0,ToolConfigurations:"[@16]"},
         {Annotations:"j",Description:1,InputSchema:"j",Instruction:"@17",OutputFilters:"[@18]",OutputSchema:"j",OverrideInputValues:"[@20]",Title:1,ToolId:1,ToolName:1,ToolType:1,UserInteractionConfiguration:"@23"},
         {Examples:"[s]",Instruction:1},
         {JsonPath:1,OutputConfiguration:"@19"},

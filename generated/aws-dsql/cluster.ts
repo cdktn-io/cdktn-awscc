@@ -24,7 +24,7 @@ export interface CcClusterProps extends cdktn.TerraformMetaArguments {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/dsql_cluster#metric_groups CcCluster#metric_groups}
     */
-    readonly metricGroups?: CcCluster.MetricGroupsProperty[] | cdktn.IResolvable;
+    readonly metricGroups?: CcCluster.MetricGroupProperty[] | cdktn.IResolvable;
     /**
     * The Multi-region properties associated to this cluster.
     *
@@ -69,7 +69,8 @@ export class CcCluster extends cdktn.TerraformResource {
 
     /** @internal */
     public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::DSQL::Cluster",l:[
-        {DeletionProtectionEnabled:"b",KmsEncryptionKey:1,MultiRegionProperties:"@1",PolicyDocument:1,Tags:"[@2]"},
+        {DeletionProtectionEnabled:"b",KmsEncryptionKey:1,MetricGroups:"(@1)",MultiRegionProperties:"@2",PolicyDocument:1,Tags:"[@3]"},
+        {MetricGroup:1},
         {Clusters:"(s)",WitnessRegion:1},
         {Key:1,Value:1}
     ]}; }
@@ -181,11 +182,11 @@ export class CcCluster extends cdktn.TerraformResource {
     }
 
     // metric_groups - computed: true, optional: true, required: false
-    private _metricGroups = new CcCluster.MetricGroupsPropertyList(this, "metric_groups", true);
+    private _metricGroups = new CcCluster.MetricGroupPropertyList(this, "metric_groups", true);
     public get metricGroups() {
         return this._metricGroups;
     }
-    public putMetricGroups(value: CcCluster.MetricGroupsProperty[] | cdktn.IResolvable) {
+    public putMetricGroups(value: CcCluster.MetricGroupProperty[] | cdktn.IResolvable) {
         this._metricGroups.internalValue = value;
     }
     public resetMetricGroups() {
@@ -277,7 +278,7 @@ export class CcCluster extends cdktn.TerraformResource {
         return {
             deletion_protection_enabled: cdktn.booleanToTerraform(this._deletionProtectionEnabled),
             kms_encryption_key: cdktn.stringToTerraform(this._kmsEncryptionKey),
-            metric_groups: cdktn.listMapper(ccClusterMetricGroupsPropertyToTerraform, false)(this._metricGroups.internalValue),
+            metric_groups: cdktn.listMapper(ccClusterMetricGroupPropertyToTerraform, false)(this._metricGroups.internalValue),
             multi_region_properties: ccClusterMultiRegionPropertiesPropertyToTerraform(this._multiRegionProperties.internalValue),
             policy_document: cdktn.stringToTerraform(this._policyDocument),
             tags: cdktn.listMapper(ccClusterTagPropertyToTerraform, false)(this._tags.internalValue),
@@ -299,10 +300,10 @@ export class CcCluster extends cdktn.TerraformResource {
                 storageClassType: "string",
             },
             metric_groups: {
-                value: cdktn.listMapperHcl(ccClusterMetricGroupsPropertyToHclTerraform, false)(this._metricGroups.internalValue),
+                value: cdktn.listMapperHcl(ccClusterMetricGroupPropertyToHclTerraform, false)(this._metricGroups.internalValue),
                 isBlock: true,
                 type: "set",
-                storageClassType: "CcCluster.MetricGroupsPropertyList",
+                storageClassType: "CcCluster.MetricGroupPropertyList",
             },
             multi_region_properties: {
                 value: ccClusterMultiRegionPropertiesPropertyToHclTerraform(this._multiRegionProperties.internalValue),
@@ -350,7 +351,7 @@ export function ccClusterEncryptionDetailsPropertyToHclTerraform(struct?: CcClus
 }
 
 
-export function ccClusterMetricGroupsPropertyToTerraform(struct?: CcCluster.MetricGroupsProperty | cdktn.IResolvable): any {
+export function ccClusterMetricGroupPropertyToTerraform(struct?: CcCluster.MetricGroupProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -361,7 +362,7 @@ export function ccClusterMetricGroupsPropertyToTerraform(struct?: CcCluster.Metr
 }
 
 
-export function ccClusterMetricGroupsPropertyToHclTerraform(struct?: CcCluster.MetricGroupsProperty | cdktn.IResolvable): any {
+export function ccClusterMetricGroupPropertyToHclTerraform(struct?: CcCluster.MetricGroupProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -498,7 +499,7 @@ export class EncryptionDetailsPropertyOutputReference extends cdktn.ComplexObjec
         return this.getStringAttribute('kms_key_arn');
     }
 }
-export interface MetricGroupsProperty {
+export interface MetricGroupProperty {
     /**
     * The name of the metric group. Valid values: STATEMENT_STATISTICS.
     *
@@ -506,7 +507,7 @@ export interface MetricGroupsProperty {
     */
     readonly metricGroup?: string;
 }
-export class MetricGroupsPropertyOutputReference extends cdktn.ComplexObject {
+export class MetricGroupPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -520,7 +521,7 @@ export class MetricGroupsPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): MetricGroupsProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): MetricGroupProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -533,7 +534,7 @@ export class MetricGroupsPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: MetricGroupsProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: MetricGroupProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -567,8 +568,8 @@ export class MetricGroupsPropertyOutputReference extends cdktn.ComplexObject {
     }
 }
 
-export class MetricGroupsPropertyList extends cdktn.ComplexList {
-    public internalValue? : MetricGroupsProperty[] | cdktn.IResolvable
+export class MetricGroupPropertyList extends cdktn.ComplexList {
+    public internalValue? : MetricGroupProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -582,8 +583,8 @@ export class MetricGroupsPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): MetricGroupsPropertyOutputReference {
-        return new MetricGroupsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): MetricGroupPropertyOutputReference {
+        return new MetricGroupPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
 export interface MultiRegionPropertiesProperty {

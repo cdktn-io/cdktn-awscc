@@ -113,14 +113,15 @@ export class CcImage extends cdktn.TerraformResource {
 
     /** @internal */
     public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::ImageBuilder::Image",l:[
-        {ContainerRecipeArn:1,DeletionSettings:"@1",DistributionConfigurationArn:1,EnhancedImageMetadataEnabled:"b",ExecutionRole:1,ImagePipelineExecutionSettings:"@2",ImageRecipeArn:1,ImageScanningConfiguration:"@3",ImageTestsConfiguration:"@5",InfrastructureConfigurationArn:1,LoggingConfiguration:"@6",Tags:"<s>",Workflows:"[@7]"},
+        {ContainerRecipeArn:1,DeletionSettings:"@1",DistributionConfigurationArn:1,EnhancedImageMetadataEnabled:"b",ExecutionRole:1,ImagePipelineExecutionSettings:"@2",ImageRecipeArn:1,ImageScanningConfiguration:"@3",ImageTestsConfiguration:"@6",InfrastructureConfigurationArn:1,LoggingConfiguration:"@7",Tags:"<s>",Workflows:"[@8]"},
         {ExecutionRole:1},
         {DeploymentId:1,OnUpdate:"b"},
-        {EcrConfiguration:"@4",ImageScanningEnabled:"b"},
+        {EcrConfiguration:"@4",ImageScanningEnabled:"b",ImageScanningTypes:"[s]",ScanResultCondition:"@5"},
         {ContainerTags:"[s]",RepositoryName:1},
+        {FixAvailable:"b",MaximumSeverityLabel:1},
         {ImageTestsEnabled:"b",TimeoutMinutes:"n"},
         {LogGroupName:1},
-        {OnFailure:1,ParallelGroup:1,Parameters:"[@8]",WorkflowArn:1},
+        {OnFailure:1,ParallelGroup:1,Parameters:"[@9]",WorkflowArn:1},
         {Name:1,Value:"[s]"}
     ]}; }
     /** @internal */

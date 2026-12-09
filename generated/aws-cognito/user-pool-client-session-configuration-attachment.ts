@@ -18,7 +18,7 @@ export interface CcUserPoolClientSessionConfigurationAttachmentProps extends cdk
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cognito_user_pool_client_session_configuration_attachment#sso_session CcUserPoolClientSessionConfigurationAttachment#sso_session}
     */
-    readonly ssoSession: CcUserPoolClientSessionConfigurationAttachment.SsoSessionProperty;
+    readonly ssoSession: CcUserPoolClientSessionConfigurationAttachment.SSOSessionProperty;
     /**
     * The ID of the user pool.
     *
@@ -52,8 +52,9 @@ export class CcUserPoolClientSessionConfigurationAttachment extends cdktn.Terraf
       }
 
     /** @internal */
-    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"",l:[
-        {}
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Cognito::UserPoolClientSessionConfigurationAttachment",l:[
+        {ClientId:1,SSOSession:"@1",UserPoolId:1},
+        {MaxValidityMinutes:"n"}
     ]}; }
     /** @internal */
     public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcUserPoolClientSessionConfigurationAttachment { return cfnRuntime.fromCfn(CcUserPoolClientSessionConfigurationAttachment, scope, id, props, options); }
@@ -120,11 +121,11 @@ export class CcUserPoolClientSessionConfigurationAttachment extends cdktn.Terraf
     }
 
     // sso_session - computed: false, optional: false, required: true
-    private _ssoSession = new CcUserPoolClientSessionConfigurationAttachment.SsoSessionPropertyOutputReference(this, "sso_session");
+    private _ssoSession = new CcUserPoolClientSessionConfigurationAttachment.SSOSessionPropertyOutputReference(this, "sso_session");
     public get ssoSession() {
         return this._ssoSession;
     }
-    public putSsoSession(value: CcUserPoolClientSessionConfigurationAttachment.SsoSessionProperty) {
+    public putSsoSession(value: CcUserPoolClientSessionConfigurationAttachment.SSOSessionProperty) {
         this._ssoSession.internalValue = value;
     }
     // Temporarily expose input value. Use with caution.
@@ -152,7 +153,7 @@ export class CcUserPoolClientSessionConfigurationAttachment extends cdktn.Terraf
     protected synthesizeAttributes(): { [name: string]: any } {
         return {
             client_id: cdktn.stringToTerraform(this._clientId),
-            sso_session: ccUserPoolClientSessionConfigurationAttachmentSsoSessionPropertyToTerraform(this._ssoSession.internalValue),
+            sso_session: ccUserPoolClientSessionConfigurationAttachmentSSOSessionPropertyToTerraform(this._ssoSession.internalValue),
             user_pool_id: cdktn.stringToTerraform(this._userPoolId),
         };
     }
@@ -166,10 +167,10 @@ export class CcUserPoolClientSessionConfigurationAttachment extends cdktn.Terraf
                 storageClassType: "string",
             },
             sso_session: {
-                value: ccUserPoolClientSessionConfigurationAttachmentSsoSessionPropertyToHclTerraform(this._ssoSession.internalValue),
+                value: ccUserPoolClientSessionConfigurationAttachmentSSOSessionPropertyToHclTerraform(this._ssoSession.internalValue),
                 isBlock: true,
                 type: "struct",
-                storageClassType: "CcUserPoolClientSessionConfigurationAttachment.SsoSessionProperty",
+                storageClassType: "CcUserPoolClientSessionConfigurationAttachment.SSOSessionProperty",
             },
             user_pool_id: {
                 value: cdktn.stringToHclTerraform(this._userPoolId),
@@ -184,7 +185,7 @@ export class CcUserPoolClientSessionConfigurationAttachment extends cdktn.Terraf
     }
 }
 
-export function ccUserPoolClientSessionConfigurationAttachmentSsoSessionPropertyToTerraform(struct?: CcUserPoolClientSessionConfigurationAttachment.SsoSessionProperty | cdktn.IResolvable): any {
+export function ccUserPoolClientSessionConfigurationAttachmentSSOSessionPropertyToTerraform(struct?: CcUserPoolClientSessionConfigurationAttachment.SSOSessionProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -195,7 +196,7 @@ export function ccUserPoolClientSessionConfigurationAttachmentSsoSessionProperty
 }
 
 
-export function ccUserPoolClientSessionConfigurationAttachmentSsoSessionPropertyToHclTerraform(struct?: CcUserPoolClientSessionConfigurationAttachment.SsoSessionProperty | cdktn.IResolvable): any {
+export function ccUserPoolClientSessionConfigurationAttachmentSSOSessionPropertyToHclTerraform(struct?: CcUserPoolClientSessionConfigurationAttachment.SSOSessionProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -215,7 +216,7 @@ export function ccUserPoolClientSessionConfigurationAttachmentSsoSessionProperty
 
 
 export namespace CcUserPoolClientSessionConfigurationAttachment {
-export interface SsoSessionProperty {
+export interface SSOSessionProperty {
     /**
     * The maximum time in minutes since the last authentication during which this app client can reuse an existing managed login SSO session without asking the user to sign in again. 0 means the app client always asks the user to sign in.
     *
@@ -223,7 +224,7 @@ export interface SsoSessionProperty {
     */
     readonly maxValidityMinutes: number;
 }
-export class SsoSessionPropertyOutputReference extends cdktn.ComplexObject {
+export class SSOSessionPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -235,7 +236,7 @@ export class SsoSessionPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): SsoSessionProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): SSOSessionProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -248,7 +249,7 @@ export class SsoSessionPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: SsoSessionProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: SSOSessionProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;

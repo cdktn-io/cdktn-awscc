@@ -65,16 +65,21 @@ export class CcAssociation extends cdktn.TerraformResource {
 
     /** @internal */
     public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::DevOpsAgent::Association",l:[
-        {AgentSpaceId:1,Configuration:"@1",LinkedAssociationIds:"[s]",ServiceId:1},
-        {Aws:"@2",Azure:"@5",Dynatrace:"@6",EventChannel:"@7",GitHub:"@8",GitLab:"@9",MCPServer:"@10",MCPServerDatadog:"@11",MCPServerGrafana:"@12",MCPServerNewRelic:"@13",MCPServerSigV4:"@14",MCPServerSplunk:"@15",PagerDuty:"@16",ServiceNow:"@17",Slack:"@18",SourceAws:"@2"},
-        {AccountId:1,AccountType:1,AgentElevatedRoleArn:1,AssumableRoleArn:1,Resources:"[@3]",Tags:"[@4]"},
+        {AgentSpaceId:1,Capabilities:"@1",Configuration:"@6",LinkedAssociationIds:"[s]",ServiceId:1},
+        {CodeChangeRiskAnalysis:"@2",CodeChangeRiskAnalysisAutomatedTesting:"@5"},
+        {Enabled:"b",TriggerFilterGroups:"[@3]"},
+        {Events:"(s)",TargetBranches:"@4"},
+        {Patterns:"[s]"},
+        {Enabled:"b"},
+        {Aws:"@7",Azure:"@10",Dynatrace:"@11",EventChannel:"@12",GitHub:"@13",GitLab:"@14",MCPServer:"@15",MCPServerDatadog:"@16",MCPServerGrafana:"@17",MCPServerNewRelic:"@18",MCPServerSigV4:"@19",MCPServerSplunk:"@20",PagerDuty:"@21",ReleaseManagement:"@22",ServiceNow:"@25",Slack:"@26",SourceAws:"@7"},
+        {AccountId:1,AccountType:1,AgentElevatedRoleArn:1,AssumableRoleArn:1,Resources:"[@8]",Tags:"[@9]"},
         {ResourceArn:1,ResourceMetadata:"j",ResourceType:1},
         {Key:1,Value:1},
         {SubscriptionId:1},
         {EnableWebhookUpdates:"b",EnvId:1,Resources:"[s]"},
         {EnableWebhookUpdates:"b"},
-        {Owner:1,OwnerType:1,RepoId:1,RepoName:1},
-        {EnableWebhookUpdates:"b",InstanceIdentifier:1,ProjectId:1,ProjectPath:1},
+        {Owner:1,OwnerType:1,ReleaseManagementAssociationId:1,RepoId:1,RepoName:1},
+        {EnableWebhookUpdates:"b",InstanceIdentifier:1,ProjectId:1,ProjectPath:1,ReleaseManagementAssociationId:1},
         {Description:1,EnableWebhookUpdates:"b",Endpoint:1,Name:1,Tools:"[s]"},
         {Description:1,EnableWebhookUpdates:"b",EnabledElevatedTools:"[s]",Endpoint:1,Name:1},
         {EnableWebhookUpdates:"b",EnabledElevatedTools:"[s]",Endpoint:1,Tools:"[s]"},
@@ -82,10 +87,13 @@ export class CcAssociation extends cdktn.TerraformResource {
         {Tools:"[s]"},
         {Description:1,EnableWebhookUpdates:"b",Endpoint:1,Name:1},
         {CustomerEmail:1,EnableWebhookUpdates:"b",Services:"[s]"},
+        {Name:1,NetworkAccess:"@23"},
+        {PrivateAccess:"@24"},
+        {PrivateConnectionName:1,RuntimeRoleArn:1},
         {EnableWebhookUpdates:"b",InstanceId:1},
-        {Bidirectional:"@19",TransmissionTarget:"@20",WorkspaceId:1,WorkspaceName:1},
+        {Bidirectional:"@27",TransmissionTarget:"@28",WorkspaceId:1,WorkspaceName:1},
         {Enabled:"b",RoleArn:1},
-        {IncidentResponseTarget:"@21"},
+        {IncidentResponseTarget:"@29"},
         {ChannelId:1,ChannelName:1}
     ]}; }
     /** @internal */
@@ -280,7 +288,7 @@ export class CcAssociation extends cdktn.TerraformResource {
     }
 }
 
-export function ccAssociationTargetBranchesPropertyToTerraform(struct?: CcAssociation.TargetBranchesProperty | cdktn.IResolvable): any {
+export function ccAssociationPatternFilterPropertyToTerraform(struct?: CcAssociation.PatternFilterProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -291,7 +299,7 @@ export function ccAssociationTargetBranchesPropertyToTerraform(struct?: CcAssoci
 }
 
 
-export function ccAssociationTargetBranchesPropertyToHclTerraform(struct?: CcAssociation.TargetBranchesProperty | cdktn.IResolvable): any {
+export function ccAssociationPatternFilterPropertyToHclTerraform(struct?: CcAssociation.PatternFilterProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -310,19 +318,19 @@ export function ccAssociationTargetBranchesPropertyToHclTerraform(struct?: CcAss
 }
 
 
-export function ccAssociationTriggerFilterGroupsPropertyToTerraform(struct?: CcAssociation.TriggerFilterGroupsProperty | cdktn.IResolvable): any {
+export function ccAssociationTriggerFilterGroupPropertyToTerraform(struct?: CcAssociation.TriggerFilterGroupProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
         events: cdktn.listMapper(cdktn.stringToTerraform, false)(struct!.events),
-        target_branches: ccAssociationTargetBranchesPropertyToTerraform(struct!.targetBranches),
+        target_branches: ccAssociationPatternFilterPropertyToTerraform(struct!.targetBranches),
     }
 }
 
 
-export function ccAssociationTriggerFilterGroupsPropertyToHclTerraform(struct?: CcAssociation.TriggerFilterGroupsProperty | cdktn.IResolvable): any {
+export function ccAssociationTriggerFilterGroupPropertyToHclTerraform(struct?: CcAssociation.TriggerFilterGroupProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -335,10 +343,10 @@ export function ccAssociationTriggerFilterGroupsPropertyToHclTerraform(struct?: 
             storageClassType: "stringList",
         },
         target_branches: {
-            value: ccAssociationTargetBranchesPropertyToHclTerraform(struct!.targetBranches),
+            value: ccAssociationPatternFilterPropertyToHclTerraform(struct!.targetBranches),
             isBlock: true,
             type: "struct",
-            storageClassType: "TargetBranchesProperty",
+            storageClassType: "PatternFilterProperty",
         },
     };
 
@@ -347,19 +355,19 @@ export function ccAssociationTriggerFilterGroupsPropertyToHclTerraform(struct?: 
 }
 
 
-export function ccAssociationCodeChangeRiskAnalysisPropertyToTerraform(struct?: CcAssociation.CodeChangeRiskAnalysisProperty | cdktn.IResolvable): any {
+export function ccAssociationCapabilityConfigurationPropertyToTerraform(struct?: CcAssociation.CapabilityConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
         enabled: cdktn.booleanToTerraform(struct!.enabled),
-        trigger_filter_groups: cdktn.listMapper(ccAssociationTriggerFilterGroupsPropertyToTerraform, false)(struct!.triggerFilterGroups),
+        trigger_filter_groups: cdktn.listMapper(ccAssociationTriggerFilterGroupPropertyToTerraform, false)(struct!.triggerFilterGroups),
     }
 }
 
 
-export function ccAssociationCodeChangeRiskAnalysisPropertyToHclTerraform(struct?: CcAssociation.CodeChangeRiskAnalysisProperty | cdktn.IResolvable): any {
+export function ccAssociationCapabilityConfigurationPropertyToHclTerraform(struct?: CcAssociation.CapabilityConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -372,10 +380,10 @@ export function ccAssociationCodeChangeRiskAnalysisPropertyToHclTerraform(struct
             storageClassType: "boolean",
         },
         trigger_filter_groups: {
-            value: cdktn.listMapperHcl(ccAssociationTriggerFilterGroupsPropertyToHclTerraform, false)(struct!.triggerFilterGroups),
+            value: cdktn.listMapperHcl(ccAssociationTriggerFilterGroupPropertyToHclTerraform, false)(struct!.triggerFilterGroups),
             isBlock: true,
             type: "list",
-            storageClassType: "TriggerFilterGroupsPropertyList",
+            storageClassType: "TriggerFilterGroupPropertyList",
         },
     };
 
@@ -384,7 +392,7 @@ export function ccAssociationCodeChangeRiskAnalysisPropertyToHclTerraform(struct
 }
 
 
-export function ccAssociationCodeChangeRiskAnalysisAutomatedTestingPropertyToTerraform(struct?: CcAssociation.CodeChangeRiskAnalysisAutomatedTestingProperty | cdktn.IResolvable): any {
+export function ccAssociationAutomatedTestingCapabilityConfigurationPropertyToTerraform(struct?: CcAssociation.AutomatedTestingCapabilityConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -395,7 +403,7 @@ export function ccAssociationCodeChangeRiskAnalysisAutomatedTestingPropertyToTer
 }
 
 
-export function ccAssociationCodeChangeRiskAnalysisAutomatedTestingPropertyToHclTerraform(struct?: CcAssociation.CodeChangeRiskAnalysisAutomatedTestingProperty | cdktn.IResolvable): any {
+export function ccAssociationAutomatedTestingCapabilityConfigurationPropertyToHclTerraform(struct?: CcAssociation.AutomatedTestingCapabilityConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -420,8 +428,8 @@ export function ccAssociationCapabilitiesPropertyToTerraform(struct?: CcAssociat
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
-        code_change_risk_analysis: ccAssociationCodeChangeRiskAnalysisPropertyToTerraform(struct!.codeChangeRiskAnalysis),
-        code_change_risk_analysis_automated_testing: ccAssociationCodeChangeRiskAnalysisAutomatedTestingPropertyToTerraform(struct!.codeChangeRiskAnalysisAutomatedTesting),
+        code_change_risk_analysis: ccAssociationCapabilityConfigurationPropertyToTerraform(struct!.codeChangeRiskAnalysis),
+        code_change_risk_analysis_automated_testing: ccAssociationAutomatedTestingCapabilityConfigurationPropertyToTerraform(struct!.codeChangeRiskAnalysisAutomatedTesting),
     }
 }
 
@@ -433,16 +441,16 @@ export function ccAssociationCapabilitiesPropertyToHclTerraform(struct?: CcAssoc
     }
     const attrs = {
         code_change_risk_analysis: {
-            value: ccAssociationCodeChangeRiskAnalysisPropertyToHclTerraform(struct!.codeChangeRiskAnalysis),
+            value: ccAssociationCapabilityConfigurationPropertyToHclTerraform(struct!.codeChangeRiskAnalysis),
             isBlock: true,
             type: "struct",
-            storageClassType: "CodeChangeRiskAnalysisProperty",
+            storageClassType: "CapabilityConfigurationProperty",
         },
         code_change_risk_analysis_automated_testing: {
-            value: ccAssociationCodeChangeRiskAnalysisAutomatedTestingPropertyToHclTerraform(struct!.codeChangeRiskAnalysisAutomatedTesting),
+            value: ccAssociationAutomatedTestingCapabilityConfigurationPropertyToHclTerraform(struct!.codeChangeRiskAnalysisAutomatedTesting),
             isBlock: true,
             type: "struct",
-            storageClassType: "CodeChangeRiskAnalysisAutomatedTestingProperty",
+            storageClassType: "AutomatedTestingCapabilityConfigurationProperty",
         },
     };
 
@@ -1146,7 +1154,7 @@ export function ccAssociationPagerDutyConfigurationPropertyToHclTerraform(struct
 }
 
 
-export function ccAssociationPrivateAccessPropertyToTerraform(struct?: CcAssociation.PrivateAccessProperty | cdktn.IResolvable): any {
+export function ccAssociationPrivateNetworkAccessPropertyToTerraform(struct?: CcAssociation.PrivateNetworkAccessProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -1158,7 +1166,7 @@ export function ccAssociationPrivateAccessPropertyToTerraform(struct?: CcAssocia
 }
 
 
-export function ccAssociationPrivateAccessPropertyToHclTerraform(struct?: CcAssociation.PrivateAccessProperty | cdktn.IResolvable): any {
+export function ccAssociationPrivateNetworkAccessPropertyToHclTerraform(struct?: CcAssociation.PrivateNetworkAccessProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -1183,28 +1191,28 @@ export function ccAssociationPrivateAccessPropertyToHclTerraform(struct?: CcAsso
 }
 
 
-export function ccAssociationNetworkAccessPropertyToTerraform(struct?: CcAssociation.NetworkAccessProperty | cdktn.IResolvable): any {
+export function ccAssociationNetworkAccessConfigurationPropertyToTerraform(struct?: CcAssociation.NetworkAccessConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
-        private_access: ccAssociationPrivateAccessPropertyToTerraform(struct!.privateAccess),
+        private_access: ccAssociationPrivateNetworkAccessPropertyToTerraform(struct!.privateAccess),
     }
 }
 
 
-export function ccAssociationNetworkAccessPropertyToHclTerraform(struct?: CcAssociation.NetworkAccessProperty | cdktn.IResolvable): any {
+export function ccAssociationNetworkAccessConfigurationPropertyToHclTerraform(struct?: CcAssociation.NetworkAccessConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     const attrs = {
         private_access: {
-            value: ccAssociationPrivateAccessPropertyToHclTerraform(struct!.privateAccess),
+            value: ccAssociationPrivateNetworkAccessPropertyToHclTerraform(struct!.privateAccess),
             isBlock: true,
             type: "struct",
-            storageClassType: "PrivateAccessProperty",
+            storageClassType: "PrivateNetworkAccessProperty",
         },
     };
 
@@ -1213,19 +1221,19 @@ export function ccAssociationNetworkAccessPropertyToHclTerraform(struct?: CcAsso
 }
 
 
-export function ccAssociationReleaseManagementPropertyToTerraform(struct?: CcAssociation.ReleaseManagementProperty | cdktn.IResolvable): any {
+export function ccAssociationReleaseManagementConfigurationPropertyToTerraform(struct?: CcAssociation.ReleaseManagementConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
         name: cdktn.stringToTerraform(struct!.name),
-        network_access: ccAssociationNetworkAccessPropertyToTerraform(struct!.networkAccess),
+        network_access: ccAssociationNetworkAccessConfigurationPropertyToTerraform(struct!.networkAccess),
     }
 }
 
 
-export function ccAssociationReleaseManagementPropertyToHclTerraform(struct?: CcAssociation.ReleaseManagementProperty | cdktn.IResolvable): any {
+export function ccAssociationReleaseManagementConfigurationPropertyToHclTerraform(struct?: CcAssociation.ReleaseManagementConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -1238,10 +1246,10 @@ export function ccAssociationReleaseManagementPropertyToHclTerraform(struct?: Cc
             storageClassType: "string",
         },
         network_access: {
-            value: ccAssociationNetworkAccessPropertyToHclTerraform(struct!.networkAccess),
+            value: ccAssociationNetworkAccessConfigurationPropertyToHclTerraform(struct!.networkAccess),
             isBlock: true,
             type: "struct",
-            storageClassType: "NetworkAccessProperty",
+            storageClassType: "NetworkAccessConfigurationProperty",
         },
     };
 
@@ -1607,7 +1615,7 @@ export function ccAssociationServiceConfigurationPropertyToTerraform(struct?: Cc
         mcp_server_sig_v4: ccAssociationMCPServerSigV4ConfigurationPropertyToTerraform(struct!.mcpServerSigV4),
         mcp_server_splunk: ccAssociationMCPServerSplunkConfigurationPropertyToTerraform(struct!.mcpServerSplunk),
         pager_duty: ccAssociationPagerDutyConfigurationPropertyToTerraform(struct!.pagerDuty),
-        release_management: ccAssociationReleaseManagementPropertyToTerraform(struct!.releaseManagement),
+        release_management: ccAssociationReleaseManagementConfigurationPropertyToTerraform(struct!.releaseManagement),
         service_now: ccAssociationServiceNowConfigurationPropertyToTerraform(struct!.serviceNow),
         slack: ccAssociationSlackConfigurationPropertyToTerraform(struct!.slack),
         source_aws: ccAssociationSourceAwsConfigurationPropertyToTerraform(struct!.sourceAws),
@@ -1700,10 +1708,10 @@ export function ccAssociationServiceConfigurationPropertyToHclTerraform(struct?:
             storageClassType: "PagerDutyConfigurationProperty",
         },
         release_management: {
-            value: ccAssociationReleaseManagementPropertyToHclTerraform(struct!.releaseManagement),
+            value: ccAssociationReleaseManagementConfigurationPropertyToHclTerraform(struct!.releaseManagement),
             isBlock: true,
             type: "struct",
-            storageClassType: "ReleaseManagementProperty",
+            storageClassType: "ReleaseManagementConfigurationProperty",
         },
         service_now: {
             value: ccAssociationServiceNowConfigurationPropertyToHclTerraform(struct!.serviceNow),
@@ -1731,7 +1739,7 @@ export function ccAssociationServiceConfigurationPropertyToHclTerraform(struct?:
 
 
 export namespace CcAssociation {
-export interface TargetBranchesProperty {
+export interface PatternFilterProperty {
     /**
     * Anchored full-match regex patterns, for example 'main' or 'release/.*'
     *
@@ -1739,7 +1747,7 @@ export interface TargetBranchesProperty {
     */
     readonly patterns?: string[];
 }
-export class TargetBranchesPropertyOutputReference extends cdktn.ComplexObject {
+export class PatternFilterPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -1751,7 +1759,7 @@ export class TargetBranchesPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): TargetBranchesProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): PatternFilterProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -1764,7 +1772,7 @@ export class TargetBranchesPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: TargetBranchesProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: PatternFilterProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -1797,7 +1805,7 @@ export class TargetBranchesPropertyOutputReference extends cdktn.ComplexObject {
         return this._patterns;
     }
 }
-export interface TriggerFilterGroupsProperty {
+export interface TriggerFilterGroupProperty {
     /**
     * Passes when the webhook event is one of the listed events
     *
@@ -1809,9 +1817,9 @@ export interface TriggerFilterGroupsProperty {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/devopsagent_association#target_branches CcAssociation#target_branches}
     */
-    readonly targetBranches?: TargetBranchesProperty;
+    readonly targetBranches?: PatternFilterProperty;
 }
-export class TriggerFilterGroupsPropertyOutputReference extends cdktn.ComplexObject {
+export class TriggerFilterGroupPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -1825,7 +1833,7 @@ export class TriggerFilterGroupsPropertyOutputReference extends cdktn.ComplexObj
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): TriggerFilterGroupsProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): TriggerFilterGroupProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -1842,7 +1850,7 @@ export class TriggerFilterGroupsPropertyOutputReference extends cdktn.ComplexObj
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: TriggerFilterGroupsProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: TriggerFilterGroupProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -1878,11 +1886,11 @@ export class TriggerFilterGroupsPropertyOutputReference extends cdktn.ComplexObj
     }
 
     // target_branches - computed: true, optional: true, required: false
-    private _targetBranches = new TargetBranchesPropertyOutputReference(this, "target_branches");
+    private _targetBranches = new PatternFilterPropertyOutputReference(this, "target_branches");
     public get targetBranches() {
         return this._targetBranches;
     }
-    public putTargetBranches(value: TargetBranchesProperty) {
+    public putTargetBranches(value: PatternFilterProperty) {
         this._targetBranches.internalValue = value;
     }
     public resetTargetBranches() {
@@ -1894,8 +1902,8 @@ export class TriggerFilterGroupsPropertyOutputReference extends cdktn.ComplexObj
     }
 }
 
-export class TriggerFilterGroupsPropertyList extends cdktn.ComplexList {
-    public internalValue? : TriggerFilterGroupsProperty[] | cdktn.IResolvable
+export class TriggerFilterGroupPropertyList extends cdktn.ComplexList {
+    public internalValue? : TriggerFilterGroupProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -1909,11 +1917,11 @@ export class TriggerFilterGroupsPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): TriggerFilterGroupsPropertyOutputReference {
-        return new TriggerFilterGroupsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): TriggerFilterGroupPropertyOutputReference {
+        return new TriggerFilterGroupPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
-export interface CodeChangeRiskAnalysisProperty {
+export interface CapabilityConfigurationProperty {
     /**
     * Whether the capability is enabled for this association
     *
@@ -1925,9 +1933,9 @@ export interface CodeChangeRiskAnalysisProperty {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/devopsagent_association#trigger_filter_groups CcAssociation#trigger_filter_groups}
     */
-    readonly triggerFilterGroups?: TriggerFilterGroupsProperty[] | cdktn.IResolvable;
+    readonly triggerFilterGroups?: TriggerFilterGroupProperty[] | cdktn.IResolvable;
 }
-export class CodeChangeRiskAnalysisPropertyOutputReference extends cdktn.ComplexObject {
+export class CapabilityConfigurationPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -1939,7 +1947,7 @@ export class CodeChangeRiskAnalysisPropertyOutputReference extends cdktn.Complex
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): CodeChangeRiskAnalysisProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): CapabilityConfigurationProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -1956,7 +1964,7 @@ export class CodeChangeRiskAnalysisPropertyOutputReference extends cdktn.Complex
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: CodeChangeRiskAnalysisProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: CapabilityConfigurationProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -1992,11 +2000,11 @@ export class CodeChangeRiskAnalysisPropertyOutputReference extends cdktn.Complex
     }
 
     // trigger_filter_groups - computed: true, optional: true, required: false
-    private _triggerFilterGroups = new TriggerFilterGroupsPropertyList(this, "trigger_filter_groups", false);
+    private _triggerFilterGroups = new TriggerFilterGroupPropertyList(this, "trigger_filter_groups", false);
     public get triggerFilterGroups() {
         return this._triggerFilterGroups;
     }
-    public putTriggerFilterGroups(value: TriggerFilterGroupsProperty[] | cdktn.IResolvable) {
+    public putTriggerFilterGroups(value: TriggerFilterGroupProperty[] | cdktn.IResolvable) {
         this._triggerFilterGroups.internalValue = value;
     }
     public resetTriggerFilterGroups() {
@@ -2007,7 +2015,7 @@ export class CodeChangeRiskAnalysisPropertyOutputReference extends cdktn.Complex
         return this._triggerFilterGroups.internalValue;
     }
 }
-export interface CodeChangeRiskAnalysisAutomatedTestingProperty {
+export interface AutomatedTestingCapabilityConfigurationProperty {
     /**
     * Whether the capability is enabled for this association
     *
@@ -2015,7 +2023,7 @@ export interface CodeChangeRiskAnalysisAutomatedTestingProperty {
     */
     readonly enabled?: boolean | cdktn.IResolvable;
 }
-export class CodeChangeRiskAnalysisAutomatedTestingPropertyOutputReference extends cdktn.ComplexObject {
+export class AutomatedTestingCapabilityConfigurationPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -2027,7 +2035,7 @@ export class CodeChangeRiskAnalysisAutomatedTestingPropertyOutputReference exten
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): CodeChangeRiskAnalysisAutomatedTestingProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): AutomatedTestingCapabilityConfigurationProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -2040,7 +2048,7 @@ export class CodeChangeRiskAnalysisAutomatedTestingPropertyOutputReference exten
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: CodeChangeRiskAnalysisAutomatedTestingProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: AutomatedTestingCapabilityConfigurationProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -2079,13 +2087,13 @@ export interface CapabilitiesProperty {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/devopsagent_association#code_change_risk_analysis CcAssociation#code_change_risk_analysis}
     */
-    readonly codeChangeRiskAnalysis?: CodeChangeRiskAnalysisProperty;
+    readonly codeChangeRiskAnalysis?: CapabilityConfigurationProperty;
     /**
     * Configuration for code change risk analysis automated testing, in which AWS DevOps Agent also runs tests against the change during the analysis.
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/devopsagent_association#code_change_risk_analysis_automated_testing CcAssociation#code_change_risk_analysis_automated_testing}
     */
-    readonly codeChangeRiskAnalysisAutomatedTesting?: CodeChangeRiskAnalysisAutomatedTestingProperty;
+    readonly codeChangeRiskAnalysisAutomatedTesting?: AutomatedTestingCapabilityConfigurationProperty;
 }
 export class CapabilitiesPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
@@ -2136,11 +2144,11 @@ export class CapabilitiesPropertyOutputReference extends cdktn.ComplexObject {
     }
 
     // code_change_risk_analysis - computed: true, optional: true, required: false
-    private _codeChangeRiskAnalysis = new CodeChangeRiskAnalysisPropertyOutputReference(this, "code_change_risk_analysis");
+    private _codeChangeRiskAnalysis = new CapabilityConfigurationPropertyOutputReference(this, "code_change_risk_analysis");
     public get codeChangeRiskAnalysis() {
         return this._codeChangeRiskAnalysis;
     }
-    public putCodeChangeRiskAnalysis(value: CodeChangeRiskAnalysisProperty) {
+    public putCodeChangeRiskAnalysis(value: CapabilityConfigurationProperty) {
         this._codeChangeRiskAnalysis.internalValue = value;
     }
     public resetCodeChangeRiskAnalysis() {
@@ -2152,11 +2160,11 @@ export class CapabilitiesPropertyOutputReference extends cdktn.ComplexObject {
     }
 
     // code_change_risk_analysis_automated_testing - computed: true, optional: true, required: false
-    private _codeChangeRiskAnalysisAutomatedTesting = new CodeChangeRiskAnalysisAutomatedTestingPropertyOutputReference(this, "code_change_risk_analysis_automated_testing");
+    private _codeChangeRiskAnalysisAutomatedTesting = new AutomatedTestingCapabilityConfigurationPropertyOutputReference(this, "code_change_risk_analysis_automated_testing");
     public get codeChangeRiskAnalysisAutomatedTesting() {
         return this._codeChangeRiskAnalysisAutomatedTesting;
     }
-    public putCodeChangeRiskAnalysisAutomatedTesting(value: CodeChangeRiskAnalysisAutomatedTestingProperty) {
+    public putCodeChangeRiskAnalysisAutomatedTesting(value: AutomatedTestingCapabilityConfigurationProperty) {
         this._codeChangeRiskAnalysisAutomatedTesting.internalValue = value;
     }
     public resetCodeChangeRiskAnalysisAutomatedTesting() {
@@ -4177,7 +4185,7 @@ export class PagerDutyConfigurationPropertyOutputReference extends cdktn.Complex
         return this._services;
     }
 }
-export interface PrivateAccessProperty {
+export interface PrivateNetworkAccessProperty {
     /**
     * Name of the private connection that supplies the VPC configuration for this release management environment
     *
@@ -4191,7 +4199,7 @@ export interface PrivateAccessProperty {
     */
     readonly runtimeRoleArn?: string;
 }
-export class PrivateAccessPropertyOutputReference extends cdktn.ComplexObject {
+export class PrivateNetworkAccessPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -4203,7 +4211,7 @@ export class PrivateAccessPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): PrivateAccessProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): PrivateNetworkAccessProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -4220,7 +4228,7 @@ export class PrivateAccessPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: PrivateAccessProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: PrivateNetworkAccessProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -4271,15 +4279,15 @@ export class PrivateAccessPropertyOutputReference extends cdktn.ComplexObject {
         return this._runtimeRoleArn;
     }
 }
-export interface NetworkAccessProperty {
+export interface NetworkAccessConfigurationProperty {
     /**
     * Private network access to your application inside a VPC, reached through a private connection
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/devopsagent_association#private_access CcAssociation#private_access}
     */
-    readonly privateAccess?: PrivateAccessProperty;
+    readonly privateAccess?: PrivateNetworkAccessProperty;
 }
-export class NetworkAccessPropertyOutputReference extends cdktn.ComplexObject {
+export class NetworkAccessConfigurationPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -4291,7 +4299,7 @@ export class NetworkAccessPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): NetworkAccessProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): NetworkAccessConfigurationProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -4304,7 +4312,7 @@ export class NetworkAccessPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: NetworkAccessProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: NetworkAccessConfigurationProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -4322,11 +4330,11 @@ export class NetworkAccessPropertyOutputReference extends cdktn.ComplexObject {
     }
 
     // private_access - computed: true, optional: true, required: false
-    private _privateAccess = new PrivateAccessPropertyOutputReference(this, "private_access");
+    private _privateAccess = new PrivateNetworkAccessPropertyOutputReference(this, "private_access");
     public get privateAccess() {
         return this._privateAccess;
     }
-    public putPrivateAccess(value: PrivateAccessProperty) {
+    public putPrivateAccess(value: PrivateNetworkAccessProperty) {
         this._privateAccess.internalValue = value;
     }
     public resetPrivateAccess() {
@@ -4337,7 +4345,7 @@ export class NetworkAccessPropertyOutputReference extends cdktn.ComplexObject {
         return this._privateAccess.internalValue;
     }
 }
-export interface ReleaseManagementProperty {
+export interface ReleaseManagementConfigurationProperty {
     /**
     * The name for this release management environment
     *
@@ -4349,9 +4357,9 @@ export interface ReleaseManagementProperty {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/devopsagent_association#network_access CcAssociation#network_access}
     */
-    readonly networkAccess?: NetworkAccessProperty;
+    readonly networkAccess?: NetworkAccessConfigurationProperty;
 }
-export class ReleaseManagementPropertyOutputReference extends cdktn.ComplexObject {
+export class ReleaseManagementConfigurationPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -4363,7 +4371,7 @@ export class ReleaseManagementPropertyOutputReference extends cdktn.ComplexObjec
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): ReleaseManagementProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): ReleaseManagementConfigurationProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -4380,7 +4388,7 @@ export class ReleaseManagementPropertyOutputReference extends cdktn.ComplexObjec
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: ReleaseManagementProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: ReleaseManagementConfigurationProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -4416,11 +4424,11 @@ export class ReleaseManagementPropertyOutputReference extends cdktn.ComplexObjec
     }
 
     // network_access - computed: true, optional: true, required: false
-    private _networkAccess = new NetworkAccessPropertyOutputReference(this, "network_access");
+    private _networkAccess = new NetworkAccessConfigurationPropertyOutputReference(this, "network_access");
     public get networkAccess() {
         return this._networkAccess;
     }
-    public putNetworkAccess(value: NetworkAccessProperty) {
+    public putNetworkAccess(value: NetworkAccessConfigurationProperty) {
         this._networkAccess.internalValue = value;
     }
     public resetNetworkAccess() {
@@ -5475,7 +5483,7 @@ export interface ServiceConfigurationProperty {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/devopsagent_association#release_management CcAssociation#release_management}
     */
-    readonly releaseManagement?: ReleaseManagementProperty;
+    readonly releaseManagement?: ReleaseManagementConfigurationProperty;
     /**
     * ServiceNow integration configuration
     *
@@ -5842,11 +5850,11 @@ export class ServiceConfigurationPropertyOutputReference extends cdktn.ComplexOb
     }
 
     // release_management - computed: true, optional: true, required: false
-    private _releaseManagement = new ReleaseManagementPropertyOutputReference(this, "release_management");
+    private _releaseManagement = new ReleaseManagementConfigurationPropertyOutputReference(this, "release_management");
     public get releaseManagement() {
         return this._releaseManagement;
     }
-    public putReleaseManagement(value: ReleaseManagementProperty) {
+    public putReleaseManagement(value: ReleaseManagementConfigurationProperty) {
         this._releaseManagement.internalValue = value;
     }
     public resetReleaseManagement() {

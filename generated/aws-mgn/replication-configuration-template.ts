@@ -90,7 +90,7 @@ export interface CcReplicationConfigurationTemplateProps extends cdktn.Terraform
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mgn_replication_configuration_template#tags CcReplicationConfigurationTemplate#tags}
     */
-    readonly tags?: CcReplicationConfigurationTemplate.TagsProperty[] | cdktn.IResolvable;
+    readonly tags?: CcReplicationConfigurationTemplate.TagProperty[] | cdktn.IResolvable;
     /**
     * Whether to use a dedicated Replication Server in the replication staging area.
     *
@@ -130,8 +130,9 @@ export class CcReplicationConfigurationTemplate extends cdktn.TerraformResource 
       }
 
     /** @internal */
-    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"",l:[
-        {}
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::MGN::ReplicationConfigurationTemplate",l:[
+        {AssociateDefaultSecurityGroup:"b",BandwidthThrottling:"n",CreatePublicIP:"b",DataPlaneRouting:1,DefaultLargeStagingDiskType:1,EbsEncryption:1,EbsEncryptionKeyArn:1,InternetProtocol:1,ReplicationServerInstanceType:1,ReplicationServersSecurityGroupsIDs:"[s]",StagingAreaSubnetId:1,StagingAreaTags:"<s>",StoreSnapshotOnLocalZone:"b",Tags:"[@1]",UseDedicatedReplicationServer:"b",UseFipsEndpoint:"b"},
+        {Key:1,Value:1}
     ]}; }
     /** @internal */
     public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcReplicationConfigurationTemplate { return cfnRuntime.fromCfn(CcReplicationConfigurationTemplate, scope, id, props, options); }
@@ -386,11 +387,11 @@ export class CcReplicationConfigurationTemplate extends cdktn.TerraformResource 
     }
 
     // tags - computed: true, optional: true, required: false
-    private _tags = new CcReplicationConfigurationTemplate.TagsPropertyList(this, "tags", false);
+    private _tags = new CcReplicationConfigurationTemplate.TagPropertyList(this, "tags", false);
     public get tags() {
         return this._tags;
     }
-    public putTags(value: CcReplicationConfigurationTemplate.TagsProperty[] | cdktn.IResolvable) {
+    public putTags(value: CcReplicationConfigurationTemplate.TagProperty[] | cdktn.IResolvable) {
         this._tags.internalValue = value;
     }
     public resetTags() {
@@ -449,7 +450,7 @@ export class CcReplicationConfigurationTemplate extends cdktn.TerraformResource 
             staging_area_subnet_id: cdktn.stringToTerraform(this._stagingAreaSubnetId),
             staging_area_tags: cdktn.hashMapper(cdktn.stringToTerraform)(this._stagingAreaTags),
             store_snapshot_on_local_zone: cdktn.booleanToTerraform(this._storeSnapshotOnLocalZone),
-            tags: cdktn.listMapper(ccReplicationConfigurationTemplateTagsPropertyToTerraform, false)(this._tags.internalValue),
+            tags: cdktn.listMapper(ccReplicationConfigurationTemplateTagPropertyToTerraform, false)(this._tags.internalValue),
             use_dedicated_replication_server: cdktn.booleanToTerraform(this._useDedicatedReplicationServer),
             use_fips_endpoint: cdktn.booleanToTerraform(this._useFipsEndpoint),
         };
@@ -536,10 +537,10 @@ export class CcReplicationConfigurationTemplate extends cdktn.TerraformResource 
                 storageClassType: "boolean",
             },
             tags: {
-                value: cdktn.listMapperHcl(ccReplicationConfigurationTemplateTagsPropertyToHclTerraform, false)(this._tags.internalValue),
+                value: cdktn.listMapperHcl(ccReplicationConfigurationTemplateTagPropertyToHclTerraform, false)(this._tags.internalValue),
                 isBlock: true,
                 type: "list",
-                storageClassType: "CcReplicationConfigurationTemplate.TagsPropertyList",
+                storageClassType: "CcReplicationConfigurationTemplate.TagPropertyList",
             },
             use_dedicated_replication_server: {
                 value: cdktn.booleanToHclTerraform(this._useDedicatedReplicationServer),
@@ -560,7 +561,7 @@ export class CcReplicationConfigurationTemplate extends cdktn.TerraformResource 
     }
 }
 
-export function ccReplicationConfigurationTemplateTagsPropertyToTerraform(struct?: CcReplicationConfigurationTemplate.TagsProperty | cdktn.IResolvable): any {
+export function ccReplicationConfigurationTemplateTagPropertyToTerraform(struct?: CcReplicationConfigurationTemplate.TagProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -572,7 +573,7 @@ export function ccReplicationConfigurationTemplateTagsPropertyToTerraform(struct
 }
 
 
-export function ccReplicationConfigurationTemplateTagsPropertyToHclTerraform(struct?: CcReplicationConfigurationTemplate.TagsProperty | cdktn.IResolvable): any {
+export function ccReplicationConfigurationTemplateTagPropertyToHclTerraform(struct?: CcReplicationConfigurationTemplate.TagProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -598,7 +599,7 @@ export function ccReplicationConfigurationTemplateTagsPropertyToHclTerraform(str
 
 
 export namespace CcReplicationConfigurationTemplate {
-export interface TagsProperty {
+export interface TagProperty {
     /**
     * The key name of the tag.
     *
@@ -612,7 +613,7 @@ export interface TagsProperty {
     */
     readonly value?: string;
 }
-export class TagsPropertyOutputReference extends cdktn.ComplexObject {
+export class TagPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -626,7 +627,7 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): TagsProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): TagProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -643,7 +644,7 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: TagsProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: TagProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -695,8 +696,8 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
     }
 }
 
-export class TagsPropertyList extends cdktn.ComplexList {
-    public internalValue? : TagsProperty[] | cdktn.IResolvable
+export class TagPropertyList extends cdktn.ComplexList {
+    public internalValue? : TagProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -710,8 +711,8 @@ export class TagsPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): TagsPropertyOutputReference {
-        return new TagsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): TagPropertyOutputReference {
+        return new TagPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
 }

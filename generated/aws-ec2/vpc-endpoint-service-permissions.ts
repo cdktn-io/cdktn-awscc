@@ -49,7 +49,7 @@ export class CcVPCEndpointServicePermissions extends cdktn.TerraformResource {
 
     /** @internal */
     public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::EC2::VPCEndpointServicePermissions",l:[
-        {AllowedPrincipals:"[s]",ServiceId:1}
+        {AllowedPrincipals:"[s]",ServiceId:1,TransitGatewayAttachmentAllowedPrincipals:"[s]"}
     ]}; }
     /** @internal */
     public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcVPCEndpointServicePermissions { return cfnRuntime.fromCfn(CcVPCEndpointServicePermissions, scope, id, props, options); }
