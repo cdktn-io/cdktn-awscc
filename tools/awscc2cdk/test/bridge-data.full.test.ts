@@ -100,6 +100,18 @@ full("bridge data over the full awscc schema", () => {
     expect(bad).toEqual([]);
   });
 
+  it("AWS::Lambda::Function: two CFN spellings (KmsKeyArn, DurableConfig.KMSKeyArn) both map to kms_key_arn", () => {
+    // cdktn-io/awscc 1.112.1: one tf name at two levels; the flat map is keyed by CFN name, so both survive.
+    expect(resource("aws-lambda", "AWS::Lambda::Function").properties).toMatchObject({
+      KmsKeyArn: "kms_key_arn",
+      KMSKeyArn: "kms_key_arn",
+      DurableConfig: "durable_config",
+      AcceleratorConfig: "accelerator_config",
+      RuntimeConfig: "runtime_config",
+      S3FilesConfig: "s3_files_config",
+    });
+  });
+
   it("top-level CFN `Id` properties map to <resource>_id", () => {
     // Pins the guard in buildResourceCfnPropertyMap against real resources (also the Cc* statics' source).
     expect(resource("aws-iotfleetwise", "AWS::IoTFleetWise::Fleet").properties.Id).toBe("fleet_id");
