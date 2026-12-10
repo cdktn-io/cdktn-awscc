@@ -29,6 +29,8 @@ import {
 
 /** same counts as step6.full-emit.test.ts: cdktn-io/awscc 1.112.1 over the effective scope map */
 const MODULE_DIRS = 304;
+/** the resource modules plus the provider module (provider.test.ts) */
+const SUBMODULES = MODULE_DIRS + 1;
 const RESOURCE_FILES = 1794;
 const jsiiRun = process.env.RUN_FULL_JSII === "1" ? describe : describe.skip;
 
@@ -159,7 +161,7 @@ jsiiRun("jsii + jsii-pacmak over the whole provider (RUN_FULL_JSII=1)", () => {
     expect(fs.existsSync(assemblyPath)).toBe(true);
     const assembly = JSON.parse(fs.readFileSync(assemblyPath, "utf8"));
     const submodules = Object.keys(assembly.submodules ?? {});
-    expect(submodules.length).toBe(MODULE_DIRS);
+    expect(submodules.length).toBe(SUBMODULES);
     expect(submodules).toContain("@cdktn/awscc.aws_ec2");
     expect(assembly.types["@cdktn/awscc.aws_ec2.CcVPC"]).toBeDefined();
     expect(Object.keys(assembly.types).length).toBeGreaterThan(RESOURCE_FILES);
@@ -242,7 +244,7 @@ describe("test/out/full-build-metrics.json", () => {
       expect([k, typeof m.pacmak_python?.[k]]).toEqual([k, "number"]);
       expect(m.pacmak_python[k]).toBeGreaterThan(0);
     }
-    expect(m.jsii.submodules).toBe(MODULE_DIRS);
+    expect(m.jsii.submodules).toBe(SUBMODULES);
   });
 });
 

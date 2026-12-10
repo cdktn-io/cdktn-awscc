@@ -39,18 +39,25 @@ const full = process.env.RUN_FULL === "1" ? describe : describe.skip;
 const isShard = (f: string) => /-structs\d+\.ts$/.test(f);
 const sha256 = (file: string) => crypto.createHash("sha256").update(fs.readFileSync(file)).digest("hex");
 
+/** the provider class's module (provider.test.ts): exported like a resource module, holds no resource */
+const PROVIDER_MODULE = "provider";
+
 let files: string[];
+/** every module directory, the provider's included */
+let barrelModules: string[];
+/** the resource modules */
 let modules: string[];
 
 beforeAll(() => {
   files = listFiles(generatedDir).filter((f) => f !== ".gitkeep" && f !== ".gitattributes");
-  modules = [...new Set(files.filter((f) => f.includes("/")).map((f) => f.split("/")[0]))].sort();
+  barrelModules = [...new Set(files.filter((f) => f.includes("/")).map((f) => f.split("/")[0]))].sort();
+  modules = barrelModules.filter((m) => m !== PROVIDER_MODULE);
 });
 
 describe("the committed generated/ tree", () => {
   it(`holds ${RESOURCE_FILES} resource files`, () => {
     const resourceFiles = files.filter(
-      (f) => f.includes("/") && f.endsWith(".ts") && !f.endsWith("/index.ts") && !isShard(f),
+      (f) => f.includes("/") && f.endsWith(".ts") && !f.endsWith("/index.ts") && !isShard(f) && !f.startsWith(`${PROVIDER_MODULE}/`),
     );
     expect(resourceFiles.length).toBe(RESOURCE_FILES);
   });
@@ -61,6 +68,12 @@ describe("the committed generated/ tree", () => {
       expect([m, files.includes(`${m}/index.ts`)]).toEqual([m, true]);
       expect([m, files.includes(`${m}/.jsiirc.json`)]).toEqual([m, true]);
     }
+  });
+
+  it("holds the provider module: provider.ts, index.ts and .jsiirc.json", () => {
+    expect(files.filter((f) => f.startsWith(`${PROVIDER_MODULE}/`)).sort()).toEqual(
+      [`${PROVIDER_MODULE}/.jsiirc.json`, `${PROVIDER_MODULE}/index.ts`, `${PROVIDER_MODULE}/provider.ts`],
+    );
   });
 
   it("emits no module that has no resources", () => {
@@ -79,7 +92,7 @@ describe("the committed generated/ tree", () => {
   it("has a root barrel exporting every module under its snake_case symbol", () => {
     const src = fs.readFileSync(path.join(generatedDir, "index.ts"), "utf8");
     const lines = src.split(/\r?\n/).filter((l) => l.trim().startsWith("export"));
-    const expected = modules.map((m) => `export * as ${m.replace(/-/g, "_")} from './${m}';`);
+    const expected = barrelModules.map((m) => `export * as ${m.replace(/-/g, "_")} from './${m}';`);
     expect(lines.map((l) => l.trim().replace(/"/g, "'"))).toEqual(expected);
   });
 
@@ -116,7 +129,7 @@ describe("the committed generated/ tree", () => {
 
   it("has a package.exports.json with the root plus one entry per module", () => {
     const exports = JSON.parse(fs.readFileSync(packageExportsPath, "utf8"));
-    expect(Object.keys(exports).sort()).toEqual([".", ...modules.map((m) => `./${m}`)].sort());
+    expect(Object.keys(exports).sort()).toEqual([".", ...barrelModules.map((m) => `./${m}`)].sort());
     // Iteration 3b, finding 3: the exports map lives in a package.json one level *above*
     // `generated/`, so every target is prefixed with `./generated/`.
     expect(exports["."]).toEqual({ types: "./generated/index.d.ts", default: "./generated/index.js" });

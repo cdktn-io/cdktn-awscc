@@ -29,15 +29,17 @@ What changed from the vendored originals, and why:
   `ccVPCTagsPropertyToTerraform`, not `tagsPropertyToTerraform` — so they are qualified too, just
   by resource rather than by namespace.
 * **`models/resource-model.ts`** — `configStructName` is public (was `private`) so it can be
-  renamed; the provider/data-source/ephemeral-resource branches are dropped (awscc's terraform
-  schema only ever has managed resources).
+  renamed; the data-source/ephemeral-resource branches are dropped (awscc's terraform schema only
+  has managed resources and the provider block). `isProvider` switches it to the provider block:
+  `TerraformProvider` parent, a `ProviderConfigStruct` (no meta-arguments), the provider docs link.
 * **`resource-parser.ts`** — rewritten as a single `parseResourceAttributes()` entry point with no
   cross-resource state (the vendored `Parser` shares `classNames`/`usedBaseNames` across every
   resource in a provider, by design, to keep flat top-level names unique; grouped output never has
   that problem — every resource's structs live in their own `namespace`, so nothing needs to be
   unique *across* resources). Every struct is given a temporary name and its full `path`; renaming
-  happens afterward in `grouped-generate.ts`. Baggage this iteration doesn't need — providers, data
-  sources, ephemeral resources, provider-defined functions — is dropped.
+  happens afterward in `grouped-generate.ts`. Baggage this iteration doesn't need — data sources,
+  ephemeral resources, provider-defined functions — is dropped. `parseProviderAttributes()` parses
+  the provider block the vendored way: provider attributes, plus the undeclared `alias`.
 * **`emitter/struct-emitter.ts`** — split into three entry points instead of one `emit()`:
   `emitStructInterface` (interface only, into the namespace body), `emitStructClass` (the
   `OutputReference`/`List`/`Map` wrapper classes, also into the namespace body) and
@@ -46,8 +48,13 @@ What changed from the vendored originals, and why:
   referenced directly as a template string rather than through `attribute-type-model.ts`). No
   sharding (`emitNamespacedStructs`/`STRUCT_SHARDING_THRESHOLD`): plan §5 defers cross-file
   namespace sharding to step 5; see CONTRACT.md "Exclusions".
-* **`emitter/resource-emitter.ts`** — same trim as `resource-model.ts` (managed resources only, no
-  provider-defined-functions getter).
+* **`emitter/resource-emitter.ts`** — managed resources only, no provider-defined-functions getter.
+* **`emitter/provider-emitter.ts`** — the vendored provider branch of `resource-emitter.ts`, emitted
+  by `grouped-generate.ts` into `generated/provider/`. Its struct names carry the class name
+  (`AwsccProviderAssumeRole`), so it runs with an empty mapper prefix and no namespace qualifier. The
+  `required_providers` version is `providerVersionConstraint` only (cdktn renders `providerVersion`
+  first, which would pin the exact version): `>= X.Y.Z, < (X+1).0.0` unless the config's
+  `versionConstraint` is set.
 * **`emitter/attributes-emitter.ts`** — unchanged logic, copied only so it resolves its sibling
   imports against this directory's `models/` (which carries the qualification behaviour above).
 

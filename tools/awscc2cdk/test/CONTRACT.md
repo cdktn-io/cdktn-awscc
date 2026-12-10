@@ -1793,3 +1793,23 @@ contains a 0x00 byte — every byte, not just the first 8000 git itself looks at
 allowlist and no extension filter: the repo tracks no binary-by-design assets, so adding one is
 exactly what should trip this and prompt an explicit exemption. Cost is ~2,175 files / ~78 MB read
 once (dominated by `generated/`), well under a second, so it stays in the plain `pnpm test` suite.
+
+# Post-freeze — the provider class (2026-12-10)
+
+Whole-tree runs (`manifest: true`, or `provider: true`) also emit `generated/provider/` (`provider.ts`, `index.ts`,
+`.jsiirc.json`): `AwsccProvider` and `AwsccProviderConfig` from the schema's provider block, exported from the root
+barrel as `provider` and in the exports map as `./provider`, like a resource module. A filtered run emits what it did
+before. The provider module holds no resource, so these read-only tests were adjusted, not rewritten:
+
+* `step6.full-emit.test.ts`: the resource-file and module counts (1794, 304) and the per-module resource checks
+  exclude `provider/`; the root barrel and exports map checks include it; a new case pins its three files.
+* `iter5.go-case.test.ts`: the naming-grammar case skips `provider/` (`AwsccProvider*` are the prebuilt bindings'
+  names, not `Cc*`); the case-collision case still covers it.
+* `from-cfn.census.test.ts` (`RUN_FULL=1`): the class census skips the `provider` export (`AwsccProvider` has a
+  `tfResourceType` but no CloudFormation shape).
+* `step6.full-jsii.test.ts`: the assembly's submodules count `SUBMODULES = MODULE_DIRS + 1`. (`step7.lazify.test.ts`
+  is unchanged: it counts only the `aws_*` root getters.)
+
+`provider.test.ts` (new) synthesizes the committed `generated/provider` through cdktn: the `provider` block,
+`required_providers.awscc` (`source = "cdktn-io/awscc"`, `version = ">= <PROVIDER_VERSION>, < <major+1>.0.0"`),
+`versionConstraint`, an alias selected by a resource, nested objects; and that a filtered run emits no provider.

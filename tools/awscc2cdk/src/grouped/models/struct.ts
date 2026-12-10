@@ -134,3 +134,10 @@ export class ConfigStruct extends Struct {
     return ` extends cdktn.${this.extendsClass}`;
   }
 }
+
+/** The provider's config struct: the vendored generator emits it with no base interface (no meta-arguments). */
+export class ProviderConfigStruct extends ConfigStruct {
+  public get extends(): string {
+    return "";
+  }
+}

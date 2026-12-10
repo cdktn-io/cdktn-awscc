@@ -17,10 +17,10 @@ import * as path from "node:path";
 import { CodeMaker, toPascalCase } from "codemaker";
 import type { SpecDatabase } from "@aws-cdk/service-spec-types";
 import type { ProviderSchema, Schema } from "@cdktn/commons";
-import type { FQPN } from "@cdktn/provider-schema";
+import { parseFQPN, type FQPN } from "@cdktn/provider-schema";
 import { cfnTypeFor } from "./cfn-map";
 import * as naming from "./naming";
-import { parseResourceAttributes } from "./grouped/resource-parser";
+import { parseProviderAttributes, parseResourceAttributes } from "./grouped/resource-parser";
 import { resolveDefinitionName } from "./grouped/cfn-recovery";
 import { buildResourceCfnPropertyMap } from "./grouped/cfn-property-map";
 import { buildResourceCfnAttributeMap } from "./grouped/cfn-attribute-map";
@@ -30,6 +30,7 @@ import { effectiveScopeMap } from "./scope-map";
 import { ResourceModel } from "./grouped/models";
 import { ResourceEmitter } from "./grouped/emitter/resource-emitter";
 import { StructEmitter } from "./grouped/emitter/struct-emitter";
+import { ProviderEmitter } from "./grouped/emitter/provider-emitter";
 import { withQualifier, withResourcePrefix } from "./grouped/namespace-context";
 import { downcaseFirst } from "./grouped/util";
 import { AWSCC_FQPN as DEFAULT_FQPN, AWSCC_SOURCE } from "./provider-address";
@@ -67,7 +68,16 @@ export interface GenerateGroupedOptions {
    * baseline stay byte-identical until this is deliberately turned on.
    */
   readonly emitCfnPropertyMap?: boolean;
+  /**
+   * Emit the provider class (`AwsccProvider`, `AwsccProviderConfig`) from the schema's provider block into the
+   * `provider` module, exported from the root barrel like a resource module. Default: `manifest`, so whole-tree
+   * runs get it and a filtered run emits what it did before.
+   */
+  readonly provider?: boolean;
 }
+
+/** the module the provider class is emitted into; no CFN namespace maps to it */
+export const PROVIDER_MODULE = "provider";
 
 export interface GenerationStats {
   readonly modules: string[];
@@ -314,6 +324,78 @@ function emitResourceFile(
 }
 
 /**
+ * Emits `provider/provider.ts` (the provider class, its config and nested structs, all top level: the shape of
+ * cdktn's prebuilt provider bindings), `provider/index.ts` and `provider/.jsiirc.json`. Returns the emitted paths
+ * relative to `outDir`, or none when the schema has no provider block.
+ */
+function emitProviderModule(schemaJson: ProviderSchema, fqpn: string, outDir: string, providerVersion: string | undefined): string[] {
+  const providerSchema = (schemaJson as any).provider_schemas[fqpn].provider as Schema | undefined;
+  if (!providerSchema) return [];
+
+  const { attributes, structs } = parseProviderAttributes(providerSchema);
+  const providerName = parseFQPN(fqpn as FQPN).name;
+  const className = toPascalCase(`${providerName}_provider`);
+  const seen = new Set<string>();
+  for (const s of structs) {
+    s.name = `${className}${toPascalCase(s.path.join("_"))}`;
+    if (seen.has(s.name)) throw new Error(`grouped-generate: provider struct name ${s.name} is not unique`);
+    seen.add(s.name);
+  }
+  const model = new ResourceModel({
+    terraformType: providerName,
+    className,
+    configStructName: `${className}Config`,
+    attributes,
+    structs,
+    fqpn: fqpn as FQPN,
+    schema: providerSchema,
+    providerVersion,
+    isProvider: true,
+  });
+
+  const code = new CodeMaker();
+  const file = "provider.ts";
+  const structEmitter = new StructEmitter(code);
+  const providerEmitter = new ProviderEmitter(code);
+  code.openFile(file);
+  // struct names already carry the class name: no mapper prefix, no namespace qualifier
+  withResourcePrefix("", () =>
+    withQualifier(undefined, () => {
+      structEmitter.emitStructInterface(model, model.configStruct, () => providerEmitter.emitVersionConstraintMember(model));
+      for (const struct of model.structs) {
+        structEmitter.emitStructInterface(model, struct);
+        structEmitter.emitStructMappers(struct, undefined);
+      }
+      providerEmitter.emit(model, AWSCC_SOURCE);
+    }),
+  );
+  code.closeFile(file);
+
+  const header = [
+    ...GENERATED_LICENSE_HEADER,
+    `// generated from terraform provider schema (awscc provider) — do not edit by hand`,
+    `// ${model.linkToDocs}`,
+    ``,
+    `import { Construct } from 'constructs';`,
+    `import * as cdktn from 'cdktn';`,
+    ``,
+  ].join("\n");
+  const dir = path.join(outDir, PROVIDER_MODULE);
+  fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(path.join(dir, file), `${header}${renderVirtualFile(code, file)}`);
+  fs.writeFileSync(path.join(dir, "index.ts"), `${GENERATED_LICENSE_HEADER.join("\n")}\nexport * from './provider';\n`);
+  const jsiirc = {
+    targets: {
+      python: { module: `cdktn_awscc.${PROVIDER_MODULE}` },
+      dotnet: { namespace: "Io.Cdktn.AwsCc.Provider" },
+      java: { package: `io.cdktn.awscc.${PROVIDER_MODULE}` },
+    },
+  };
+  fs.writeFileSync(path.join(dir, ".jsiirc.json"), `${JSON.stringify(jsiirc, null, 2)}\n`);
+  return [`${PROVIDER_MODULE}/${file}`, `${PROVIDER_MODULE}/index.ts`, `${PROVIDER_MODULE}/.jsiirc.json`];
+}
+
+/**
  * Mapper names are `<class><Struct>ToTerraform`, so two resources in one module can concatenate to
  * the same name (awscc 1.109.0: `CcFlow` + `MediaStreamAttributes` and `CcFlowMediaStream` +
  * `Attributes`), which breaks the module barrel's `export *`. The shorter class name keeps its names;
@@ -371,12 +453,12 @@ export async function generateGroupedWithStats(
 
   const files: string[] = [];
   const moduleDirs = [...byModule.keys()].sort(cmp);
+  if (moduleDirs.includes(PROVIDER_MODULE)) throw new Error(`grouped-generate: a resource module is named ${PROVIDER_MODULE}`);
   let nestedTypes = 0;
   let recovered = 0;
   let fallback = 0;
   const byResource: Record<string, { total: number; recovered: number }> = {};
 
-  const rootLines: string[] = [];
   for (const moduleDir of moduleDirs) {
     const resourcesInModule = [...(byModule.get(moduleDir) ?? [])].sort((a, b) => cmp(a.awsccName, b.awsccName));
     const moduleAbsDir = path.join(outDir, moduleDir);
@@ -409,9 +491,19 @@ export async function generateGroupedWithStats(
       `${JSON.stringify(jsiircFor(moduleDir, effectiveScopeMapForJsiirc), null, 2)}\n`,
     );
     files.push(`${moduleDir}/.jsiirc.json`);
-
-    rootLines.push(`export * as ${moduleDir.replace(/-/g, "_")} from './${moduleDir}';`);
   }
+
+  // every directory the root barrel and the exports map list: the resource modules plus the provider's
+  const barrelDirs = [...moduleDirs];
+  if (options?.provider ?? !!options?.manifest) {
+    const providerFiles = emitProviderModule(schemaJson, fqpn, outDir, providerVersion);
+    if (providerFiles.length > 0) {
+      files.push(...providerFiles);
+      barrelDirs.push(PROVIDER_MODULE);
+      barrelDirs.sort(cmp);
+    }
+  }
+  const rootBarrel = barrelDirs.map((dir) => `export * as ${dir.replace(/-/g, "_")} from './${dir}';`);
 
   if (moduleDirs.length > 0) {
     // The shared `fromCfn` interpreter every class's `_fromCfn` calls. Source of truth is
@@ -422,7 +514,7 @@ export async function generateGroupedWithStats(
 
     fs.writeFileSync(
       path.join(outDir, "index.ts"),
-      `${GENERATED_LICENSE_HEADER.join("\n")}\n${rootLines.join("\n")}\n`,
+      `${GENERATED_LICENSE_HEADER.join("\n")}\n${rootBarrel.join("\n")}\n`,
     );
     files.push("index.ts");
   }
@@ -445,7 +537,7 @@ export async function generateGroupedWithStats(
     const exportsMap: Record<string, unknown> = {
       ".": { types: "./generated/index.d.ts", default: "./generated/index.js" },
     };
-    for (const moduleDir of moduleDirs) {
+    for (const moduleDir of barrelDirs) {
       exportsMap[`./${moduleDir}`] = {
         types: `./generated/${moduleDir}/index.d.ts`,
         default: `./generated/${moduleDir}/index.js`,

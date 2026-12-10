@@ -65,12 +65,15 @@ class Parser {
   private structs = new Array<Struct>();
   private structCounter = 0;
 
+  /** the provider block's attributes: plain getters, no output references (see the vendored original) */
+  constructor(private readonly isProvider = false) {}
+
   private nextTempName(): string {
     return `TempStruct${this.structCounter++}`;
   }
 
   public parse(schema: Schema): ParsedResource {
-    const rootScope = new Scope({ name: "resource", isProvider: false });
+    const rootScope = new Scope({ name: "resource", isProvider: this.isProvider });
     let attributes = this.renderAttributesForBlock(rootScope, schema.block, []);
 
     // Introduce recursion for genuinely self-referential CFN structures (e.g. a policy document
@@ -161,7 +164,7 @@ class Parser {
         for (const [name, t] of Object.entries(objAttributes)) attributes[name] = { type: t };
         // The holder is an attribute with a `type`, so its object fields take the holder's flags,
         // even when the holder itself sits inside a nested_type (awscc CodeBuild Triggers.FilterGroups).
-        const holderScope = [...scope.slice(0, -1), new Scope({ ...parent, isProvider: false, isNestedType: false })];
+        const holderScope = [...scope.slice(0, -1), new Scope({ ...parent, isProvider: this.isProvider, isNestedType: false })];
         const struct = this.addAnonymousStruct(holderScope, path, attributes, parentKind ?? kind);
         struct.isObjectType = true;
         return new StructAttributeTypeModel(struct);
@@ -214,7 +217,7 @@ class Parser {
               isOptional: !!att.optional,
               isRequired: !!att.required,
               isNestedType: isNestedTypeAttribute(att),
-              isProvider: false,
+              isProvider: this.isProvider,
             }),
           ],
           childPath,
@@ -233,7 +236,7 @@ class Parser {
           optional: !!att.optional,
           terraformName: terraformAttributeName,
           type,
-          provider: false,
+          provider: this.isProvider,
           required: !!att.required,
           forcePlainGetterType,
           isWriteOnly: !!att.write_only,
@@ -255,7 +258,7 @@ class Parser {
             storageName: `_${name}`,
             optional: true,
             computed: false,
-            provider: false,
+            provider: this.isProvider,
             required: false,
           }),
         );
@@ -267,7 +270,7 @@ class Parser {
           name: `${parentType.name}_${blockTypeName}`,
           parent: parentType,
           inBlockType: true,
-          isProvider: false,
+          isProvider: this.isProvider,
         }),
         blockType.block,
         childPath,
@@ -275,7 +278,7 @@ class Parser {
       blockAttributes = deduplicateAttributesWithSameName(blockAttributes);
 
       const blockStruct = this.addStruct(
-        [parentType, new Scope({ name: blockTypeName, parent: parentType, isProvider: false })],
+        [parentType, new Scope({ name: blockTypeName, parent: parentType, isProvider: this.isProvider })],
         childPath,
         blockAttributes,
         blockType.nesting_mode,
@@ -314,7 +317,7 @@ class Parser {
           storageName: `_${name}`,
           optional,
           computed: false,
-          provider: false,
+          provider: this.isProvider,
           required,
         });
       }
@@ -328,7 +331,7 @@ class Parser {
           storageName: `_${name}`,
           optional: false,
           computed: false,
-          provider: false,
+          provider: this.isProvider,
           required: false,
         });
       case "list":
@@ -347,7 +350,7 @@ class Parser {
           storageName: `_${name}`,
           optional,
           computed: false,
-          provider: false,
+          provider: this.isProvider,
           required,
         });
       default:
@@ -379,7 +382,7 @@ class Parser {
               isOptional: optional,
               isRequired: required,
               isNestedType: parent.isNestedType,
-              isProvider: false,
+              isProvider: this.isProvider,
             }),
           ],
           [...path, terraformName],
@@ -395,7 +398,7 @@ class Parser {
             terraformName,
             terraformFullName: parent.fullName(terraformName),
             type,
-            provider: false,
+            provider: this.isProvider,
             required,
             isWriteOnly: !!att.write_only,
           }),
@@ -424,4 +427,16 @@ class Parser {
 /** Parses one resource's terraform schema block into attributes + (temporarily named) structs. */
 export function parseResourceAttributes(schema: Schema): ParsedResource {
   return new Parser().parse(schema);
+}
+
+/**
+ * Parses the provider block like the vendored generator does: every attribute is a provider attribute, and the
+ * `alias` meta-argument the provider schema does not declare is added.
+ */
+export function parseProviderAttributes(schema: Schema): ParsedResource {
+  const block = schema.block as Block;
+  const attributes = { ...(block.attributes ?? {}) };
+  if ("alias" in attributes) throw new Error("resource-parser: the provider schema declares `alias`, which is the provider meta-argument");
+  attributes.alias = { type: "string", description: "Alias name", optional: true, computed: false } as Attribute;
+  return new Parser(true).parse({ ...schema, block: { ...block, attributes } });
 }
