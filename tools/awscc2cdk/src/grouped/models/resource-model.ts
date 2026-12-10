@@ -1,14 +1,14 @@
 // Copyright (c) HashiCorp, Inc
 // SPDX-License-Identifier: MPL-2.0
 // Adapted from src/vendored/cdktn/models/resource-model.ts — see src/grouped/README.md.
-// Trimmed to managed resources only (awscc's terraform schema has no provider/data-source/
+// Trimmed to managed resources and the provider block (awscc's terraform schema has no data-source/
 // ephemeral-resource schemas to generate bindings for), and `className`/`configStructName` are
 // public so grouped-generate.ts can rename them (Cc-prefixed CFN name instead of the vendored
 // resource-parser's flat, provider-prefixed PascalCase) after parsing.
 import { FQPN, parseFQPN, ProviderName } from "@cdktn/provider-schema";
 import { Schema } from "@cdktn/commons";
 import { AttributeModel } from "./attribute-model";
-import { Struct, ConfigStruct } from "./struct";
+import { Struct, ConfigStruct, ProviderConfigStruct } from "./struct";
 import type { CfnShapeData } from "../cfn-shape";
 
 interface ResourceModelOptions {
@@ -30,6 +30,8 @@ interface ResourceModelOptions {
   cfnAttributeMap?: Record<string, string>;
   /** the resource's per-level CFN shape table (`src/grouped/cfn-shape.ts`); always emitted. */
   cfnShape?: CfnShapeData;
+  /** the provider block (`terraformType` is then the provider's local name, e.g. `awscc`) */
+  isProvider?: boolean;
 }
 
 export class ResourceModel {
@@ -45,6 +47,7 @@ export class ResourceModel {
   public readonly cfnPropertyMap?: Record<string, string>;
   public readonly cfnAttributeMap?: Record<string, string>;
   public readonly cfnShape?: CfnShapeData;
+  public readonly isProvider: boolean;
 
   constructor(options: ResourceModelOptions) {
     this.className = options.className;
@@ -59,12 +62,15 @@ export class ResourceModel {
     this.cfnPropertyMap = options.cfnPropertyMap;
     this.cfnAttributeMap = options.cfnAttributeMap;
     this.cfnShape = options.cfnShape;
+    this.isProvider = !!options.isProvider;
   }
 
   /** The resource's own Props struct — always index 0 conceptually, kept separate from the
    * nested-type structs so callers can address "everything but Props" without filtering. */
   public get configStruct(): ConfigStruct {
-    return new ConfigStruct(this.configStructName, this.attributes);
+    return this.isProvider
+      ? new ProviderConfigStruct(this.configStructName, this.attributes)
+      : new ConfigStruct(this.configStructName, this.attributes);
   }
 
   public get synthesizableAttributes(): AttributeModel[] {
@@ -72,7 +78,7 @@ export class ResourceModel {
   }
 
   public get parentClassName(): string {
-    return "TerraformResource";
+    return this.isProvider ? "TerraformProvider" : "TerraformResource";
   }
 
   public get terraformResourceType(): string {
@@ -82,6 +88,7 @@ export class ResourceModel {
   public get linkToDocs(): string {
     const { hostname, namespace, name } = parseFQPN(this.fqpn);
     const version = this.providerVersion || "latest";
+    if (this.isProvider) return `https://${hostname}/providers/${namespace}/${name}/${version}/docs`;
     const docName = this.terraformType.replace(new RegExp(`^${this.provider}_`, "i"), "");
     return `https://${hostname}/providers/${namespace}/${name}/${version}/docs/resources/${docName}`;
   }

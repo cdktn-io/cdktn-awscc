@@ -46,7 +46,8 @@ full("fromCfn census over all generated classes", () => {
 
   beforeAll(() => {
     const all = require(path.join(generatedDir, "index"));
-    for (const mod of Object.values<any>(all)) for (const k of Object.values<any>(mod)) if (typeof k === "function" && k.tfResourceType) classes.push(k);
+    // the provider module's AwsccProvider has a tfResourceType too, but no CloudFormation shape
+    for (const [name, mod] of Object.entries<any>(all)) if (name !== "provider") for (const k of Object.values<any>(mod)) if (typeof k === "function" && k.tfResourceType) classes.push(k);
   }, 600000);
 
   it("every class has a shape table", () => {

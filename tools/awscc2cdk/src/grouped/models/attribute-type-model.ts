@@ -190,11 +190,11 @@ export class StructAttributeTypeModel implements AttributeTypeModel {
   }
 
   get toTerraformFunction() {
-    return `${downcaseFirst(resourcePrefix())}${this.struct.name}ToTerraform`;
+    return downcaseFirst(`${resourcePrefix()}${this.struct.name}ToTerraform`);
   }
 
   get toHclTerraformFunction() {
-    return `${downcaseFirst(resourcePrefix())}${this.struct.name}ToHclTerraform`;
+    return downcaseFirst(`${resourcePrefix()}${this.struct.name}ToHclTerraform`);
   }
 
   get hasReferenceClass() {
