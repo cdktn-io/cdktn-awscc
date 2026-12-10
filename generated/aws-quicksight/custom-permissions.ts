@@ -1,32 +1,32 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
 import * as cfnRuntime from '../_from-cfn';
 export interface CcCustomPermissionsProps extends cdktn.TerraformMetaArguments {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#aws_account_id CcCustomPermissions#aws_account_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#aws_account_id CcCustomPermissions#aws_account_id}
     */
     readonly awsAccountId: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#capabilities CcCustomPermissions#capabilities}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#capabilities CcCustomPermissions#capabilities}
     */
     readonly capabilities?: CcCustomPermissions.CapabilitiesProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#custom_permissions_name CcCustomPermissions#custom_permissions_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#custom_permissions_name CcCustomPermissions#custom_permissions_name}
     */
     readonly customPermissionsName: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#tags CcCustomPermissions#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#tags CcCustomPermissions#tags}
     */
     readonly tags?: CcCustomPermissions.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions awscc_quicksight_custom_permissions}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions awscc_quicksight_custom_permissions}
 */
 export class CcCustomPermissions extends cdktn.TerraformResource {
 
@@ -42,7 +42,7 @@ export class CcCustomPermissions extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcCustomPermissions resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcCustomPermissions to import
-    * @param importFromId The id of the existing CcCustomPermissions that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcCustomPermissions that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcCustomPermissions to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -63,7 +63,7 @@ export class CcCustomPermissions extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions awscc_quicksight_custom_permissions} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions awscc_quicksight_custom_permissions} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -74,7 +74,7 @@ export class CcCustomPermissions extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_quicksight_custom_permissions',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.112.0'
+                providerVersion: '1.112.1'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -3464,1823 +3464,1823 @@ export function ccCustomPermissionsTagPropertyToHclTerraform(struct?: CcCustomPe
 export namespace CcCustomPermissions {
 export interface CapabilitiesProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#access_apps_native_data_store CcCustomPermissions#access_apps_native_data_store}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#access_apps_native_data_store CcCustomPermissions#access_apps_native_data_store}
     */
     readonly accessAppsNativeDataStore?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#action CcCustomPermissions#action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#action CcCustomPermissions#action}
     */
     readonly action?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#add_or_run_anomaly_detection_for_analyses CcCustomPermissions#add_or_run_anomaly_detection_for_analyses}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#add_or_run_anomaly_detection_for_analyses CcCustomPermissions#add_or_run_anomaly_detection_for_analyses}
     */
     readonly addOrRunAnomalyDetectionForAnalyses?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#adobe_analytics_data_source CcCustomPermissions#adobe_analytics_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#adobe_analytics_data_source CcCustomPermissions#adobe_analytics_data_source}
     */
     readonly adobeAnalyticsDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#amazon_bedrock_ars_action CcCustomPermissions#amazon_bedrock_ars_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#amazon_bedrock_ars_action CcCustomPermissions#amazon_bedrock_ars_action}
     */
     readonly amazonBedrockArsAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#amazon_bedrock_fs_action CcCustomPermissions#amazon_bedrock_fs_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#amazon_bedrock_fs_action CcCustomPermissions#amazon_bedrock_fs_action}
     */
     readonly amazonBedrockFsAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#amazon_bedrock_krs_action CcCustomPermissions#amazon_bedrock_krs_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#amazon_bedrock_krs_action CcCustomPermissions#amazon_bedrock_krs_action}
     */
     readonly amazonBedrockKrsAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#amazon_s_three_action CcCustomPermissions#amazon_s_three_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#amazon_s_three_action CcCustomPermissions#amazon_s_three_action}
     */
     readonly amazonSThreeAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#analysis CcCustomPermissions#analysis}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#analysis CcCustomPermissions#analysis}
     */
     readonly analysis?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#approve_flow_share_requests CcCustomPermissions#approve_flow_share_requests}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#approve_flow_share_requests CcCustomPermissions#approve_flow_share_requests}
     */
     readonly approveFlowShareRequests?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#apps CcCustomPermissions#apps}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#apps CcCustomPermissions#apps}
     */
     readonly apps?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#asana_action CcCustomPermissions#asana_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#asana_action CcCustomPermissions#asana_action}
     */
     readonly asanaAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#athena_data_source CcCustomPermissions#athena_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#athena_data_source CcCustomPermissions#athena_data_source}
     */
     readonly athenaDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#aurora_data_source CcCustomPermissions#aurora_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#aurora_data_source CcCustomPermissions#aurora_data_source}
     */
     readonly auroraDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#automate CcCustomPermissions#automate}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#automate CcCustomPermissions#automate}
     */
     readonly automate?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#bamboo_hr_action CcCustomPermissions#bamboo_hr_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#bamboo_hr_action CcCustomPermissions#bamboo_hr_action}
     */
     readonly bambooHrAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#bedrock_managed_knowledge_base CcCustomPermissions#bedrock_managed_knowledge_base}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#bedrock_managed_knowledge_base CcCustomPermissions#bedrock_managed_knowledge_base}
     */
     readonly bedrockManagedKnowledgeBase?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#box_agent_action CcCustomPermissions#box_agent_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#box_agent_action CcCustomPermissions#box_agent_action}
     */
     readonly boxAgentAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#box_knowledge_base CcCustomPermissions#box_knowledge_base}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#box_knowledge_base CcCustomPermissions#box_knowledge_base}
     */
     readonly boxKnowledgeBase?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#build_calculated_field_with_q CcCustomPermissions#build_calculated_field_with_q}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#build_calculated_field_with_q CcCustomPermissions#build_calculated_field_with_q}
     */
     readonly buildCalculatedFieldWithQ?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#canva_agent_action CcCustomPermissions#canva_agent_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#canva_agent_action CcCustomPermissions#canva_agent_action}
     */
     readonly canvaAgentAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#chat_agent CcCustomPermissions#chat_agent}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#chat_agent CcCustomPermissions#chat_agent}
     */
     readonly chatAgent?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#comprehend_action CcCustomPermissions#comprehend_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#comprehend_action CcCustomPermissions#comprehend_action}
     */
     readonly comprehendAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#comprehend_medical_action CcCustomPermissions#comprehend_medical_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#comprehend_medical_action CcCustomPermissions#comprehend_medical_action}
     */
     readonly comprehendMedicalAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#confluence_action CcCustomPermissions#confluence_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#confluence_action CcCustomPermissions#confluence_action}
     */
     readonly confluenceAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#confluence_knowledge_base CcCustomPermissions#confluence_knowledge_base}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#confluence_knowledge_base CcCustomPermissions#confluence_knowledge_base}
     */
     readonly confluenceKnowledgeBase?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#create_adobe_analytics_data_source CcCustomPermissions#create_adobe_analytics_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#create_adobe_analytics_data_source CcCustomPermissions#create_adobe_analytics_data_source}
     */
     readonly createAdobeAnalyticsDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#create_and_update_amazon_bedrock_ars_action CcCustomPermissions#create_and_update_amazon_bedrock_ars_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#create_and_update_amazon_bedrock_ars_action CcCustomPermissions#create_and_update_amazon_bedrock_ars_action}
     */
     readonly createAndUpdateAmazonBedrockArsAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#create_and_update_amazon_bedrock_fs_action CcCustomPermissions#create_and_update_amazon_bedrock_fs_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#create_and_update_amazon_bedrock_fs_action CcCustomPermissions#create_and_update_amazon_bedrock_fs_action}
     */
     readonly createAndUpdateAmazonBedrockFsAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#create_and_update_amazon_bedrock_krs_action CcCustomPermissions#create_and_update_amazon_bedrock_krs_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#create_and_update_amazon_bedrock_krs_action CcCustomPermissions#create_and_update_amazon_bedrock_krs_action}
     */
     readonly createAndUpdateAmazonBedrockKrsAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#create_and_update_amazon_s_three_action CcCustomPermissions#create_and_update_amazon_s_three_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#create_and_update_amazon_s_three_action CcCustomPermissions#create_and_update_amazon_s_three_action}
     */
     readonly createAndUpdateAmazonSThreeAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#create_and_update_apps CcCustomPermissions#create_and_update_apps}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#create_and_update_apps CcCustomPermissions#create_and_update_apps}
     */
     readonly createAndUpdateApps?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#create_and_update_asana_action CcCustomPermissions#create_and_update_asana_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#create_and_update_asana_action CcCustomPermissions#create_and_update_asana_action}
     */
     readonly createAndUpdateAsanaAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#create_and_update_bamboo_hr_action CcCustomPermissions#create_and_update_bamboo_hr_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#create_and_update_bamboo_hr_action CcCustomPermissions#create_and_update_bamboo_hr_action}
     */
     readonly createAndUpdateBambooHrAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#create_and_update_bedrock_managed_knowledge_base CcCustomPermissions#create_and_update_bedrock_managed_knowledge_base}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#create_and_update_bedrock_managed_knowledge_base CcCustomPermissions#create_and_update_bedrock_managed_knowledge_base}
     */
     readonly createAndUpdateBedrockManagedKnowledgeBase?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#create_and_update_box_agent_action CcCustomPermissions#create_and_update_box_agent_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#create_and_update_box_agent_action CcCustomPermissions#create_and_update_box_agent_action}
     */
     readonly createAndUpdateBoxAgentAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#create_and_update_box_knowledge_base CcCustomPermissions#create_and_update_box_knowledge_base}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#create_and_update_box_knowledge_base CcCustomPermissions#create_and_update_box_knowledge_base}
     */
     readonly createAndUpdateBoxKnowledgeBase?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#create_and_update_canva_agent_action CcCustomPermissions#create_and_update_canva_agent_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#create_and_update_canva_agent_action CcCustomPermissions#create_and_update_canva_agent_action}
     */
     readonly createAndUpdateCanvaAgentAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#create_and_update_comprehend_action CcCustomPermissions#create_and_update_comprehend_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#create_and_update_comprehend_action CcCustomPermissions#create_and_update_comprehend_action}
     */
     readonly createAndUpdateComprehendAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#create_and_update_comprehend_medical_action CcCustomPermissions#create_and_update_comprehend_medical_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#create_and_update_comprehend_medical_action CcCustomPermissions#create_and_update_comprehend_medical_action}
     */
     readonly createAndUpdateComprehendMedicalAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#create_and_update_confluence_action CcCustomPermissions#create_and_update_confluence_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#create_and_update_confluence_action CcCustomPermissions#create_and_update_confluence_action}
     */
     readonly createAndUpdateConfluenceAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#create_and_update_confluence_knowledge_base CcCustomPermissions#create_and_update_confluence_knowledge_base}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#create_and_update_confluence_knowledge_base CcCustomPermissions#create_and_update_confluence_knowledge_base}
     */
     readonly createAndUpdateConfluenceKnowledgeBase?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#create_and_update_dashboard_email_reports CcCustomPermissions#create_and_update_dashboard_email_reports}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#create_and_update_dashboard_email_reports CcCustomPermissions#create_and_update_dashboard_email_reports}
     */
     readonly createAndUpdateDashboardEmailReports?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#create_and_update_data_sources CcCustomPermissions#create_and_update_data_sources}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#create_and_update_data_sources CcCustomPermissions#create_and_update_data_sources}
     */
     readonly createAndUpdateDataSources?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#create_and_update_datasets CcCustomPermissions#create_and_update_datasets}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#create_and_update_datasets CcCustomPermissions#create_and_update_datasets}
     */
     readonly createAndUpdateDatasets?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#create_and_update_fact_set_action CcCustomPermissions#create_and_update_fact_set_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#create_and_update_fact_set_action CcCustomPermissions#create_and_update_fact_set_action}
     */
     readonly createAndUpdateFactSetAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#create_and_update_generic_http_action CcCustomPermissions#create_and_update_generic_http_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#create_and_update_generic_http_action CcCustomPermissions#create_and_update_generic_http_action}
     */
     readonly createAndUpdateGenericHttpAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#create_and_update_github_action CcCustomPermissions#create_and_update_github_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#create_and_update_github_action CcCustomPermissions#create_and_update_github_action}
     */
     readonly createAndUpdateGithubAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#create_and_update_google_calendar_action CcCustomPermissions#create_and_update_google_calendar_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#create_and_update_google_calendar_action CcCustomPermissions#create_and_update_google_calendar_action}
     */
     readonly createAndUpdateGoogleCalendarAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#create_and_update_google_drive_knowledge_base CcCustomPermissions#create_and_update_google_drive_knowledge_base}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#create_and_update_google_drive_knowledge_base CcCustomPermissions#create_and_update_google_drive_knowledge_base}
     */
     readonly createAndUpdateGoogleDriveKnowledgeBase?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#create_and_update_hubspot_action CcCustomPermissions#create_and_update_hubspot_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#create_and_update_hubspot_action CcCustomPermissions#create_and_update_hubspot_action}
     */
     readonly createAndUpdateHubspotAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#create_and_update_hugging_face_action CcCustomPermissions#create_and_update_hugging_face_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#create_and_update_hugging_face_action CcCustomPermissions#create_and_update_hugging_face_action}
     */
     readonly createAndUpdateHuggingFaceAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#create_and_update_idc_knowledge_base CcCustomPermissions#create_and_update_idc_knowledge_base}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#create_and_update_idc_knowledge_base CcCustomPermissions#create_and_update_idc_knowledge_base}
     */
     readonly createAndUpdateIdcKnowledgeBase?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#create_and_update_intercom_action CcCustomPermissions#create_and_update_intercom_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#create_and_update_intercom_action CcCustomPermissions#create_and_update_intercom_action}
     */
     readonly createAndUpdateIntercomAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#create_and_update_jira_action CcCustomPermissions#create_and_update_jira_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#create_and_update_jira_action CcCustomPermissions#create_and_update_jira_action}
     */
     readonly createAndUpdateJiraAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#create_and_update_knowledge_bases CcCustomPermissions#create_and_update_knowledge_bases}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#create_and_update_knowledge_bases CcCustomPermissions#create_and_update_knowledge_bases}
     */
     readonly createAndUpdateKnowledgeBases?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#create_and_update_linear_action CcCustomPermissions#create_and_update_linear_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#create_and_update_linear_action CcCustomPermissions#create_and_update_linear_action}
     */
     readonly createAndUpdateLinearAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#create_and_update_mcp_action CcCustomPermissions#create_and_update_mcp_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#create_and_update_mcp_action CcCustomPermissions#create_and_update_mcp_action}
     */
     readonly createAndUpdateMcpAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#create_and_update_monday_action CcCustomPermissions#create_and_update_monday_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#create_and_update_monday_action CcCustomPermissions#create_and_update_monday_action}
     */
     readonly createAndUpdateMondayAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#create_and_update_ms_exchange_action CcCustomPermissions#create_and_update_ms_exchange_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#create_and_update_ms_exchange_action CcCustomPermissions#create_and_update_ms_exchange_action}
     */
     readonly createAndUpdateMsExchangeAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#create_and_update_ms_teams_action CcCustomPermissions#create_and_update_ms_teams_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#create_and_update_ms_teams_action CcCustomPermissions#create_and_update_ms_teams_action}
     */
     readonly createAndUpdateMsTeamsAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#create_and_update_new_relic_action CcCustomPermissions#create_and_update_new_relic_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#create_and_update_new_relic_action CcCustomPermissions#create_and_update_new_relic_action}
     */
     readonly createAndUpdateNewRelicAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#create_and_update_notion_action CcCustomPermissions#create_and_update_notion_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#create_and_update_notion_action CcCustomPermissions#create_and_update_notion_action}
     */
     readonly createAndUpdateNotionAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#create_and_update_one_drive_action CcCustomPermissions#create_and_update_one_drive_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#create_and_update_one_drive_action CcCustomPermissions#create_and_update_one_drive_action}
     */
     readonly createAndUpdateOneDriveAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#create_and_update_one_drive_knowledge_base CcCustomPermissions#create_and_update_one_drive_knowledge_base}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#create_and_update_one_drive_knowledge_base CcCustomPermissions#create_and_update_one_drive_knowledge_base}
     */
     readonly createAndUpdateOneDriveKnowledgeBase?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#create_and_update_open_api_action CcCustomPermissions#create_and_update_open_api_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#create_and_update_open_api_action CcCustomPermissions#create_and_update_open_api_action}
     */
     readonly createAndUpdateOpenApiAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#create_and_update_pager_duty_action CcCustomPermissions#create_and_update_pager_duty_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#create_and_update_pager_duty_action CcCustomPermissions#create_and_update_pager_duty_action}
     */
     readonly createAndUpdatePagerDutyAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#create_and_update_q_business_knowledge_base CcCustomPermissions#create_and_update_q_business_knowledge_base}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#create_and_update_q_business_knowledge_base CcCustomPermissions#create_and_update_q_business_knowledge_base}
     */
     readonly createAndUpdateQBusinessKnowledgeBase?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#create_and_update_s3_knowledge_base CcCustomPermissions#create_and_update_s3_knowledge_base}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#create_and_update_s3_knowledge_base CcCustomPermissions#create_and_update_s3_knowledge_base}
     */
     readonly createAndUpdateS3KnowledgeBase?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#create_and_update_salesforce_action CcCustomPermissions#create_and_update_salesforce_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#create_and_update_salesforce_action CcCustomPermissions#create_and_update_salesforce_action}
     */
     readonly createAndUpdateSalesforceAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#create_and_update_sand_p_global_energy_action CcCustomPermissions#create_and_update_sand_p_global_energy_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#create_and_update_sand_p_global_energy_action CcCustomPermissions#create_and_update_sand_p_global_energy_action}
     */
     readonly createAndUpdateSandPGlobalEnergyAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#create_and_update_sand_pgmi_action CcCustomPermissions#create_and_update_sand_pgmi_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#create_and_update_sand_pgmi_action CcCustomPermissions#create_and_update_sand_pgmi_action}
     */
     readonly createAndUpdateSandPgmiAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#create_and_update_sap_bill_of_material_action CcCustomPermissions#create_and_update_sap_bill_of_material_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#create_and_update_sap_bill_of_material_action CcCustomPermissions#create_and_update_sap_bill_of_material_action}
     */
     readonly createAndUpdateSapBillOfMaterialAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#create_and_update_sap_business_partner_action CcCustomPermissions#create_and_update_sap_business_partner_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#create_and_update_sap_business_partner_action CcCustomPermissions#create_and_update_sap_business_partner_action}
     */
     readonly createAndUpdateSapBusinessPartnerAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#create_and_update_sap_material_stock_action CcCustomPermissions#create_and_update_sap_material_stock_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#create_and_update_sap_material_stock_action CcCustomPermissions#create_and_update_sap_material_stock_action}
     */
     readonly createAndUpdateSapMaterialStockAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#create_and_update_sap_physical_inventory_action CcCustomPermissions#create_and_update_sap_physical_inventory_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#create_and_update_sap_physical_inventory_action CcCustomPermissions#create_and_update_sap_physical_inventory_action}
     */
     readonly createAndUpdateSapPhysicalInventoryAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#create_and_update_sap_product_master_data_action CcCustomPermissions#create_and_update_sap_product_master_data_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#create_and_update_sap_product_master_data_action CcCustomPermissions#create_and_update_sap_product_master_data_action}
     */
     readonly createAndUpdateSapProductMasterDataAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#create_and_update_service_now_action CcCustomPermissions#create_and_update_service_now_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#create_and_update_service_now_action CcCustomPermissions#create_and_update_service_now_action}
     */
     readonly createAndUpdateServiceNowAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#create_and_update_share_point_action CcCustomPermissions#create_and_update_share_point_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#create_and_update_share_point_action CcCustomPermissions#create_and_update_share_point_action}
     */
     readonly createAndUpdateSharePointAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#create_and_update_share_point_knowledge_base CcCustomPermissions#create_and_update_share_point_knowledge_base}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#create_and_update_share_point_knowledge_base CcCustomPermissions#create_and_update_share_point_knowledge_base}
     */
     readonly createAndUpdateSharePointKnowledgeBase?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#create_and_update_slack_action CcCustomPermissions#create_and_update_slack_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#create_and_update_slack_action CcCustomPermissions#create_and_update_slack_action}
     */
     readonly createAndUpdateSlackAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#create_and_update_smartsheet_action CcCustomPermissions#create_and_update_smartsheet_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#create_and_update_smartsheet_action CcCustomPermissions#create_and_update_smartsheet_action}
     */
     readonly createAndUpdateSmartsheetAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#create_and_update_textract_action CcCustomPermissions#create_and_update_textract_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#create_and_update_textract_action CcCustomPermissions#create_and_update_textract_action}
     */
     readonly createAndUpdateTextractAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#create_and_update_themes CcCustomPermissions#create_and_update_themes}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#create_and_update_themes CcCustomPermissions#create_and_update_themes}
     */
     readonly createAndUpdateThemes?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#create_and_update_threshold_alerts CcCustomPermissions#create_and_update_threshold_alerts}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#create_and_update_threshold_alerts CcCustomPermissions#create_and_update_threshold_alerts}
     */
     readonly createAndUpdateThresholdAlerts?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#create_and_update_web_crawler_knowledge_base CcCustomPermissions#create_and_update_web_crawler_knowledge_base}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#create_and_update_web_crawler_knowledge_base CcCustomPermissions#create_and_update_web_crawler_knowledge_base}
     */
     readonly createAndUpdateWebCrawlerKnowledgeBase?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#create_and_update_zendesk_action CcCustomPermissions#create_and_update_zendesk_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#create_and_update_zendesk_action CcCustomPermissions#create_and_update_zendesk_action}
     */
     readonly createAndUpdateZendeskAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#create_athena_data_source CcCustomPermissions#create_athena_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#create_athena_data_source CcCustomPermissions#create_athena_data_source}
     */
     readonly createAthenaDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#create_aurora_data_source CcCustomPermissions#create_aurora_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#create_aurora_data_source CcCustomPermissions#create_aurora_data_source}
     */
     readonly createAuroraDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#create_chat_agents CcCustomPermissions#create_chat_agents}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#create_chat_agents CcCustomPermissions#create_chat_agents}
     */
     readonly createChatAgents?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#create_dashboard_executive_summary_with_q CcCustomPermissions#create_dashboard_executive_summary_with_q}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#create_dashboard_executive_summary_with_q CcCustomPermissions#create_dashboard_executive_summary_with_q}
     */
     readonly createDashboardExecutiveSummaryWithQ?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#create_databricks_data_source CcCustomPermissions#create_databricks_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#create_databricks_data_source CcCustomPermissions#create_databricks_data_source}
     */
     readonly createDatabricksDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#create_db_2_data_source CcCustomPermissions#create_db_2_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#create_db_2_data_source CcCustomPermissions#create_db_2_data_source}
     */
     readonly createDb2DataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#create_denodo_data_source CcCustomPermissions#create_denodo_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#create_denodo_data_source CcCustomPermissions#create_denodo_data_source}
     */
     readonly createDenodoDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#create_document_db_data_source CcCustomPermissions#create_document_db_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#create_document_db_data_source CcCustomPermissions#create_document_db_data_source}
     */
     readonly createDocumentDbDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#create_dremio_data_source CcCustomPermissions#create_dremio_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#create_dremio_data_source CcCustomPermissions#create_dremio_data_source}
     */
     readonly createDremioDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#create_dynamo_db_data_source CcCustomPermissions#create_dynamo_db_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#create_dynamo_db_data_source CcCustomPermissions#create_dynamo_db_data_source}
     */
     readonly createDynamoDbDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#create_exasol_data_source CcCustomPermissions#create_exasol_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#create_exasol_data_source CcCustomPermissions#create_exasol_data_source}
     */
     readonly createExasolDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#create_file_data_source CcCustomPermissions#create_file_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#create_file_data_source CcCustomPermissions#create_file_data_source}
     */
     readonly createFileDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#create_git_hub_data_source CcCustomPermissions#create_git_hub_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#create_git_hub_data_source CcCustomPermissions#create_git_hub_data_source}
     */
     readonly createGitHubDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#create_google_analytics_data_source CcCustomPermissions#create_google_analytics_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#create_google_analytics_data_source CcCustomPermissions#create_google_analytics_data_source}
     */
     readonly createGoogleAnalyticsDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#create_google_big_query_data_source CcCustomPermissions#create_google_big_query_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#create_google_big_query_data_source CcCustomPermissions#create_google_big_query_data_source}
     */
     readonly createGoogleBigQueryDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#create_google_sheets_data_source CcCustomPermissions#create_google_sheets_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#create_google_sheets_data_source CcCustomPermissions#create_google_sheets_data_source}
     */
     readonly createGoogleSheetsDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#create_impala_data_source CcCustomPermissions#create_impala_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#create_impala_data_source CcCustomPermissions#create_impala_data_source}
     */
     readonly createImpalaDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#create_jira_data_source CcCustomPermissions#create_jira_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#create_jira_data_source CcCustomPermissions#create_jira_data_source}
     */
     readonly createJiraDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#create_maria_db_data_source CcCustomPermissions#create_maria_db_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#create_maria_db_data_source CcCustomPermissions#create_maria_db_data_source}
     */
     readonly createMariaDbDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#create_mongo_atlas_data_source CcCustomPermissions#create_mongo_atlas_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#create_mongo_atlas_data_source CcCustomPermissions#create_mongo_atlas_data_source}
     */
     readonly createMongoAtlasDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#create_mongo_db_data_source CcCustomPermissions#create_mongo_db_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#create_mongo_db_data_source CcCustomPermissions#create_mongo_db_data_source}
     */
     readonly createMongoDbDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#create_my_sql_data_source CcCustomPermissions#create_my_sql_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#create_my_sql_data_source CcCustomPermissions#create_my_sql_data_source}
     */
     readonly createMySqlDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#create_open_search_data_source CcCustomPermissions#create_open_search_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#create_open_search_data_source CcCustomPermissions#create_open_search_data_source}
     */
     readonly createOpenSearchDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#create_oracle_data_source CcCustomPermissions#create_oracle_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#create_oracle_data_source CcCustomPermissions#create_oracle_data_source}
     */
     readonly createOracleDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#create_pay_pal_data_source CcCustomPermissions#create_pay_pal_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#create_pay_pal_data_source CcCustomPermissions#create_pay_pal_data_source}
     */
     readonly createPayPalDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#create_postgre_sql_data_source CcCustomPermissions#create_postgre_sql_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#create_postgre_sql_data_source CcCustomPermissions#create_postgre_sql_data_source}
     */
     readonly createPostgreSqlDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#create_presto_data_source CcCustomPermissions#create_presto_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#create_presto_data_source CcCustomPermissions#create_presto_data_source}
     */
     readonly createPrestoDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#create_radiant_data_source CcCustomPermissions#create_radiant_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#create_radiant_data_source CcCustomPermissions#create_radiant_data_source}
     */
     readonly createRadiantDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#create_rds_data_source CcCustomPermissions#create_rds_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#create_rds_data_source CcCustomPermissions#create_rds_data_source}
     */
     readonly createRdsDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#create_redshift_auto_discovered_data_source CcCustomPermissions#create_redshift_auto_discovered_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#create_redshift_auto_discovered_data_source CcCustomPermissions#create_redshift_auto_discovered_data_source}
     */
     readonly createRedshiftAutoDiscoveredDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#create_redshift_manual_data_source CcCustomPermissions#create_redshift_manual_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#create_redshift_manual_data_source CcCustomPermissions#create_redshift_manual_data_source}
     */
     readonly createRedshiftManualDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#create_s3_analytics_data_source CcCustomPermissions#create_s3_analytics_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#create_s3_analytics_data_source CcCustomPermissions#create_s3_analytics_data_source}
     */
     readonly createS3AnalyticsDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#create_s3_data_source CcCustomPermissions#create_s3_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#create_s3_data_source CcCustomPermissions#create_s3_data_source}
     */
     readonly createS3DataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#create_s3_tables_data_source CcCustomPermissions#create_s3_tables_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#create_s3_tables_data_source CcCustomPermissions#create_s3_tables_data_source}
     */
     readonly createS3TablesDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#create_salesforce_data_source CcCustomPermissions#create_salesforce_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#create_salesforce_data_source CcCustomPermissions#create_salesforce_data_source}
     */
     readonly createSalesforceDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#create_sap_hana_data_source CcCustomPermissions#create_sap_hana_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#create_sap_hana_data_source CcCustomPermissions#create_sap_hana_data_source}
     */
     readonly createSapHanaDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#create_service_now_data_source CcCustomPermissions#create_service_now_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#create_service_now_data_source CcCustomPermissions#create_service_now_data_source}
     */
     readonly createServiceNowDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#create_shared_folders CcCustomPermissions#create_shared_folders}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#create_shared_folders CcCustomPermissions#create_shared_folders}
     */
     readonly createSharedFolders?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#create_snowflake_data_source CcCustomPermissions#create_snowflake_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#create_snowflake_data_source CcCustomPermissions#create_snowflake_data_source}
     */
     readonly createSnowflakeDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#create_spaces CcCustomPermissions#create_spaces}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#create_spaces CcCustomPermissions#create_spaces}
     */
     readonly createSpaces?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#create_spark_data_source CcCustomPermissions#create_spark_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#create_spark_data_source CcCustomPermissions#create_spark_data_source}
     */
     readonly createSparkDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#create_spice_dataset CcCustomPermissions#create_spice_dataset}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#create_spice_dataset CcCustomPermissions#create_spice_dataset}
     */
     readonly createSpiceDataset?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#create_sql_server_data_source CcCustomPermissions#create_sql_server_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#create_sql_server_data_source CcCustomPermissions#create_sql_server_data_source}
     */
     readonly createSqlServerDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#create_square_data_source CcCustomPermissions#create_square_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#create_square_data_source CcCustomPermissions#create_square_data_source}
     */
     readonly createSquareDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#create_starburst_data_source CcCustomPermissions#create_starburst_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#create_starburst_data_source CcCustomPermissions#create_starburst_data_source}
     */
     readonly createStarburstDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#create_teradata_data_source CcCustomPermissions#create_teradata_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#create_teradata_data_source CcCustomPermissions#create_teradata_data_source}
     */
     readonly createTeradataDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#create_timestream_data_source CcCustomPermissions#create_timestream_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#create_timestream_data_source CcCustomPermissions#create_timestream_data_source}
     */
     readonly createTimestreamDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#create_trino_data_source CcCustomPermissions#create_trino_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#create_trino_data_source CcCustomPermissions#create_trino_data_source}
     */
     readonly createTrinoDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#create_twitter_data_source CcCustomPermissions#create_twitter_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#create_twitter_data_source CcCustomPermissions#create_twitter_data_source}
     */
     readonly createTwitterDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#dashboard CcCustomPermissions#dashboard}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#dashboard CcCustomPermissions#dashboard}
     */
     readonly dashboard?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#databricks_data_source CcCustomPermissions#databricks_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#databricks_data_source CcCustomPermissions#databricks_data_source}
     */
     readonly databricksDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#db_2_data_source CcCustomPermissions#db_2_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#db_2_data_source CcCustomPermissions#db_2_data_source}
     */
     readonly db2DataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#denodo_data_source CcCustomPermissions#denodo_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#denodo_data_source CcCustomPermissions#denodo_data_source}
     */
     readonly denodoDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#document_db_data_source CcCustomPermissions#document_db_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#document_db_data_source CcCustomPermissions#document_db_data_source}
     */
     readonly documentDbDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#dremio_data_source CcCustomPermissions#dremio_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#dremio_data_source CcCustomPermissions#dremio_data_source}
     */
     readonly dremioDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#dynamo_db_data_source CcCustomPermissions#dynamo_db_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#dynamo_db_data_source CcCustomPermissions#dynamo_db_data_source}
     */
     readonly dynamoDbDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#edit_visual_with_q CcCustomPermissions#edit_visual_with_q}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#edit_visual_with_q CcCustomPermissions#edit_visual_with_q}
     */
     readonly editVisualWithQ?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#exasol_data_source CcCustomPermissions#exasol_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#exasol_data_source CcCustomPermissions#exasol_data_source}
     */
     readonly exasolDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#export_to_csv CcCustomPermissions#export_to_csv}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#export_to_csv CcCustomPermissions#export_to_csv}
     */
     readonly exportToCsv?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#export_to_csv_in_scheduled_reports CcCustomPermissions#export_to_csv_in_scheduled_reports}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#export_to_csv_in_scheduled_reports CcCustomPermissions#export_to_csv_in_scheduled_reports}
     */
     readonly exportToCsvInScheduledReports?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#export_to_excel CcCustomPermissions#export_to_excel}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#export_to_excel CcCustomPermissions#export_to_excel}
     */
     readonly exportToExcel?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#export_to_excel_in_scheduled_reports CcCustomPermissions#export_to_excel_in_scheduled_reports}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#export_to_excel_in_scheduled_reports CcCustomPermissions#export_to_excel_in_scheduled_reports}
     */
     readonly exportToExcelInScheduledReports?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#export_to_pdf CcCustomPermissions#export_to_pdf}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#export_to_pdf CcCustomPermissions#export_to_pdf}
     */
     readonly exportToPdf?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#export_to_pdf_in_scheduled_reports CcCustomPermissions#export_to_pdf_in_scheduled_reports}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#export_to_pdf_in_scheduled_reports CcCustomPermissions#export_to_pdf_in_scheduled_reports}
     */
     readonly exportToPdfInScheduledReports?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#extension CcCustomPermissions#extension}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#extension CcCustomPermissions#extension}
     */
     readonly extension?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#fact_set_action CcCustomPermissions#fact_set_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#fact_set_action CcCustomPermissions#fact_set_action}
     */
     readonly factSetAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#file_data_source CcCustomPermissions#file_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#file_data_source CcCustomPermissions#file_data_source}
     */
     readonly fileDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#flow CcCustomPermissions#flow}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#flow CcCustomPermissions#flow}
     */
     readonly flow?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#generic_http_action CcCustomPermissions#generic_http_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#generic_http_action CcCustomPermissions#generic_http_action}
     */
     readonly genericHttpAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#git_hub_data_source CcCustomPermissions#git_hub_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#git_hub_data_source CcCustomPermissions#git_hub_data_source}
     */
     readonly gitHubDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#github_action CcCustomPermissions#github_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#github_action CcCustomPermissions#github_action}
     */
     readonly githubAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#google_analytics_data_source CcCustomPermissions#google_analytics_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#google_analytics_data_source CcCustomPermissions#google_analytics_data_source}
     */
     readonly googleAnalyticsDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#google_big_query_data_source CcCustomPermissions#google_big_query_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#google_big_query_data_source CcCustomPermissions#google_big_query_data_source}
     */
     readonly googleBigQueryDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#google_calendar_action CcCustomPermissions#google_calendar_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#google_calendar_action CcCustomPermissions#google_calendar_action}
     */
     readonly googleCalendarAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#google_drive_knowledge_base CcCustomPermissions#google_drive_knowledge_base}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#google_drive_knowledge_base CcCustomPermissions#google_drive_knowledge_base}
     */
     readonly googleDriveKnowledgeBase?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#google_sheets_data_source CcCustomPermissions#google_sheets_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#google_sheets_data_source CcCustomPermissions#google_sheets_data_source}
     */
     readonly googleSheetsDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#hubspot_action CcCustomPermissions#hubspot_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#hubspot_action CcCustomPermissions#hubspot_action}
     */
     readonly hubspotAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#hugging_face_action CcCustomPermissions#hugging_face_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#hugging_face_action CcCustomPermissions#hugging_face_action}
     */
     readonly huggingFaceAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#idc_knowledge_base CcCustomPermissions#idc_knowledge_base}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#idc_knowledge_base CcCustomPermissions#idc_knowledge_base}
     */
     readonly idcKnowledgeBase?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#impala_data_source CcCustomPermissions#impala_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#impala_data_source CcCustomPermissions#impala_data_source}
     */
     readonly impalaDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#inbound_email_trigger CcCustomPermissions#inbound_email_trigger}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#inbound_email_trigger CcCustomPermissions#inbound_email_trigger}
     */
     readonly inboundEmailTrigger?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#include_content_in_scheduled_reports_email CcCustomPermissions#include_content_in_scheduled_reports_email}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#include_content_in_scheduled_reports_email CcCustomPermissions#include_content_in_scheduled_reports_email}
     */
     readonly includeContentInScheduledReportsEmail?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#intercom_action CcCustomPermissions#intercom_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#intercom_action CcCustomPermissions#intercom_action}
     */
     readonly intercomAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#invoke_apps_ai_inference CcCustomPermissions#invoke_apps_ai_inference}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#invoke_apps_ai_inference CcCustomPermissions#invoke_apps_ai_inference}
     */
     readonly invokeAppsAiInference?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#jira_action CcCustomPermissions#jira_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#jira_action CcCustomPermissions#jira_action}
     */
     readonly jiraAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#jira_data_source CcCustomPermissions#jira_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#jira_data_source CcCustomPermissions#jira_data_source}
     */
     readonly jiraDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#knowledge_base CcCustomPermissions#knowledge_base}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#knowledge_base CcCustomPermissions#knowledge_base}
     */
     readonly knowledgeBase?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#linear_action CcCustomPermissions#linear_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#linear_action CcCustomPermissions#linear_action}
     */
     readonly linearAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#manage_shared_folders CcCustomPermissions#manage_shared_folders}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#manage_shared_folders CcCustomPermissions#manage_shared_folders}
     */
     readonly manageSharedFolders?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#maria_db_data_source CcCustomPermissions#maria_db_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#maria_db_data_source CcCustomPermissions#maria_db_data_source}
     */
     readonly mariaDbDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#mcp_action CcCustomPermissions#mcp_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#mcp_action CcCustomPermissions#mcp_action}
     */
     readonly mcpAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#monday_action CcCustomPermissions#monday_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#monday_action CcCustomPermissions#monday_action}
     */
     readonly mondayAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#mongo_atlas_data_source CcCustomPermissions#mongo_atlas_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#mongo_atlas_data_source CcCustomPermissions#mongo_atlas_data_source}
     */
     readonly mongoAtlasDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#mongo_db_data_source CcCustomPermissions#mongo_db_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#mongo_db_data_source CcCustomPermissions#mongo_db_data_source}
     */
     readonly mongoDbDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#ms_exchange_action CcCustomPermissions#ms_exchange_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#ms_exchange_action CcCustomPermissions#ms_exchange_action}
     */
     readonly msExchangeAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#ms_teams_action CcCustomPermissions#ms_teams_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#ms_teams_action CcCustomPermissions#ms_teams_action}
     */
     readonly msTeamsAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#my_sql_data_source CcCustomPermissions#my_sql_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#my_sql_data_source CcCustomPermissions#my_sql_data_source}
     */
     readonly mySqlDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#new_relic_action CcCustomPermissions#new_relic_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#new_relic_action CcCustomPermissions#new_relic_action}
     */
     readonly newRelicAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#notion_action CcCustomPermissions#notion_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#notion_action CcCustomPermissions#notion_action}
     */
     readonly notionAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#one_drive_action CcCustomPermissions#one_drive_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#one_drive_action CcCustomPermissions#one_drive_action}
     */
     readonly oneDriveAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#one_drive_knowledge_base CcCustomPermissions#one_drive_knowledge_base}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#one_drive_knowledge_base CcCustomPermissions#one_drive_knowledge_base}
     */
     readonly oneDriveKnowledgeBase?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#open_api_action CcCustomPermissions#open_api_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#open_api_action CcCustomPermissions#open_api_action}
     */
     readonly openApiAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#open_search_data_source CcCustomPermissions#open_search_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#open_search_data_source CcCustomPermissions#open_search_data_source}
     */
     readonly openSearchDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#oracle_data_source CcCustomPermissions#oracle_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#oracle_data_source CcCustomPermissions#oracle_data_source}
     */
     readonly oracleDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#pager_duty_action CcCustomPermissions#pager_duty_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#pager_duty_action CcCustomPermissions#pager_duty_action}
     */
     readonly pagerDutyAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#pay_pal_data_source CcCustomPermissions#pay_pal_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#pay_pal_data_source CcCustomPermissions#pay_pal_data_source}
     */
     readonly payPalDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#perform_flow_ui_task CcCustomPermissions#perform_flow_ui_task}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#perform_flow_ui_task CcCustomPermissions#perform_flow_ui_task}
     */
     readonly performFlowUiTask?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#postgre_sql_data_source CcCustomPermissions#postgre_sql_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#postgre_sql_data_source CcCustomPermissions#postgre_sql_data_source}
     */
     readonly postgreSqlDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#presto_data_source CcCustomPermissions#presto_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#presto_data_source CcCustomPermissions#presto_data_source}
     */
     readonly prestoDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#print_reports CcCustomPermissions#print_reports}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#print_reports CcCustomPermissions#print_reports}
     */
     readonly printReports?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#publish_without_approval CcCustomPermissions#publish_without_approval}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#publish_without_approval CcCustomPermissions#publish_without_approval}
     */
     readonly publishWithoutApproval?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#q_business_knowledge_base CcCustomPermissions#q_business_knowledge_base}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#q_business_knowledge_base CcCustomPermissions#q_business_knowledge_base}
     */
     readonly qBusinessKnowledgeBase?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#quick_event_trigger CcCustomPermissions#quick_event_trigger}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#quick_event_trigger CcCustomPermissions#quick_event_trigger}
     */
     readonly quickEventTrigger?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#radiant_data_source CcCustomPermissions#radiant_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#radiant_data_source CcCustomPermissions#radiant_data_source}
     */
     readonly radiantDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#rds_data_source CcCustomPermissions#rds_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#rds_data_source CcCustomPermissions#rds_data_source}
     */
     readonly rdsDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#redshift_auto_discovered_data_source CcCustomPermissions#redshift_auto_discovered_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#redshift_auto_discovered_data_source CcCustomPermissions#redshift_auto_discovered_data_source}
     */
     readonly redshiftAutoDiscoveredDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#redshift_manual_data_source CcCustomPermissions#redshift_manual_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#redshift_manual_data_source CcCustomPermissions#redshift_manual_data_source}
     */
     readonly redshiftManualDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#rename_shared_folders CcCustomPermissions#rename_shared_folders}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#rename_shared_folders CcCustomPermissions#rename_shared_folders}
     */
     readonly renameSharedFolders?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#research CcCustomPermissions#research}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#research CcCustomPermissions#research}
     */
     readonly research?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#s3_analytics_data_source CcCustomPermissions#s3_analytics_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#s3_analytics_data_source CcCustomPermissions#s3_analytics_data_source}
     */
     readonly s3AnalyticsDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#s3_data_source CcCustomPermissions#s3_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#s3_data_source CcCustomPermissions#s3_data_source}
     */
     readonly s3DataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#s3_knowledge_base CcCustomPermissions#s3_knowledge_base}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#s3_knowledge_base CcCustomPermissions#s3_knowledge_base}
     */
     readonly s3KnowledgeBase?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#s3_tables_data_source CcCustomPermissions#s3_tables_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#s3_tables_data_source CcCustomPermissions#s3_tables_data_source}
     */
     readonly s3TablesDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#salesforce_action CcCustomPermissions#salesforce_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#salesforce_action CcCustomPermissions#salesforce_action}
     */
     readonly salesforceAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#salesforce_data_source CcCustomPermissions#salesforce_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#salesforce_data_source CcCustomPermissions#salesforce_data_source}
     */
     readonly salesforceDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#sand_p_global_energy_action CcCustomPermissions#sand_p_global_energy_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#sand_p_global_energy_action CcCustomPermissions#sand_p_global_energy_action}
     */
     readonly sandPGlobalEnergyAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#sand_pgmi_action CcCustomPermissions#sand_pgmi_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#sand_pgmi_action CcCustomPermissions#sand_pgmi_action}
     */
     readonly sandPgmiAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#sap_bill_of_material_action CcCustomPermissions#sap_bill_of_material_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#sap_bill_of_material_action CcCustomPermissions#sap_bill_of_material_action}
     */
     readonly sapBillOfMaterialAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#sap_business_partner_action CcCustomPermissions#sap_business_partner_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#sap_business_partner_action CcCustomPermissions#sap_business_partner_action}
     */
     readonly sapBusinessPartnerAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#sap_hana_data_source CcCustomPermissions#sap_hana_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#sap_hana_data_source CcCustomPermissions#sap_hana_data_source}
     */
     readonly sapHanaDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#sap_material_stock_action CcCustomPermissions#sap_material_stock_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#sap_material_stock_action CcCustomPermissions#sap_material_stock_action}
     */
     readonly sapMaterialStockAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#sap_physical_inventory_action CcCustomPermissions#sap_physical_inventory_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#sap_physical_inventory_action CcCustomPermissions#sap_physical_inventory_action}
     */
     readonly sapPhysicalInventoryAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#sap_product_master_data_action CcCustomPermissions#sap_product_master_data_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#sap_product_master_data_action CcCustomPermissions#sap_product_master_data_action}
     */
     readonly sapProductMasterDataAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#schedule_trigger CcCustomPermissions#schedule_trigger}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#schedule_trigger CcCustomPermissions#schedule_trigger}
     */
     readonly scheduleTrigger?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#service_now_action CcCustomPermissions#service_now_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#service_now_action CcCustomPermissions#service_now_action}
     */
     readonly serviceNowAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#service_now_data_source CcCustomPermissions#service_now_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#service_now_data_source CcCustomPermissions#service_now_data_source}
     */
     readonly serviceNowDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#share_adobe_analytics_data_source CcCustomPermissions#share_adobe_analytics_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#share_adobe_analytics_data_source CcCustomPermissions#share_adobe_analytics_data_source}
     */
     readonly shareAdobeAnalyticsDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#share_amazon_bedrock_ars_action CcCustomPermissions#share_amazon_bedrock_ars_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#share_amazon_bedrock_ars_action CcCustomPermissions#share_amazon_bedrock_ars_action}
     */
     readonly shareAmazonBedrockArsAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#share_amazon_bedrock_fs_action CcCustomPermissions#share_amazon_bedrock_fs_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#share_amazon_bedrock_fs_action CcCustomPermissions#share_amazon_bedrock_fs_action}
     */
     readonly shareAmazonBedrockFsAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#share_amazon_bedrock_krs_action CcCustomPermissions#share_amazon_bedrock_krs_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#share_amazon_bedrock_krs_action CcCustomPermissions#share_amazon_bedrock_krs_action}
     */
     readonly shareAmazonBedrockKrsAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#share_amazon_s_three_action CcCustomPermissions#share_amazon_s_three_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#share_amazon_s_three_action CcCustomPermissions#share_amazon_s_three_action}
     */
     readonly shareAmazonSThreeAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#share_analyses CcCustomPermissions#share_analyses}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#share_analyses CcCustomPermissions#share_analyses}
     */
     readonly shareAnalyses?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#share_apps CcCustomPermissions#share_apps}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#share_apps CcCustomPermissions#share_apps}
     */
     readonly shareApps?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#share_asana_action CcCustomPermissions#share_asana_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#share_asana_action CcCustomPermissions#share_asana_action}
     */
     readonly shareAsanaAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#share_athena_data_source CcCustomPermissions#share_athena_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#share_athena_data_source CcCustomPermissions#share_athena_data_source}
     */
     readonly shareAthenaDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#share_aurora_data_source CcCustomPermissions#share_aurora_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#share_aurora_data_source CcCustomPermissions#share_aurora_data_source}
     */
     readonly shareAuroraDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#share_bamboo_hr_action CcCustomPermissions#share_bamboo_hr_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#share_bamboo_hr_action CcCustomPermissions#share_bamboo_hr_action}
     */
     readonly shareBambooHrAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#share_bedrock_managed_knowledge_base CcCustomPermissions#share_bedrock_managed_knowledge_base}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#share_bedrock_managed_knowledge_base CcCustomPermissions#share_bedrock_managed_knowledge_base}
     */
     readonly shareBedrockManagedKnowledgeBase?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#share_box_agent_action CcCustomPermissions#share_box_agent_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#share_box_agent_action CcCustomPermissions#share_box_agent_action}
     */
     readonly shareBoxAgentAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#share_box_knowledge_base CcCustomPermissions#share_box_knowledge_base}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#share_box_knowledge_base CcCustomPermissions#share_box_knowledge_base}
     */
     readonly shareBoxKnowledgeBase?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#share_canva_agent_action CcCustomPermissions#share_canva_agent_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#share_canva_agent_action CcCustomPermissions#share_canva_agent_action}
     */
     readonly shareCanvaAgentAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#share_chat_agents CcCustomPermissions#share_chat_agents}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#share_chat_agents CcCustomPermissions#share_chat_agents}
     */
     readonly shareChatAgents?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#share_comprehend_action CcCustomPermissions#share_comprehend_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#share_comprehend_action CcCustomPermissions#share_comprehend_action}
     */
     readonly shareComprehendAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#share_comprehend_medical_action CcCustomPermissions#share_comprehend_medical_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#share_comprehend_medical_action CcCustomPermissions#share_comprehend_medical_action}
     */
     readonly shareComprehendMedicalAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#share_confluence_action CcCustomPermissions#share_confluence_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#share_confluence_action CcCustomPermissions#share_confluence_action}
     */
     readonly shareConfluenceAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#share_confluence_knowledge_base CcCustomPermissions#share_confluence_knowledge_base}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#share_confluence_knowledge_base CcCustomPermissions#share_confluence_knowledge_base}
     */
     readonly shareConfluenceKnowledgeBase?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#share_dashboards CcCustomPermissions#share_dashboards}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#share_dashboards CcCustomPermissions#share_dashboards}
     */
     readonly shareDashboards?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#share_data_sources CcCustomPermissions#share_data_sources}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#share_data_sources CcCustomPermissions#share_data_sources}
     */
     readonly shareDataSources?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#share_databricks_data_source CcCustomPermissions#share_databricks_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#share_databricks_data_source CcCustomPermissions#share_databricks_data_source}
     */
     readonly shareDatabricksDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#share_datasets CcCustomPermissions#share_datasets}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#share_datasets CcCustomPermissions#share_datasets}
     */
     readonly shareDatasets?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#share_db_2_data_source CcCustomPermissions#share_db_2_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#share_db_2_data_source CcCustomPermissions#share_db_2_data_source}
     */
     readonly shareDb2DataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#share_denodo_data_source CcCustomPermissions#share_denodo_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#share_denodo_data_source CcCustomPermissions#share_denodo_data_source}
     */
     readonly shareDenodoDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#share_document_db_data_source CcCustomPermissions#share_document_db_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#share_document_db_data_source CcCustomPermissions#share_document_db_data_source}
     */
     readonly shareDocumentDbDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#share_dremio_data_source CcCustomPermissions#share_dremio_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#share_dremio_data_source CcCustomPermissions#share_dremio_data_source}
     */
     readonly shareDremioDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#share_dynamo_db_data_source CcCustomPermissions#share_dynamo_db_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#share_dynamo_db_data_source CcCustomPermissions#share_dynamo_db_data_source}
     */
     readonly shareDynamoDbDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#share_exasol_data_source CcCustomPermissions#share_exasol_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#share_exasol_data_source CcCustomPermissions#share_exasol_data_source}
     */
     readonly shareExasolDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#share_fact_set_action CcCustomPermissions#share_fact_set_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#share_fact_set_action CcCustomPermissions#share_fact_set_action}
     */
     readonly shareFactSetAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#share_file_data_source CcCustomPermissions#share_file_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#share_file_data_source CcCustomPermissions#share_file_data_source}
     */
     readonly shareFileDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#share_generic_http_action CcCustomPermissions#share_generic_http_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#share_generic_http_action CcCustomPermissions#share_generic_http_action}
     */
     readonly shareGenericHttpAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#share_git_hub_data_source CcCustomPermissions#share_git_hub_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#share_git_hub_data_source CcCustomPermissions#share_git_hub_data_source}
     */
     readonly shareGitHubDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#share_github_action CcCustomPermissions#share_github_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#share_github_action CcCustomPermissions#share_github_action}
     */
     readonly shareGithubAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#share_google_analytics_data_source CcCustomPermissions#share_google_analytics_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#share_google_analytics_data_source CcCustomPermissions#share_google_analytics_data_source}
     */
     readonly shareGoogleAnalyticsDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#share_google_big_query_data_source CcCustomPermissions#share_google_big_query_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#share_google_big_query_data_source CcCustomPermissions#share_google_big_query_data_source}
     */
     readonly shareGoogleBigQueryDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#share_google_calendar_action CcCustomPermissions#share_google_calendar_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#share_google_calendar_action CcCustomPermissions#share_google_calendar_action}
     */
     readonly shareGoogleCalendarAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#share_google_drive_knowledge_base CcCustomPermissions#share_google_drive_knowledge_base}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#share_google_drive_knowledge_base CcCustomPermissions#share_google_drive_knowledge_base}
     */
     readonly shareGoogleDriveKnowledgeBase?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#share_google_sheets_data_source CcCustomPermissions#share_google_sheets_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#share_google_sheets_data_source CcCustomPermissions#share_google_sheets_data_source}
     */
     readonly shareGoogleSheetsDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#share_hubspot_action CcCustomPermissions#share_hubspot_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#share_hubspot_action CcCustomPermissions#share_hubspot_action}
     */
     readonly shareHubspotAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#share_hugging_face_action CcCustomPermissions#share_hugging_face_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#share_hugging_face_action CcCustomPermissions#share_hugging_face_action}
     */
     readonly shareHuggingFaceAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#share_idc_knowledge_base CcCustomPermissions#share_idc_knowledge_base}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#share_idc_knowledge_base CcCustomPermissions#share_idc_knowledge_base}
     */
     readonly shareIdcKnowledgeBase?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#share_impala_data_source CcCustomPermissions#share_impala_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#share_impala_data_source CcCustomPermissions#share_impala_data_source}
     */
     readonly shareImpalaDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#share_intercom_action CcCustomPermissions#share_intercom_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#share_intercom_action CcCustomPermissions#share_intercom_action}
     */
     readonly shareIntercomAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#share_jira_action CcCustomPermissions#share_jira_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#share_jira_action CcCustomPermissions#share_jira_action}
     */
     readonly shareJiraAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#share_jira_data_source CcCustomPermissions#share_jira_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#share_jira_data_source CcCustomPermissions#share_jira_data_source}
     */
     readonly shareJiraDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#share_knowledge_bases CcCustomPermissions#share_knowledge_bases}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#share_knowledge_bases CcCustomPermissions#share_knowledge_bases}
     */
     readonly shareKnowledgeBases?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#share_linear_action CcCustomPermissions#share_linear_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#share_linear_action CcCustomPermissions#share_linear_action}
     */
     readonly shareLinearAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#share_maria_db_data_source CcCustomPermissions#share_maria_db_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#share_maria_db_data_source CcCustomPermissions#share_maria_db_data_source}
     */
     readonly shareMariaDbDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#share_mcp_action CcCustomPermissions#share_mcp_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#share_mcp_action CcCustomPermissions#share_mcp_action}
     */
     readonly shareMcpAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#share_monday_action CcCustomPermissions#share_monday_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#share_monday_action CcCustomPermissions#share_monday_action}
     */
     readonly shareMondayAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#share_mongo_atlas_data_source CcCustomPermissions#share_mongo_atlas_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#share_mongo_atlas_data_source CcCustomPermissions#share_mongo_atlas_data_source}
     */
     readonly shareMongoAtlasDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#share_mongo_db_data_source CcCustomPermissions#share_mongo_db_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#share_mongo_db_data_source CcCustomPermissions#share_mongo_db_data_source}
     */
     readonly shareMongoDbDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#share_ms_exchange_action CcCustomPermissions#share_ms_exchange_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#share_ms_exchange_action CcCustomPermissions#share_ms_exchange_action}
     */
     readonly shareMsExchangeAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#share_ms_teams_action CcCustomPermissions#share_ms_teams_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#share_ms_teams_action CcCustomPermissions#share_ms_teams_action}
     */
     readonly shareMsTeamsAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#share_my_sql_data_source CcCustomPermissions#share_my_sql_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#share_my_sql_data_source CcCustomPermissions#share_my_sql_data_source}
     */
     readonly shareMySqlDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#share_new_relic_action CcCustomPermissions#share_new_relic_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#share_new_relic_action CcCustomPermissions#share_new_relic_action}
     */
     readonly shareNewRelicAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#share_notion_action CcCustomPermissions#share_notion_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#share_notion_action CcCustomPermissions#share_notion_action}
     */
     readonly shareNotionAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#share_one_drive_action CcCustomPermissions#share_one_drive_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#share_one_drive_action CcCustomPermissions#share_one_drive_action}
     */
     readonly shareOneDriveAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#share_one_drive_knowledge_base CcCustomPermissions#share_one_drive_knowledge_base}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#share_one_drive_knowledge_base CcCustomPermissions#share_one_drive_knowledge_base}
     */
     readonly shareOneDriveKnowledgeBase?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#share_open_api_action CcCustomPermissions#share_open_api_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#share_open_api_action CcCustomPermissions#share_open_api_action}
     */
     readonly shareOpenApiAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#share_open_search_data_source CcCustomPermissions#share_open_search_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#share_open_search_data_source CcCustomPermissions#share_open_search_data_source}
     */
     readonly shareOpenSearchDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#share_oracle_data_source CcCustomPermissions#share_oracle_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#share_oracle_data_source CcCustomPermissions#share_oracle_data_source}
     */
     readonly shareOracleDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#share_pager_duty_action CcCustomPermissions#share_pager_duty_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#share_pager_duty_action CcCustomPermissions#share_pager_duty_action}
     */
     readonly sharePagerDutyAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#share_pay_pal_data_source CcCustomPermissions#share_pay_pal_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#share_pay_pal_data_source CcCustomPermissions#share_pay_pal_data_source}
     */
     readonly sharePayPalDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#share_point_action CcCustomPermissions#share_point_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#share_point_action CcCustomPermissions#share_point_action}
     */
     readonly sharePointAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#share_point_knowledge_base CcCustomPermissions#share_point_knowledge_base}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#share_point_knowledge_base CcCustomPermissions#share_point_knowledge_base}
     */
     readonly sharePointKnowledgeBase?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#share_postgre_sql_data_source CcCustomPermissions#share_postgre_sql_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#share_postgre_sql_data_source CcCustomPermissions#share_postgre_sql_data_source}
     */
     readonly sharePostgreSqlDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#share_presto_data_source CcCustomPermissions#share_presto_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#share_presto_data_source CcCustomPermissions#share_presto_data_source}
     */
     readonly sharePrestoDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#share_q_business_knowledge_base CcCustomPermissions#share_q_business_knowledge_base}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#share_q_business_knowledge_base CcCustomPermissions#share_q_business_knowledge_base}
     */
     readonly shareQBusinessKnowledgeBase?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#share_radiant_data_source CcCustomPermissions#share_radiant_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#share_radiant_data_source CcCustomPermissions#share_radiant_data_source}
     */
     readonly shareRadiantDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#share_rds_data_source CcCustomPermissions#share_rds_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#share_rds_data_source CcCustomPermissions#share_rds_data_source}
     */
     readonly shareRdsDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#share_redshift_auto_discovered_data_source CcCustomPermissions#share_redshift_auto_discovered_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#share_redshift_auto_discovered_data_source CcCustomPermissions#share_redshift_auto_discovered_data_source}
     */
     readonly shareRedshiftAutoDiscoveredDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#share_redshift_manual_data_source CcCustomPermissions#share_redshift_manual_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#share_redshift_manual_data_source CcCustomPermissions#share_redshift_manual_data_source}
     */
     readonly shareRedshiftManualDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#share_s3_analytics_data_source CcCustomPermissions#share_s3_analytics_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#share_s3_analytics_data_source CcCustomPermissions#share_s3_analytics_data_source}
     */
     readonly shareS3AnalyticsDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#share_s3_data_source CcCustomPermissions#share_s3_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#share_s3_data_source CcCustomPermissions#share_s3_data_source}
     */
     readonly shareS3DataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#share_s3_knowledge_base CcCustomPermissions#share_s3_knowledge_base}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#share_s3_knowledge_base CcCustomPermissions#share_s3_knowledge_base}
     */
     readonly shareS3KnowledgeBase?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#share_s3_tables_data_source CcCustomPermissions#share_s3_tables_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#share_s3_tables_data_source CcCustomPermissions#share_s3_tables_data_source}
     */
     readonly shareS3TablesDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#share_salesforce_action CcCustomPermissions#share_salesforce_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#share_salesforce_action CcCustomPermissions#share_salesforce_action}
     */
     readonly shareSalesforceAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#share_salesforce_data_source CcCustomPermissions#share_salesforce_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#share_salesforce_data_source CcCustomPermissions#share_salesforce_data_source}
     */
     readonly shareSalesforceDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#share_sand_p_global_energy_action CcCustomPermissions#share_sand_p_global_energy_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#share_sand_p_global_energy_action CcCustomPermissions#share_sand_p_global_energy_action}
     */
     readonly shareSandPGlobalEnergyAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#share_sand_pgmi_action CcCustomPermissions#share_sand_pgmi_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#share_sand_pgmi_action CcCustomPermissions#share_sand_pgmi_action}
     */
     readonly shareSandPgmiAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#share_sap_bill_of_material_action CcCustomPermissions#share_sap_bill_of_material_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#share_sap_bill_of_material_action CcCustomPermissions#share_sap_bill_of_material_action}
     */
     readonly shareSapBillOfMaterialAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#share_sap_business_partner_action CcCustomPermissions#share_sap_business_partner_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#share_sap_business_partner_action CcCustomPermissions#share_sap_business_partner_action}
     */
     readonly shareSapBusinessPartnerAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#share_sap_hana_data_source CcCustomPermissions#share_sap_hana_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#share_sap_hana_data_source CcCustomPermissions#share_sap_hana_data_source}
     */
     readonly shareSapHanaDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#share_sap_material_stock_action CcCustomPermissions#share_sap_material_stock_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#share_sap_material_stock_action CcCustomPermissions#share_sap_material_stock_action}
     */
     readonly shareSapMaterialStockAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#share_sap_physical_inventory_action CcCustomPermissions#share_sap_physical_inventory_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#share_sap_physical_inventory_action CcCustomPermissions#share_sap_physical_inventory_action}
     */
     readonly shareSapPhysicalInventoryAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#share_sap_product_master_data_action CcCustomPermissions#share_sap_product_master_data_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#share_sap_product_master_data_action CcCustomPermissions#share_sap_product_master_data_action}
     */
     readonly shareSapProductMasterDataAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#share_service_now_action CcCustomPermissions#share_service_now_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#share_service_now_action CcCustomPermissions#share_service_now_action}
     */
     readonly shareServiceNowAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#share_service_now_data_source CcCustomPermissions#share_service_now_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#share_service_now_data_source CcCustomPermissions#share_service_now_data_source}
     */
     readonly shareServiceNowDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#share_share_point_action CcCustomPermissions#share_share_point_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#share_share_point_action CcCustomPermissions#share_share_point_action}
     */
     readonly shareSharePointAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#share_share_point_knowledge_base CcCustomPermissions#share_share_point_knowledge_base}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#share_share_point_knowledge_base CcCustomPermissions#share_share_point_knowledge_base}
     */
     readonly shareSharePointKnowledgeBase?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#share_slack_action CcCustomPermissions#share_slack_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#share_slack_action CcCustomPermissions#share_slack_action}
     */
     readonly shareSlackAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#share_smartsheet_action CcCustomPermissions#share_smartsheet_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#share_smartsheet_action CcCustomPermissions#share_smartsheet_action}
     */
     readonly shareSmartsheetAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#share_snowflake_data_source CcCustomPermissions#share_snowflake_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#share_snowflake_data_source CcCustomPermissions#share_snowflake_data_source}
     */
     readonly shareSnowflakeDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#share_spaces CcCustomPermissions#share_spaces}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#share_spaces CcCustomPermissions#share_spaces}
     */
     readonly shareSpaces?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#share_spark_data_source CcCustomPermissions#share_spark_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#share_spark_data_source CcCustomPermissions#share_spark_data_source}
     */
     readonly shareSparkDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#share_sql_server_data_source CcCustomPermissions#share_sql_server_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#share_sql_server_data_source CcCustomPermissions#share_sql_server_data_source}
     */
     readonly shareSqlServerDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#share_square_data_source CcCustomPermissions#share_square_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#share_square_data_source CcCustomPermissions#share_square_data_source}
     */
     readonly shareSquareDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#share_starburst_data_source CcCustomPermissions#share_starburst_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#share_starburst_data_source CcCustomPermissions#share_starburst_data_source}
     */
     readonly shareStarburstDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#share_teradata_data_source CcCustomPermissions#share_teradata_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#share_teradata_data_source CcCustomPermissions#share_teradata_data_source}
     */
     readonly shareTeradataDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#share_textract_action CcCustomPermissions#share_textract_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#share_textract_action CcCustomPermissions#share_textract_action}
     */
     readonly shareTextractAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#share_timestream_data_source CcCustomPermissions#share_timestream_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#share_timestream_data_source CcCustomPermissions#share_timestream_data_source}
     */
     readonly shareTimestreamDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#share_trino_data_source CcCustomPermissions#share_trino_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#share_trino_data_source CcCustomPermissions#share_trino_data_source}
     */
     readonly shareTrinoDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#share_twitter_data_source CcCustomPermissions#share_twitter_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#share_twitter_data_source CcCustomPermissions#share_twitter_data_source}
     */
     readonly shareTwitterDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#share_web_crawler_knowledge_base CcCustomPermissions#share_web_crawler_knowledge_base}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#share_web_crawler_knowledge_base CcCustomPermissions#share_web_crawler_knowledge_base}
     */
     readonly shareWebCrawlerKnowledgeBase?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#share_zendesk_action CcCustomPermissions#share_zendesk_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#share_zendesk_action CcCustomPermissions#share_zendesk_action}
     */
     readonly shareZendeskAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#slack_action CcCustomPermissions#slack_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#slack_action CcCustomPermissions#slack_action}
     */
     readonly slackAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#smartsheet_action CcCustomPermissions#smartsheet_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#smartsheet_action CcCustomPermissions#smartsheet_action}
     */
     readonly smartsheetAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#snowflake_data_source CcCustomPermissions#snowflake_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#snowflake_data_source CcCustomPermissions#snowflake_data_source}
     */
     readonly snowflakeDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#space CcCustomPermissions#space}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#space CcCustomPermissions#space}
     */
     readonly space?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#spark_data_source CcCustomPermissions#spark_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#spark_data_source CcCustomPermissions#spark_data_source}
     */
     readonly sparkDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#sql_server_data_source CcCustomPermissions#sql_server_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#sql_server_data_source CcCustomPermissions#sql_server_data_source}
     */
     readonly sqlServerDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#square_data_source CcCustomPermissions#square_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#square_data_source CcCustomPermissions#square_data_source}
     */
     readonly squareDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#starburst_data_source CcCustomPermissions#starburst_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#starburst_data_source CcCustomPermissions#starburst_data_source}
     */
     readonly starburstDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#subscribe_dashboard_email_reports CcCustomPermissions#subscribe_dashboard_email_reports}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#subscribe_dashboard_email_reports CcCustomPermissions#subscribe_dashboard_email_reports}
     */
     readonly subscribeDashboardEmailReports?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#teradata_data_source CcCustomPermissions#teradata_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#teradata_data_source CcCustomPermissions#teradata_data_source}
     */
     readonly teradataDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#textract_action CcCustomPermissions#textract_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#textract_action CcCustomPermissions#textract_action}
     */
     readonly textractAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#timestream_data_source CcCustomPermissions#timestream_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#timestream_data_source CcCustomPermissions#timestream_data_source}
     */
     readonly timestreamDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#topic CcCustomPermissions#topic}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#topic CcCustomPermissions#topic}
     */
     readonly topic?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#trigger CcCustomPermissions#trigger}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#trigger CcCustomPermissions#trigger}
     */
     readonly trigger?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#trino_data_source CcCustomPermissions#trino_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#trino_data_source CcCustomPermissions#trino_data_source}
     */
     readonly trinoDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#twitter_data_source CcCustomPermissions#twitter_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#twitter_data_source CcCustomPermissions#twitter_data_source}
     */
     readonly twitterDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#update_adobe_analytics_data_source CcCustomPermissions#update_adobe_analytics_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#update_adobe_analytics_data_source CcCustomPermissions#update_adobe_analytics_data_source}
     */
     readonly updateAdobeAnalyticsDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#update_athena_data_source CcCustomPermissions#update_athena_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#update_athena_data_source CcCustomPermissions#update_athena_data_source}
     */
     readonly updateAthenaDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#update_aurora_data_source CcCustomPermissions#update_aurora_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#update_aurora_data_source CcCustomPermissions#update_aurora_data_source}
     */
     readonly updateAuroraDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#update_databricks_data_source CcCustomPermissions#update_databricks_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#update_databricks_data_source CcCustomPermissions#update_databricks_data_source}
     */
     readonly updateDatabricksDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#update_db_2_data_source CcCustomPermissions#update_db_2_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#update_db_2_data_source CcCustomPermissions#update_db_2_data_source}
     */
     readonly updateDb2DataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#update_denodo_data_source CcCustomPermissions#update_denodo_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#update_denodo_data_source CcCustomPermissions#update_denodo_data_source}
     */
     readonly updateDenodoDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#update_document_db_data_source CcCustomPermissions#update_document_db_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#update_document_db_data_source CcCustomPermissions#update_document_db_data_source}
     */
     readonly updateDocumentDbDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#update_dremio_data_source CcCustomPermissions#update_dremio_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#update_dremio_data_source CcCustomPermissions#update_dremio_data_source}
     */
     readonly updateDremioDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#update_dynamo_db_data_source CcCustomPermissions#update_dynamo_db_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#update_dynamo_db_data_source CcCustomPermissions#update_dynamo_db_data_source}
     */
     readonly updateDynamoDbDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#update_exasol_data_source CcCustomPermissions#update_exasol_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#update_exasol_data_source CcCustomPermissions#update_exasol_data_source}
     */
     readonly updateExasolDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#update_file_data_source CcCustomPermissions#update_file_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#update_file_data_source CcCustomPermissions#update_file_data_source}
     */
     readonly updateFileDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#update_git_hub_data_source CcCustomPermissions#update_git_hub_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#update_git_hub_data_source CcCustomPermissions#update_git_hub_data_source}
     */
     readonly updateGitHubDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#update_google_analytics_data_source CcCustomPermissions#update_google_analytics_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#update_google_analytics_data_source CcCustomPermissions#update_google_analytics_data_source}
     */
     readonly updateGoogleAnalyticsDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#update_google_big_query_data_source CcCustomPermissions#update_google_big_query_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#update_google_big_query_data_source CcCustomPermissions#update_google_big_query_data_source}
     */
     readonly updateGoogleBigQueryDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#update_google_sheets_data_source CcCustomPermissions#update_google_sheets_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#update_google_sheets_data_source CcCustomPermissions#update_google_sheets_data_source}
     */
     readonly updateGoogleSheetsDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#update_impala_data_source CcCustomPermissions#update_impala_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#update_impala_data_source CcCustomPermissions#update_impala_data_source}
     */
     readonly updateImpalaDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#update_jira_data_source CcCustomPermissions#update_jira_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#update_jira_data_source CcCustomPermissions#update_jira_data_source}
     */
     readonly updateJiraDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#update_maria_db_data_source CcCustomPermissions#update_maria_db_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#update_maria_db_data_source CcCustomPermissions#update_maria_db_data_source}
     */
     readonly updateMariaDbDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#update_mongo_atlas_data_source CcCustomPermissions#update_mongo_atlas_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#update_mongo_atlas_data_source CcCustomPermissions#update_mongo_atlas_data_source}
     */
     readonly updateMongoAtlasDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#update_mongo_db_data_source CcCustomPermissions#update_mongo_db_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#update_mongo_db_data_source CcCustomPermissions#update_mongo_db_data_source}
     */
     readonly updateMongoDbDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#update_my_sql_data_source CcCustomPermissions#update_my_sql_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#update_my_sql_data_source CcCustomPermissions#update_my_sql_data_source}
     */
     readonly updateMySqlDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#update_open_search_data_source CcCustomPermissions#update_open_search_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#update_open_search_data_source CcCustomPermissions#update_open_search_data_source}
     */
     readonly updateOpenSearchDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#update_oracle_data_source CcCustomPermissions#update_oracle_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#update_oracle_data_source CcCustomPermissions#update_oracle_data_source}
     */
     readonly updateOracleDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#update_pay_pal_data_source CcCustomPermissions#update_pay_pal_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#update_pay_pal_data_source CcCustomPermissions#update_pay_pal_data_source}
     */
     readonly updatePayPalDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#update_postgre_sql_data_source CcCustomPermissions#update_postgre_sql_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#update_postgre_sql_data_source CcCustomPermissions#update_postgre_sql_data_source}
     */
     readonly updatePostgreSqlDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#update_presto_data_source CcCustomPermissions#update_presto_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#update_presto_data_source CcCustomPermissions#update_presto_data_source}
     */
     readonly updatePrestoDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#update_radiant_data_source CcCustomPermissions#update_radiant_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#update_radiant_data_source CcCustomPermissions#update_radiant_data_source}
     */
     readonly updateRadiantDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#update_rds_data_source CcCustomPermissions#update_rds_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#update_rds_data_source CcCustomPermissions#update_rds_data_source}
     */
     readonly updateRdsDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#update_redshift_auto_discovered_data_source CcCustomPermissions#update_redshift_auto_discovered_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#update_redshift_auto_discovered_data_source CcCustomPermissions#update_redshift_auto_discovered_data_source}
     */
     readonly updateRedshiftAutoDiscoveredDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#update_redshift_manual_data_source CcCustomPermissions#update_redshift_manual_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#update_redshift_manual_data_source CcCustomPermissions#update_redshift_manual_data_source}
     */
     readonly updateRedshiftManualDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#update_s3_analytics_data_source CcCustomPermissions#update_s3_analytics_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#update_s3_analytics_data_source CcCustomPermissions#update_s3_analytics_data_source}
     */
     readonly updateS3AnalyticsDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#update_s3_data_source CcCustomPermissions#update_s3_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#update_s3_data_source CcCustomPermissions#update_s3_data_source}
     */
     readonly updateS3DataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#update_s3_tables_data_source CcCustomPermissions#update_s3_tables_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#update_s3_tables_data_source CcCustomPermissions#update_s3_tables_data_source}
     */
     readonly updateS3TablesDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#update_salesforce_data_source CcCustomPermissions#update_salesforce_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#update_salesforce_data_source CcCustomPermissions#update_salesforce_data_source}
     */
     readonly updateSalesforceDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#update_sap_hana_data_source CcCustomPermissions#update_sap_hana_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#update_sap_hana_data_source CcCustomPermissions#update_sap_hana_data_source}
     */
     readonly updateSapHanaDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#update_service_now_data_source CcCustomPermissions#update_service_now_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#update_service_now_data_source CcCustomPermissions#update_service_now_data_source}
     */
     readonly updateServiceNowDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#update_snowflake_data_source CcCustomPermissions#update_snowflake_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#update_snowflake_data_source CcCustomPermissions#update_snowflake_data_source}
     */
     readonly updateSnowflakeDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#update_spark_data_source CcCustomPermissions#update_spark_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#update_spark_data_source CcCustomPermissions#update_spark_data_source}
     */
     readonly updateSparkDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#update_sql_server_data_source CcCustomPermissions#update_sql_server_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#update_sql_server_data_source CcCustomPermissions#update_sql_server_data_source}
     */
     readonly updateSqlServerDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#update_square_data_source CcCustomPermissions#update_square_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#update_square_data_source CcCustomPermissions#update_square_data_source}
     */
     readonly updateSquareDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#update_starburst_data_source CcCustomPermissions#update_starburst_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#update_starburst_data_source CcCustomPermissions#update_starburst_data_source}
     */
     readonly updateStarburstDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#update_teradata_data_source CcCustomPermissions#update_teradata_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#update_teradata_data_source CcCustomPermissions#update_teradata_data_source}
     */
     readonly updateTeradataDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#update_timestream_data_source CcCustomPermissions#update_timestream_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#update_timestream_data_source CcCustomPermissions#update_timestream_data_source}
     */
     readonly updateTimestreamDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#update_trino_data_source CcCustomPermissions#update_trino_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#update_trino_data_source CcCustomPermissions#update_trino_data_source}
     */
     readonly updateTrinoDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#update_twitter_data_source CcCustomPermissions#update_twitter_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#update_twitter_data_source CcCustomPermissions#update_twitter_data_source}
     */
     readonly updateTwitterDataSource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#use_agent_web_search CcCustomPermissions#use_agent_web_search}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#use_agent_web_search CcCustomPermissions#use_agent_web_search}
     */
     readonly useAgentWebSearch?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#use_amazon_bedrock_ars_action CcCustomPermissions#use_amazon_bedrock_ars_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#use_amazon_bedrock_ars_action CcCustomPermissions#use_amazon_bedrock_ars_action}
     */
     readonly useAmazonBedrockArsAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#use_amazon_bedrock_fs_action CcCustomPermissions#use_amazon_bedrock_fs_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#use_amazon_bedrock_fs_action CcCustomPermissions#use_amazon_bedrock_fs_action}
     */
     readonly useAmazonBedrockFsAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#use_amazon_bedrock_krs_action CcCustomPermissions#use_amazon_bedrock_krs_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#use_amazon_bedrock_krs_action CcCustomPermissions#use_amazon_bedrock_krs_action}
     */
     readonly useAmazonBedrockKrsAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#use_amazon_s_three_action CcCustomPermissions#use_amazon_s_three_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#use_amazon_s_three_action CcCustomPermissions#use_amazon_s_three_action}
     */
     readonly useAmazonSThreeAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#use_asana_action CcCustomPermissions#use_asana_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#use_asana_action CcCustomPermissions#use_asana_action}
     */
     readonly useAsanaAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#use_bamboo_hr_action CcCustomPermissions#use_bamboo_hr_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#use_bamboo_hr_action CcCustomPermissions#use_bamboo_hr_action}
     */
     readonly useBambooHrAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#use_bedrock_managed_knowledge_base CcCustomPermissions#use_bedrock_managed_knowledge_base}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#use_bedrock_managed_knowledge_base CcCustomPermissions#use_bedrock_managed_knowledge_base}
     */
     readonly useBedrockManagedKnowledgeBase?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#use_bedrock_models CcCustomPermissions#use_bedrock_models}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#use_bedrock_models CcCustomPermissions#use_bedrock_models}
     */
     readonly useBedrockModels?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#use_box_agent_action CcCustomPermissions#use_box_agent_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#use_box_agent_action CcCustomPermissions#use_box_agent_action}
     */
     readonly useBoxAgentAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#use_box_knowledge_base CcCustomPermissions#use_box_knowledge_base}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#use_box_knowledge_base CcCustomPermissions#use_box_knowledge_base}
     */
     readonly useBoxKnowledgeBase?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#use_browser_extension CcCustomPermissions#use_browser_extension}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#use_browser_extension CcCustomPermissions#use_browser_extension}
     */
     readonly useBrowserExtension?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#use_canva_agent_action CcCustomPermissions#use_canva_agent_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#use_canva_agent_action CcCustomPermissions#use_canva_agent_action}
     */
     readonly useCanvaAgentAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#use_comprehend_action CcCustomPermissions#use_comprehend_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#use_comprehend_action CcCustomPermissions#use_comprehend_action}
     */
     readonly useComprehendAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#use_comprehend_medical_action CcCustomPermissions#use_comprehend_medical_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#use_comprehend_medical_action CcCustomPermissions#use_comprehend_medical_action}
     */
     readonly useComprehendMedicalAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#use_confluence_action CcCustomPermissions#use_confluence_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#use_confluence_action CcCustomPermissions#use_confluence_action}
     */
     readonly useConfluenceAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#use_confluence_knowledge_base CcCustomPermissions#use_confluence_knowledge_base}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#use_confluence_knowledge_base CcCustomPermissions#use_confluence_knowledge_base}
     */
     readonly useConfluenceKnowledgeBase?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#use_excel_add_in_extension CcCustomPermissions#use_excel_add_in_extension}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#use_excel_add_in_extension CcCustomPermissions#use_excel_add_in_extension}
     */
     readonly useExcelAddInExtension?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#use_fact_set_action CcCustomPermissions#use_fact_set_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#use_fact_set_action CcCustomPermissions#use_fact_set_action}
     */
     readonly useFactSetAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#use_generic_http_action CcCustomPermissions#use_generic_http_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#use_generic_http_action CcCustomPermissions#use_generic_http_action}
     */
     readonly useGenericHttpAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#use_github_action CcCustomPermissions#use_github_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#use_github_action CcCustomPermissions#use_github_action}
     */
     readonly useGithubAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#use_google_calendar_action CcCustomPermissions#use_google_calendar_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#use_google_calendar_action CcCustomPermissions#use_google_calendar_action}
     */
     readonly useGoogleCalendarAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#use_google_drive_knowledge_base CcCustomPermissions#use_google_drive_knowledge_base}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#use_google_drive_knowledge_base CcCustomPermissions#use_google_drive_knowledge_base}
     */
     readonly useGoogleDriveKnowledgeBase?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#use_hubspot_action CcCustomPermissions#use_hubspot_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#use_hubspot_action CcCustomPermissions#use_hubspot_action}
     */
     readonly useHubspotAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#use_hugging_face_action CcCustomPermissions#use_hugging_face_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#use_hugging_face_action CcCustomPermissions#use_hugging_face_action}
     */
     readonly useHuggingFaceAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#use_idc_knowledge_base CcCustomPermissions#use_idc_knowledge_base}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#use_idc_knowledge_base CcCustomPermissions#use_idc_knowledge_base}
     */
     readonly useIdcKnowledgeBase?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#use_intercom_action CcCustomPermissions#use_intercom_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#use_intercom_action CcCustomPermissions#use_intercom_action}
     */
     readonly useIntercomAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#use_jira_action CcCustomPermissions#use_jira_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#use_jira_action CcCustomPermissions#use_jira_action}
     */
     readonly useJiraAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#use_linear_action CcCustomPermissions#use_linear_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#use_linear_action CcCustomPermissions#use_linear_action}
     */
     readonly useLinearAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#use_mcp_action CcCustomPermissions#use_mcp_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#use_mcp_action CcCustomPermissions#use_mcp_action}
     */
     readonly useMcpAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#use_monday_action CcCustomPermissions#use_monday_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#use_monday_action CcCustomPermissions#use_monday_action}
     */
     readonly useMondayAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#use_ms_exchange_action CcCustomPermissions#use_ms_exchange_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#use_ms_exchange_action CcCustomPermissions#use_ms_exchange_action}
     */
     readonly useMsExchangeAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#use_ms_teams_action CcCustomPermissions#use_ms_teams_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#use_ms_teams_action CcCustomPermissions#use_ms_teams_action}
     */
     readonly useMsTeamsAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#use_new_relic_action CcCustomPermissions#use_new_relic_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#use_new_relic_action CcCustomPermissions#use_new_relic_action}
     */
     readonly useNewRelicAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#use_notion_action CcCustomPermissions#use_notion_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#use_notion_action CcCustomPermissions#use_notion_action}
     */
     readonly useNotionAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#use_one_drive_action CcCustomPermissions#use_one_drive_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#use_one_drive_action CcCustomPermissions#use_one_drive_action}
     */
     readonly useOneDriveAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#use_one_drive_knowledge_base CcCustomPermissions#use_one_drive_knowledge_base}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#use_one_drive_knowledge_base CcCustomPermissions#use_one_drive_knowledge_base}
     */
     readonly useOneDriveKnowledgeBase?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#use_open_api_action CcCustomPermissions#use_open_api_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#use_open_api_action CcCustomPermissions#use_open_api_action}
     */
     readonly useOpenApiAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#use_outlook_add_in_extension CcCustomPermissions#use_outlook_add_in_extension}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#use_outlook_add_in_extension CcCustomPermissions#use_outlook_add_in_extension}
     */
     readonly useOutlookAddInExtension?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#use_pager_duty_action CcCustomPermissions#use_pager_duty_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#use_pager_duty_action CcCustomPermissions#use_pager_duty_action}
     */
     readonly usePagerDutyAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#use_powerpoint_add_in_extension CcCustomPermissions#use_powerpoint_add_in_extension}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#use_powerpoint_add_in_extension CcCustomPermissions#use_powerpoint_add_in_extension}
     */
     readonly usePowerpointAddInExtension?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#use_q_business_knowledge_base CcCustomPermissions#use_q_business_knowledge_base}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#use_q_business_knowledge_base CcCustomPermissions#use_q_business_knowledge_base}
     */
     readonly useQBusinessKnowledgeBase?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#use_s3_knowledge_base CcCustomPermissions#use_s3_knowledge_base}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#use_s3_knowledge_base CcCustomPermissions#use_s3_knowledge_base}
     */
     readonly useS3KnowledgeBase?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#use_salesforce_action CcCustomPermissions#use_salesforce_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#use_salesforce_action CcCustomPermissions#use_salesforce_action}
     */
     readonly useSalesforceAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#use_sand_p_global_energy_action CcCustomPermissions#use_sand_p_global_energy_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#use_sand_p_global_energy_action CcCustomPermissions#use_sand_p_global_energy_action}
     */
     readonly useSandPGlobalEnergyAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#use_sand_pgmi_action CcCustomPermissions#use_sand_pgmi_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#use_sand_pgmi_action CcCustomPermissions#use_sand_pgmi_action}
     */
     readonly useSandPgmiAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#use_sap_bill_of_material_action CcCustomPermissions#use_sap_bill_of_material_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#use_sap_bill_of_material_action CcCustomPermissions#use_sap_bill_of_material_action}
     */
     readonly useSapBillOfMaterialAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#use_sap_business_partner_action CcCustomPermissions#use_sap_business_partner_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#use_sap_business_partner_action CcCustomPermissions#use_sap_business_partner_action}
     */
     readonly useSapBusinessPartnerAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#use_sap_material_stock_action CcCustomPermissions#use_sap_material_stock_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#use_sap_material_stock_action CcCustomPermissions#use_sap_material_stock_action}
     */
     readonly useSapMaterialStockAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#use_sap_physical_inventory_action CcCustomPermissions#use_sap_physical_inventory_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#use_sap_physical_inventory_action CcCustomPermissions#use_sap_physical_inventory_action}
     */
     readonly useSapPhysicalInventoryAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#use_sap_product_master_data_action CcCustomPermissions#use_sap_product_master_data_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#use_sap_product_master_data_action CcCustomPermissions#use_sap_product_master_data_action}
     */
     readonly useSapProductMasterDataAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#use_service_now_action CcCustomPermissions#use_service_now_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#use_service_now_action CcCustomPermissions#use_service_now_action}
     */
     readonly useServiceNowAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#use_share_point_action CcCustomPermissions#use_share_point_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#use_share_point_action CcCustomPermissions#use_share_point_action}
     */
     readonly useSharePointAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#use_share_point_knowledge_base CcCustomPermissions#use_share_point_knowledge_base}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#use_share_point_knowledge_base CcCustomPermissions#use_share_point_knowledge_base}
     */
     readonly useSharePointKnowledgeBase?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#use_slack_action CcCustomPermissions#use_slack_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#use_slack_action CcCustomPermissions#use_slack_action}
     */
     readonly useSlackAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#use_smartsheet_action CcCustomPermissions#use_smartsheet_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#use_smartsheet_action CcCustomPermissions#use_smartsheet_action}
     */
     readonly useSmartsheetAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#use_textract_action CcCustomPermissions#use_textract_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#use_textract_action CcCustomPermissions#use_textract_action}
     */
     readonly useTextractAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#use_web_crawler_knowledge_base CcCustomPermissions#use_web_crawler_knowledge_base}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#use_web_crawler_knowledge_base CcCustomPermissions#use_web_crawler_knowledge_base}
     */
     readonly useWebCrawlerKnowledgeBase?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#use_word_add_in_extension CcCustomPermissions#use_word_add_in_extension}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#use_word_add_in_extension CcCustomPermissions#use_word_add_in_extension}
     */
     readonly useWordAddInExtension?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#use_zendesk_action CcCustomPermissions#use_zendesk_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#use_zendesk_action CcCustomPermissions#use_zendesk_action}
     */
     readonly useZendeskAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#view_account_spice_capacity CcCustomPermissions#view_account_spice_capacity}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#view_account_spice_capacity CcCustomPermissions#view_account_spice_capacity}
     */
     readonly viewAccountSpiceCapacity?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#web_crawler_knowledge_base CcCustomPermissions#web_crawler_knowledge_base}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#web_crawler_knowledge_base CcCustomPermissions#web_crawler_knowledge_base}
     */
     readonly webCrawlerKnowledgeBase?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#zendesk_action CcCustomPermissions#zendesk_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#zendesk_action CcCustomPermissions#zendesk_action}
     */
     readonly zendeskAction?: string;
 }
@@ -15334,13 +15334,13 @@ export interface TagProperty {
     /**
     * <p>Tag key.</p>
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#key CcCustomPermissions#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#key CcCustomPermissions#key}
     */
     readonly key?: string;
     /**
     * <p>Tag value.</p>
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/quicksight_custom_permissions#value CcCustomPermissions#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/quicksight_custom_permissions#value CcCustomPermissions#value}
     */
     readonly value?: string;
 }

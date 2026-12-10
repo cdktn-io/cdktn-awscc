@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/amplifygen3_environment
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/amplifygen3_environment
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,79 +10,79 @@ export interface CcEnvironmentProps extends cdktn.TerraformMetaArguments {
     /**
     * The name of the app the environment belongs to.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/amplifygen3_environment#app_name CcEnvironment#app_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/amplifygen3_environment#app_name CcEnvironment#app_name}
     */
     readonly appName: string;
     /**
     * Backend settings for the environment.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/amplifygen3_environment#backend CcEnvironment#backend}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/amplifygen3_environment#backend CcEnvironment#backend}
     */
     readonly backend?: CcEnvironment.BackendProperty;
     /**
     * The name of the environment.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/amplifygen3_environment#environment_name CcEnvironment#environment_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/amplifygen3_environment#environment_name CcEnvironment#environment_name}
     */
     readonly environmentName: string;
     /**
     * The ARN of the IAM role that the environment's compute assumes.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/amplifygen3_environment#environment_role_arn CcEnvironment#environment_role_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/amplifygen3_environment#environment_role_arn CcEnvironment#environment_role_arn}
     */
     readonly environmentRoleArn: string;
     /**
     * SCOPED limits the role with session policies; FULL assumes it with its full permissions.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/amplifygen3_environment#environment_role_permission_mode CcEnvironment#environment_role_permission_mode}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/amplifygen3_environment#environment_role_permission_mode CcEnvironment#environment_role_permission_mode}
     */
     readonly environmentRolePermissionMode?: string;
     /**
     * Environment variables for the environment. Changes take effect on the next deployment.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/amplifygen3_environment#environment_variables CcEnvironment#environment_variables}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/amplifygen3_environment#environment_variables CcEnvironment#environment_variables}
     */
     readonly environmentVariables?: CcEnvironment.EnvironmentVariablesProperty[] | cdktn.IResolvable;
     /**
     * How deployments roll out to the environment.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/amplifygen3_environment#gradual_rollout_config CcEnvironment#gradual_rollout_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/amplifygen3_environment#gradual_rollout_config CcEnvironment#gradual_rollout_config}
     */
     readonly gradualRolloutConfig?: CcEnvironment.GradualRolloutConfigProperty;
     /**
     * The network connectors that the environment's build and runtime compute use.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/amplifygen3_environment#network_config CcEnvironment#network_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/amplifygen3_environment#network_config CcEnvironment#network_config}
     */
     readonly networkConfig?: CcEnvironment.NetworkConfigProperty;
     /**
     * The source configuration of the environment.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/amplifygen3_environment#source_config CcEnvironment#source_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/amplifygen3_environment#source_config CcEnvironment#source_config}
     */
     readonly sourceConfig?: CcEnvironment.SourceConfigProperty;
     /**
     * Tags to apply to the resource.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/amplifygen3_environment#tags CcEnvironment#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/amplifygen3_environment#tags CcEnvironment#tags}
     */
     readonly tags?: CcEnvironment.TagsProperty[] | cdktn.IResolvable;
     /**
     * WAF log delivery settings.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/amplifygen3_environment#waf_log_configs CcEnvironment#waf_log_configs}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/amplifygen3_environment#waf_log_configs CcEnvironment#waf_log_configs}
     */
     readonly wafLogConfigs?: CcEnvironment.WafLogConfigsProperty[] | cdktn.IResolvable;
     /**
     * Web hosting settings for the environment.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/amplifygen3_environment#web CcEnvironment#web}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/amplifygen3_environment#web CcEnvironment#web}
     */
     readonly web?: CcEnvironment.WebProperty;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/amplifygen3_environment awscc_amplifygen3_environment}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/amplifygen3_environment awscc_amplifygen3_environment}
 */
 export class CcEnvironment extends cdktn.TerraformResource {
 
@@ -98,7 +98,7 @@ export class CcEnvironment extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcEnvironment resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcEnvironment to import
-    * @param importFromId The id of the existing CcEnvironment that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/amplifygen3_environment#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcEnvironment that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/amplifygen3_environment#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcEnvironment to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -117,7 +117,7 @@ export class CcEnvironment extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/amplifygen3_environment awscc_amplifygen3_environment} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/amplifygen3_environment awscc_amplifygen3_environment} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -128,7 +128,7 @@ export class CcEnvironment extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_amplifygen3_environment',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.112.0'
+                providerVersion: '1.112.1'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -1300,13 +1300,13 @@ export interface DatabaseProperty {
     /**
     * The number of days to keep database backups.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/amplifygen3_environment#backup_retention_days CcEnvironment#backup_retention_days}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/amplifygen3_environment#backup_retention_days CcEnvironment#backup_retention_days}
     */
     readonly backupRetentionDays?: number;
     /**
     * The maximum backend capacity units.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/amplifygen3_environment#max_backend_capacity_units CcEnvironment#max_backend_capacity_units}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/amplifygen3_environment#max_backend_capacity_units CcEnvironment#max_backend_capacity_units}
     */
     readonly maxBackendCapacityUnits?: number;
 }
@@ -1394,13 +1394,13 @@ export interface BackendDatabaseLogConfigCloudwatchLogsConfigProperty {
     /**
     * The percentage of requests to log, from 0 to 100.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/amplifygen3_environment#sampling_rate CcEnvironment#sampling_rate}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/amplifygen3_environment#sampling_rate CcEnvironment#sampling_rate}
     */
     readonly samplingRate?: number;
     /**
     * Whether delivery is enabled.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/amplifygen3_environment#status CcEnvironment#status}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/amplifygen3_environment#status CcEnvironment#status}
     */
     readonly status?: string;
 }
@@ -1493,19 +1493,19 @@ export interface BackendDatabaseLogConfigS3ConfigProperty {
     /**
     * The ARN of the bucket that receives the logs.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/amplifygen3_environment#bucket_arn CcEnvironment#bucket_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/amplifygen3_environment#bucket_arn CcEnvironment#bucket_arn}
     */
     readonly bucketArn?: string;
     /**
     * The percentage of requests to log, from 0 to 100.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/amplifygen3_environment#sampling_rate CcEnvironment#sampling_rate}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/amplifygen3_environment#sampling_rate CcEnvironment#sampling_rate}
     */
     readonly samplingRate?: number;
     /**
     * Whether delivery is enabled.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/amplifygen3_environment#status CcEnvironment#status}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/amplifygen3_environment#status CcEnvironment#status}
     */
     readonly status?: string;
 }
@@ -1615,13 +1615,13 @@ export interface DatabaseLogConfigProperty {
     /**
     * Delivery of database logs to CloudWatch Logs.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/amplifygen3_environment#cloudwatch_logs_config CcEnvironment#cloudwatch_logs_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/amplifygen3_environment#cloudwatch_logs_config CcEnvironment#cloudwatch_logs_config}
     */
     readonly cloudwatchLogsConfig?: BackendDatabaseLogConfigCloudwatchLogsConfigProperty;
     /**
     * Delivery of database logs to Amazon S3.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/amplifygen3_environment#s3_config CcEnvironment#s3_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/amplifygen3_environment#s3_config CcEnvironment#s3_config}
     */
     readonly s3Config?: BackendDatabaseLogConfigS3ConfigProperty;
 }
@@ -1709,19 +1709,19 @@ export interface BackendProperty {
     /**
     * The authentication configuration document.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/amplifygen3_environment#auth CcEnvironment#auth}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/amplifygen3_environment#auth CcEnvironment#auth}
     */
     readonly auth?: string;
     /**
     * Database settings for the environment's backend.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/amplifygen3_environment#database CcEnvironment#database}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/amplifygen3_environment#database CcEnvironment#database}
     */
     readonly database?: DatabaseProperty;
     /**
     * Database log delivery settings.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/amplifygen3_environment#database_log_config CcEnvironment#database_log_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/amplifygen3_environment#database_log_config CcEnvironment#database_log_config}
     */
     readonly databaseLogConfig?: DatabaseLogConfigProperty;
 }
@@ -1831,31 +1831,31 @@ export interface EnvironmentVariablesProperty {
     /**
     * A comment about the environment variable.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/amplifygen3_environment#comment CcEnvironment#comment}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/amplifygen3_environment#comment CcEnvironment#comment}
     */
     readonly comment?: string;
     /**
     * The name of the environment variable.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/amplifygen3_environment#key CcEnvironment#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/amplifygen3_environment#key CcEnvironment#key}
     */
     readonly key?: string;
     /**
     * Where the environment variable is available.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/amplifygen3_environment#scope CcEnvironment#scope}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/amplifygen3_environment#scope CcEnvironment#scope}
     */
     readonly scope?: string;
     /**
     * Whether the value is plaintext or sensitive.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/amplifygen3_environment#type CcEnvironment#type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/amplifygen3_environment#type CcEnvironment#type}
     */
     readonly type?: string;
     /**
     * The write-only value of the environment variable.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/amplifygen3_environment#value CcEnvironment#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/amplifygen3_environment#value CcEnvironment#value}
     */
     readonly value?: string;
 }
@@ -2031,7 +2031,7 @@ export interface PresetConfigProperty {
     /**
     * The rollout preset.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/amplifygen3_environment#preset CcEnvironment#preset}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/amplifygen3_environment#preset CcEnvironment#preset}
     */
     readonly preset?: string;
 }
@@ -2097,7 +2097,7 @@ export interface GradualRolloutConfigProperty {
     /**
     * A preset gradual rollout strategy.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/amplifygen3_environment#preset_config CcEnvironment#preset_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/amplifygen3_environment#preset_config CcEnvironment#preset_config}
     */
     readonly presetConfig?: PresetConfigProperty;
 }
@@ -2163,13 +2163,13 @@ export interface NetworkConfigProperty {
     /**
     * The ARN of the network connector that builds use.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/amplifygen3_environment#build_network_connector_arn CcEnvironment#build_network_connector_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/amplifygen3_environment#build_network_connector_arn CcEnvironment#build_network_connector_arn}
     */
     readonly buildNetworkConnectorArn?: string;
     /**
     * The ARN of the network connector that runtime compute uses.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/amplifygen3_environment#compute_network_connector_arn CcEnvironment#compute_network_connector_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/amplifygen3_environment#compute_network_connector_arn CcEnvironment#compute_network_connector_arn}
     */
     readonly computeNetworkConnectorArn?: string;
 }
@@ -2257,13 +2257,13 @@ export interface GitSourceProperty {
     /**
     * Patterns of the branches that the environment deploys.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/amplifygen3_environment#branch_match_patterns CcEnvironment#branch_match_patterns}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/amplifygen3_environment#branch_match_patterns CcEnvironment#branch_match_patterns}
     */
     readonly branchMatchPatterns?: string[];
     /**
     * The Git events that start a deployment.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/amplifygen3_environment#deployment_trigger_events CcEnvironment#deployment_trigger_events}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/amplifygen3_environment#deployment_trigger_events CcEnvironment#deployment_trigger_events}
     */
     readonly deploymentTriggerEvents?: string[];
 }
@@ -2351,7 +2351,7 @@ export interface SourceConfigProperty {
     /**
     * The Git branches the environment deploys from.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/amplifygen3_environment#git_source CcEnvironment#git_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/amplifygen3_environment#git_source CcEnvironment#git_source}
     */
     readonly gitSource?: GitSourceProperty;
 }
@@ -2417,13 +2417,13 @@ export interface TagsProperty {
     /**
     * The tag key.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/amplifygen3_environment#key CcEnvironment#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/amplifygen3_environment#key CcEnvironment#key}
     */
     readonly key?: string;
     /**
     * The tag value.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/amplifygen3_environment#value CcEnvironment#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/amplifygen3_environment#value CcEnvironment#value}
     */
     readonly value?: string;
 }
@@ -2533,25 +2533,25 @@ export interface WafLogConfigsCloudwatchLogsConfigProperty {
     /**
     * The ARN of the log group that receives the logs.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/amplifygen3_environment#log_group_arn CcEnvironment#log_group_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/amplifygen3_environment#log_group_arn CcEnvironment#log_group_arn}
     */
     readonly logGroupArn?: string;
     /**
     * The percentage of requests to log, from 0 to 100.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/amplifygen3_environment#sampling_rate CcEnvironment#sampling_rate}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/amplifygen3_environment#sampling_rate CcEnvironment#sampling_rate}
     */
     readonly samplingRate?: number;
     /**
     * Which requests to log.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/amplifygen3_environment#scope CcEnvironment#scope}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/amplifygen3_environment#scope CcEnvironment#scope}
     */
     readonly scope?: string;
     /**
     * Whether delivery is enabled.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/amplifygen3_environment#status CcEnvironment#status}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/amplifygen3_environment#status CcEnvironment#status}
     */
     readonly status?: string;
 }
@@ -2683,25 +2683,25 @@ export interface WafLogConfigsS3ConfigProperty {
     /**
     * The ARN of the bucket that receives the logs.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/amplifygen3_environment#bucket_arn CcEnvironment#bucket_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/amplifygen3_environment#bucket_arn CcEnvironment#bucket_arn}
     */
     readonly bucketArn?: string;
     /**
     * The percentage of requests to log, from 0 to 100.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/amplifygen3_environment#sampling_rate CcEnvironment#sampling_rate}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/amplifygen3_environment#sampling_rate CcEnvironment#sampling_rate}
     */
     readonly samplingRate?: number;
     /**
     * Which requests to log.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/amplifygen3_environment#scope CcEnvironment#scope}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/amplifygen3_environment#scope CcEnvironment#scope}
     */
     readonly scope?: string;
     /**
     * Whether delivery is enabled.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/amplifygen3_environment#status CcEnvironment#status}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/amplifygen3_environment#status CcEnvironment#status}
     */
     readonly status?: string;
 }
@@ -2833,13 +2833,13 @@ export interface WafLogConfigsProperty {
     /**
     * Delivery of WAF logs to CloudWatch Logs.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/amplifygen3_environment#cloudwatch_logs_config CcEnvironment#cloudwatch_logs_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/amplifygen3_environment#cloudwatch_logs_config CcEnvironment#cloudwatch_logs_config}
     */
     readonly cloudwatchLogsConfig?: WafLogConfigsCloudwatchLogsConfigProperty;
     /**
     * Delivery of WAF logs to Amazon S3.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/amplifygen3_environment#s3_config CcEnvironment#s3_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/amplifygen3_environment#s3_config CcEnvironment#s3_config}
     */
     readonly s3Config?: WafLogConfigsS3ConfigProperty;
 }
@@ -2949,13 +2949,13 @@ export interface WebAccessLogConfigCloudwatchLogsConfigProperty {
     /**
     * The percentage of requests to log, from 0 to 100.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/amplifygen3_environment#sampling_rate CcEnvironment#sampling_rate}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/amplifygen3_environment#sampling_rate CcEnvironment#sampling_rate}
     */
     readonly samplingRate?: number;
     /**
     * Whether delivery is enabled.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/amplifygen3_environment#status CcEnvironment#status}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/amplifygen3_environment#status CcEnvironment#status}
     */
     readonly status?: string;
 }
@@ -3048,19 +3048,19 @@ export interface WebAccessLogConfigS3ConfigProperty {
     /**
     * The ARN of the bucket that receives the logs.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/amplifygen3_environment#bucket_arn CcEnvironment#bucket_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/amplifygen3_environment#bucket_arn CcEnvironment#bucket_arn}
     */
     readonly bucketArn?: string;
     /**
     * The percentage of requests to log, from 0 to 100.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/amplifygen3_environment#sampling_rate CcEnvironment#sampling_rate}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/amplifygen3_environment#sampling_rate CcEnvironment#sampling_rate}
     */
     readonly samplingRate?: number;
     /**
     * Whether delivery is enabled.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/amplifygen3_environment#status CcEnvironment#status}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/amplifygen3_environment#status CcEnvironment#status}
     */
     readonly status?: string;
 }
@@ -3170,13 +3170,13 @@ export interface AccessLogConfigProperty {
     /**
     * Delivery of access logs to CloudWatch Logs.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/amplifygen3_environment#cloudwatch_logs_config CcEnvironment#cloudwatch_logs_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/amplifygen3_environment#cloudwatch_logs_config CcEnvironment#cloudwatch_logs_config}
     */
     readonly cloudwatchLogsConfig?: WebAccessLogConfigCloudwatchLogsConfigProperty;
     /**
     * Delivery of access logs to Amazon S3.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/amplifygen3_environment#s3_config CcEnvironment#s3_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/amplifygen3_environment#s3_config CcEnvironment#s3_config}
     */
     readonly s3Config?: WebAccessLogConfigS3ConfigProperty;
 }
@@ -3264,7 +3264,7 @@ export interface EnvironmentAliasConfigProperty {
     /**
     * The routing mode.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/amplifygen3_environment#routing_mode CcEnvironment#routing_mode}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/amplifygen3_environment#routing_mode CcEnvironment#routing_mode}
     */
     readonly routingMode?: string;
 }
@@ -3330,13 +3330,13 @@ export interface SkewProtectionConfigProperty {
     /**
     * The maximum age of the skew protection cookie, in seconds.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/amplifygen3_environment#cookie_max_age_seconds CcEnvironment#cookie_max_age_seconds}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/amplifygen3_environment#cookie_max_age_seconds CcEnvironment#cookie_max_age_seconds}
     */
     readonly cookieMaxAgeSeconds?: number;
     /**
     * Whether skew protection is enabled.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/amplifygen3_environment#status CcEnvironment#status}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/amplifygen3_environment#status CcEnvironment#status}
     */
     readonly status?: string;
 }
@@ -3424,19 +3424,19 @@ export interface WebProperty {
     /**
     * Access log delivery settings.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/amplifygen3_environment#access_log_config CcEnvironment#access_log_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/amplifygen3_environment#access_log_config CcEnvironment#access_log_config}
     */
     readonly accessLogConfig?: AccessLogConfigProperty;
     /**
     * How the environment alias routes traffic.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/amplifygen3_environment#environment_alias_config CcEnvironment#environment_alias_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/amplifygen3_environment#environment_alias_config CcEnvironment#environment_alias_config}
     */
     readonly environmentAliasConfig?: EnvironmentAliasConfigProperty;
     /**
     * Skew protection settings.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/amplifygen3_environment#skew_protection_config CcEnvironment#skew_protection_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/amplifygen3_environment#skew_protection_config CcEnvironment#skew_protection_config}
     */
     readonly skewProtectionConfig?: SkewProtectionConfigProperty;
 }

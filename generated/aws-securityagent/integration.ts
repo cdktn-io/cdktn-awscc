@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/securityagent_integration
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/securityagent_integration
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,43 +10,43 @@ export interface CcIntegrationProps extends cdktn.TerraformMetaArguments {
     /**
     * The display name for the integration.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/securityagent_integration#display_name CcIntegration#display_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/securityagent_integration#display_name CcIntegration#display_name}
     */
     readonly displayName: string;
     /**
     * The identifier of the AWS KMS key to use for encrypting data associated with the integration. Can be a key ID, key ARN, alias name, or alias ARN.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/securityagent_integration#kms_key_id CcIntegration#kms_key_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/securityagent_integration#kms_key_id CcIntegration#kms_key_id}
     */
     readonly kmsKeyId?: string;
     /**
     * The name of an active private connection used to reach a self-hosted provider instance over private networking.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/securityagent_integration#private_connection_name CcIntegration#private_connection_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/securityagent_integration#private_connection_name CcIntegration#private_connection_name}
     */
     readonly privateConnectionName?: string;
     /**
     * The provider-specific input required to create the integration. Exactly one of the provider input objects must be specified.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/securityagent_integration#provider_input CcIntegration#provider_input}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/securityagent_integration#provider_input CcIntegration#provider_input}
     */
     readonly providerInput?: CcIntegration.ProviderInputProperty;
     /**
     * The integration provider.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/securityagent_integration#provider_name CcIntegration#provider_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/securityagent_integration#provider_name CcIntegration#provider_name}
     */
     readonly providerName: string;
     /**
     * The tags to associate with the integration.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/securityagent_integration#tags CcIntegration#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/securityagent_integration#tags CcIntegration#tags}
     */
     readonly tags?: CcIntegration.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/securityagent_integration awscc_securityagent_integration}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/securityagent_integration awscc_securityagent_integration}
 */
 export class CcIntegration extends cdktn.TerraformResource {
 
@@ -62,7 +62,7 @@ export class CcIntegration extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcIntegration resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcIntegration to import
-    * @param importFromId The id of the existing CcIntegration that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/securityagent_integration#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcIntegration that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/securityagent_integration#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcIntegration to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -87,7 +87,7 @@ export class CcIntegration extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/securityagent_integration awscc_securityagent_integration} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/securityagent_integration awscc_securityagent_integration} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -98,7 +98,7 @@ export class CcIntegration extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_securityagent_integration',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.112.0'
+                providerVersion: '1.112.1'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -612,25 +612,25 @@ export interface BitbucketInputProperty {
     /**
     * The OAuth 2.0 authorization code returned from the consent redirect.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/securityagent_integration#code CcIntegration#code}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/securityagent_integration#code CcIntegration#code}
     */
     readonly code?: string;
     /**
     * The Atlassian installation identifier, available from the Atlassian administration console.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/securityagent_integration#installation_id CcIntegration#installation_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/securityagent_integration#installation_id CcIntegration#installation_id}
     */
     readonly installationId?: string;
     /**
     * The CSRF state token echoed back from the OAuth redirect.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/securityagent_integration#state CcIntegration#state}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/securityagent_integration#state CcIntegration#state}
     */
     readonly state?: string;
     /**
     * The Bitbucket workspace slug that identifies the workspace to integrate.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/securityagent_integration#workspace CcIntegration#workspace}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/securityagent_integration#workspace CcIntegration#workspace}
     */
     readonly workspace?: string;
 }
@@ -762,25 +762,25 @@ export interface ConfluenceInputProperty {
     /**
     * The OAuth 2.0 authorization code returned from the consent redirect.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/securityagent_integration#code CcIntegration#code}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/securityagent_integration#code CcIntegration#code}
     */
     readonly code?: string;
     /**
     * The Atlassian installation identifier, available from the Atlassian administration console.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/securityagent_integration#installation_id CcIntegration#installation_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/securityagent_integration#installation_id CcIntegration#installation_id}
     */
     readonly installationId?: string;
     /**
     * The Confluence Cloud site URL, for example https://mysite.atlassian.net.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/securityagent_integration#site_url CcIntegration#site_url}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/securityagent_integration#site_url CcIntegration#site_url}
     */
     readonly siteUrl?: string;
     /**
     * The CSRF state token echoed back from the OAuth redirect.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/securityagent_integration#state CcIntegration#state}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/securityagent_integration#state CcIntegration#state}
     */
     readonly state?: string;
 }
@@ -912,31 +912,31 @@ export interface GitHubInputProperty {
     /**
     * The OAuth authorization code received from GitHub.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/securityagent_integration#code CcIntegration#code}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/securityagent_integration#code CcIntegration#code}
     */
     readonly code?: string;
     /**
     * The installation identifier provided by GitHub Enterprise Server on the install callback. Required for GitHub Enterprise Server integrations and ignored for GitHub.com.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/securityagent_integration#installation_id CcIntegration#installation_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/securityagent_integration#installation_id CcIntegration#installation_id}
     */
     readonly installationId?: string;
     /**
     * The name of the GitHub organization to integrate with.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/securityagent_integration#organization_name CcIntegration#organization_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/securityagent_integration#organization_name CcIntegration#organization_name}
     */
     readonly organizationName?: string;
     /**
     * The CSRF state token for validating the OAuth flow.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/securityagent_integration#state CcIntegration#state}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/securityagent_integration#state CcIntegration#state}
     */
     readonly state?: string;
     /**
     * The HTTPS URL of a self-hosted GitHub Enterprise Server instance. Omit this value for GitHub.com.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/securityagent_integration#target_url CcIntegration#target_url}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/securityagent_integration#target_url CcIntegration#target_url}
     */
     readonly targetUrl?: string;
 }
@@ -1090,25 +1090,25 @@ export interface GitLabInputProperty {
     /**
     * The GitLab access token used to authenticate. This can be a personal access token or a group access token.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/securityagent_integration#access_token CcIntegration#access_token}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/securityagent_integration#access_token CcIntegration#access_token}
     */
     readonly accessToken?: string;
     /**
     * The identifier of the GitLab group. Required when TokenType is GROUP and ignored for personal tokens.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/securityagent_integration#group_id CcIntegration#group_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/securityagent_integration#group_id CcIntegration#group_id}
     */
     readonly groupId?: string;
     /**
     * The HTTPS URL of a self-managed GitLab instance. Omit this value for GitLab SaaS (gitlab.com).
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/securityagent_integration#target_url CcIntegration#target_url}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/securityagent_integration#target_url CcIntegration#target_url}
     */
     readonly targetUrl?: string;
     /**
     * The type of GitLab access token.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/securityagent_integration#token_type CcIntegration#token_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/securityagent_integration#token_type CcIntegration#token_type}
     */
     readonly tokenType?: string;
 }
@@ -1240,25 +1240,25 @@ export interface ProviderInputProperty {
     /**
     * The input required to create a Bitbucket integration.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/securityagent_integration#bitbucket CcIntegration#bitbucket}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/securityagent_integration#bitbucket CcIntegration#bitbucket}
     */
     readonly bitbucket?: BitbucketInputProperty;
     /**
     * The input required to create a Confluence integration.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/securityagent_integration#confluence CcIntegration#confluence}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/securityagent_integration#confluence CcIntegration#confluence}
     */
     readonly confluence?: ConfluenceInputProperty;
     /**
     * The input required to create a GitHub integration.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/securityagent_integration#github CcIntegration#github}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/securityagent_integration#github CcIntegration#github}
     */
     readonly github?: GitHubInputProperty;
     /**
     * The input required to create a GitLab integration.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/securityagent_integration#gitlab CcIntegration#gitlab}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/securityagent_integration#gitlab CcIntegration#gitlab}
     */
     readonly gitlab?: GitLabInputProperty;
 }
@@ -1390,13 +1390,13 @@ export interface TagProperty {
     /**
     * The key name of the tag.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/securityagent_integration#key CcIntegration#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/securityagent_integration#key CcIntegration#key}
     */
     readonly key?: string;
     /**
     * The value for the tag.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/securityagent_integration#value CcIntegration#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/securityagent_integration#value CcIntegration#value}
     */
     readonly value?: string;
 }

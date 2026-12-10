@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/scn_instance
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/scn_instance
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,31 +10,31 @@ export interface CcInstanceProps extends cdktn.TerraformMetaArguments {
     /**
     * The instance description.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/scn_instance#instance_description CcInstance#instance_description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/scn_instance#instance_description CcInstance#instance_description}
     */
     readonly instanceDescription?: string;
     /**
     * The instance name.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/scn_instance#instance_name CcInstance#instance_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/scn_instance#instance_name CcInstance#instance_name}
     */
     readonly instanceName?: string;
     /**
     * Tags for the instance.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/scn_instance#tags CcInstance#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/scn_instance#tags CcInstance#tags}
     */
     readonly tags?: CcInstance.TagProperty[] | cdktn.IResolvable;
     /**
     * The WebApp DNS domain name of the instance.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/scn_instance#web_app_dns_domain CcInstance#web_app_dns_domain}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/scn_instance#web_app_dns_domain CcInstance#web_app_dns_domain}
     */
     readonly webAppDnsDomain?: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/scn_instance awscc_scn_instance}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/scn_instance awscc_scn_instance}
 */
 export class CcInstance extends cdktn.TerraformResource {
 
@@ -50,7 +50,7 @@ export class CcInstance extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcInstance resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcInstance to import
-    * @param importFromId The id of the existing CcInstance that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/scn_instance#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcInstance that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/scn_instance#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcInstance to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -70,7 +70,7 @@ export class CcInstance extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/scn_instance awscc_scn_instance} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/scn_instance awscc_scn_instance} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -81,7 +81,7 @@ export class CcInstance extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_scn_instance',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.112.0'
+                providerVersion: '1.112.1'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -301,13 +301,13 @@ export interface TagProperty {
     /**
     * The key name of the tag.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/scn_instance#key CcInstance#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/scn_instance#key CcInstance#key}
     */
     readonly key?: string;
     /**
     * The value for the tag.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/scn_instance#value CcInstance#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/scn_instance#value CcInstance#value}
     */
     readonly value?: string;
 }

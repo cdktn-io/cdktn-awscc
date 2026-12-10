@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/redshiftserverless_express_configuration
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/redshiftserverless_express_configuration
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,25 +10,25 @@ export interface CcExpressConfigurationProps extends cdktn.TerraformMetaArgument
     /**
     * An array of parameters to set for advanced control over a database. The options are auto_mv, datestyle, enable_case_sensitive_identifier, enable_large_strings_opt_in, enable_user_activity_logging, query_group, search_path, use_fips_ssl, and the query monitoring metrics max_io_skew, max_join_row_count, max_nested_loop_join_row_count, max_query_blocks_read, max_query_execution_time, max_query_queue_time, max_query_temp_blocks_to_disk, max_return_row_count, and max_scan_row_count. Parameters you haven't set are returned with their default values.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/redshiftserverless_express_configuration#config_parameters CcExpressConfiguration#config_parameters}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/redshiftserverless_express_configuration#config_parameters CcExpressConfiguration#config_parameters}
     */
     readonly configParameters?: CcExpressConfiguration.ConfigParametersProperty[] | cdktn.IResolvable;
     /**
     * The logging configuration for the express configuration, including Amazon S3 Tables system-table log publishing.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/redshiftserverless_express_configuration#logging_configuration CcExpressConfiguration#logging_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/redshiftserverless_express_configuration#logging_configuration CcExpressConfiguration#logging_configuration}
     */
     readonly loggingConfiguration?: CcExpressConfiguration.LoggingConfigurationProperty;
     /**
     * The maximum data-warehouse capacity Amazon Redshift Serverless uses to serve queries, in Redshift Processing Units (RPUs). To remove a previously set maximum capacity, specify -1. Not returned when no maximum capacity is set.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/redshiftserverless_express_configuration#max_capacity CcExpressConfiguration#max_capacity}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/redshiftserverless_express_configuration#max_capacity CcExpressConfiguration#max_capacity}
     */
     readonly maxCapacity?: number;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/redshiftserverless_express_configuration awscc_redshiftserverless_express_configuration}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/redshiftserverless_express_configuration awscc_redshiftserverless_express_configuration}
 */
 export class CcExpressConfiguration extends cdktn.TerraformResource {
 
@@ -44,7 +44,7 @@ export class CcExpressConfiguration extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcExpressConfiguration resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcExpressConfiguration to import
-    * @param importFromId The id of the existing CcExpressConfiguration that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/redshiftserverless_express_configuration#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcExpressConfiguration that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/redshiftserverless_express_configuration#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcExpressConfiguration to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -63,7 +63,7 @@ export class CcExpressConfiguration extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/redshiftserverless_express_configuration awscc_redshiftserverless_express_configuration} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/redshiftserverless_express_configuration awscc_redshiftserverless_express_configuration} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -74,7 +74,7 @@ export class CcExpressConfiguration extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_redshiftserverless_express_configuration',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.112.0'
+                providerVersion: '1.112.1'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -361,11 +361,11 @@ export function ccExpressConfigurationLoggingConfigurationPropertyToHclTerraform
 export namespace CcExpressConfiguration {
 export interface ConfigParametersProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/redshiftserverless_express_configuration#parameter_key CcExpressConfiguration#parameter_key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/redshiftserverless_express_configuration#parameter_key CcExpressConfiguration#parameter_key}
     */
     readonly parameterKey?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/redshiftserverless_express_configuration#parameter_value CcExpressConfiguration#parameter_value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/redshiftserverless_express_configuration#parameter_value CcExpressConfiguration#parameter_value}
     */
     readonly parameterValue?: string;
 }
@@ -562,37 +562,37 @@ export interface LoggingConfigurationProperty {
     /**
     * The destination type for log publishing.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/redshiftserverless_express_configuration#log_destination_type CcExpressConfiguration#log_destination_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/redshiftserverless_express_configuration#log_destination_type CcExpressConfiguration#log_destination_type}
     */
     readonly logDestinationType?: string;
     /**
     * The types of logs exported to Amazon CloudWatch for the workgroup. An empty list means no logs are exported.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/redshiftserverless_express_configuration#log_exports CcExpressConfiguration#log_exports}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/redshiftserverless_express_configuration#log_exports CcExpressConfiguration#log_exports}
     */
     readonly logExports?: string[];
     /**
     * Whether to enable or disable S3 Tables log publishing.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/redshiftserverless_express_configuration#s3_table_action CcExpressConfiguration#s3_table_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/redshiftserverless_express_configuration#s3_table_action CcExpressConfiguration#s3_table_action}
     */
     readonly s3TableAction?: string;
     /**
     * The scope for S3 Tables publishing.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/redshiftserverless_express_configuration#s3_table_granularity CcExpressConfiguration#s3_table_granularity}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/redshiftserverless_express_configuration#s3_table_granularity CcExpressConfiguration#s3_table_granularity}
     */
     readonly s3TableGranularity?: string;
     /**
     * The KMS key used to encrypt the published S3 Tables.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/redshiftserverless_express_configuration#s3_table_kms_key_id CcExpressConfiguration#s3_table_kms_key_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/redshiftserverless_express_configuration#s3_table_kms_key_id CcExpressConfiguration#s3_table_kms_key_id}
     */
     readonly s3TableKmsKeyId?: string;
     /**
     * The system tables (or "all") to publish to S3 Tables.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/redshiftserverless_express_configuration#s3_table_names CcExpressConfiguration#s3_table_names}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/redshiftserverless_express_configuration#s3_table_names CcExpressConfiguration#s3_table_names}
     */
     readonly s3TableNames?: string[];
 }

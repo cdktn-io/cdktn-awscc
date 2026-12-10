@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/transcribe_medical_vocabulary
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/transcribe_medical_vocabulary
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,31 +10,31 @@ export interface CcMedicalVocabularyProps extends cdktn.TerraformMetaArguments {
     /**
     * The language code of the vocabulary entries.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/transcribe_medical_vocabulary#language_code CcMedicalVocabulary#language_code}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/transcribe_medical_vocabulary#language_code CcMedicalVocabulary#language_code}
     */
     readonly languageCode: string;
     /**
     * Tags associated with the medical vocabulary.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/transcribe_medical_vocabulary#tags CcMedicalVocabulary#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/transcribe_medical_vocabulary#tags CcMedicalVocabulary#tags}
     */
     readonly tags?: CcMedicalVocabulary.TagProperty[] | cdktn.IResolvable;
     /**
     * The Amazon S3 location of the text file that contains the medical vocabulary.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/transcribe_medical_vocabulary#vocabulary_file_uri CcMedicalVocabulary#vocabulary_file_uri}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/transcribe_medical_vocabulary#vocabulary_file_uri CcMedicalVocabulary#vocabulary_file_uri}
     */
     readonly vocabularyFileUri?: string;
     /**
     * The name of the medical vocabulary.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/transcribe_medical_vocabulary#vocabulary_name CcMedicalVocabulary#vocabulary_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/transcribe_medical_vocabulary#vocabulary_name CcMedicalVocabulary#vocabulary_name}
     */
     readonly vocabularyName: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/transcribe_medical_vocabulary awscc_transcribe_medical_vocabulary}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/transcribe_medical_vocabulary awscc_transcribe_medical_vocabulary}
 */
 export class CcMedicalVocabulary extends cdktn.TerraformResource {
 
@@ -50,7 +50,7 @@ export class CcMedicalVocabulary extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcMedicalVocabulary resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcMedicalVocabulary to import
-    * @param importFromId The id of the existing CcMedicalVocabulary that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/transcribe_medical_vocabulary#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcMedicalVocabulary that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/transcribe_medical_vocabulary#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcMedicalVocabulary to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -70,7 +70,7 @@ export class CcMedicalVocabulary extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/transcribe_medical_vocabulary awscc_transcribe_medical_vocabulary} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/transcribe_medical_vocabulary awscc_transcribe_medical_vocabulary} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -81,7 +81,7 @@ export class CcMedicalVocabulary extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_transcribe_medical_vocabulary',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.112.0'
+                providerVersion: '1.112.1'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -265,13 +265,13 @@ export interface TagProperty {
     /**
     * The key of the tag.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/transcribe_medical_vocabulary#key CcMedicalVocabulary#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/transcribe_medical_vocabulary#key CcMedicalVocabulary#key}
     */
     readonly key?: string;
     /**
     * The value of the tag.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/transcribe_medical_vocabulary#value CcMedicalVocabulary#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/transcribe_medical_vocabulary#value CcMedicalVocabulary#value}
     */
     readonly value?: string;
 }

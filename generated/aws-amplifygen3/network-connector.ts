@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/amplifygen3_network_connector
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/amplifygen3_network_connector
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,37 +10,37 @@ export interface CcNetworkConnectorProps extends cdktn.TerraformMetaArguments {
     /**
     * The name of the network connector. The name must be unique within the account and Region.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/amplifygen3_network_connector#network_connector_name CcNetworkConnector#network_connector_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/amplifygen3_network_connector#network_connector_name CcNetworkConnector#network_connector_name}
     */
     readonly networkConnectorName: string;
     /**
     * The ARN of the IAM role in your account that grants the service access to your VPC.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/amplifygen3_network_connector#network_connector_role_arn CcNetworkConnector#network_connector_role_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/amplifygen3_network_connector#network_connector_role_arn CcNetworkConnector#network_connector_role_arn}
     */
     readonly networkConnectorRoleArn: string;
     /**
     * The IDs of the security groups attached to the connector's network interfaces. They must belong to the connector's VPC.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/amplifygen3_network_connector#security_group_ids CcNetworkConnector#security_group_ids}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/amplifygen3_network_connector#security_group_ids CcNetworkConnector#security_group_ids}
     */
     readonly securityGroupIds: string[];
     /**
     * The IDs of the subnets to place the connector in. The connector uses the VPC that the subnets belong to. Subnets given in an update must belong to that same VPC; to move the connector to another VPC, replace it.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/amplifygen3_network_connector#subnet_ids CcNetworkConnector#subnet_ids}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/amplifygen3_network_connector#subnet_ids CcNetworkConnector#subnet_ids}
     */
     readonly subnetIds: string[];
     /**
     * The tags to apply to the network connector.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/amplifygen3_network_connector#tags CcNetworkConnector#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/amplifygen3_network_connector#tags CcNetworkConnector#tags}
     */
     readonly tags?: CcNetworkConnector.TagsProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/amplifygen3_network_connector awscc_amplifygen3_network_connector}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/amplifygen3_network_connector awscc_amplifygen3_network_connector}
 */
 export class CcNetworkConnector extends cdktn.TerraformResource {
 
@@ -56,7 +56,7 @@ export class CcNetworkConnector extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcNetworkConnector resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcNetworkConnector to import
-    * @param importFromId The id of the existing CcNetworkConnector that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/amplifygen3_network_connector#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcNetworkConnector that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/amplifygen3_network_connector#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcNetworkConnector to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -75,7 +75,7 @@ export class CcNetworkConnector extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/amplifygen3_network_connector awscc_amplifygen3_network_connector} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/amplifygen3_network_connector awscc_amplifygen3_network_connector} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -86,7 +86,7 @@ export class CcNetworkConnector extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_amplifygen3_network_connector',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.112.0'
+                providerVersion: '1.112.1'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -293,13 +293,13 @@ export interface TagsProperty {
     /**
     * The key name of the tag.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/amplifygen3_network_connector#key CcNetworkConnector#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/amplifygen3_network_connector#key CcNetworkConnector#key}
     */
     readonly key?: string;
     /**
     * The value for the tag.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/amplifygen3_network_connector#value CcNetworkConnector#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/amplifygen3_network_connector#value CcNetworkConnector#value}
     */
     readonly value?: string;
 }

@@ -25,8 +25,8 @@ import {
 } from "./helpers/paths";
 
 /**
- * cdktn-io/awscc 1.112.0 (upstream 1.112.0 plus the lifted CloudFront Distribution, Cognito UserPool,
- * CodeBuild Project, EKS Nodegroup): 1753 matched + the 41 resources the pinned aws-service-spec (0.1.234) does not
+ * cdktn-io/awscc 1.112.1 (upstream 1.112.0 plus the lifted CloudFront Distribution, Cognito UserPool,
+ * CodeBuild Project, EKS Nodegroup, Lambda Function): 1753 matched + the 41 resources the pinned aws-service-spec (0.1.234) does not
  * know (see step5.scope-map.test.ts), which are emitted from their awscc names.
  */
 const RESOURCE_FILES = 1794;

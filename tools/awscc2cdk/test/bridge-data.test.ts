@@ -45,7 +45,7 @@ describe("sidecar format contract", () => {
     expect(fileBytes(out)).toEqual(fileBytes(goldenBridgeDir));
     expect(JSON.parse(fs.readFileSync(path.join(out, "index.json"), "utf8"))).toMatchObject({
       formatVersion: 1,
-      awsccProviderVersion: "1.112.0",
+      awsccProviderVersion: "1.112.1",
     });
   });
 

@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ses_receipt_rule
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ses_receipt_rule
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,25 +10,25 @@ export interface CcReceiptRuleProps extends cdktn.TerraformMetaArguments {
     /**
     * The name of an existing rule after which the new rule is placed. If this parameter is null, the new rule is inserted at the beginning of the rule list.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ses_receipt_rule#after CcReceiptRule#after}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ses_receipt_rule#after CcReceiptRule#after}
     */
     readonly after?: string;
     /**
     * A data structure that contains the specified rule's name, actions, recipients, domains, enabled status, scan status, and TLS policy.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ses_receipt_rule#rule CcReceiptRule#rule}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ses_receipt_rule#rule CcReceiptRule#rule}
     */
     readonly rule: CcReceiptRule.RuleProperty;
     /**
     * The name of the rule set where the receipt rule is added.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ses_receipt_rule#rule_set_name CcReceiptRule#rule_set_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ses_receipt_rule#rule_set_name CcReceiptRule#rule_set_name}
     */
     readonly ruleSetName: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ses_receipt_rule awscc_ses_receipt_rule}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ses_receipt_rule awscc_ses_receipt_rule}
 */
 export class CcReceiptRule extends cdktn.TerraformResource {
 
@@ -44,7 +44,7 @@ export class CcReceiptRule extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcReceiptRule resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcReceiptRule to import
-    * @param importFromId The id of the existing CcReceiptRule that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ses_receipt_rule#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcReceiptRule that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ses_receipt_rule#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcReceiptRule to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -73,7 +73,7 @@ export class CcReceiptRule extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ses_receipt_rule awscc_ses_receipt_rule} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ses_receipt_rule awscc_ses_receipt_rule} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -84,7 +84,7 @@ export class CcReceiptRule extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_ses_receipt_rule',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.112.0'
+                providerVersion: '1.112.1'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -696,13 +696,13 @@ export interface AddHeaderActionProperty {
     /**
     * The name of the header to add to the incoming message. The name must contain at least one character, and can contain up to 50 characters. It consists of alphanumeric (a-z, A-Z, 0-9) characters and dashes.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ses_receipt_rule#header_name CcReceiptRule#header_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ses_receipt_rule#header_name CcReceiptRule#header_name}
     */
     readonly headerName?: string;
     /**
     * The content to include in the header. This value can contain up to 2048 characters. It can't contain newline (\n) or carriage return (\r) characters.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ses_receipt_rule#header_value CcReceiptRule#header_value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ses_receipt_rule#header_value CcReceiptRule#header_value}
     */
     readonly headerValue?: string;
 }
@@ -790,31 +790,31 @@ export interface BounceActionProperty {
     /**
     * Human-readable text to include in the bounce message.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ses_receipt_rule#message CcReceiptRule#message}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ses_receipt_rule#message CcReceiptRule#message}
     */
     readonly message?: string;
     /**
     * The email address of the sender of the bounced email. This is the address from which the bounce message is sent.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ses_receipt_rule#sender CcReceiptRule#sender}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ses_receipt_rule#sender CcReceiptRule#sender}
     */
     readonly sender?: string;
     /**
     * The SMTP reply code, as defined by RFC 5321.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ses_receipt_rule#smtp_reply_code CcReceiptRule#smtp_reply_code}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ses_receipt_rule#smtp_reply_code CcReceiptRule#smtp_reply_code}
     */
     readonly smtpReplyCode?: string;
     /**
     * The SMTP enhanced status code, as defined by RFC 3463.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ses_receipt_rule#status_code CcReceiptRule#status_code}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ses_receipt_rule#status_code CcReceiptRule#status_code}
     */
     readonly statusCode?: string;
     /**
     * The Amazon Resource Name (ARN) of the Amazon SNS topic to notify when the bounce action is taken. You can find the ARN of a topic by using the ListTopics operation in Amazon SNS.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ses_receipt_rule#topic_arn CcReceiptRule#topic_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ses_receipt_rule#topic_arn CcReceiptRule#topic_arn}
     */
     readonly topicArn?: string;
 }
@@ -968,13 +968,13 @@ export interface ConnectActionProperty {
     /**
     * The Amazon Resource Name (ARN) of the IAM role to be used by Amazon Simple Email Service while starting email contacts to the Amazon Connect instance. This role should have permission to invoke connect:StartEmailContact for the given Amazon Connect instance.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ses_receipt_rule#iam_role_arn CcReceiptRule#iam_role_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ses_receipt_rule#iam_role_arn CcReceiptRule#iam_role_arn}
     */
     readonly iamRoleArn?: string;
     /**
     * The Amazon Resource Name (ARN) for the Amazon Connect instance that Amazon SES integrates with for starting email contacts.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ses_receipt_rule#instance_arn CcReceiptRule#instance_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ses_receipt_rule#instance_arn CcReceiptRule#instance_arn}
     */
     readonly instanceArn?: string;
 }
@@ -1062,19 +1062,19 @@ export interface LambdaActionProperty {
     /**
     * The Amazon Resource Name (ARN) of the AWS Lambda function. An example of an AWS Lambda function ARN is arn:aws:lambda:us-west-2:account-id:function:MyFunction. For more information about AWS Lambda, see the AWS Lambda Developer Guide.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ses_receipt_rule#function_arn CcReceiptRule#function_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ses_receipt_rule#function_arn CcReceiptRule#function_arn}
     */
     readonly functionArn?: string;
     /**
     * The invocation type of the AWS Lambda function. An invocation type of RequestResponse means that the execution of the function immediately results in a response, and a value of Event means that the function is invoked asynchronously. The default value is Event. For information about AWS Lambda invocation types, see the AWS Lambda Developer Guide. There is a 30-second timeout on RequestResponse invocations. You should use Event invocation in most cases. Use RequestResponse only to make a mail flow decision, such as whether to stop the receipt rule or the receipt rule set.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ses_receipt_rule#invocation_type CcReceiptRule#invocation_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ses_receipt_rule#invocation_type CcReceiptRule#invocation_type}
     */
     readonly invocationType?: string;
     /**
     * The Amazon Resource Name (ARN) of the Amazon SNS topic to notify when the Lambda action is executed. You can find the ARN of a topic by using the ListTopics operation in Amazon SNS.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ses_receipt_rule#topic_arn CcReceiptRule#topic_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ses_receipt_rule#topic_arn CcReceiptRule#topic_arn}
     */
     readonly topicArn?: string;
 }
@@ -1184,31 +1184,31 @@ export interface S3ActionProperty {
     /**
     * The name of the Amazon S3 bucket for incoming email.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ses_receipt_rule#bucket_name CcReceiptRule#bucket_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ses_receipt_rule#bucket_name CcReceiptRule#bucket_name}
     */
     readonly bucketName?: string;
     /**
     * The ARN of the IAM role to be used by Amazon SES while writing to the Amazon S3 bucket.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ses_receipt_rule#iam_role_arn CcReceiptRule#iam_role_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ses_receipt_rule#iam_role_arn CcReceiptRule#iam_role_arn}
     */
     readonly iamRoleArn?: string;
     /**
     * The customer managed key that Amazon SES should use to encrypt your emails before saving them to the Amazon S3 bucket. You can use the AWS managed key or a customer managed key that you created in AWS KMS as follows: To use the AWS managed key, provide an ARN in the form of arn:aws:kms:REGION:ACCOUNT-ID-WITHOUT-HYPHENS:alias/aws/ses. For example, if your AWS account ID is 123456789012 and you want to use the AWS managed key in the US West (Oregon) Region, the ARN of the AWS managed key would be arn:aws:kms:us-west-2:123456789012:alias/aws/ses. If you use the AWS managed key, you don't need to perform any extra steps to give Amazon SES permission to use the key. To use a customer managed key that you created in AWS KMS, provide the ARN of the customer managed key and ensure that you add a statement to your key's policy to give Amazon SES permission to use it. For more information about giving permissions, see the Amazon SES Developer Guide. For more information about key policies, see the AWS KMS Developer Guide. If you do not specify an AWS KMS key, Amazon SES does not encrypt your emails. Your mail is encrypted by Amazon SES using the Amazon S3 encryption client before the mail is submitted to Amazon S3 for storage. It is not encrypted using Amazon S3 server-side encryption. This means that you must use the Amazon S3 encryption client to decrypt the email after retrieving it from Amazon S3, as the service has no access to use your AWS KMS keys for decryption. This encryption client is currently available with the AWS SDK for Java and AWS SDK for Ruby only. For more information about client-side encryption using AWS KMS managed keys, see the Amazon S3 Developer Guide.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ses_receipt_rule#kms_key_arn CcReceiptRule#kms_key_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ses_receipt_rule#kms_key_arn CcReceiptRule#kms_key_arn}
     */
     readonly kmsKeyArn?: string;
     /**
     * The key prefix of the Amazon S3 bucket. The key prefix is similar to a directory name that enables you to store similar data under the same directory in a bucket.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ses_receipt_rule#object_key_prefix CcReceiptRule#object_key_prefix}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ses_receipt_rule#object_key_prefix CcReceiptRule#object_key_prefix}
     */
     readonly objectKeyPrefix?: string;
     /**
     * The ARN of the Amazon SNS topic to notify when the message is saved to the Amazon S3 bucket. You can find the ARN of a topic by using the ListTopics operation in Amazon SNS.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ses_receipt_rule#topic_arn CcReceiptRule#topic_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ses_receipt_rule#topic_arn CcReceiptRule#topic_arn}
     */
     readonly topicArn?: string;
 }
@@ -1362,13 +1362,13 @@ export interface SNSActionProperty {
     /**
     * The encoding to use for the email within the Amazon SNS notification. The default value is UTF-8. Use BASE64 if you need to preserve all special characters, especially when the original message uses a different encoding format.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ses_receipt_rule#encoding CcReceiptRule#encoding}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ses_receipt_rule#encoding CcReceiptRule#encoding}
     */
     readonly encoding?: string;
     /**
     * The Amazon Resource Name (ARN) of the Amazon SNS Topic to which notification for the email received will be published.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ses_receipt_rule#topic_arn CcReceiptRule#topic_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ses_receipt_rule#topic_arn CcReceiptRule#topic_arn}
     */
     readonly topicArn?: string;
 }
@@ -1456,13 +1456,13 @@ export interface StopActionProperty {
     /**
     * The scope of the StopAction. The only acceptable value is RuleSet.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ses_receipt_rule#scope CcReceiptRule#scope}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ses_receipt_rule#scope CcReceiptRule#scope}
     */
     readonly scope?: string;
     /**
     * The Amazon Resource Name (ARN) of the Amazon SNS topic to notify when the stop action is taken. You can find the ARN of a topic by using the ListTopics Amazon SNS operation.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ses_receipt_rule#topic_arn CcReceiptRule#topic_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ses_receipt_rule#topic_arn CcReceiptRule#topic_arn}
     */
     readonly topicArn?: string;
 }
@@ -1550,13 +1550,13 @@ export interface WorkmailActionProperty {
     /**
     * The Amazon Resource Name (ARN) of the Amazon WorkMail organization. Amazon WorkMail ARNs use the following format: arn:aws:workmail:<region>:<awsAccountId>:organization/<workmailOrganizationId>. You can find the ID of your organization by using the ListOrganizations operation in Amazon WorkMail. Amazon WorkMail organization IDs begin with "m-", followed by a string of alphanumeric characters.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ses_receipt_rule#organization_arn CcReceiptRule#organization_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ses_receipt_rule#organization_arn CcReceiptRule#organization_arn}
     */
     readonly organizationArn?: string;
     /**
     * The Amazon Resource Name (ARN) of the Amazon SNS topic to notify when the WorkMail action is called. You can find the ARN of a topic by using the ListTopics operation in Amazon SNS.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ses_receipt_rule#topic_arn CcReceiptRule#topic_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ses_receipt_rule#topic_arn CcReceiptRule#topic_arn}
     */
     readonly topicArn?: string;
 }
@@ -1644,49 +1644,49 @@ export interface ActionProperty {
     /**
     * When included in a receipt rule, this action adds a header to the received email.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ses_receipt_rule#add_header_action CcReceiptRule#add_header_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ses_receipt_rule#add_header_action CcReceiptRule#add_header_action}
     */
     readonly addHeaderAction?: AddHeaderActionProperty;
     /**
     * When included in a receipt rule, this action rejects the received email by returning a bounce response to the sender and, optionally, publishes a notification to Amazon Simple Notification Service (Amazon SNS).
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ses_receipt_rule#bounce_action CcReceiptRule#bounce_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ses_receipt_rule#bounce_action CcReceiptRule#bounce_action}
     */
     readonly bounceAction?: BounceActionProperty;
     /**
     * When included in a receipt rule, this action parses the received message and starts an email contact in Amazon Connect on your behalf.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ses_receipt_rule#connect_action CcReceiptRule#connect_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ses_receipt_rule#connect_action CcReceiptRule#connect_action}
     */
     readonly connectAction?: ConnectActionProperty;
     /**
     * When included in a receipt rule, this action calls an AWS Lambda function and, optionally, publishes a notification to Amazon Simple Notification Service (Amazon SNS).
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ses_receipt_rule#lambda_action CcReceiptRule#lambda_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ses_receipt_rule#lambda_action CcReceiptRule#lambda_action}
     */
     readonly lambdaAction?: LambdaActionProperty;
     /**
     * When included in a receipt rule, this action saves the received message to an Amazon Simple Storage Service (Amazon S3) bucket and, optionally, publishes a notification to Amazon Simple Notification Service (Amazon SNS).
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ses_receipt_rule#s3_action CcReceiptRule#s3_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ses_receipt_rule#s3_action CcReceiptRule#s3_action}
     */
     readonly s3Action?: S3ActionProperty;
     /**
     * The action to publish the email content to an Amazon SNS topic. When executed, this action will send the email as a notification to the specified SNS topic.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ses_receipt_rule#sns_action CcReceiptRule#sns_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ses_receipt_rule#sns_action CcReceiptRule#sns_action}
     */
     readonly snsAction?: SNSActionProperty;
     /**
     * When included in a receipt rule, this action terminates the evaluation of the receipt rule set and, optionally, publishes a notification to Amazon Simple Notification Service (Amazon SNS).
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ses_receipt_rule#stop_action CcReceiptRule#stop_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ses_receipt_rule#stop_action CcReceiptRule#stop_action}
     */
     readonly stopAction?: StopActionProperty;
     /**
     * When included in a receipt rule, this action calls Amazon WorkMail and, optionally, publishes a notification to Amazon Simple Notification Service (Amazon SNS). It usually isn't necessary to set this up manually, because Amazon WorkMail adds the rule automatically during its setup procedure.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ses_receipt_rule#workmail_action CcReceiptRule#workmail_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ses_receipt_rule#workmail_action CcReceiptRule#workmail_action}
     */
     readonly workmailAction?: WorkmailActionProperty;
 }
@@ -1928,37 +1928,37 @@ export interface RuleProperty {
     /**
     * An ordered list of actions to perform on messages that match at least one of the recipient email addresses or domains specified in the receipt rule.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ses_receipt_rule#actions CcReceiptRule#actions}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ses_receipt_rule#actions CcReceiptRule#actions}
     */
     readonly actions?: ActionProperty[] | cdktn.IResolvable;
     /**
     * If true, the receipt rule is active. The default value is false.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ses_receipt_rule#enabled CcReceiptRule#enabled}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ses_receipt_rule#enabled CcReceiptRule#enabled}
     */
     readonly enabled?: boolean | cdktn.IResolvable;
     /**
     * The name of the receipt rule. The name must meet the following requirements: Contain only ASCII letters (a-z, A-Z), numbers (0-9), underscores (_), dashes (-), or periods (.). Start and end with a letter or number. Contain 64 characters or fewer.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ses_receipt_rule#name CcReceiptRule#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ses_receipt_rule#name CcReceiptRule#name}
     */
     readonly name?: string;
     /**
     * The recipient domains and email addresses that the receipt rule applies to. If this field is not specified, this rule matches all recipients on all verified domains.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ses_receipt_rule#recipients CcReceiptRule#recipients}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ses_receipt_rule#recipients CcReceiptRule#recipients}
     */
     readonly recipients?: string[];
     /**
     * If true, then messages that this receipt rule applies to are scanned for spam and viruses. The default value is false.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ses_receipt_rule#scan_enabled CcReceiptRule#scan_enabled}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ses_receipt_rule#scan_enabled CcReceiptRule#scan_enabled}
     */
     readonly scanEnabled?: boolean | cdktn.IResolvable;
     /**
     * Specifies whether Amazon SES should require that incoming email is delivered over a connection encrypted with Transport Layer Security (TLS). If this parameter is set to Require, Amazon SES bounces emails that are not received over TLS. The default is Optional.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ses_receipt_rule#tls_policy CcReceiptRule#tls_policy}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ses_receipt_rule#tls_policy CcReceiptRule#tls_policy}
     */
     readonly tlsPolicy?: string;
 }

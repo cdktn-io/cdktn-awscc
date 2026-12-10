@@ -1,18 +1,18 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/credentialbroker_credential_provider_pool
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/credentialbroker_credential_provider_pool
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
 import * as cfnRuntime from '../_from-cfn';
 export interface CcCredentialProviderPoolProps extends cdktn.TerraformMetaArguments {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/credentialbroker_credential_provider_pool#encryption_configuration CcCredentialProviderPool#encryption_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/credentialbroker_credential_provider_pool#encryption_configuration CcCredentialProviderPool#encryption_configuration}
     */
     readonly encryptionConfiguration?: CcCredentialProviderPool.EncryptionConfigurationProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/credentialbroker_credential_provider_pool#identity_center_configuration CcCredentialProviderPool#identity_center_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/credentialbroker_credential_provider_pool#identity_center_configuration CcCredentialProviderPool#identity_center_configuration}
     */
     readonly identityCenterConfiguration?: CcCredentialProviderPool.IdentityCenterConfigurationProperty;
     /**
@@ -20,19 +20,19 @@ export interface CcCredentialProviderPoolProps extends cdktn.TerraformMetaArgume
     * your account, and can be changed after creation with UpdateCredentialProviderPool. A deleted
     * pool's name becomes available for reuse.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/credentialbroker_credential_provider_pool#name CcCredentialProviderPool#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/credentialbroker_credential_provider_pool#name CcCredentialProviderPool#name}
     */
     readonly name: string;
     /**
     * An array of key-value pairs to apply to this resource. You can specify up to 50 tags.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/credentialbroker_credential_provider_pool#tags CcCredentialProviderPool#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/credentialbroker_credential_provider_pool#tags CcCredentialProviderPool#tags}
     */
     readonly tags?: CcCredentialProviderPool.TagsProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/credentialbroker_credential_provider_pool awscc_credentialbroker_credential_provider_pool}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/credentialbroker_credential_provider_pool awscc_credentialbroker_credential_provider_pool}
 */
 export class CcCredentialProviderPool extends cdktn.TerraformResource {
 
@@ -48,7 +48,7 @@ export class CcCredentialProviderPool extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcCredentialProviderPool resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcCredentialProviderPool to import
-    * @param importFromId The id of the existing CcCredentialProviderPool that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/credentialbroker_credential_provider_pool#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcCredentialProviderPool that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/credentialbroker_credential_provider_pool#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcCredentialProviderPool to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -67,7 +67,7 @@ export class CcCredentialProviderPool extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/credentialbroker_credential_provider_pool awscc_credentialbroker_credential_provider_pool} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/credentialbroker_credential_provider_pool awscc_credentialbroker_credential_provider_pool} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -78,7 +78,7 @@ export class CcCredentialProviderPool extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_credentialbroker_credential_provider_pool',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.112.0'
+                providerVersion: '1.112.1'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -387,7 +387,7 @@ export interface CustomerManagedProperty {
     /**
     * The ARN of the customer managed AWS KMS key. A key ID, alias name or alias ARN is not accepted.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/credentialbroker_credential_provider_pool#kms_key_identifier CcCredentialProviderPool#kms_key_identifier}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/credentialbroker_credential_provider_pool#kms_key_identifier CcCredentialProviderPool#kms_key_identifier}
     */
     readonly kmsKeyIdentifier?: string;
 }
@@ -451,11 +451,11 @@ export class CustomerManagedPropertyOutputReference extends cdktn.ComplexObject 
 }
 export interface EncryptionConfigurationProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/credentialbroker_credential_provider_pool#customer_managed CcCredentialProviderPool#customer_managed}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/credentialbroker_credential_provider_pool#customer_managed CcCredentialProviderPool#customer_managed}
     */
     readonly customerManaged?: CustomerManagedProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/credentialbroker_credential_provider_pool#service_managed CcCredentialProviderPool#service_managed}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/credentialbroker_credential_provider_pool#service_managed CcCredentialProviderPool#service_managed}
     */
     readonly serviceManaged?: string;
 }
@@ -541,7 +541,7 @@ export class EncryptionConfigurationPropertyOutputReference extends cdktn.Comple
 }
 export interface IdentityCenterConfigurationProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/credentialbroker_credential_provider_pool#idc_instance_arn CcCredentialProviderPool#idc_instance_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/credentialbroker_credential_provider_pool#idc_instance_arn CcCredentialProviderPool#idc_instance_arn}
     */
     readonly idcInstanceArn?: string;
 }
@@ -607,13 +607,13 @@ export interface TagsProperty {
     /**
     * The key name of the tag.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/credentialbroker_credential_provider_pool#key CcCredentialProviderPool#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/credentialbroker_credential_provider_pool#key CcCredentialProviderPool#key}
     */
     readonly key?: string;
     /**
     * The value for the tag.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/credentialbroker_credential_provider_pool#value CcCredentialProviderPool#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/credentialbroker_credential_provider_pool#value CcCredentialProviderPool#value}
     */
     readonly value?: string;
 }

@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_experiment
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cloudwatch_experiment
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,43 +10,43 @@ export interface CcExperimentProps extends cdktn.TerraformMetaArguments {
     /**
     * A description of the experiment. Up to 1,024 characters, with no control characters.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_experiment#description CcExperiment#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cloudwatch_experiment#description CcExperiment#description}
     */
     readonly description?: string;
     /**
     * The configuration for the experiment's type. Its member must match ExperimentType: a DATASET experiment takes ExperimentConfig.Dataset.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_experiment#experiment_config CcExperiment#experiment_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cloudwatch_experiment#experiment_config CcExperiment#experiment_config}
     */
     readonly experimentConfig: CcExperiment.ExperimentConfigProperty;
     /**
     * The type of the experiment, which determines what its runs test the target against. Cannot be changed after the experiment is created.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_experiment#experiment_type CcExperiment#experiment_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cloudwatch_experiment#experiment_type CcExperiment#experiment_type}
     */
     readonly experimentType: string;
     /**
     * The name of the experiment, 1 to 256 characters with no control characters.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_experiment#name CcExperiment#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cloudwatch_experiment#name CcExperiment#name}
     */
     readonly name?: string;
     /**
     * An array of key-value pairs to apply to this resource.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_experiment#tags CcExperiment#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cloudwatch_experiment#tags CcExperiment#tags}
     */
     readonly tags?: CcExperiment.TagsProperty[] | cdktn.IResolvable;
     /**
     * The target that the experiment tests, including its service name, environment, and definition. Cannot be changed after the experiment is created.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_experiment#target CcExperiment#target}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cloudwatch_experiment#target CcExperiment#target}
     */
     readonly target: CcExperiment.TargetProperty;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_experiment awscc_cloudwatch_experiment}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cloudwatch_experiment awscc_cloudwatch_experiment}
 */
 export class CcExperiment extends cdktn.TerraformResource {
 
@@ -62,7 +62,7 @@ export class CcExperiment extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcExperiment resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcExperiment to import
-    * @param importFromId The id of the existing CcExperiment that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_experiment#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcExperiment that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cloudwatch_experiment#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcExperiment to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -81,7 +81,7 @@ export class CcExperiment extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_experiment awscc_cloudwatch_experiment} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cloudwatch_experiment awscc_cloudwatch_experiment} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -92,7 +92,7 @@ export class CcExperiment extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_cloudwatch_experiment',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.112.0'
+                providerVersion: '1.112.1'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -572,25 +572,25 @@ export interface DatasetProperty {
     /**
     * Whether to collect statistics from the target's spans after each run ends. When true, the execution role needs telemetry query permissions, and the queries are billed to the account.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_experiment#collect_trace_stats CcExperiment#collect_trace_stats}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cloudwatch_experiment#collect_trace_stats CcExperiment#collect_trace_stats}
     */
     readonly collectTraceStats?: boolean | cdktn.IResolvable;
     /**
     * The ARN of the IAM role that the service assumes to perform hosted runs and write run records. The role's trust policy must allow the CloudWatch service principal to assume it, with conditions on the experiment's account (aws:SourceAccount) and ARN (aws:SourceArn).
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_experiment#execution_role_arn CcExperiment#execution_role_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cloudwatch_experiment#execution_role_arn CcExperiment#execution_role_arn}
     */
     readonly executionRoleArn: string;
     /**
     * The name of a Standard-class log group in the account for run results, starting with /aws/cloudwatch/experiments/. Each run writes to its own log stream in it.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_experiment#results_log_group CcExperiment#results_log_group}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cloudwatch_experiment#results_log_group CcExperiment#results_log_group}
     */
     readonly resultsLogGroup: string;
     /**
     * The log groups that contain the target's spans, if they are not in aws/spans.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_experiment#trace_log_groups CcExperiment#trace_log_groups}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cloudwatch_experiment#trace_log_groups CcExperiment#trace_log_groups}
     */
     readonly traceLogGroups?: string[];
 }
@@ -716,7 +716,7 @@ export interface ExperimentConfigProperty {
     /**
     * Configuration for a DATASET experiment, whose runs test the target against a dataset's cases.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_experiment#dataset CcExperiment#dataset}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cloudwatch_experiment#dataset CcExperiment#dataset}
     */
     readonly dataset: DatasetProperty;
 }
@@ -779,13 +779,13 @@ export interface TagsProperty {
     /**
     * The key name of the tag.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_experiment#key CcExperiment#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cloudwatch_experiment#key CcExperiment#key}
     */
     readonly key?: string;
     /**
     * The value for the tag.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_experiment#value CcExperiment#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cloudwatch_experiment#value CcExperiment#value}
     */
     readonly value?: string;
 }
@@ -895,7 +895,7 @@ export interface AgentCoreRuntimeProperty {
     /**
     * The ARN of the AgentCore Runtime.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_experiment#runtime_arn CcExperiment#runtime_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cloudwatch_experiment#runtime_arn CcExperiment#runtime_arn}
     */
     readonly runtimeArn?: string;
 }
@@ -961,7 +961,7 @@ export interface HttpsEndpointProperty {
     /**
     * The base URL of the service. Must use https:// and cannot include userinfo, a query, or a fragment.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_experiment#base_url CcExperiment#base_url}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cloudwatch_experiment#base_url CcExperiment#base_url}
     */
     readonly baseUrl?: string;
 }
@@ -1027,19 +1027,19 @@ export interface DefinitionProperty {
     /**
     * An AgentCore Runtime target. Each run specifies one of its endpoints.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_experiment#agent_core_runtime CcExperiment#agent_core_runtime}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cloudwatch_experiment#agent_core_runtime CcExperiment#agent_core_runtime}
     */
     readonly agentCoreRuntime?: AgentCoreRuntimeProperty;
     /**
     * Any other target, such as a prompt, a model, or a script. Used by runs reported from your own code.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_experiment#custom CcExperiment#custom}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cloudwatch_experiment#custom CcExperiment#custom}
     */
     readonly custom?: string;
     /**
     * A service target reached over HTTPS.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_experiment#https_endpoint CcExperiment#https_endpoint}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cloudwatch_experiment#https_endpoint CcExperiment#https_endpoint}
     */
     readonly httpsEndpoint?: HttpsEndpointProperty;
 }
@@ -1149,25 +1149,25 @@ export interface TargetProperty {
     /**
     * The kind of target and its identity. Cannot be changed after the experiment is created.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_experiment#definition CcExperiment#definition}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cloudwatch_experiment#definition CcExperiment#definition}
     */
     readonly definition: DefinitionProperty;
     /**
     * The environment the target runs in, for example beta or prod. Copied, with ServiceName, into every case and run record.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_experiment#environment CcExperiment#environment}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cloudwatch_experiment#environment CcExperiment#environment}
     */
     readonly environment: string;
     /**
     * A display name for the target.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_experiment#name CcExperiment#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cloudwatch_experiment#name CcExperiment#name}
     */
     readonly name?: string;
     /**
     * The service.name of the target's spans. Copied, with Environment, into every case and run record. Control characters, apostrophes and backslashes are not allowed.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_experiment#service_name CcExperiment#service_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cloudwatch_experiment#service_name CcExperiment#service_name}
     */
     readonly serviceName: string;
 }

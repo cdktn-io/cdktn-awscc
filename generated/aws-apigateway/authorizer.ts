@@ -1,60 +1,60 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/apigateway_authorizer
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/apigateway_authorizer
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
 import * as cfnRuntime from '../_from-cfn';
 export interface CcAuthorizerProps extends cdktn.TerraformMetaArguments {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/apigateway_authorizer#auth_type CcAuthorizer#auth_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/apigateway_authorizer#auth_type CcAuthorizer#auth_type}
     */
     readonly authType?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/apigateway_authorizer#authorizer_credentials CcAuthorizer#authorizer_credentials}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/apigateway_authorizer#authorizer_credentials CcAuthorizer#authorizer_credentials}
     */
     readonly authorizerCredentials?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/apigateway_authorizer#authorizer_result_ttl_in_seconds CcAuthorizer#authorizer_result_ttl_in_seconds}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/apigateway_authorizer#authorizer_result_ttl_in_seconds CcAuthorizer#authorizer_result_ttl_in_seconds}
     */
     readonly authorizerResultTtlInSeconds?: number;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/apigateway_authorizer#authorizer_uri CcAuthorizer#authorizer_uri}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/apigateway_authorizer#authorizer_uri CcAuthorizer#authorizer_uri}
     */
     readonly authorizerUri?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/apigateway_authorizer#identity_source CcAuthorizer#identity_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/apigateway_authorizer#identity_source CcAuthorizer#identity_source}
     */
     readonly identitySource?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/apigateway_authorizer#identity_validation_expression CcAuthorizer#identity_validation_expression}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/apigateway_authorizer#identity_validation_expression CcAuthorizer#identity_validation_expression}
     */
     readonly identityValidationExpression?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/apigateway_authorizer#jwt_configuration CcAuthorizer#jwt_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/apigateway_authorizer#jwt_configuration CcAuthorizer#jwt_configuration}
     */
     readonly jwtConfiguration?: CcAuthorizer.JwtConfigurationProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/apigateway_authorizer#name CcAuthorizer#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/apigateway_authorizer#name CcAuthorizer#name}
     */
     readonly name: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/apigateway_authorizer#provider_ar_ns CcAuthorizer#provider_ar_ns}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/apigateway_authorizer#provider_ar_ns CcAuthorizer#provider_ar_ns}
     */
     readonly providerArNs?: string[];
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/apigateway_authorizer#rest_api_id CcAuthorizer#rest_api_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/apigateway_authorizer#rest_api_id CcAuthorizer#rest_api_id}
     */
     readonly restApiId: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/apigateway_authorizer#type CcAuthorizer#type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/apigateway_authorizer#type CcAuthorizer#type}
     */
     readonly type: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/apigateway_authorizer awscc_apigateway_authorizer}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/apigateway_authorizer awscc_apigateway_authorizer}
 */
 export class CcAuthorizer extends cdktn.TerraformResource {
 
@@ -70,7 +70,7 @@ export class CcAuthorizer extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcAuthorizer resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcAuthorizer to import
-    * @param importFromId The id of the existing CcAuthorizer that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/apigateway_authorizer#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcAuthorizer that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/apigateway_authorizer#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcAuthorizer to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -89,7 +89,7 @@ export class CcAuthorizer extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/apigateway_authorizer awscc_apigateway_authorizer} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/apigateway_authorizer awscc_apigateway_authorizer} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -100,7 +100,7 @@ export class CcAuthorizer extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_apigateway_authorizer',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.112.0'
+                providerVersion: '1.112.1'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -544,25 +544,25 @@ export interface AdditionalClaimsProperty {
     /**
     * The claim name. Can't be iss, aud, exp, nbf, iat, scope or scp.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/apigateway_authorizer#claim_name CcAuthorizer#claim_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/apigateway_authorizer#claim_name CcAuthorizer#claim_name}
     */
     readonly claimName?: string;
     /**
     * The value the claim must have. Leave it out to check only that the claim is present.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/apigateway_authorizer#expected_values CcAuthorizer#expected_values}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/apigateway_authorizer#expected_values CcAuthorizer#expected_values}
     */
     readonly expectedValues?: string[];
     /**
     * The claim's format. SINGLE_STRING is the only format.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/apigateway_authorizer#format CcAuthorizer#format}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/apigateway_authorizer#format CcAuthorizer#format}
     */
     readonly format?: string;
     /**
     * Whether the token must carry the claim. Defaults to false.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/apigateway_authorizer#required CcAuthorizer#required}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/apigateway_authorizer#required CcAuthorizer#required}
     */
     readonly required?: boolean | cdktn.IResolvable;
 }
@@ -716,19 +716,19 @@ export interface IssuersProperty {
     /**
     * Other claims the token must carry.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/apigateway_authorizer#additional_claims CcAuthorizer#additional_claims}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/apigateway_authorizer#additional_claims CcAuthorizer#additional_claims}
     */
     readonly additionalClaims?: AdditionalClaimsProperty[] | cdktn.IResolvable;
     /**
     * The values that the token's aud claim must contain at least one of.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/apigateway_authorizer#audiences CcAuthorizer#audiences}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/apigateway_authorizer#audiences CcAuthorizer#audiences}
     */
     readonly audiences?: string[];
     /**
     * The HTTPS URL that the token's iss claim must match.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/apigateway_authorizer#issuer CcAuthorizer#issuer}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/apigateway_authorizer#issuer CcAuthorizer#issuer}
     */
     readonly issuer?: string;
 }
@@ -860,13 +860,13 @@ export interface JwtConfigurationProperty {
     /**
     * The signing algorithms the authorizer accepts: RS256, RS384, RS512, ES256, ES384 or ES512.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/apigateway_authorizer#default_algorithms CcAuthorizer#default_algorithms}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/apigateway_authorizer#default_algorithms CcAuthorizer#default_algorithms}
     */
     readonly defaultAlgorithms?: string[];
     /**
     * The token issuers the authorizer accepts.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/apigateway_authorizer#issuers CcAuthorizer#issuers}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/apigateway_authorizer#issuers CcAuthorizer#issuers}
     */
     readonly issuers?: IssuersProperty[] | cdktn.IResolvable;
 }

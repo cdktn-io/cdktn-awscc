@@ -1,44 +1,44 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/entityresolution_policy_statement
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/entityresolution_policy_statement
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
 import * as cfnRuntime from '../_from-cfn';
 export interface CcPolicyStatementProps extends cdktn.TerraformMetaArguments {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/entityresolution_policy_statement#action CcPolicyStatement#action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/entityresolution_policy_statement#action CcPolicyStatement#action}
     */
     readonly action?: string[];
     /**
     * Arn of the resource to which the policy statement is being attached.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/entityresolution_policy_statement#arn CcPolicyStatement#arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/entityresolution_policy_statement#arn CcPolicyStatement#arn}
     */
     readonly arn: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/entityresolution_policy_statement#condition CcPolicyStatement#condition}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/entityresolution_policy_statement#condition CcPolicyStatement#condition}
     */
     readonly condition?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/entityresolution_policy_statement#effect CcPolicyStatement#effect}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/entityresolution_policy_statement#effect CcPolicyStatement#effect}
     */
     readonly effect?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/entityresolution_policy_statement#principal CcPolicyStatement#principal}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/entityresolution_policy_statement#principal CcPolicyStatement#principal}
     */
     readonly principal?: string[];
     /**
     * The Statement Id of the policy statement that is being attached.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/entityresolution_policy_statement#statement_id CcPolicyStatement#statement_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/entityresolution_policy_statement#statement_id CcPolicyStatement#statement_id}
     */
     readonly statementId: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/entityresolution_policy_statement awscc_entityresolution_policy_statement}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/entityresolution_policy_statement awscc_entityresolution_policy_statement}
 */
 export class CcPolicyStatement extends cdktn.TerraformResource {
 
@@ -54,7 +54,7 @@ export class CcPolicyStatement extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcPolicyStatement resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcPolicyStatement to import
-    * @param importFromId The id of the existing CcPolicyStatement that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/entityresolution_policy_statement#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcPolicyStatement that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/entityresolution_policy_statement#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcPolicyStatement to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -73,7 +73,7 @@ export class CcPolicyStatement extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/entityresolution_policy_statement awscc_entityresolution_policy_statement} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/entityresolution_policy_statement awscc_entityresolution_policy_statement} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -84,7 +84,7 @@ export class CcPolicyStatement extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_entityresolution_policy_statement',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.112.0'
+                providerVersion: '1.112.1'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,

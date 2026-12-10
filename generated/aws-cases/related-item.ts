@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cases_related_item
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cases_related_item
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,37 +10,37 @@ export interface CcRelatedItemProps extends cdktn.TerraformMetaArguments {
     /**
     * A unique identifier of the case.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cases_related_item#case_id CcRelatedItem#case_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cases_related_item#case_id CcRelatedItem#case_id}
     */
     readonly caseId: string;
     /**
     * The content of a related item to be created.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cases_related_item#content CcRelatedItem#content}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cases_related_item#content CcRelatedItem#content}
     */
     readonly content: CcRelatedItem.RelatedItemContentProperty;
     /**
     * The unique identifier of the Cases domain.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cases_related_item#domain_id CcRelatedItem#domain_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cases_related_item#domain_id CcRelatedItem#domain_id}
     */
     readonly domainId: string;
     /**
     * A list of tags on the related item.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cases_related_item#tags CcRelatedItem#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cases_related_item#tags CcRelatedItem#tags}
     */
     readonly tags?: CcRelatedItem.TagProperty[] | cdktn.IResolvable;
     /**
     * The type of a related item.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cases_related_item#type CcRelatedItem#type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cases_related_item#type CcRelatedItem#type}
     */
     readonly type: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cases_related_item awscc_cases_related_item}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cases_related_item awscc_cases_related_item}
 */
 export class CcRelatedItem extends cdktn.TerraformResource {
 
@@ -56,7 +56,7 @@ export class CcRelatedItem extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcRelatedItem resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcRelatedItem to import
-    * @param importFromId The id of the existing CcRelatedItem that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cases_related_item#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcRelatedItem that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cases_related_item#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcRelatedItem to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -78,7 +78,7 @@ export class CcRelatedItem extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cases_related_item awscc_cases_related_item} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cases_related_item awscc_cases_related_item} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -89,7 +89,7 @@ export class CcRelatedItem extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_cases_related_item',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.112.0'
+                providerVersion: '1.112.1'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -363,13 +363,13 @@ export interface CommentContentProperty {
     /**
     * Text in the body of a comment.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cases_related_item#body CcRelatedItem#body}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cases_related_item#body CcRelatedItem#body}
     */
     readonly body?: string;
     /**
     * Type of the text in the comment.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cases_related_item#content_type CcRelatedItem#content_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cases_related_item#content_type CcRelatedItem#content_type}
     */
     readonly contentType?: string;
 }
@@ -457,7 +457,7 @@ export interface RelatedItemContentProperty {
     /**
     * Represents a comment.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cases_related_item#comment CcRelatedItem#comment}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cases_related_item#comment CcRelatedItem#comment}
     */
     readonly comment?: CommentContentProperty;
 }
@@ -523,13 +523,13 @@ export interface TagProperty {
     /**
     * The key of the tag.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cases_related_item#key CcRelatedItem#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cases_related_item#key CcRelatedItem#key}
     */
     readonly key?: string;
     /**
     * The value of the tag.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cases_related_item#value CcRelatedItem#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cases_related_item#value CcRelatedItem#value}
     */
     readonly value?: string;
 }

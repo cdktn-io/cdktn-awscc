@@ -15,7 +15,7 @@ rename. See `docs/awscdk-compat-plan.md` for the plan this package implements an
   namespace (e.g. `AWS::KinesisAnalytics` + `AWS::KinesisAnalyticsV2`) lands in one module here too.
 * Every resource is an **L1** construct only — no L2s, no escape hatches beyond what Cloud Control
   itself exposes. Phase 2 (an actual `aws-cdk-lib` substitution) is out of scope for this package.
-* 304 modules, 1,794 resources (`cdktn-io/awscc` 1.112.0), generated in one pass from `schemas/schema.json` (a
+* 304 modules, 1,794 resources (`cdktn-io/awscc` 1.112.1), generated in one pass from `schemas/schema.json` (a
   `cdktn-io/awscc` `terraform providers schema -json` dump) against the pinned
   `@aws-cdk/aws-service-spec` database (0.1.234, the one aws-cdk-lib v2.278.0 pins; 1,753 resources map
   to a CFN type, the other 41 emit from their awscc names). `generated/` is committed, like the sibling provider repos
@@ -111,8 +111,8 @@ diff --stat generated/` is the offline way to check the committed tree is curren
 runs exactly this as its "generated/ is current" gate.
 
 The provider is `cdktn-io/awscc` from the Terraform registry: upstream `hashicorp/awscc` plus a few carried
-patches, among them the lifted CloudFront Distribution, Cognito UserPool, CodeBuild Project and EKS Nodegroup
-(source: `cdktn-io/terraform-provider-awscc`, `CDKTN.md`). The script refuses a provider that reports no
+patches, among them the lifted CloudFront Distribution, Cognito UserPool, CodeBuild Project, EKS Nodegroup and
+Lambda Function (source: `cdktn-io/terraform-provider-awscc`, `CDKTN.md`). The script refuses a provider that reports no
 version, so a `dev_overrides` build cannot produce the pinned schema.
 
 Bumping the pinned version is `upgrade.yml`'s job (weekly + on demand): it resolves the newest

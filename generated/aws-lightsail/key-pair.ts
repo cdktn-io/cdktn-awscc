@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/lightsail_key_pair
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/lightsail_key_pair
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,19 +10,19 @@ export interface CcKeyPairProps extends cdktn.TerraformMetaArguments {
     /**
     * The name of the key pair.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/lightsail_key_pair#key_pair_name CcKeyPair#key_pair_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/lightsail_key_pair#key_pair_name CcKeyPair#key_pair_name}
     */
     readonly keyPairName: string;
     /**
     * The tag keys and optional values to add to the resource during create.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/lightsail_key_pair#tags CcKeyPair#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/lightsail_key_pair#tags CcKeyPair#tags}
     */
     readonly tags?: CcKeyPair.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/lightsail_key_pair awscc_lightsail_key_pair}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/lightsail_key_pair awscc_lightsail_key_pair}
 */
 export class CcKeyPair extends cdktn.TerraformResource {
 
@@ -38,7 +38,7 @@ export class CcKeyPair extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcKeyPair resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcKeyPair to import
-    * @param importFromId The id of the existing CcKeyPair that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/lightsail_key_pair#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcKeyPair that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/lightsail_key_pair#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcKeyPair to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -58,7 +58,7 @@ export class CcKeyPair extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/lightsail_key_pair awscc_lightsail_key_pair} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/lightsail_key_pair awscc_lightsail_key_pair} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -69,7 +69,7 @@ export class CcKeyPair extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_lightsail_key_pair',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.112.0'
+                providerVersion: '1.112.1'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -293,13 +293,13 @@ export interface TagProperty {
     /**
     * The key of the tag.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/lightsail_key_pair#key CcKeyPair#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/lightsail_key_pair#key CcKeyPair#key}
     */
     readonly key?: string;
     /**
     * The value of the tag.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/lightsail_key_pair#value CcKeyPair#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/lightsail_key_pair#value CcKeyPair#value}
     */
     readonly value?: string;
 }

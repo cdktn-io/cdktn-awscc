@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/wellarchitected_agent_goal
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/wellarchitected_agent_goal
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,31 +10,31 @@ export interface CcAgentGoalProps extends cdktn.TerraformMetaArguments {
     /**
     * A description of the Agent Goal.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/wellarchitected_agent_goal#description CcAgentGoal#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/wellarchitected_agent_goal#description CcAgentGoal#description}
     */
     readonly description?: string;
     /**
     * The list of Well-Architected pillars this goal targets.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/wellarchitected_agent_goal#pillars CcAgentGoal#pillars}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/wellarchitected_agent_goal#pillars CcAgentGoal#pillars}
     */
     readonly pillars: string[];
     /**
     * The Amazon Resource Name (ARN) of the parent Agent Profile that owns this goal. Pass `!Ref` of the parent AWS::WellArchitected::AgentProfile to flow its ARN here.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/wellarchitected_agent_goal#profile_arn CcAgentGoal#profile_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/wellarchitected_agent_goal#profile_arn CcAgentGoal#profile_arn}
     */
     readonly profileArn: string;
     /**
     * The title of the Agent Goal.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/wellarchitected_agent_goal#title CcAgentGoal#title}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/wellarchitected_agent_goal#title CcAgentGoal#title}
     */
     readonly title: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/wellarchitected_agent_goal awscc_wellarchitected_agent_goal}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/wellarchitected_agent_goal awscc_wellarchitected_agent_goal}
 */
 export class CcAgentGoal extends cdktn.TerraformResource {
 
@@ -50,7 +50,7 @@ export class CcAgentGoal extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcAgentGoal resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcAgentGoal to import
-    * @param importFromId The id of the existing CcAgentGoal that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/wellarchitected_agent_goal#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcAgentGoal that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/wellarchitected_agent_goal#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcAgentGoal to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -69,7 +69,7 @@ export class CcAgentGoal extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/wellarchitected_agent_goal awscc_wellarchitected_agent_goal} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/wellarchitected_agent_goal awscc_wellarchitected_agent_goal} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -80,7 +80,7 @@ export class CcAgentGoal extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_wellarchitected_agent_goal',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.112.0'
+                providerVersion: '1.112.1'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,

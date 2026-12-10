@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediaconnect_source_endpoint
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediaconnect_source_endpoint
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,31 +10,31 @@ export interface CcSourceEndpointProps extends cdktn.TerraformMetaArguments {
     /**
     * The configuration settings for a source endpoint. This is a union type, so exactly one of its members is set, depending on the type of the source endpoint.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediaconnect_source_endpoint#configuration CcSourceEndpoint#configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediaconnect_source_endpoint#configuration CcSourceEndpoint#configuration}
     */
     readonly configuration: CcSourceEndpoint.SourceEndpointConfigurationProperty;
     /**
     * The description of the source endpoint.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediaconnect_source_endpoint#description CcSourceEndpoint#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediaconnect_source_endpoint#description CcSourceEndpoint#description}
     */
     readonly description?: string;
     /**
     * The name of the Amazon Web Services Region in which the source endpoint is located.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediaconnect_source_endpoint#region_name CcSourceEndpoint#region_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediaconnect_source_endpoint#region_name CcSourceEndpoint#region_name}
     */
     readonly regionName?: string;
     /**
     * The tags associated with the source endpoint. Each tag is a key-value pair.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediaconnect_source_endpoint#tags CcSourceEndpoint#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediaconnect_source_endpoint#tags CcSourceEndpoint#tags}
     */
     readonly tags?: CcSourceEndpoint.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediaconnect_source_endpoint awscc_mediaconnect_source_endpoint}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediaconnect_source_endpoint awscc_mediaconnect_source_endpoint}
 */
 export class CcSourceEndpoint extends cdktn.TerraformResource {
 
@@ -50,7 +50,7 @@ export class CcSourceEndpoint extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcSourceEndpoint resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcSourceEndpoint to import
-    * @param importFromId The id of the existing CcSourceEndpoint that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediaconnect_source_endpoint#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcSourceEndpoint that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediaconnect_source_endpoint#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcSourceEndpoint to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -83,7 +83,7 @@ export class CcSourceEndpoint extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediaconnect_source_endpoint awscc_mediaconnect_source_endpoint} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediaconnect_source_endpoint awscc_mediaconnect_source_endpoint} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -94,7 +94,7 @@ export class CcSourceEndpoint extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_mediaconnect_source_endpoint',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.112.0'
+                providerVersion: '1.112.1'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -1007,7 +1007,7 @@ export interface RouterOutputSourceEndpointConfigurationProperty {
     /**
     * The Amazon Resource Name (ARN) of the router output that the source endpoint represents.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediaconnect_source_endpoint#router_output_arn CcSourceEndpoint#router_output_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediaconnect_source_endpoint#router_output_arn CcSourceEndpoint#router_output_arn}
     */
     readonly routerOutputArn?: string;
 }
@@ -1073,13 +1073,13 @@ export interface RistStandardSourceEndpointConfigurationProperty {
     /**
     * The port on the destination that receives the content. The valid range is 3000 to 30000.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediaconnect_source_endpoint#destination_ingest_port CcSourceEndpoint#destination_ingest_port}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediaconnect_source_endpoint#destination_ingest_port CcSourceEndpoint#destination_ingest_port}
     */
     readonly destinationIngestPort?: number;
     /**
     * The amount of time, in milliseconds, that the source endpoint allows for recovering lost packets. The valid range is 10 to 10000.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediaconnect_source_endpoint#recovery_latency_milliseconds CcSourceEndpoint#recovery_latency_milliseconds}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediaconnect_source_endpoint#recovery_latency_milliseconds CcSourceEndpoint#recovery_latency_milliseconds}
     */
     readonly recoveryLatencyMilliseconds?: number;
 }
@@ -1167,11 +1167,11 @@ export interface RtpStandardSourceEndpointConfigurationProperty {
     /**
     * The port on the destination that receives the content. The valid range is 3000 to 30000.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediaconnect_source_endpoint#destination_ingest_port CcSourceEndpoint#destination_ingest_port}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediaconnect_source_endpoint#destination_ingest_port CcSourceEndpoint#destination_ingest_port}
     */
     readonly destinationIngestPort?: number;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediaconnect_source_endpoint#forward_error_correction_state CcSourceEndpoint#forward_error_correction_state}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediaconnect_source_endpoint#forward_error_correction_state CcSourceEndpoint#forward_error_correction_state}
     */
     readonly forwardErrorCorrectionState?: string;
 }
@@ -1259,7 +1259,7 @@ export interface EndpointEncryptionSecretConfigurationProperty {
     /**
     * The ARN of the Secrets Manager secret that holds the key or passphrase. The secret must be encrypted with a customer managed Amazon Web Services KMS key that is enabled and symmetric; it cannot use the Amazon Web Services managed key aws/secretsmanager. The secret must be in the same Amazon Web Services account and Region as the endpoint.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediaconnect_source_endpoint#secret_arn CcSourceEndpoint#secret_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediaconnect_source_endpoint#secret_arn CcSourceEndpoint#secret_arn}
     */
     readonly secretArn?: string;
 }
@@ -1325,19 +1325,19 @@ export interface SrtCallerStandardSourceEndpointConfigurationProperty {
     /**
     * The port on which the destination listens for the connection. The valid range is 3000 to 30000.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediaconnect_source_endpoint#destination_ingest_port CcSourceEndpoint#destination_ingest_port}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediaconnect_source_endpoint#destination_ingest_port CcSourceEndpoint#destination_ingest_port}
     */
     readonly destinationIngestPort?: number;
     /**
     * The configuration for the Secrets Manager secret that holds the key or passphrase used to encrypt an endpoint connection.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediaconnect_source_endpoint#encryption_passphrase CcSourceEndpoint#encryption_passphrase}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediaconnect_source_endpoint#encryption_passphrase CcSourceEndpoint#encryption_passphrase}
     */
     readonly encryptionPassphrase?: EndpointEncryptionSecretConfigurationProperty;
     /**
     * The minimum latency, in milliseconds, for the SRT connection. The valid range is 10 to 10000.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediaconnect_source_endpoint#minimum_latency_milliseconds CcSourceEndpoint#minimum_latency_milliseconds}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediaconnect_source_endpoint#minimum_latency_milliseconds CcSourceEndpoint#minimum_latency_milliseconds}
     */
     readonly minimumLatencyMilliseconds?: number;
 }
@@ -1447,7 +1447,7 @@ export interface EncryptionPassphraseProperty {
     /**
     * The ARN of the Secrets Manager secret that holds the key or passphrase. The secret must be encrypted with a customer managed Amazon Web Services KMS key that is enabled and symmetric; it cannot use the Amazon Web Services managed key aws/secretsmanager. The secret must be in the same Amazon Web Services account and Region as the endpoint.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediaconnect_source_endpoint#secret_arn CcSourceEndpoint#secret_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediaconnect_source_endpoint#secret_arn CcSourceEndpoint#secret_arn}
     */
     readonly secretArn?: string;
 }
@@ -1513,31 +1513,31 @@ export interface SrtListenerStandardSourceEndpointConfigurationProperty {
     /**
     * The configuration for the Secrets Manager secret that holds the key or passphrase used to encrypt an endpoint connection.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediaconnect_source_endpoint#encryption_passphrase CcSourceEndpoint#encryption_passphrase}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediaconnect_source_endpoint#encryption_passphrase CcSourceEndpoint#encryption_passphrase}
     */
     readonly encryptionPassphrase?: EncryptionPassphraseProperty;
     /**
     * The minimum latency, in milliseconds, for the SRT connection. The valid range is 10 to 10000.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediaconnect_source_endpoint#minimum_latency_milliseconds CcSourceEndpoint#minimum_latency_milliseconds}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediaconnect_source_endpoint#minimum_latency_milliseconds CcSourceEndpoint#minimum_latency_milliseconds}
     */
     readonly minimumLatencyMilliseconds?: number;
     /**
     * The IP address that the source endpoint listens on for incoming connections.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediaconnect_source_endpoint#source_address CcSourceEndpoint#source_address}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediaconnect_source_endpoint#source_address CcSourceEndpoint#source_address}
     */
     readonly sourceAddress?: string;
     /**
     * The port that the source endpoint listens on for incoming connections. The valid range is 1024 to 65535.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediaconnect_source_endpoint#source_listener_port CcSourceEndpoint#source_listener_port}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediaconnect_source_endpoint#source_listener_port CcSourceEndpoint#source_listener_port}
     */
     readonly sourceListenerPort?: number;
     /**
     * The stream ID that identifies the content for the SRT connection.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediaconnect_source_endpoint#stream_id CcSourceEndpoint#stream_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediaconnect_source_endpoint#stream_id CcSourceEndpoint#stream_id}
     */
     readonly streamId?: string;
 }
@@ -1691,25 +1691,25 @@ export interface StandardSourceEndpointProtocolConfigurationProperty {
     /**
     * The configuration settings for a source endpoint that uses the RIST protocol.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediaconnect_source_endpoint#rist CcSourceEndpoint#rist}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediaconnect_source_endpoint#rist CcSourceEndpoint#rist}
     */
     readonly rist?: RistStandardSourceEndpointConfigurationProperty;
     /**
     * The configuration settings for a source endpoint that uses the RTP protocol.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediaconnect_source_endpoint#rtp CcSourceEndpoint#rtp}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediaconnect_source_endpoint#rtp CcSourceEndpoint#rtp}
     */
     readonly rtp?: RtpStandardSourceEndpointConfigurationProperty;
     /**
     * The configuration settings for a source endpoint that uses SRT in caller mode.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediaconnect_source_endpoint#srt_caller CcSourceEndpoint#srt_caller}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediaconnect_source_endpoint#srt_caller CcSourceEndpoint#srt_caller}
     */
     readonly srtCaller?: SrtCallerStandardSourceEndpointConfigurationProperty;
     /**
     * The configuration settings for a source endpoint that uses SRT in listener mode.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediaconnect_source_endpoint#srt_listener CcSourceEndpoint#srt_listener}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediaconnect_source_endpoint#srt_listener CcSourceEndpoint#srt_listener}
     */
     readonly srtListener?: SrtListenerStandardSourceEndpointConfigurationProperty;
 }
@@ -1841,7 +1841,7 @@ export interface PublicSourceEndpointNetworkingConfigurationAllowRuleProperty {
     /**
     * The CIDR block that is allowed to connect to the source endpoint, in CIDR notation.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediaconnect_source_endpoint#cidr CcSourceEndpoint#cidr}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediaconnect_source_endpoint#cidr CcSourceEndpoint#cidr}
     */
     readonly cidr?: string;
 }
@@ -1929,7 +1929,7 @@ export interface PublicSourceEndpointNetworkingConfigurationProperty {
     /**
     * The rules that specify which CIDR blocks can connect to the source endpoint. You can specify up to 10 rules.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediaconnect_source_endpoint#source_allow_rules CcSourceEndpoint#source_allow_rules}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediaconnect_source_endpoint#source_allow_rules CcSourceEndpoint#source_allow_rules}
     */
     readonly sourceAllowRules?: PublicSourceEndpointNetworkingConfigurationAllowRuleProperty[] | cdktn.IResolvable;
 }
@@ -1995,13 +1995,13 @@ export interface VpcSourceEndpointNetworkingConfigurationProperty {
     /**
     * The IDs of the security groups to associate with the source endpoint. You can specify from 1 to 5 security groups.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediaconnect_source_endpoint#security_group_ids CcSourceEndpoint#security_group_ids}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediaconnect_source_endpoint#security_group_ids CcSourceEndpoint#security_group_ids}
     */
     readonly securityGroupIds?: string[];
     /**
     * The ID of the subnet to use for the source endpoint.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediaconnect_source_endpoint#subnet_id CcSourceEndpoint#subnet_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediaconnect_source_endpoint#subnet_id CcSourceEndpoint#subnet_id}
     */
     readonly subnetId?: string;
 }
@@ -2089,13 +2089,13 @@ export interface StandardSourceEndpointNetworkingConfigurationProperty {
     /**
     * The networking configuration for a publicly accessible source endpoint, including the CIDR blocks that are allowed to connect.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediaconnect_source_endpoint#public CcSourceEndpoint#public}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediaconnect_source_endpoint#public CcSourceEndpoint#public}
     */
     readonly public?: PublicSourceEndpointNetworkingConfigurationProperty;
     /**
     * The networking configuration for a source endpoint in a virtual private cloud (VPC).
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediaconnect_source_endpoint#vpc CcSourceEndpoint#vpc}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediaconnect_source_endpoint#vpc CcSourceEndpoint#vpc}
     */
     readonly vpc?: VpcSourceEndpointNetworkingConfigurationProperty;
 }
@@ -2183,27 +2183,27 @@ export interface StandardSourceEndpointConfigurationProperty {
     /**
     * The name of the source endpoint.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediaconnect_source_endpoint#name CcSourceEndpoint#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediaconnect_source_endpoint#name CcSourceEndpoint#name}
     */
     readonly name?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediaconnect_source_endpoint#protocol CcSourceEndpoint#protocol}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediaconnect_source_endpoint#protocol CcSourceEndpoint#protocol}
     */
     readonly protocol?: string;
     /**
     * The protocol configuration for a standard source endpoint. This is a union type, so exactly one of its members is set, depending on the protocol that the source endpoint uses.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediaconnect_source_endpoint#protocol_configuration CcSourceEndpoint#protocol_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediaconnect_source_endpoint#protocol_configuration CcSourceEndpoint#protocol_configuration}
     */
     readonly protocolConfiguration?: StandardSourceEndpointProtocolConfigurationProperty;
     /**
     * The networking configuration for a standard source endpoint. This is a union type, so exactly one of its members is set: public for a publicly accessible endpoint, or vpc for an endpoint in a virtual private cloud (VPC).
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediaconnect_source_endpoint#source_networking_configuration CcSourceEndpoint#source_networking_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediaconnect_source_endpoint#source_networking_configuration CcSourceEndpoint#source_networking_configuration}
     */
     readonly sourceNetworkingConfiguration?: StandardSourceEndpointNetworkingConfigurationProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediaconnect_source_endpoint#source_networking_type CcSourceEndpoint#source_networking_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediaconnect_source_endpoint#source_networking_type CcSourceEndpoint#source_networking_type}
     */
     readonly sourceNetworkingType?: string;
 }
@@ -2357,13 +2357,13 @@ export interface SourceEndpointConfigurationProperty {
     /**
     * The configuration settings for a source endpoint that represents a router output.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediaconnect_source_endpoint#router_output CcSourceEndpoint#router_output}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediaconnect_source_endpoint#router_output CcSourceEndpoint#router_output}
     */
     readonly routerOutput?: RouterOutputSourceEndpointConfigurationProperty;
     /**
     * The configuration settings for a standard source endpoint.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediaconnect_source_endpoint#standard CcSourceEndpoint#standard}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediaconnect_source_endpoint#standard CcSourceEndpoint#standard}
     */
     readonly standard?: StandardSourceEndpointConfigurationProperty;
 }
@@ -2449,11 +2449,11 @@ export class SourceEndpointConfigurationPropertyOutputReference extends cdktn.Co
 }
 export interface TagProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediaconnect_source_endpoint#key CcSourceEndpoint#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediaconnect_source_endpoint#key CcSourceEndpoint#key}
     */
     readonly key?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediaconnect_source_endpoint#value CcSourceEndpoint#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediaconnect_source_endpoint#value CcSourceEndpoint#value}
     */
     readonly value?: string;
 }

@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/config_delivery_channel
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/config_delivery_channel
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,43 +10,43 @@ export interface CcDeliveryChannelProps extends cdktn.TerraformMetaArguments {
     /**
     * The options for how often AWS Config delivers configuration snapshots to the Amazon S3 bucket.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/config_delivery_channel#config_snapshot_delivery_properties CcDeliveryChannel#config_snapshot_delivery_properties}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/config_delivery_channel#config_snapshot_delivery_properties CcDeliveryChannel#config_snapshot_delivery_properties}
     */
     readonly configSnapshotDeliveryProperties?: CcDeliveryChannel.ConfigSnapshotDeliveryPropertiesProperty;
     /**
     * The name of the delivery channel. By default, AWS Config assigns the name "default" when creating the delivery channel. To change the delivery channel name, you must use the DeleteDeliveryChannel action to delete your current delivery channel, and then you must use the PutDeliveryChannel command to create a delivery channel that has the desired name.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/config_delivery_channel#name CcDeliveryChannel#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/config_delivery_channel#name CcDeliveryChannel#name}
     */
     readonly name?: string;
     /**
     * The name of the Amazon S3 bucket to which AWS Config delivers configuration snapshots and configuration history files.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/config_delivery_channel#s3_bucket_name CcDeliveryChannel#s3_bucket_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/config_delivery_channel#s3_bucket_name CcDeliveryChannel#s3_bucket_name}
     */
     readonly s3BucketName: string;
     /**
     * The prefix for the specified Amazon S3 bucket.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/config_delivery_channel#s3_key_prefix CcDeliveryChannel#s3_key_prefix}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/config_delivery_channel#s3_key_prefix CcDeliveryChannel#s3_key_prefix}
     */
     readonly s3KeyPrefix?: string;
     /**
     * The Amazon Resource Name (ARN) of the AWS Key Management Service (AWS KMS ) AWS KMS key (KMS key) used to encrypt objects delivered by AWS Config. Must belong to the same Region as the destination S3 bucket.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/config_delivery_channel#s3_kms_key_arn CcDeliveryChannel#s3_kms_key_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/config_delivery_channel#s3_kms_key_arn CcDeliveryChannel#s3_kms_key_arn}
     */
     readonly s3KmsKeyArn?: string;
     /**
     * The Amazon Resource Name (ARN) of the Amazon SNS topic to which AWS Config sends notifications about configuration changes.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/config_delivery_channel#sns_topic_arn CcDeliveryChannel#sns_topic_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/config_delivery_channel#sns_topic_arn CcDeliveryChannel#sns_topic_arn}
     */
     readonly snsTopicArn?: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/config_delivery_channel awscc_config_delivery_channel}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/config_delivery_channel awscc_config_delivery_channel}
 */
 export class CcDeliveryChannel extends cdktn.TerraformResource {
 
@@ -62,7 +62,7 @@ export class CcDeliveryChannel extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcDeliveryChannel resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcDeliveryChannel to import
-    * @param importFromId The id of the existing CcDeliveryChannel that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/config_delivery_channel#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcDeliveryChannel that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/config_delivery_channel#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcDeliveryChannel to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -82,7 +82,7 @@ export class CcDeliveryChannel extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/config_delivery_channel awscc_config_delivery_channel} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/config_delivery_channel awscc_config_delivery_channel} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -93,7 +93,7 @@ export class CcDeliveryChannel extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_config_delivery_channel',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.112.0'
+                providerVersion: '1.112.1'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -316,7 +316,7 @@ export interface ConfigSnapshotDeliveryPropertiesProperty {
     /**
     * The frequency with which AWS Config delivers configuration snapshots.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/config_delivery_channel#delivery_frequency CcDeliveryChannel#delivery_frequency}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/config_delivery_channel#delivery_frequency CcDeliveryChannel#delivery_frequency}
     */
     readonly deliveryFrequency?: string;
 }

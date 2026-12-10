@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/kinesis_channel
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/kinesis_channel
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,55 +10,55 @@ export interface CcChannelProps extends cdktn.TerraformMetaArguments {
     /**
     * The name of the channel. The name's uniqueness is scoped per AWS account and region.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/kinesis_channel#channel_name CcChannel#channel_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/kinesis_channel#channel_name CcChannel#channel_name}
     */
     readonly channelName: string;
     /**
     * Server-side encryption configuration for data at rest.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/kinesis_channel#encryption_configuration CcChannel#encryption_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/kinesis_channel#encryption_configuration CcChannel#encryption_configuration}
     */
     readonly encryptionConfiguration?: CcChannel.EncryptionConfigurationProperty;
     /**
     * Configuration for delivering channel operational logs. Defaults to CloudWatch Logs disabled.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/kinesis_channel#logging_configuration CcChannel#logging_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/kinesis_channel#logging_configuration CcChannel#logging_configuration}
     */
     readonly loggingConfiguration?: CcChannel.LoggingConfigurationProperty;
     /**
     * Configuration for delivery to a vanilla S3 bucket destination. Exactly one of S3DestinationConfiguration and S3TablesDestinationConfiguration must be specified.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/kinesis_channel#s3_destination_configuration CcChannel#s3_destination_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/kinesis_channel#s3_destination_configuration CcChannel#s3_destination_configuration}
     */
     readonly s3DestinationConfiguration?: CcChannel.S3DestinationConfigurationProperty;
     /**
     * Configuration for delivery to S3 Tables destinations. Exactly one of S3DestinationConfiguration and S3TablesDestinationConfiguration must be specified.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/kinesis_channel#s3_tables_destination_configuration CcChannel#s3_tables_destination_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/kinesis_channel#s3_tables_destination_configuration CcChannel#s3_tables_destination_configuration}
     */
     readonly s3TablesDestinationConfiguration?: CcChannel.S3TablesDestinationConfigurationProperty;
     /**
     * The ARN of the IAM role that the channel assumes to read from the source stream, deliver records to the destination, and (when enabled) write CloudWatch Logs.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/kinesis_channel#service_execution_role_arn CcChannel#service_execution_role_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/kinesis_channel#service_execution_role_arn CcChannel#service_execution_role_arn}
     */
     readonly serviceExecutionRoleArn: string;
     /**
     * List of stream configurations associated with the channel. v1 supports a single element; the list shape allows future extensibility to fan in from multiple streams.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/kinesis_channel#stream_configuration_list CcChannel#stream_configuration_list}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/kinesis_channel#stream_configuration_list CcChannel#stream_configuration_list}
     */
     readonly streamConfigurationList: CcChannel.StreamConfigurationProperty[] | cdktn.IResolvable;
     /**
     * An arbitrary set of tags (key-value pairs) to associate with the Kinesis channel.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/kinesis_channel#tags CcChannel#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/kinesis_channel#tags CcChannel#tags}
     */
     readonly tags?: CcChannel.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/kinesis_channel awscc_kinesis_channel}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/kinesis_channel awscc_kinesis_channel}
 */
 export class CcChannel extends cdktn.TerraformResource {
 
@@ -74,7 +74,7 @@ export class CcChannel extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcChannel resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcChannel to import
-    * @param importFromId The id of the existing CcChannel that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/kinesis_channel#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcChannel that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/kinesis_channel#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcChannel to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -106,7 +106,7 @@ export class CcChannel extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/kinesis_channel awscc_kinesis_channel} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/kinesis_channel awscc_kinesis_channel} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -117,7 +117,7 @@ export class CcChannel extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_kinesis_channel',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.112.0'
+                providerVersion: '1.112.1'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -953,13 +953,13 @@ export interface EncryptionConfigurationProperty {
     /**
     * The encryption type. KMS is the only supported value.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/kinesis_channel#encryption_type CcChannel#encryption_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/kinesis_channel#encryption_type CcChannel#encryption_type}
     */
     readonly encryptionType?: string;
     /**
     * The customer-managed AWS KMS key. Accepts a key GUID, key ARN, alias ARN, or alias name prefixed by 'alias/'. The Kinesis Data Streams managed alias 'aws/kinesis' is not accepted - the key must be customer-owned so it can also be used by readers of the destination.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/kinesis_channel#key_id CcChannel#key_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/kinesis_channel#key_id CcChannel#key_id}
     */
     readonly keyId?: string;
 }
@@ -1047,19 +1047,19 @@ export interface CloudWatchLogsConfigurationProperty {
     /**
     * Whether CloudWatch Logs delivery is enabled.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/kinesis_channel#enabled CcChannel#enabled}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/kinesis_channel#enabled CcChannel#enabled}
     */
     readonly enabled?: boolean | cdktn.IResolvable;
     /**
     * The CloudWatch log group name. When Enabled is true and LogGroupName is omitted, the service uses the default '/aws/kinesis/<channelName>/<channelId>'.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/kinesis_channel#log_group_name CcChannel#log_group_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/kinesis_channel#log_group_name CcChannel#log_group_name}
     */
     readonly logGroupName?: string;
     /**
     * The CloudWatch log stream name. Defaults to the literal string 'DestinationDelivery' when omitted.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/kinesis_channel#log_stream_name CcChannel#log_stream_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/kinesis_channel#log_stream_name CcChannel#log_stream_name}
     */
     readonly logStreamName?: string;
 }
@@ -1169,7 +1169,7 @@ export interface LoggingConfigurationProperty {
     /**
     * CloudWatch Logs configuration block. When provided, controls whether and where the channel writes operational logs.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/kinesis_channel#cloudwatch_logs CcChannel#cloudwatch_logs}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/kinesis_channel#cloudwatch_logs CcChannel#cloudwatch_logs}
     */
     readonly cloudwatchLogs?: CloudWatchLogsConfigurationProperty;
 }
@@ -1235,19 +1235,19 @@ export interface DeadLetterQueueS3ConfigurationProperty {
     /**
     * The ARN of the S3 bucket for storing failed records.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/kinesis_channel#bucket_arn CcChannel#bucket_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/kinesis_channel#bucket_arn CcChannel#bucket_arn}
     */
     readonly bucketArn?: string;
     /**
     * Optional S3 key prefix under which error records are organized. When omitted, the service uses the default 'kinesis-channel/errors/<channelName>/<channelId>/'.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/kinesis_channel#error_output_prefix CcChannel#error_output_prefix}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/kinesis_channel#error_output_prefix CcChannel#error_output_prefix}
     */
     readonly errorOutputPrefix?: string;
     /**
     * The AWS account ID of the expected owner of the dead-letter queue S3 bucket. Used to verify bucket ownership before delivery.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/kinesis_channel#expected_bucket_owner CcChannel#expected_bucket_owner}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/kinesis_channel#expected_bucket_owner CcChannel#expected_bucket_owner}
     */
     readonly expectedBucketOwner?: string;
 }
@@ -1357,31 +1357,31 @@ export interface S3StorageConfigurationProperty {
     /**
     * The ARN of the S3 bucket for record delivery. Different channels can deliver to the same bucket. Buckets can be cross-account but must be in the same region as the channel.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/kinesis_channel#bucket_arn CcChannel#bucket_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/kinesis_channel#bucket_arn CcChannel#bucket_arn}
     */
     readonly bucketArn?: string;
     /**
     * The compression algorithm applied to delivered objects.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/kinesis_channel#compression_type CcChannel#compression_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/kinesis_channel#compression_type CcChannel#compression_type}
     */
     readonly compressionType?: string;
     /**
     * The AWS account ID of the expected owner of the destination S3 bucket. Used to verify bucket ownership before delivery.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/kinesis_channel#expected_bucket_owner CcChannel#expected_bucket_owner}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/kinesis_channel#expected_bucket_owner CcChannel#expected_bucket_owner}
     */
     readonly expectedBucketOwner?: string;
     /**
     * Optional template for the S3 object key path. Supports placeholders in the form !{name}: !{channel-name}, !{channel-id}, !{stream-name}, !{yyyy}, !{yy}, !{MM}, !{dd}, !{HH}, !{mm}, and !{extension} (a literal file extension can be supplied as !{extension:.json.gz}). When omitted, the service uses the default 'kinesis-channel/!{channel-name}/!{channel-id}/!{yyyy}/!{MM}/!{dd}/!{HH}/!{channel-name}-!{channel-id}-!{yyyy}-!{MM}-!{dd}-!{HH}-!{mm}!{extension}'.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/kinesis_channel#output_key_template CcChannel#output_key_template}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/kinesis_channel#output_key_template CcChannel#output_key_template}
     */
     readonly outputKeyTemplate?: string;
     /**
     * The S3 storage class for delivered objects.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/kinesis_channel#storage_class CcChannel#storage_class}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/kinesis_channel#storage_class CcChannel#storage_class}
     */
     readonly storageClass?: string;
 }
@@ -1535,19 +1535,19 @@ export interface S3DestinationConfigurationProperty {
     /**
     * The maximum time in seconds the channel buffers records before delivery if the minimum target file size is not reached.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/kinesis_channel#data_freshness_in_seconds CcChannel#data_freshness_in_seconds}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/kinesis_channel#data_freshness_in_seconds CcChannel#data_freshness_in_seconds}
     */
     readonly dataFreshnessInSeconds?: number;
     /**
     * Optional dead-letter queue (DLQ) configuration for records that cannot be delivered to the destination. When omitted, the service auto-fills using the storage BucketARN with an error prefix.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/kinesis_channel#dead_letter_queue_s3_configuration CcChannel#dead_letter_queue_s3_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/kinesis_channel#dead_letter_queue_s3_configuration CcChannel#dead_letter_queue_s3_configuration}
     */
     readonly deadLetterQueueS3Configuration?: DeadLetterQueueS3ConfigurationProperty;
     /**
     * S3 storage configuration including the destination bucket, output key template, storage class, and compression type.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/kinesis_channel#storage_configuration CcChannel#storage_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/kinesis_channel#storage_configuration CcChannel#storage_configuration}
     */
     readonly storageConfiguration?: S3StorageConfigurationProperty;
 }
@@ -1657,19 +1657,19 @@ export interface S3TablesDestinationConfigurationDeadLetterQueueS3ConfigurationP
     /**
     * The ARN of the S3 bucket for storing failed records.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/kinesis_channel#bucket_arn CcChannel#bucket_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/kinesis_channel#bucket_arn CcChannel#bucket_arn}
     */
     readonly bucketArn?: string;
     /**
     * Optional S3 key prefix under which error records are organized. When omitted, the service uses the default 'kinesis-channel/errors/<channelName>/<channelId>/'.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/kinesis_channel#error_output_prefix CcChannel#error_output_prefix}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/kinesis_channel#error_output_prefix CcChannel#error_output_prefix}
     */
     readonly errorOutputPrefix?: string;
     /**
     * The AWS account ID of the expected owner of the dead-letter queue S3 bucket. Used to verify bucket ownership before delivery.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/kinesis_channel#expected_bucket_owner CcChannel#expected_bucket_owner}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/kinesis_channel#expected_bucket_owner CcChannel#expected_bucket_owner}
     */
     readonly expectedBucketOwner?: string;
 }
@@ -1779,13 +1779,13 @@ export interface PartitionFieldProperty {
     /**
     * The name of the source column on which the transform is applied.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/kinesis_channel#source_name CcChannel#source_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/kinesis_channel#source_name CcChannel#source_name}
     */
     readonly sourceName?: string;
     /**
     * The partitioning transform applied to the SourceName column.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/kinesis_channel#transform CcChannel#transform}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/kinesis_channel#transform CcChannel#transform}
     */
     readonly transform?: string;
 }
@@ -1895,7 +1895,7 @@ export interface PartitionSpecProperty {
     /**
     * List of partition fields that define how records are partitioned when written to the destination table.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/kinesis_channel#partition_fields CcChannel#partition_fields}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/kinesis_channel#partition_fields CcChannel#partition_fields}
     */
     readonly partitionFields?: PartitionFieldProperty[] | cdktn.IResolvable;
 }
@@ -1961,31 +1961,31 @@ export interface S3TableConfigurationProperty {
     /**
     * The compression algorithm applied to objects delivered to the S3 Tables destination.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/kinesis_channel#compression_type CcChannel#compression_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/kinesis_channel#compression_type CcChannel#compression_type}
     */
     readonly compressionType?: string;
     /**
     * The name of the S3 Tables namespace that contains the destination table.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/kinesis_channel#namespace CcChannel#namespace}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/kinesis_channel#namespace CcChannel#namespace}
     */
     readonly namespace?: string;
     /**
     * The partition specification used by the destination Iceberg table.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/kinesis_channel#partition_spec CcChannel#partition_spec}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/kinesis_channel#partition_spec CcChannel#partition_spec}
     */
     readonly partitionSpec?: PartitionSpecProperty;
     /**
     * The ARN of the S3 Tables table bucket for record delivery. Buckets can be cross-account but must be in the same region as the channel.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/kinesis_channel#table_bucket_arn CcChannel#table_bucket_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/kinesis_channel#table_bucket_arn CcChannel#table_bucket_arn}
     */
     readonly tableBucketArn?: string;
     /**
     * The name of the destination S3 Tables table. The table is created for the customer if it does not yet exist.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/kinesis_channel#table_name CcChannel#table_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/kinesis_channel#table_name CcChannel#table_name}
     */
     readonly tableName?: string;
 }
@@ -2161,19 +2161,19 @@ export interface S3TablesDestinationConfigurationProperty {
     /**
     * The maximum time in seconds the channel buffers records before delivery if the minimum target file size is not reached.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/kinesis_channel#data_freshness_in_seconds CcChannel#data_freshness_in_seconds}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/kinesis_channel#data_freshness_in_seconds CcChannel#data_freshness_in_seconds}
     */
     readonly dataFreshnessInSeconds?: number;
     /**
     * The dead-letter queue (DLQ) configuration for records that cannot be delivered to the S3 Tables destination. Required for S3 Tables: there is no safe fallback because S3 Tables metadata writes are critical-path.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/kinesis_channel#dead_letter_queue_s3_configuration CcChannel#dead_letter_queue_s3_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/kinesis_channel#dead_letter_queue_s3_configuration CcChannel#dead_letter_queue_s3_configuration}
     */
     readonly deadLetterQueueS3Configuration?: S3TablesDestinationConfigurationDeadLetterQueueS3ConfigurationProperty;
     /**
     * The list of S3 Tables destinations. v1 supports a single element; the list shape allows future extensibility to fan out to multiple tables.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/kinesis_channel#s3_tables_configuration_list CcChannel#s3_tables_configuration_list}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/kinesis_channel#s3_tables_configuration_list CcChannel#s3_tables_configuration_list}
     */
     readonly s3TablesConfigurationList?: S3TableConfigurationProperty[] | cdktn.IResolvable;
 }
@@ -2283,13 +2283,13 @@ export interface RecordConfigurationProperty {
     /**
     * The ARN of the AWS Glue Schema Registry (GSR) schema. Required for the S3 Tables destination, where it is used to create the S3 Table and to validate that the record format matches the table schema. Also used when RecordFormatType is GSR_JSON to interpret records read from the source stream. Vanilla S3 delivery writes records as S3 objects and does not need a schema. The schema must be in the same account and region as the channel.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/kinesis_channel#gsr_schema_arn CcChannel#gsr_schema_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/kinesis_channel#gsr_schema_arn CcChannel#gsr_schema_arn}
     */
     readonly gsrSchemaArn?: string;
     /**
     * The format used to interpret records read from the source stream.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/kinesis_channel#record_format_type CcChannel#record_format_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/kinesis_channel#record_format_type CcChannel#record_format_type}
     */
     readonly recordFormatType: string;
 }
@@ -2374,13 +2374,13 @@ export interface StreamConfigurationProperty {
     /**
     * The configuration that describes how records on the source stream are encoded.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/kinesis_channel#record_configuration CcChannel#record_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/kinesis_channel#record_configuration CcChannel#record_configuration}
     */
     readonly recordConfiguration: RecordConfigurationProperty;
     /**
     * The Amazon resource name (ARN) of the Kinesis data stream that the channel reads from.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/kinesis_channel#stream_arn CcChannel#stream_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/kinesis_channel#stream_arn CcChannel#stream_arn}
     */
     readonly streamArn: string;
 }
@@ -2484,13 +2484,13 @@ export interface TagProperty {
     /**
     * The key name of the tag. You can specify a value that is 1 to 128 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/kinesis_channel#key CcChannel#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/kinesis_channel#key CcChannel#key}
     */
     readonly key?: string;
     /**
     * The value for the tag. You can specify a value that is 0 to 255 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/kinesis_channel#value CcChannel#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/kinesis_channel#value CcChannel#value}
     */
     readonly value?: string;
 }

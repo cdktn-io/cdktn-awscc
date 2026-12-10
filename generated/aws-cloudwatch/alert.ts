@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_alert
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cloudwatch_alert
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,55 +10,55 @@ export interface CcAlertProps extends cdktn.TerraformMetaArguments {
     /**
     * A description of the alert.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_alert#description CcAlert#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cloudwatch_alert#description CcAlert#description}
     */
     readonly description?: string;
     /**
     * The display name of the alert. Names don't need to be unique within a space; the alert is identified by AlertId.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_alert#name CcAlert#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cloudwatch_alert#name CcAlert#name}
     */
     readonly name: string;
     /**
     * The notification rules that determine when and where notifications are sent.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_alert#notification_rules CcAlert#notification_rules}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cloudwatch_alert#notification_rules CcAlert#notification_rules}
     */
     readonly notificationRules?: CcAlert.NotificationRuleProperty[] | cdktn.IResolvable;
     /**
     * Whether the alert sends notifications. When false, the alert is still evaluated and records its state, but sends nothing. Defaults to true.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_alert#notifications_enabled CcAlert#notifications_enabled}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cloudwatch_alert#notifications_enabled CcAlert#notifications_enabled}
     */
     readonly notificationsEnabled?: boolean | cdktn.IResolvable;
     /**
     * The ID of the access profile the alert uses to run its query and send notifications.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_alert#profile_id CcAlert#profile_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cloudwatch_alert#profile_id CcAlert#profile_id}
     */
     readonly profileId: string;
     /**
     * The rule that defines how the alert is evaluated. Specify exactly one of TelemetryRule and SloRule. An alert cannot change from one to the other: an update that does so fails. To change the kind, give the alert a new logical ID, so that CloudFormation creates a new alert and deletes the old one.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_alert#rule CcAlert#rule}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cloudwatch_alert#rule CcAlert#rule}
     */
     readonly rule: CcAlert.RuleProperty;
     /**
     * The ID of the space to create the alert in. Changing this value replaces the alert.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_alert#space_id CcAlert#space_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cloudwatch_alert#space_id CcAlert#space_id}
     */
     readonly spaceId: string;
     /**
     * An array of key-value pairs to apply to this resource.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_alert#tags CcAlert#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cloudwatch_alert#tags CcAlert#tags}
     */
     readonly tags?: CcAlert.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_alert awscc_cloudwatch_alert}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cloudwatch_alert awscc_cloudwatch_alert}
 */
 export class CcAlert extends cdktn.TerraformResource {
 
@@ -74,7 +74,7 @@ export class CcAlert extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcAlert resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcAlert to import
-    * @param importFromId The id of the existing CcAlert that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_alert#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcAlert that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cloudwatch_alert#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcAlert to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -103,7 +103,7 @@ export class CcAlert extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_alert awscc_cloudwatch_alert} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cloudwatch_alert awscc_cloudwatch_alert} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -114,7 +114,7 @@ export class CcAlert extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_cloudwatch_alert',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.112.0'
+                providerVersion: '1.112.1'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -1026,19 +1026,19 @@ export interface TargetProperty {
     /**
     * The ARN of the target. For sns, the ARN of the Amazon SNS topic. For slack and pagerduty, the ARN of a CloudWatch Omni integration. For investigation, the ARN of an external agent integration in the same account and Region; the rule's StateValues must list one or more of WARNING, CRITICAL and NODATA.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_alert#arn CcAlert#arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cloudwatch_alert#arn CcAlert#arn}
     */
     readonly arn?: string;
     /**
     * Settings specific to the target, as key-value pairs (up to 20). The keys depend on the integration type. Not used for sns and investigation targets.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_alert#metadata CcAlert#metadata}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cloudwatch_alert#metadata CcAlert#metadata}
     */
     readonly metadata?: { [key: string]: string };
     /**
     * The target type. Valid values: sns, slack, pagerduty, investigation.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_alert#type CcAlert#type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cloudwatch_alert#type CcAlert#type}
     */
     readonly type?: string;
 }
@@ -1148,7 +1148,7 @@ export interface TriggerProperty {
     /**
     * The alert states that trigger this rule. A notification is sent when the alert enters any listed state. If omitted or empty, every state triggers the rule.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_alert#state_values CcAlert#state_values}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cloudwatch_alert#state_values CcAlert#state_values}
     */
     readonly stateValues?: string[];
 }
@@ -1214,13 +1214,13 @@ export interface NotificationRuleProperty {
     /**
     * Where the notification is sent.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_alert#target CcAlert#target}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cloudwatch_alert#target CcAlert#target}
     */
     readonly target?: TargetProperty;
     /**
     * The alert states that trigger the notification rule.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_alert#trigger CcAlert#trigger}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cloudwatch_alert#trigger CcAlert#trigger}
     */
     readonly trigger?: TriggerProperty;
 }
@@ -1330,25 +1330,25 @@ export interface BurnRateProperty {
     /**
     * The alert is CRITICAL when the burn rate reaches this multiple of the sustainable rate. Greater than 0, and greater than WarningThreshold when both are set.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_alert#critical_threshold CcAlert#critical_threshold}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cloudwatch_alert#critical_threshold CcAlert#critical_threshold}
     */
     readonly criticalThreshold?: number;
     /**
     * The short window of a pair, in minutes. A multiple of 5, from 5 through 10080, and shorter than WindowMinutes. Omit for a single window. Recommended pairs: 60/5, 360/30, 1440/60 and 4320/360.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_alert#short_window_minutes CcAlert#short_window_minutes}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cloudwatch_alert#short_window_minutes CcAlert#short_window_minutes}
     */
     readonly shortWindowMinutes?: number;
     /**
     * The alert is WARNING when the burn rate reaches this multiple of the sustainable rate. Greater than 0.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_alert#warning_threshold CcAlert#warning_threshold}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cloudwatch_alert#warning_threshold CcAlert#warning_threshold}
     */
     readonly warningThreshold?: number;
     /**
     * The burn-rate window, in minutes. A multiple of 5, from 5 through 10080 (7 days). WindowMinutes x 60 must be at least Evaluation IntervalSeconds.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_alert#window_minutes CcAlert#window_minutes}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cloudwatch_alert#window_minutes CcAlert#window_minutes}
     */
     readonly windowMinutes?: number;
 }
@@ -1480,13 +1480,13 @@ export interface ErrorBudgetProperty {
     /**
     * The alert is CRITICAL when the used share reaches this value. Greater than 0, at most 1, and greater than WarningThreshold when both are set.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_alert#critical_threshold CcAlert#critical_threshold}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cloudwatch_alert#critical_threshold CcAlert#critical_threshold}
     */
     readonly criticalThreshold?: number;
     /**
     * The alert is WARNING when the used share reaches this value. Greater than 0, at most 1.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_alert#warning_threshold CcAlert#warning_threshold}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cloudwatch_alert#warning_threshold CcAlert#warning_threshold}
     */
     readonly warningThreshold?: number;
 }
@@ -1574,13 +1574,13 @@ export interface RuleSloRuleConditionProperty {
     /**
     * A burn-rate condition. With one window, the burn rate over WindowMinutes is compared with the thresholds. With ShortWindowMinutes as well, the lower of the two burn rates is compared, so the alert changes state only when both windows breach. Specify at least one of WarningThreshold and CriticalThreshold. Each is breached at or above its value.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_alert#burn_rate CcAlert#burn_rate}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cloudwatch_alert#burn_rate CcAlert#burn_rate}
     */
     readonly burnRate?: BurnRateProperty;
     /**
     * An error-budget condition on the share of the error budget used over the SLO's window, from 0 to 1. Specify at least one of WarningThreshold and CriticalThreshold. Each is breached at or above its value. A CriticalThreshold of 1 is breached when the SLO misses its target.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_alert#error_budget CcAlert#error_budget}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cloudwatch_alert#error_budget CcAlert#error_budget}
     */
     readonly errorBudget?: ErrorBudgetProperty;
 }
@@ -1668,19 +1668,19 @@ export interface RuleSloRuleEvaluationProperty {
     /**
     * The time between evaluations, in seconds. Valid values: 60, 120, 300, 600, 900, 1800, 3600.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_alert#interval_seconds CcAlert#interval_seconds}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cloudwatch_alert#interval_seconds CcAlert#interval_seconds}
     */
     readonly intervalSeconds?: number;
     /**
     * How long a threshold breach must last before the alert changes state, in seconds. Must be a multiple of IntervalSeconds. 0 changes state immediately.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_alert#pending_duration_seconds CcAlert#pending_duration_seconds}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cloudwatch_alert#pending_duration_seconds CcAlert#pending_duration_seconds}
     */
     readonly pendingDurationSeconds?: number;
     /**
     * How long the result must stay within its thresholds before the alert returns to OK, in seconds. Must be a multiple of IntervalSeconds. 0 returns to OK immediately.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_alert#recovery_duration_seconds CcAlert#recovery_duration_seconds}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cloudwatch_alert#recovery_duration_seconds CcAlert#recovery_duration_seconds}
     */
     readonly recoveryDurationSeconds?: number;
 }
@@ -1790,7 +1790,7 @@ export interface RuleSloRuleNoDataProperty {
     /**
     * The state to report when an evaluation returns no data. Valid values: OK, WARNING, CRITICAL, NODATA.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_alert#treat_as CcAlert#treat_as}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cloudwatch_alert#treat_as CcAlert#treat_as}
     */
     readonly treatAs?: string;
 }
@@ -1856,25 +1856,25 @@ export interface SloRuleProperty {
     /**
     * What changes the alert's state. Specify exactly one of BurnRate and ErrorBudget.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_alert#condition CcAlert#condition}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cloudwatch_alert#condition CcAlert#condition}
     */
     readonly condition?: RuleSloRuleConditionProperty;
     /**
     * How often the alert is evaluated, and how long a change must last before the state changes.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_alert#evaluation CcAlert#evaluation}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cloudwatch_alert#evaluation CcAlert#evaluation}
     */
     readonly evaluation?: RuleSloRuleEvaluationProperty;
     /**
     * How the alert behaves when an evaluation returns no data. If omitted, the alert reports NODATA.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_alert#no_data CcAlert#no_data}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cloudwatch_alert#no_data CcAlert#no_data}
     */
     readonly noData?: RuleSloRuleNoDataProperty;
     /**
     * The ID of the SLO. It must be in the same space as the alert.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_alert#slo_id CcAlert#slo_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cloudwatch_alert#slo_id CcAlert#slo_id}
     */
     readonly sloId?: string;
 }
@@ -2006,31 +2006,31 @@ export interface ConditionProperty {
     /**
     * The comparison operator. Valid values: GT, GTE, LT, LTE (greater than, greater than or equal to, less than, less than or equal to).
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_alert#comparator CcAlert#comparator}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cloudwatch_alert#comparator CcAlert#comparator}
     */
     readonly comparator?: string;
     /**
     * The value at which the alert enters the CRITICAL state.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_alert#critical_threshold CcAlert#critical_threshold}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cloudwatch_alert#critical_threshold CcAlert#critical_threshold}
     */
     readonly criticalThreshold?: number;
     /**
     * The result field to compare against the threshold. Required when ThresholdMode is FIELD_VALUE.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_alert#threshold_field CcAlert#threshold_field}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cloudwatch_alert#threshold_field CcAlert#threshold_field}
     */
     readonly thresholdField?: string;
     /**
     * How the threshold is applied. COUNT_OF_RESULTS compares the number of rows the query returns. FIELD_VALUE compares the value of ThresholdField in each result row; each row is tracked separately.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_alert#threshold_mode CcAlert#threshold_mode}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cloudwatch_alert#threshold_mode CcAlert#threshold_mode}
     */
     readonly thresholdMode?: string;
     /**
     * The value at which the alert enters the WARNING state.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_alert#warning_threshold CcAlert#warning_threshold}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cloudwatch_alert#warning_threshold CcAlert#warning_threshold}
     */
     readonly warningThreshold?: number;
 }
@@ -2184,19 +2184,19 @@ export interface EvaluationProperty {
     /**
     * The time between evaluations, in seconds. Valid values: 30, 60, 120, 300, 600, 900, 1800, 3600.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_alert#interval_seconds CcAlert#interval_seconds}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cloudwatch_alert#interval_seconds CcAlert#interval_seconds}
     */
     readonly intervalSeconds?: number;
     /**
     * How long a threshold breach must last before the alert changes state, in seconds. Must be a multiple of IntervalSeconds. 0 changes state immediately.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_alert#pending_duration_seconds CcAlert#pending_duration_seconds}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cloudwatch_alert#pending_duration_seconds CcAlert#pending_duration_seconds}
     */
     readonly pendingDurationSeconds?: number;
     /**
     * How long the result must stay within its thresholds before the alert returns to OK, in seconds. Must be a multiple of IntervalSeconds. 0 returns to OK immediately.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_alert#recovery_duration_seconds CcAlert#recovery_duration_seconds}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cloudwatch_alert#recovery_duration_seconds CcAlert#recovery_duration_seconds}
     */
     readonly recoveryDurationSeconds?: number;
 }
@@ -2306,7 +2306,7 @@ export interface NoDataProperty {
     /**
     * The state to report when an evaluation returns no data. Valid values: OK, WARNING, CRITICAL, NODATA.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_alert#treat_as CcAlert#treat_as}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cloudwatch_alert#treat_as CcAlert#treat_as}
     */
     readonly treatAs?: string;
 }
@@ -2372,13 +2372,13 @@ export interface QueryProperty {
     /**
     * The query expression. For PromQL, the series value is returned in a field named value.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_alert#expression CcAlert#expression}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cloudwatch_alert#expression CcAlert#expression}
     */
     readonly expression?: string;
     /**
     * The query language. Valid values: SQL, PROMQL.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_alert#language CcAlert#language}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cloudwatch_alert#language CcAlert#language}
     */
     readonly language?: string;
 }
@@ -2466,25 +2466,25 @@ export interface TelemetryRuleProperty {
     /**
     * The thresholds that set the alert's state. Specify at least one of WarningThreshold and CriticalThreshold.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_alert#condition CcAlert#condition}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cloudwatch_alert#condition CcAlert#condition}
     */
     readonly condition?: ConditionProperty;
     /**
     * How often the alert is evaluated, and how long a change must last before the state changes.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_alert#evaluation CcAlert#evaluation}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cloudwatch_alert#evaluation CcAlert#evaluation}
     */
     readonly evaluation?: EvaluationProperty;
     /**
     * How the alert behaves when an evaluation returns no data. If omitted, the alert reports NODATA.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_alert#no_data CcAlert#no_data}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cloudwatch_alert#no_data CcAlert#no_data}
     */
     readonly noData?: NoDataProperty;
     /**
     * The query the alert runs, and the language it is written in.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_alert#query CcAlert#query}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cloudwatch_alert#query CcAlert#query}
     */
     readonly query?: QueryProperty;
 }
@@ -2616,13 +2616,13 @@ export interface RuleProperty {
     /**
     * A rule on the burn rate or the error budget of a service level objective (SLO) in the same space as the alert.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_alert#slo_rule CcAlert#slo_rule}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cloudwatch_alert#slo_rule CcAlert#slo_rule}
     */
     readonly sloRule?: SloRuleProperty;
     /**
     * A rule that queries telemetry, evaluates the result against a condition, and sets how missing data is handled.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_alert#telemetry_rule CcAlert#telemetry_rule}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cloudwatch_alert#telemetry_rule CcAlert#telemetry_rule}
     */
     readonly telemetryRule?: TelemetryRuleProperty;
 }
@@ -2710,13 +2710,13 @@ export interface TagProperty {
     /**
     * The key name of the tag.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_alert#key CcAlert#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cloudwatch_alert#key CcAlert#key}
     */
     readonly key?: string;
     /**
     * The value for the tag.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_alert#value CcAlert#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cloudwatch_alert#value CcAlert#value}
     */
     readonly value?: string;
 }

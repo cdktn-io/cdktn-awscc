@@ -1,38 +1,38 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkmanager_sse_connect
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/networkmanager_sse_connect
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
 import * as cfnRuntime from '../_from-cfn';
 export interface CcSseConnectProps extends cdktn.TerraformMetaArguments {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkmanager_sse_connect#description CcSseConnect#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/networkmanager_sse_connect#description CcSseConnect#description}
     */
     readonly description?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkmanager_sse_connect#sse_license_model CcSseConnect#sse_license_model}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/networkmanager_sse_connect#sse_license_model CcSseConnect#sse_license_model}
     */
     readonly sseLicenseModel?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkmanager_sse_connect#sse_regions CcSseConnect#sse_regions}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/networkmanager_sse_connect#sse_regions CcSseConnect#sse_regions}
     */
     readonly sseRegions: CcSseConnect.SseRegionsProperty[] | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkmanager_sse_connect#sse_vendor CcSseConnect#sse_vendor}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/networkmanager_sse_connect#sse_vendor CcSseConnect#sse_vendor}
     */
     readonly sseVendor: string;
     /**
     * An array of key-value pairs to apply to this resource.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkmanager_sse_connect#tags CcSseConnect#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/networkmanager_sse_connect#tags CcSseConnect#tags}
     */
     readonly tags?: CcSseConnect.TagsProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkmanager_sse_connect awscc_networkmanager_sse_connect}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/networkmanager_sse_connect awscc_networkmanager_sse_connect}
 */
 export class CcSseConnect extends cdktn.TerraformResource {
 
@@ -48,7 +48,7 @@ export class CcSseConnect extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcSseConnect resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcSseConnect to import
-    * @param importFromId The id of the existing CcSseConnect that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkmanager_sse_connect#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcSseConnect that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/networkmanager_sse_connect#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcSseConnect to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -67,7 +67,7 @@ export class CcSseConnect extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkmanager_sse_connect awscc_networkmanager_sse_connect} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/networkmanager_sse_connect awscc_networkmanager_sse_connect} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -78,7 +78,7 @@ export class CcSseConnect extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_networkmanager_sse_connect',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.112.0'
+                providerVersion: '1.112.1'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -339,7 +339,7 @@ export function ccSseConnectTagsPropertyToHclTerraform(struct?: CcSseConnect.Tag
 export namespace CcSseConnect {
 export interface SseRegionsProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkmanager_sse_connect#region_name CcSseConnect#region_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/networkmanager_sse_connect#region_name CcSseConnect#region_name}
     */
     readonly regionName: string;
 }
@@ -424,13 +424,13 @@ export interface TagsProperty {
     /**
     * The key name of the tag.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkmanager_sse_connect#key CcSseConnect#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/networkmanager_sse_connect#key CcSseConnect#key}
     */
     readonly key?: string;
     /**
     * The value for the tag.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkmanager_sse_connect#value CcSseConnect#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/networkmanager_sse_connect#value CcSseConnect#value}
     */
     readonly value?: string;
 }

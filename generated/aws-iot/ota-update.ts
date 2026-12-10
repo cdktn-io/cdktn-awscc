@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/iot_ota_update
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,77 +10,77 @@ export interface CcOTAUpdateProps extends cdktn.TerraformMetaArguments {
     /**
     * A list of additional OTA update parameters, which are name-value pairs.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#additional_parameters CcOTAUpdate#additional_parameters}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/iot_ota_update#additional_parameters CcOTAUpdate#additional_parameters}
     */
     readonly additionalParameters?: { [key: string]: string };
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#aws_job_abort_config CcOTAUpdate#aws_job_abort_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/iot_ota_update#aws_job_abort_config CcOTAUpdate#aws_job_abort_config}
     */
     readonly awsJobAbortConfig?: CcOTAUpdate.AwsJobAbortConfigProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#aws_job_executions_rollout_config CcOTAUpdate#aws_job_executions_rollout_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/iot_ota_update#aws_job_executions_rollout_config CcOTAUpdate#aws_job_executions_rollout_config}
     */
     readonly awsJobExecutionsRolloutConfig?: CcOTAUpdate.AwsJobExecutionsRolloutConfigProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#aws_job_presigned_url_config CcOTAUpdate#aws_job_presigned_url_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/iot_ota_update#aws_job_presigned_url_config CcOTAUpdate#aws_job_presigned_url_config}
     */
     readonly awsJobPresignedUrlConfig?: CcOTAUpdate.AwsJobPresignedUrlConfigProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#aws_job_timeout_config CcOTAUpdate#aws_job_timeout_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/iot_ota_update#aws_job_timeout_config CcOTAUpdate#aws_job_timeout_config}
     */
     readonly awsJobTimeoutConfig?: CcOTAUpdate.AwsJobTimeoutConfigProperty;
     /**
     * The description of the OTA update.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#description CcOTAUpdate#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/iot_ota_update#description CcOTAUpdate#description}
     */
     readonly description?: string;
     /**
     * The files to be streamed by the OTA update.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#files CcOTAUpdate#files}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/iot_ota_update#files CcOTAUpdate#files}
     */
     readonly files: CcOTAUpdate.OTAUpdateFileProperty[] | cdktn.IResolvable;
     /**
     * The ID of the OTA update to be created.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#ota_update_id CcOTAUpdate#ota_update_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/iot_ota_update#ota_update_id CcOTAUpdate#ota_update_id}
     */
     readonly otaUpdateId: string;
     /**
     * The protocol used to transfer the OTA update image.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#protocols CcOTAUpdate#protocols}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/iot_ota_update#protocols CcOTAUpdate#protocols}
     */
     readonly protocols?: string[];
     /**
     * The IAM role that grants AWS IoT Core access to the Amazon S3, IoT jobs and AWS Code Signing resources to create an OTA update job.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#role_arn CcOTAUpdate#role_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/iot_ota_update#role_arn CcOTAUpdate#role_arn}
     */
     readonly roleArn?: string;
     /**
     * Metadata which can be used to manage updates.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#tags CcOTAUpdate#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/iot_ota_update#tags CcOTAUpdate#tags}
     */
     readonly tags?: CcOTAUpdate.TagProperty[] | cdktn.IResolvable;
     /**
     * Specifies whether the update will continue to run (CONTINUOUS), or will be complete after all things specified as targets have completed the update (SNAPSHOT).
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#target_selection CcOTAUpdate#target_selection}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/iot_ota_update#target_selection CcOTAUpdate#target_selection}
     */
     readonly targetSelection?: string;
     /**
     * The devices targeted to receive OTA updates.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#targets CcOTAUpdate#targets}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/iot_ota_update#targets CcOTAUpdate#targets}
     */
     readonly targets: string[];
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update awscc_iot_ota_update}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/iot_ota_update awscc_iot_ota_update}
 */
 export class CcOTAUpdate extends cdktn.TerraformResource {
 
@@ -96,7 +96,7 @@ export class CcOTAUpdate extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcOTAUpdate resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcOTAUpdate to import
-    * @param importFromId The id of the existing CcOTAUpdate that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcOTAUpdate that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/iot_ota_update#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcOTAUpdate to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -135,7 +135,7 @@ export class CcOTAUpdate extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update awscc_iot_ota_update} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/iot_ota_update awscc_iot_ota_update} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -146,7 +146,7 @@ export class CcOTAUpdate extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_iot_ota_update',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.112.0'
+                providerVersion: '1.112.1'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -1317,25 +1317,25 @@ export interface AwsJobAbortCriteriaProperty {
     /**
     * The type of job action to take to initiate the job abort.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#action CcOTAUpdate#action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/iot_ota_update#action CcOTAUpdate#action}
     */
     readonly action?: string;
     /**
     * The type of job execution failures that can initiate a job abort.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#failure_type CcOTAUpdate#failure_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/iot_ota_update#failure_type CcOTAUpdate#failure_type}
     */
     readonly failureType?: string;
     /**
     * The minimum number of things which must receive job execution notifications before the job can be aborted.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#min_number_of_executed_things CcOTAUpdate#min_number_of_executed_things}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/iot_ota_update#min_number_of_executed_things CcOTAUpdate#min_number_of_executed_things}
     */
     readonly minNumberOfExecutedThings?: number;
     /**
     * The minimum percentage of job execution failures that must occur to initiate the job abort.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#threshold_percentage CcOTAUpdate#threshold_percentage}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/iot_ota_update#threshold_percentage CcOTAUpdate#threshold_percentage}
     */
     readonly thresholdPercentage?: number;
 }
@@ -1489,7 +1489,7 @@ export interface AwsJobAbortConfigProperty {
     /**
     * The list of criteria that determine when and how to abort the job.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#abort_criteria_list CcOTAUpdate#abort_criteria_list}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/iot_ota_update#abort_criteria_list CcOTAUpdate#abort_criteria_list}
     */
     readonly abortCriteriaList?: AwsJobAbortCriteriaProperty[] | cdktn.IResolvable;
 }
@@ -1555,13 +1555,13 @@ export interface AwsJobRateIncreaseCriteriaProperty {
     /**
     * When this number of things have been notified, it will initiate an increase in the rollout rate.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#number_of_notified_things CcOTAUpdate#number_of_notified_things}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/iot_ota_update#number_of_notified_things CcOTAUpdate#number_of_notified_things}
     */
     readonly numberOfNotifiedThings?: number;
     /**
     * When this number of things have succeeded in their job execution, it will initiate an increase in the rollout rate.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#number_of_succeeded_things CcOTAUpdate#number_of_succeeded_things}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/iot_ota_update#number_of_succeeded_things CcOTAUpdate#number_of_succeeded_things}
     */
     readonly numberOfSucceededThings?: number;
 }
@@ -1649,17 +1649,17 @@ export interface AwsJobExponentialRolloutRateProperty {
     /**
     * The minimum number of things that will be notified of a pending job, per minute, at the start of the job rollout.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#base_rate_per_minute CcOTAUpdate#base_rate_per_minute}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/iot_ota_update#base_rate_per_minute CcOTAUpdate#base_rate_per_minute}
     */
     readonly baseRatePerMinute?: number;
     /**
     * The rate of increase for a job rollout.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#increment_factor CcOTAUpdate#increment_factor}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/iot_ota_update#increment_factor CcOTAUpdate#increment_factor}
     */
     readonly incrementFactor?: number;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#rate_increase_criteria CcOTAUpdate#rate_increase_criteria}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/iot_ota_update#rate_increase_criteria CcOTAUpdate#rate_increase_criteria}
     */
     readonly rateIncreaseCriteria?: AwsJobRateIncreaseCriteriaProperty;
 }
@@ -1767,13 +1767,13 @@ export class AwsJobExponentialRolloutRatePropertyOutputReference extends cdktn.C
 }
 export interface AwsJobExecutionsRolloutConfigProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#exponential_rate CcOTAUpdate#exponential_rate}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/iot_ota_update#exponential_rate CcOTAUpdate#exponential_rate}
     */
     readonly exponentialRate?: AwsJobExponentialRolloutRateProperty;
     /**
     * The maximum number of OTA update job executions started per minute.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#maximum_per_minute CcOTAUpdate#maximum_per_minute}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/iot_ota_update#maximum_per_minute CcOTAUpdate#maximum_per_minute}
     */
     readonly maximumPerMinute?: number;
 }
@@ -1861,7 +1861,7 @@ export interface AwsJobPresignedUrlConfigProperty {
     /**
     * How long (in seconds) pre-signed URLs are valid. Valid values are 60 - 3600, the default value is 1800 seconds.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#expires_in_sec CcOTAUpdate#expires_in_sec}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/iot_ota_update#expires_in_sec CcOTAUpdate#expires_in_sec}
     */
     readonly expiresInSec?: number;
 }
@@ -1927,7 +1927,7 @@ export interface AwsJobTimeoutConfigProperty {
     /**
     * Specifies the amount of time, in minutes, this device has to finish execution of this job.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#in_progress_timeout_in_minutes CcOTAUpdate#in_progress_timeout_in_minutes}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/iot_ota_update#in_progress_timeout_in_minutes CcOTAUpdate#in_progress_timeout_in_minutes}
     */
     readonly inProgressTimeoutInMinutes?: number;
 }
@@ -1993,13 +1993,13 @@ export interface CodeSigningCertificateChainProperty {
     /**
     * The name of the certificate.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#certificate_name CcOTAUpdate#certificate_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/iot_ota_update#certificate_name CcOTAUpdate#certificate_name}
     */
     readonly certificateName?: string;
     /**
     * A base64 encoded binary representation of the code signing certificate chain.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#inline_document CcOTAUpdate#inline_document}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/iot_ota_update#inline_document CcOTAUpdate#inline_document}
     */
     readonly inlineDocument?: string;
 }
@@ -2087,7 +2087,7 @@ export interface CodeSigningSignatureProperty {
     /**
     * A base64 encoded binary representation of the code signing signature.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#inline_document CcOTAUpdate#inline_document}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/iot_ota_update#inline_document CcOTAUpdate#inline_document}
     */
     readonly inlineDocument?: string;
 }
@@ -2151,23 +2151,23 @@ export class CodeSigningSignaturePropertyOutputReference extends cdktn.ComplexOb
 }
 export interface CustomCodeSigningProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#certificate_chain CcOTAUpdate#certificate_chain}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/iot_ota_update#certificate_chain CcOTAUpdate#certificate_chain}
     */
     readonly certificateChain?: CodeSigningCertificateChainProperty;
     /**
     * The hash algorithm used to code sign the file.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#hash_algorithm CcOTAUpdate#hash_algorithm}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/iot_ota_update#hash_algorithm CcOTAUpdate#hash_algorithm}
     */
     readonly hashAlgorithm?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#signature CcOTAUpdate#signature}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/iot_ota_update#signature CcOTAUpdate#signature}
     */
     readonly signature?: CodeSigningSignatureProperty;
     /**
     * The signature algorithm used to code sign the file.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#signature_algorithm CcOTAUpdate#signature_algorithm}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/iot_ota_update#signature_algorithm CcOTAUpdate#signature_algorithm}
     */
     readonly signatureAlgorithm?: string;
 }
@@ -2299,13 +2299,13 @@ export interface S3DestinationProperty {
     /**
     * The S3 bucket that contains the updated firmware.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#bucket CcOTAUpdate#bucket}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/iot_ota_update#bucket CcOTAUpdate#bucket}
     */
     readonly bucket?: string;
     /**
     * The S3 prefix.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#prefix CcOTAUpdate#prefix}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/iot_ota_update#prefix CcOTAUpdate#prefix}
     */
     readonly prefix?: string;
 }
@@ -2391,7 +2391,7 @@ export class S3DestinationPropertyOutputReference extends cdktn.ComplexObject {
 }
 export interface DestinationProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#s3_destination CcOTAUpdate#s3_destination}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/iot_ota_update#s3_destination CcOTAUpdate#s3_destination}
     */
     readonly s3Destination?: S3DestinationProperty;
 }
@@ -2457,19 +2457,19 @@ export interface SigningProfileParameterProperty {
     /**
     * Certificate ARN.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#certificate_arn CcOTAUpdate#certificate_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/iot_ota_update#certificate_arn CcOTAUpdate#certificate_arn}
     */
     readonly certificateArn?: string;
     /**
     * The location of the code-signing certificate on your device.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#certificate_path_on_device CcOTAUpdate#certificate_path_on_device}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/iot_ota_update#certificate_path_on_device CcOTAUpdate#certificate_path_on_device}
     */
     readonly certificatePathOnDevice?: string;
     /**
     * The hardware platform of your device.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#platform CcOTAUpdate#platform}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/iot_ota_update#platform CcOTAUpdate#platform}
     */
     readonly platform?: string;
 }
@@ -2577,17 +2577,17 @@ export class SigningProfileParameterPropertyOutputReference extends cdktn.Comple
 }
 export interface StartSigningJobParameterProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#destination CcOTAUpdate#destination}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/iot_ota_update#destination CcOTAUpdate#destination}
     */
     readonly destination?: DestinationProperty;
     /**
     * The code-signing profile name.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#signing_profile_name CcOTAUpdate#signing_profile_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/iot_ota_update#signing_profile_name CcOTAUpdate#signing_profile_name}
     */
     readonly signingProfileName?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#signing_profile_parameter CcOTAUpdate#signing_profile_parameter}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/iot_ota_update#signing_profile_parameter CcOTAUpdate#signing_profile_parameter}
     */
     readonly signingProfileParameter?: SigningProfileParameterProperty;
 }
@@ -2697,15 +2697,15 @@ export interface CodeSigningProperty {
     /**
     * The ID of the AWSSignerJob which was created to sign the file.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#aws_signer_job_id CcOTAUpdate#aws_signer_job_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/iot_ota_update#aws_signer_job_id CcOTAUpdate#aws_signer_job_id}
     */
     readonly awsSignerJobId?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#custom_code_signing CcOTAUpdate#custom_code_signing}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/iot_ota_update#custom_code_signing CcOTAUpdate#custom_code_signing}
     */
     readonly customCodeSigning?: CustomCodeSigningProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#start_signing_job_parameter CcOTAUpdate#start_signing_job_parameter}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/iot_ota_update#start_signing_job_parameter CcOTAUpdate#start_signing_job_parameter}
     */
     readonly startSigningJobParameter?: StartSigningJobParameterProperty;
 }
@@ -2815,19 +2815,19 @@ export interface S3LocationProperty {
     /**
     * The S3 bucket.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#bucket CcOTAUpdate#bucket}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/iot_ota_update#bucket CcOTAUpdate#bucket}
     */
     readonly bucket?: string;
     /**
     * The S3 key.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#key CcOTAUpdate#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/iot_ota_update#key CcOTAUpdate#key}
     */
     readonly key?: string;
     /**
     * The S3 bucket version.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#version CcOTAUpdate#version}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/iot_ota_update#version CcOTAUpdate#version}
     */
     readonly version?: string;
 }
@@ -2937,13 +2937,13 @@ export interface StreamProperty {
     /**
     * The ID of a file associated with a stream.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#file_id CcOTAUpdate#file_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/iot_ota_update#file_id CcOTAUpdate#file_id}
     */
     readonly fileId?: number;
     /**
     * The stream ID.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#stream_id CcOTAUpdate#stream_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/iot_ota_update#stream_id CcOTAUpdate#stream_id}
     */
     readonly streamId?: string;
 }
@@ -3029,11 +3029,11 @@ export class StreamPropertyOutputReference extends cdktn.ComplexObject {
 }
 export interface FileLocationProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#s3_location CcOTAUpdate#s3_location}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/iot_ota_update#s3_location CcOTAUpdate#s3_location}
     */
     readonly s3Location?: S3LocationProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#stream CcOTAUpdate#stream}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/iot_ota_update#stream CcOTAUpdate#stream}
     */
     readonly stream?: StreamProperty;
 }
@@ -3121,33 +3121,33 @@ export interface OTAUpdateFileProperty {
     /**
     * A list of name-attribute pairs.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#attributes CcOTAUpdate#attributes}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/iot_ota_update#attributes CcOTAUpdate#attributes}
     */
     readonly attributes?: { [key: string]: string };
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#code_signing CcOTAUpdate#code_signing}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/iot_ota_update#code_signing CcOTAUpdate#code_signing}
     */
     readonly codeSigning?: CodeSigningProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#file_location CcOTAUpdate#file_location}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/iot_ota_update#file_location CcOTAUpdate#file_location}
     */
     readonly fileLocation?: FileLocationProperty;
     /**
     * The name of the file.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#file_name CcOTAUpdate#file_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/iot_ota_update#file_name CcOTAUpdate#file_name}
     */
     readonly fileName?: string;
     /**
     * An integer value you can include in the job document to allow your devices to identify the type of file received from the cloud.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#file_type CcOTAUpdate#file_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/iot_ota_update#file_type CcOTAUpdate#file_type}
     */
     readonly fileType?: number;
     /**
     * The file version.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#file_version CcOTAUpdate#file_version}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/iot_ota_update#file_version CcOTAUpdate#file_version}
     */
     readonly fileVersion?: string;
 }
@@ -3343,11 +3343,11 @@ export class OTAUpdateFilePropertyList extends cdktn.ComplexList {
 }
 export interface TagProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#key CcOTAUpdate#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/iot_ota_update#key CcOTAUpdate#key}
     */
     readonly key?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_ota_update#value CcOTAUpdate#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/iot_ota_update#value CcOTAUpdate#value}
     */
     readonly value?: string;
 }

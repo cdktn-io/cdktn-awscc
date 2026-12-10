@@ -1,50 +1,50 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cleanrooms_configured_table
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cleanrooms_configured_table
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
 import * as cfnRuntime from '../_from-cfn';
 export interface CcConfiguredTableProps extends cdktn.TerraformMetaArguments {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cleanrooms_configured_table#allowed_columns CcConfiguredTable#allowed_columns}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cleanrooms_configured_table#allowed_columns CcConfiguredTable#allowed_columns}
     */
     readonly allowedColumns: string[];
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cleanrooms_configured_table#analysis_method CcConfiguredTable#analysis_method}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cleanrooms_configured_table#analysis_method CcConfiguredTable#analysis_method}
     */
     readonly analysisMethod: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cleanrooms_configured_table#analysis_rules CcConfiguredTable#analysis_rules}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cleanrooms_configured_table#analysis_rules CcConfiguredTable#analysis_rules}
     */
     readonly analysisRules?: CcConfiguredTable.AnalysisRuleProperty[] | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cleanrooms_configured_table#description CcConfiguredTable#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cleanrooms_configured_table#description CcConfiguredTable#description}
     */
     readonly description?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cleanrooms_configured_table#name CcConfiguredTable#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cleanrooms_configured_table#name CcConfiguredTable#name}
     */
     readonly name: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cleanrooms_configured_table#selected_analysis_methods CcConfiguredTable#selected_analysis_methods}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cleanrooms_configured_table#selected_analysis_methods CcConfiguredTable#selected_analysis_methods}
     */
     readonly selectedAnalysisMethods?: string[];
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cleanrooms_configured_table#table_reference CcConfiguredTable#table_reference}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cleanrooms_configured_table#table_reference CcConfiguredTable#table_reference}
     */
     readonly tableReference: CcConfiguredTable.TableReferenceProperty;
     /**
     * An arbitrary set of tags (key-value pairs) for this cleanrooms collaboration.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cleanrooms_configured_table#tags CcConfiguredTable#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cleanrooms_configured_table#tags CcConfiguredTable#tags}
     */
     readonly tags?: CcConfiguredTable.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cleanrooms_configured_table awscc_cleanrooms_configured_table}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cleanrooms_configured_table awscc_cleanrooms_configured_table}
 */
 export class CcConfiguredTable extends cdktn.TerraformResource {
 
@@ -60,7 +60,7 @@ export class CcConfiguredTable extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcConfiguredTable resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcConfiguredTable to import
-    * @param importFromId The id of the existing CcConfiguredTable that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cleanrooms_configured_table#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcConfiguredTable that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cleanrooms_configured_table#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcConfiguredTable to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -102,7 +102,7 @@ export class CcConfiguredTable extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cleanrooms_configured_table awscc_cleanrooms_configured_table} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cleanrooms_configured_table awscc_cleanrooms_configured_table} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -113,7 +113,7 @@ export class CcConfiguredTable extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_cleanrooms_configured_table',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.112.0'
+                providerVersion: '1.112.1'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -1386,11 +1386,11 @@ export function ccConfiguredTableTagPropertyToHclTerraform(struct?: CcConfigured
 export namespace CcConfiguredTable {
 export interface AggregateColumnProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cleanrooms_configured_table#column_names CcConfiguredTable#column_names}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cleanrooms_configured_table#column_names CcConfiguredTable#column_names}
     */
     readonly columnNames?: string[];
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cleanrooms_configured_table#function CcConfiguredTable#function}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cleanrooms_configured_table#function CcConfiguredTable#function}
     */
     readonly function?: string;
 }
@@ -1498,15 +1498,15 @@ export class AggregateColumnPropertyList extends cdktn.ComplexList {
 }
 export interface AggregationConstraintProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cleanrooms_configured_table#column_name CcConfiguredTable#column_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cleanrooms_configured_table#column_name CcConfiguredTable#column_name}
     */
     readonly columnName?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cleanrooms_configured_table#minimum CcConfiguredTable#minimum}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cleanrooms_configured_table#minimum CcConfiguredTable#minimum}
     */
     readonly minimum?: number;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cleanrooms_configured_table#type CcConfiguredTable#type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cleanrooms_configured_table#type CcConfiguredTable#type}
     */
     readonly type?: string;
 }
@@ -1636,35 +1636,35 @@ export class AggregationConstraintPropertyList extends cdktn.ComplexList {
 }
 export interface AnalysisRuleAggregationProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cleanrooms_configured_table#additional_analyses CcConfiguredTable#additional_analyses}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cleanrooms_configured_table#additional_analyses CcConfiguredTable#additional_analyses}
     */
     readonly additionalAnalyses?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cleanrooms_configured_table#aggregate_columns CcConfiguredTable#aggregate_columns}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cleanrooms_configured_table#aggregate_columns CcConfiguredTable#aggregate_columns}
     */
     readonly aggregateColumns?: AggregateColumnProperty[] | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cleanrooms_configured_table#allowed_join_operators CcConfiguredTable#allowed_join_operators}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cleanrooms_configured_table#allowed_join_operators CcConfiguredTable#allowed_join_operators}
     */
     readonly allowedJoinOperators?: string[];
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cleanrooms_configured_table#dimension_columns CcConfiguredTable#dimension_columns}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cleanrooms_configured_table#dimension_columns CcConfiguredTable#dimension_columns}
     */
     readonly dimensionColumns?: string[];
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cleanrooms_configured_table#join_columns CcConfiguredTable#join_columns}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cleanrooms_configured_table#join_columns CcConfiguredTable#join_columns}
     */
     readonly joinColumns?: string[];
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cleanrooms_configured_table#join_required CcConfiguredTable#join_required}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cleanrooms_configured_table#join_required CcConfiguredTable#join_required}
     */
     readonly joinRequired?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cleanrooms_configured_table#output_constraints CcConfiguredTable#output_constraints}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cleanrooms_configured_table#output_constraints CcConfiguredTable#output_constraints}
     */
     readonly outputConstraints?: AggregationConstraintProperty[] | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cleanrooms_configured_table#scalar_functions CcConfiguredTable#scalar_functions}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cleanrooms_configured_table#scalar_functions CcConfiguredTable#scalar_functions}
     */
     readonly scalarFunctions?: string[];
 }
@@ -1882,11 +1882,11 @@ export class AnalysisRuleAggregationPropertyOutputReference extends cdktn.Comple
 }
 export interface OutputColumnThresholdProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cleanrooms_configured_table#minimum_identity_count CcConfiguredTable#minimum_identity_count}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cleanrooms_configured_table#minimum_identity_count CcConfiguredTable#minimum_identity_count}
     */
     readonly minimumIdentityCount?: number;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cleanrooms_configured_table#output_column_name CcConfiguredTable#output_column_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cleanrooms_configured_table#output_column_name CcConfiguredTable#output_column_name}
     */
     readonly outputColumnName?: string;
 }
@@ -1994,23 +1994,23 @@ export class OutputColumnThresholdPropertyList extends cdktn.ComplexList {
 }
 export interface AggregationThresholdProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cleanrooms_configured_table#allowed_aggregate_expression_type CcConfiguredTable#allowed_aggregate_expression_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cleanrooms_configured_table#allowed_aggregate_expression_type CcConfiguredTable#allowed_aggregate_expression_type}
     */
     readonly allowedAggregateExpressionType?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cleanrooms_configured_table#identity_columns CcConfiguredTable#identity_columns}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cleanrooms_configured_table#identity_columns CcConfiguredTable#identity_columns}
     */
     readonly identityColumns?: string[];
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cleanrooms_configured_table#minimum_identity_count CcConfiguredTable#minimum_identity_count}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cleanrooms_configured_table#minimum_identity_count CcConfiguredTable#minimum_identity_count}
     */
     readonly minimumIdentityCount?: number;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cleanrooms_configured_table#output_column_thresholds CcConfiguredTable#output_column_thresholds}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cleanrooms_configured_table#output_column_thresholds CcConfiguredTable#output_column_thresholds}
     */
     readonly outputColumnThresholds?: OutputColumnThresholdProperty[] | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cleanrooms_configured_table#type CcConfiguredTable#type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cleanrooms_configured_table#type CcConfiguredTable#type}
     */
     readonly type?: string;
 }
@@ -2184,11 +2184,11 @@ export class AggregationThresholdPropertyList extends cdktn.ComplexList {
 }
 export interface ComparisonControlsProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cleanrooms_configured_table#allowed_column_comparison_columns CcConfiguredTable#allowed_column_comparison_columns}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cleanrooms_configured_table#allowed_column_comparison_columns CcConfiguredTable#allowed_column_comparison_columns}
     */
     readonly allowedColumnComparisonColumns?: string[];
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cleanrooms_configured_table#allowed_literal_comparison_columns CcConfiguredTable#allowed_literal_comparison_columns}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cleanrooms_configured_table#allowed_literal_comparison_columns CcConfiguredTable#allowed_literal_comparison_columns}
     */
     readonly allowedLiteralComparisonColumns?: string[];
 }
@@ -2274,7 +2274,7 @@ export class ComparisonControlsPropertyOutputReference extends cdktn.ComplexObje
 }
 export interface DifferentialPrivacyColumnProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cleanrooms_configured_table#name CcConfiguredTable#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cleanrooms_configured_table#name CcConfiguredTable#name}
     */
     readonly name?: string;
 }
@@ -2360,7 +2360,7 @@ export class DifferentialPrivacyColumnPropertyList extends cdktn.ComplexList {
 }
 export interface DifferentialPrivacyProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cleanrooms_configured_table#columns CcConfiguredTable#columns}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cleanrooms_configured_table#columns CcConfiguredTable#columns}
     */
     readonly columns?: DifferentialPrivacyColumnProperty[] | cdktn.IResolvable;
 }
@@ -2424,31 +2424,31 @@ export class DifferentialPrivacyPropertyOutputReference extends cdktn.ComplexObj
 }
 export interface AnalysisRuleCustomProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cleanrooms_configured_table#additional_analyses CcConfiguredTable#additional_analyses}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cleanrooms_configured_table#additional_analyses CcConfiguredTable#additional_analyses}
     */
     readonly additionalAnalyses?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cleanrooms_configured_table#aggregation_thresholds CcConfiguredTable#aggregation_thresholds}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cleanrooms_configured_table#aggregation_thresholds CcConfiguredTable#aggregation_thresholds}
     */
     readonly aggregationThresholds?: AggregationThresholdProperty[] | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cleanrooms_configured_table#allowed_analyses CcConfiguredTable#allowed_analyses}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cleanrooms_configured_table#allowed_analyses CcConfiguredTable#allowed_analyses}
     */
     readonly allowedAnalyses?: string[];
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cleanrooms_configured_table#allowed_analysis_providers CcConfiguredTable#allowed_analysis_providers}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cleanrooms_configured_table#allowed_analysis_providers CcConfiguredTable#allowed_analysis_providers}
     */
     readonly allowedAnalysisProviders?: string[];
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cleanrooms_configured_table#comparison_controls CcConfiguredTable#comparison_controls}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cleanrooms_configured_table#comparison_controls CcConfiguredTable#comparison_controls}
     */
     readonly comparisonControls?: ComparisonControlsProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cleanrooms_configured_table#differential_privacy CcConfiguredTable#differential_privacy}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cleanrooms_configured_table#differential_privacy CcConfiguredTable#differential_privacy}
     */
     readonly differentialPrivacy?: DifferentialPrivacyProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cleanrooms_configured_table#disallowed_output_columns CcConfiguredTable#disallowed_output_columns}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cleanrooms_configured_table#disallowed_output_columns CcConfiguredTable#disallowed_output_columns}
     */
     readonly disallowedOutputColumns?: string[];
 }
@@ -2644,19 +2644,19 @@ export class AnalysisRuleCustomPropertyOutputReference extends cdktn.ComplexObje
 }
 export interface AnalysisRuleListProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cleanrooms_configured_table#additional_analyses CcConfiguredTable#additional_analyses}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cleanrooms_configured_table#additional_analyses CcConfiguredTable#additional_analyses}
     */
     readonly additionalAnalyses?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cleanrooms_configured_table#allowed_join_operators CcConfiguredTable#allowed_join_operators}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cleanrooms_configured_table#allowed_join_operators CcConfiguredTable#allowed_join_operators}
     */
     readonly allowedJoinOperators?: string[];
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cleanrooms_configured_table#join_columns CcConfiguredTable#join_columns}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cleanrooms_configured_table#join_columns CcConfiguredTable#join_columns}
     */
     readonly joinColumns?: string[];
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cleanrooms_configured_table#list_columns CcConfiguredTable#list_columns}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cleanrooms_configured_table#list_columns CcConfiguredTable#list_columns}
     */
     readonly listColumns?: string[];
 }
@@ -2786,15 +2786,15 @@ export class AnalysisRuleListPropertyOutputReference extends cdktn.ComplexObject
 }
 export interface ConfiguredTableAnalysisRulePolicyV1Property {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cleanrooms_configured_table#aggregation CcConfiguredTable#aggregation}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cleanrooms_configured_table#aggregation CcConfiguredTable#aggregation}
     */
     readonly aggregation?: AnalysisRuleAggregationProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cleanrooms_configured_table#custom CcConfiguredTable#custom}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cleanrooms_configured_table#custom CcConfiguredTable#custom}
     */
     readonly custom?: AnalysisRuleCustomProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cleanrooms_configured_table#list CcConfiguredTable#list}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cleanrooms_configured_table#list CcConfiguredTable#list}
     */
     readonly list?: AnalysisRuleListProperty;
 }
@@ -2902,7 +2902,7 @@ export class ConfiguredTableAnalysisRulePolicyV1PropertyOutputReference extends 
 }
 export interface ConfiguredTableAnalysisRulePolicyProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cleanrooms_configured_table#v1 CcConfiguredTable#v1}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cleanrooms_configured_table#v1 CcConfiguredTable#v1}
     */
     readonly v1?: ConfiguredTableAnalysisRulePolicyV1Property;
 }
@@ -2966,11 +2966,11 @@ export class ConfiguredTableAnalysisRulePolicyPropertyOutputReference extends cd
 }
 export interface AnalysisRuleProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cleanrooms_configured_table#policy CcConfiguredTable#policy}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cleanrooms_configured_table#policy CcConfiguredTable#policy}
     */
     readonly policy?: ConfiguredTableAnalysisRulePolicyProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cleanrooms_configured_table#type CcConfiguredTable#type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cleanrooms_configured_table#type CcConfiguredTable#type}
     */
     readonly type?: string;
 }
@@ -3078,27 +3078,27 @@ export class AnalysisRulePropertyList extends cdktn.ComplexList {
 }
 export interface AthenaTableReferenceProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cleanrooms_configured_table#catalog_name CcConfiguredTable#catalog_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cleanrooms_configured_table#catalog_name CcConfiguredTable#catalog_name}
     */
     readonly catalogName?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cleanrooms_configured_table#database_name CcConfiguredTable#database_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cleanrooms_configured_table#database_name CcConfiguredTable#database_name}
     */
     readonly databaseName?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cleanrooms_configured_table#output_location CcConfiguredTable#output_location}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cleanrooms_configured_table#output_location CcConfiguredTable#output_location}
     */
     readonly outputLocation?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cleanrooms_configured_table#region CcConfiguredTable#region}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cleanrooms_configured_table#region CcConfiguredTable#region}
     */
     readonly region?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cleanrooms_configured_table#table_name CcConfiguredTable#table_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cleanrooms_configured_table#table_name CcConfiguredTable#table_name}
     */
     readonly tableName?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cleanrooms_configured_table#work_group CcConfiguredTable#work_group}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cleanrooms_configured_table#work_group CcConfiguredTable#work_group}
     */
     readonly workGroup?: string;
 }
@@ -3272,11 +3272,11 @@ export class AthenaTableReferencePropertyOutputReference extends cdktn.ComplexOb
 }
 export interface DatabricksDeltaSharingConnectionProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cleanrooms_configured_table#delta_share_endpoint CcConfiguredTable#delta_share_endpoint}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cleanrooms_configured_table#delta_share_endpoint CcConfiguredTable#delta_share_endpoint}
     */
     readonly deltaShareEndpoint?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cleanrooms_configured_table#share_name CcConfiguredTable#share_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cleanrooms_configured_table#share_name CcConfiguredTable#share_name}
     */
     readonly shareName?: string;
 }
@@ -3362,7 +3362,7 @@ export class DatabricksDeltaSharingConnectionPropertyOutputReference extends cdk
 }
 export interface DatabricksConnectionTypeProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cleanrooms_configured_table#delta_sharing CcConfiguredTable#delta_sharing}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cleanrooms_configured_table#delta_sharing CcConfiguredTable#delta_sharing}
     */
     readonly deltaSharing?: DatabricksDeltaSharingConnectionProperty;
 }
@@ -3426,19 +3426,19 @@ export class DatabricksConnectionTypePropertyOutputReference extends cdktn.Compl
 }
 export interface DatabricksTableReferenceProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cleanrooms_configured_table#connection_type CcConfiguredTable#connection_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cleanrooms_configured_table#connection_type CcConfiguredTable#connection_type}
     */
     readonly connectionType?: DatabricksConnectionTypeProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cleanrooms_configured_table#schema_name CcConfiguredTable#schema_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cleanrooms_configured_table#schema_name CcConfiguredTable#schema_name}
     */
     readonly schemaName?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cleanrooms_configured_table#table_name CcConfiguredTable#table_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cleanrooms_configured_table#table_name CcConfiguredTable#table_name}
     */
     readonly tableName?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cleanrooms_configured_table#workspace_url CcConfiguredTable#workspace_url}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cleanrooms_configured_table#workspace_url CcConfiguredTable#workspace_url}
     */
     readonly workspaceUrl?: string;
 }
@@ -3568,15 +3568,15 @@ export class DatabricksTableReferencePropertyOutputReference extends cdktn.Compl
 }
 export interface GlueTableReferenceProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cleanrooms_configured_table#database_name CcConfiguredTable#database_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cleanrooms_configured_table#database_name CcConfiguredTable#database_name}
     */
     readonly databaseName?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cleanrooms_configured_table#region CcConfiguredTable#region}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cleanrooms_configured_table#region CcConfiguredTable#region}
     */
     readonly region?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cleanrooms_configured_table#table_name CcConfiguredTable#table_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cleanrooms_configured_table#table_name CcConfiguredTable#table_name}
     */
     readonly tableName?: string;
 }
@@ -3684,11 +3684,11 @@ export class GlueTableReferencePropertyOutputReference extends cdktn.ComplexObje
 }
 export interface SnowflakeTableSchemaV1Property {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cleanrooms_configured_table#column_name CcConfiguredTable#column_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cleanrooms_configured_table#column_name CcConfiguredTable#column_name}
     */
     readonly columnName?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cleanrooms_configured_table#column_type CcConfiguredTable#column_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cleanrooms_configured_table#column_type CcConfiguredTable#column_type}
     */
     readonly columnType?: string;
 }
@@ -3796,7 +3796,7 @@ export class SnowflakeTableSchemaV1PropertyList extends cdktn.ComplexList {
 }
 export interface SnowflakeTableSchemaProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cleanrooms_configured_table#v1 CcConfiguredTable#v1}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cleanrooms_configured_table#v1 CcConfiguredTable#v1}
     */
     readonly v1?: SnowflakeTableSchemaV1Property[] | cdktn.IResolvable;
 }
@@ -3860,27 +3860,27 @@ export class SnowflakeTableSchemaPropertyOutputReference extends cdktn.ComplexOb
 }
 export interface SnowflakeTableReferenceProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cleanrooms_configured_table#account_identifier CcConfiguredTable#account_identifier}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cleanrooms_configured_table#account_identifier CcConfiguredTable#account_identifier}
     */
     readonly accountIdentifier?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cleanrooms_configured_table#database_name CcConfiguredTable#database_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cleanrooms_configured_table#database_name CcConfiguredTable#database_name}
     */
     readonly databaseName?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cleanrooms_configured_table#schema_name CcConfiguredTable#schema_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cleanrooms_configured_table#schema_name CcConfiguredTable#schema_name}
     */
     readonly schemaName?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cleanrooms_configured_table#secret_arn CcConfiguredTable#secret_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cleanrooms_configured_table#secret_arn CcConfiguredTable#secret_arn}
     */
     readonly secretArn?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cleanrooms_configured_table#table_name CcConfiguredTable#table_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cleanrooms_configured_table#table_name CcConfiguredTable#table_name}
     */
     readonly tableName?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cleanrooms_configured_table#table_schema CcConfiguredTable#table_schema}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cleanrooms_configured_table#table_schema CcConfiguredTable#table_schema}
     */
     readonly tableSchema?: SnowflakeTableSchemaProperty;
 }
@@ -4054,19 +4054,19 @@ export class SnowflakeTableReferencePropertyOutputReference extends cdktn.Comple
 }
 export interface TableReferenceProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cleanrooms_configured_table#athena CcConfiguredTable#athena}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cleanrooms_configured_table#athena CcConfiguredTable#athena}
     */
     readonly athena?: AthenaTableReferenceProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cleanrooms_configured_table#databricks CcConfiguredTable#databricks}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cleanrooms_configured_table#databricks CcConfiguredTable#databricks}
     */
     readonly databricks?: DatabricksTableReferenceProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cleanrooms_configured_table#glue CcConfiguredTable#glue}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cleanrooms_configured_table#glue CcConfiguredTable#glue}
     */
     readonly glue?: GlueTableReferenceProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cleanrooms_configured_table#snowflake CcConfiguredTable#snowflake}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cleanrooms_configured_table#snowflake CcConfiguredTable#snowflake}
     */
     readonly snowflake?: SnowflakeTableReferenceProperty;
 }
@@ -4196,11 +4196,11 @@ export class TableReferencePropertyOutputReference extends cdktn.ComplexObject {
 }
 export interface TagProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cleanrooms_configured_table#key CcConfiguredTable#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cleanrooms_configured_table#key CcConfiguredTable#key}
     */
     readonly key?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cleanrooms_configured_table#value CcConfiguredTable#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cleanrooms_configured_table#value CcConfiguredTable#value}
     */
     readonly value?: string;
 }

@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/elasticloadbalancingproxy_certificate_association
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/elasticloadbalancingproxy_certificate_association
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,19 +10,19 @@ export interface CcCertificateAssociationProps extends cdktn.TerraformMetaArgume
     /**
     * The ARN of the ACM certificate to associate with the proxy. The certificate must be in the same account and Region as the proxy. A certificate from another account fails as not found.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/elasticloadbalancingproxy_certificate_association#certificate_arn CcCertificateAssociation#certificate_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/elasticloadbalancingproxy_certificate_association#certificate_arn CcCertificateAssociation#certificate_arn}
     */
     readonly certificateArn: string;
     /**
     * The ARN of the proxy to associate the certificate with.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/elasticloadbalancingproxy_certificate_association#proxy_arn CcCertificateAssociation#proxy_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/elasticloadbalancingproxy_certificate_association#proxy_arn CcCertificateAssociation#proxy_arn}
     */
     readonly proxyArn: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/elasticloadbalancingproxy_certificate_association awscc_elasticloadbalancingproxy_certificate_association}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/elasticloadbalancingproxy_certificate_association awscc_elasticloadbalancingproxy_certificate_association}
 */
 export class CcCertificateAssociation extends cdktn.TerraformResource {
 
@@ -38,7 +38,7 @@ export class CcCertificateAssociation extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcCertificateAssociation resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcCertificateAssociation to import
-    * @param importFromId The id of the existing CcCertificateAssociation that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/elasticloadbalancingproxy_certificate_association#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcCertificateAssociation that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/elasticloadbalancingproxy_certificate_association#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcCertificateAssociation to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -57,7 +57,7 @@ export class CcCertificateAssociation extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/elasticloadbalancingproxy_certificate_association awscc_elasticloadbalancingproxy_certificate_association} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/elasticloadbalancingproxy_certificate_association awscc_elasticloadbalancingproxy_certificate_association} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -68,7 +68,7 @@ export class CcCertificateAssociation extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_elasticloadbalancingproxy_certificate_association',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.112.0'
+                providerVersion: '1.112.1'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,

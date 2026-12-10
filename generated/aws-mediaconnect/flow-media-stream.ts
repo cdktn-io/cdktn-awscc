@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediaconnect_flow_media_stream
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediaconnect_flow_media_stream
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,61 +10,61 @@ export interface CcFlowMediaStreamProps extends cdktn.TerraformMetaArguments {
     /**
     * Attributes that are related to the media stream.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediaconnect_flow_media_stream#attributes CcFlowMediaStream#attributes}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediaconnect_flow_media_stream#attributes CcFlowMediaStream#attributes}
     */
     readonly attributes?: CcFlowMediaStream.MediaStreamAttributesProperty;
     /**
     * The sample rate (in Hz) for the stream. If the media stream type is video or ancillary data, set this value to 90000. If the media stream type is audio, set this value to either 48000 or 96000.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediaconnect_flow_media_stream#clock_rate CcFlowMediaStream#clock_rate}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediaconnect_flow_media_stream#clock_rate CcFlowMediaStream#clock_rate}
     */
     readonly clockRate?: number;
     /**
     * A description that can help you quickly identify what your media stream is used for.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediaconnect_flow_media_stream#description CcFlowMediaStream#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediaconnect_flow_media_stream#description CcFlowMediaStream#description}
     */
     readonly description?: string;
     /**
     * The Amazon Resource Name (ARN) of the flow that the media stream belongs to.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediaconnect_flow_media_stream#flow_arn CcFlowMediaStream#flow_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediaconnect_flow_media_stream#flow_arn CcFlowMediaStream#flow_arn}
     */
     readonly flowArn: string;
     /**
     * A unique identifier for the media stream.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediaconnect_flow_media_stream#media_stream_id CcFlowMediaStream#media_stream_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediaconnect_flow_media_stream#media_stream_id CcFlowMediaStream#media_stream_id}
     */
     readonly mediaStreamId: number;
     /**
     * A name that helps you distinguish one media stream from another.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediaconnect_flow_media_stream#media_stream_name CcFlowMediaStream#media_stream_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediaconnect_flow_media_stream#media_stream_name CcFlowMediaStream#media_stream_name}
     */
     readonly mediaStreamName: string;
     /**
     * The type of media stream.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediaconnect_flow_media_stream#media_stream_type CcFlowMediaStream#media_stream_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediaconnect_flow_media_stream#media_stream_type CcFlowMediaStream#media_stream_type}
     */
     readonly mediaStreamType: string;
     /**
     * The key-value pairs that can be used to tag and organize the media stream.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediaconnect_flow_media_stream#tags CcFlowMediaStream#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediaconnect_flow_media_stream#tags CcFlowMediaStream#tags}
     */
     readonly tags?: CcFlowMediaStream.TagProperty[] | cdktn.IResolvable;
     /**
     * The resolution of the video. Required for a video media stream and rejected for other media stream types.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediaconnect_flow_media_stream#video_format CcFlowMediaStream#video_format}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediaconnect_flow_media_stream#video_format CcFlowMediaStream#video_format}
     */
     readonly videoFormat?: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediaconnect_flow_media_stream awscc_mediaconnect_flow_media_stream}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediaconnect_flow_media_stream awscc_mediaconnect_flow_media_stream}
 */
 export class CcFlowMediaStream extends cdktn.TerraformResource {
 
@@ -80,7 +80,7 @@ export class CcFlowMediaStream extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcFlowMediaStream resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcFlowMediaStream to import
-    * @param importFromId The id of the existing CcFlowMediaStream that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediaconnect_flow_media_stream#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcFlowMediaStream that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediaconnect_flow_media_stream#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcFlowMediaStream to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -102,7 +102,7 @@ export class CcFlowMediaStream extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediaconnect_flow_media_stream awscc_mediaconnect_flow_media_stream} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediaconnect_flow_media_stream awscc_mediaconnect_flow_media_stream} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -113,7 +113,7 @@ export class CcFlowMediaStream extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_mediaconnect_flow_media_stream',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.112.0'
+                providerVersion: '1.112.1'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -525,43 +525,43 @@ export interface FmtpProperty {
     /**
     * The format of the audio channel. Can only be specified for an audio media stream.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediaconnect_flow_media_stream#channel_order CcFlowMediaStream#channel_order}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediaconnect_flow_media_stream#channel_order CcFlowMediaStream#channel_order}
     */
     readonly channelOrder?: string;
     /**
     * The format used for the representation of color.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediaconnect_flow_media_stream#colorimetry CcFlowMediaStream#colorimetry}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediaconnect_flow_media_stream#colorimetry CcFlowMediaStream#colorimetry}
     */
     readonly colorimetry?: string;
     /**
     * The frame rate for the video stream, in frames/second. For example: 60000/1001.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediaconnect_flow_media_stream#exact_framerate CcFlowMediaStream#exact_framerate}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediaconnect_flow_media_stream#exact_framerate CcFlowMediaStream#exact_framerate}
     */
     readonly exactFramerate?: string;
     /**
     * The pixel aspect ratio (PAR) of the video.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediaconnect_flow_media_stream#par CcFlowMediaStream#par}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediaconnect_flow_media_stream#par CcFlowMediaStream#par}
     */
     readonly par?: string;
     /**
     * The encoding range of the video.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediaconnect_flow_media_stream#range CcFlowMediaStream#range}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediaconnect_flow_media_stream#range CcFlowMediaStream#range}
     */
     readonly range?: string;
     /**
     * The type of compression that was used to smooth the video's appearance.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediaconnect_flow_media_stream#scan_mode CcFlowMediaStream#scan_mode}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediaconnect_flow_media_stream#scan_mode CcFlowMediaStream#scan_mode}
     */
     readonly scanMode?: string;
     /**
     * The transfer characteristic system (TCS) that is used in the video.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediaconnect_flow_media_stream#tcs CcFlowMediaStream#tcs}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediaconnect_flow_media_stream#tcs CcFlowMediaStream#tcs}
     */
     readonly tcs?: string;
 }
@@ -759,13 +759,13 @@ export interface MediaStreamAttributesProperty {
     /**
     * A set of parameters that define the media stream.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediaconnect_flow_media_stream#fmtp CcFlowMediaStream#fmtp}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediaconnect_flow_media_stream#fmtp CcFlowMediaStream#fmtp}
     */
     readonly fmtp?: FmtpProperty;
     /**
     * The audio language, in a format that is recognized by the receiver. Can only be specified for an audio media stream.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediaconnect_flow_media_stream#lang CcFlowMediaStream#lang}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediaconnect_flow_media_stream#lang CcFlowMediaStream#lang}
     */
     readonly lang?: string;
 }
@@ -853,13 +853,13 @@ export interface TagProperty {
     /**
     * The key name of the tag.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediaconnect_flow_media_stream#key CcFlowMediaStream#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediaconnect_flow_media_stream#key CcFlowMediaStream#key}
     */
     readonly key?: string;
     /**
     * The value for the tag.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediaconnect_flow_media_stream#value CcFlowMediaStream#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediaconnect_flow_media_stream#value CcFlowMediaStream#value}
     */
     readonly value?: string;
 }

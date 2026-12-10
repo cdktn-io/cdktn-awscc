@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/amplifygen3_integration_configuration
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/amplifygen3_integration_configuration
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,37 +10,37 @@ export interface CcIntegrationConfigurationProps extends cdktn.TerraformMetaArgu
     /**
     * The environment variables the integration provides to connected apps.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/amplifygen3_integration_configuration#environment_variables CcIntegrationConfiguration#environment_variables}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/amplifygen3_integration_configuration#environment_variables CcIntegrationConfiguration#environment_variables}
     */
     readonly environmentVariables?: CcIntegrationConfiguration.EnvironmentVariablesProperty[] | cdktn.IResolvable;
     /**
     * The name of the integration configuration. The name must be unique within the account and Region.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/amplifygen3_integration_configuration#integration_name CcIntegrationConfiguration#integration_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/amplifygen3_integration_configuration#integration_name CcIntegrationConfiguration#integration_name}
     */
     readonly integrationName: string;
     /**
     * The integration type, from the catalog that ListIntegrationTypes returns: aws:s3:bucket, aws:dsql:cluster, aws:bedrock:model or custom.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/amplifygen3_integration_configuration#integration_type_id CcIntegrationConfiguration#integration_type_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/amplifygen3_integration_configuration#integration_type_id CcIntegrationConfiguration#integration_type_id}
     */
     readonly integrationTypeId: string;
     /**
     * The resource the integration targets. The Amazon S3, Aurora DSQL and custom targets cannot be changed after creation; the Amazon Bedrock target can.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/amplifygen3_integration_configuration#resource_configuration CcIntegrationConfiguration#resource_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/amplifygen3_integration_configuration#resource_configuration CcIntegrationConfiguration#resource_configuration}
     */
     readonly resourceConfiguration?: CcIntegrationConfiguration.ResourceConfigurationProperty;
     /**
     * The tags to apply to the integration configuration.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/amplifygen3_integration_configuration#tags CcIntegrationConfiguration#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/amplifygen3_integration_configuration#tags CcIntegrationConfiguration#tags}
     */
     readonly tags?: CcIntegrationConfiguration.TagsProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/amplifygen3_integration_configuration awscc_amplifygen3_integration_configuration}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/amplifygen3_integration_configuration awscc_amplifygen3_integration_configuration}
 */
 export class CcIntegrationConfiguration extends cdktn.TerraformResource {
 
@@ -56,7 +56,7 @@ export class CcIntegrationConfiguration extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcIntegrationConfiguration resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcIntegrationConfiguration to import
-    * @param importFromId The id of the existing CcIntegrationConfiguration that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/amplifygen3_integration_configuration#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcIntegrationConfiguration that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/amplifygen3_integration_configuration#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcIntegrationConfiguration to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -75,7 +75,7 @@ export class CcIntegrationConfiguration extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/amplifygen3_integration_configuration awscc_amplifygen3_integration_configuration} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/amplifygen3_integration_configuration awscc_amplifygen3_integration_configuration} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -86,7 +86,7 @@ export class CcIntegrationConfiguration extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_amplifygen3_integration_configuration',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.112.0'
+                providerVersion: '1.112.1'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -535,25 +535,25 @@ export interface EnvironmentVariablesProperty {
     /**
     * The name of a variable the integration type provides.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/amplifygen3_integration_configuration#key CcIntegrationConfiguration#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/amplifygen3_integration_configuration#key CcIntegrationConfiguration#key}
     */
     readonly key?: string;
     /**
     * The name that connected apps see the variable as, in place of Key. Must differ from Key. Required for integration types other than custom.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/amplifygen3_integration_configuration#key_override CcIntegrationConfiguration#key_override}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/amplifygen3_integration_configuration#key_override CcIntegrationConfiguration#key_override}
     */
     readonly keyOverride?: string;
     /**
     * Whether a custom integration's variable value is plaintext or sensitive. Required for custom integrations and can't be changed for an existing Key. Not allowed for other integration types.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/amplifygen3_integration_configuration#type CcIntegrationConfiguration#type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/amplifygen3_integration_configuration#type CcIntegrationConfiguration#type}
     */
     readonly type?: string;
     /**
     * The value of a custom integration's variable. Write-only. CloudFormation can't detect drift on it. Not allowed for other integration types.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/amplifygen3_integration_configuration#value CcIntegrationConfiguration#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/amplifygen3_integration_configuration#value CcIntegrationConfiguration#value}
     */
     readonly value?: string;
 }
@@ -707,13 +707,13 @@ export interface BedrockProperty {
     /**
     * The ID of the foundation model or system-defined inference profile.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/amplifygen3_integration_configuration#model_id CcIntegrationConfiguration#model_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/amplifygen3_integration_configuration#model_id CcIntegrationConfiguration#model_id}
     */
     readonly modelId?: string;
     /**
     * The Region that apps invoke Amazon Bedrock in.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/amplifygen3_integration_configuration#region_name CcIntegrationConfiguration#region_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/amplifygen3_integration_configuration#region_name CcIntegrationConfiguration#region_name}
     */
     readonly regionName?: string;
 }
@@ -801,7 +801,7 @@ export interface CustomProperty {
     /**
     * The ARN of the custom resource, when the target is ARN-addressable.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/amplifygen3_integration_configuration#resource_arn CcIntegrationConfiguration#resource_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/amplifygen3_integration_configuration#resource_arn CcIntegrationConfiguration#resource_arn}
     */
     readonly resourceArn?: string;
 }
@@ -867,13 +867,13 @@ export interface DsqlProperty {
     /**
     * The ARN of the Aurora DSQL cluster.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/amplifygen3_integration_configuration#cluster_arn CcIntegrationConfiguration#cluster_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/amplifygen3_integration_configuration#cluster_arn CcIntegrationConfiguration#cluster_arn}
     */
     readonly clusterArn?: string;
     /**
     * The database user that apps connect as.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/amplifygen3_integration_configuration#database_user CcIntegrationConfiguration#database_user}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/amplifygen3_integration_configuration#database_user CcIntegrationConfiguration#database_user}
     */
     readonly databaseUser?: string;
 }
@@ -961,7 +961,7 @@ export interface S3Property {
     /**
     * The ARN of the Amazon S3 bucket.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/amplifygen3_integration_configuration#bucket_arn CcIntegrationConfiguration#bucket_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/amplifygen3_integration_configuration#bucket_arn CcIntegrationConfiguration#bucket_arn}
     */
     readonly bucketArn?: string;
 }
@@ -1027,25 +1027,25 @@ export interface ResourceConfigurationProperty {
     /**
     * An Amazon Bedrock model. Use with integration type aws:bedrock:model.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/amplifygen3_integration_configuration#bedrock CcIntegrationConfiguration#bedrock}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/amplifygen3_integration_configuration#bedrock CcIntegrationConfiguration#bedrock}
     */
     readonly bedrock?: BedrockProperty;
     /**
     * A custom resource. Use with integration type custom.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/amplifygen3_integration_configuration#custom CcIntegrationConfiguration#custom}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/amplifygen3_integration_configuration#custom CcIntegrationConfiguration#custom}
     */
     readonly custom?: CustomProperty;
     /**
     * An Aurora DSQL cluster. Use with integration type aws:dsql:cluster.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/amplifygen3_integration_configuration#dsql CcIntegrationConfiguration#dsql}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/amplifygen3_integration_configuration#dsql CcIntegrationConfiguration#dsql}
     */
     readonly dsql?: DsqlProperty;
     /**
     * An Amazon S3 bucket. Use with integration type aws:s3:bucket.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/amplifygen3_integration_configuration#s3 CcIntegrationConfiguration#s3}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/amplifygen3_integration_configuration#s3 CcIntegrationConfiguration#s3}
     */
     readonly s3?: S3Property;
 }
@@ -1177,13 +1177,13 @@ export interface TagsProperty {
     /**
     * The key name of the tag.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/amplifygen3_integration_configuration#key CcIntegrationConfiguration#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/amplifygen3_integration_configuration#key CcIntegrationConfiguration#key}
     */
     readonly key?: string;
     /**
     * The value for the tag.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/amplifygen3_integration_configuration#value CcIntegrationConfiguration#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/amplifygen3_integration_configuration#value CcIntegrationConfiguration#value}
     */
     readonly value?: string;
 }

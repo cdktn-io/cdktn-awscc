@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/chime_media_pipeline_kinesis_video_stream_pool
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/chime_media_pipeline_kinesis_video_stream_pool
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,25 +10,25 @@ export interface CcMediaPipelineKinesisVideoStreamPoolProps extends cdktn.Terraf
     /**
     * The name of the Kinesis Video Stream Pool.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/chime_media_pipeline_kinesis_video_stream_pool#pool_name CcMediaPipelineKinesisVideoStreamPool#pool_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/chime_media_pipeline_kinesis_video_stream_pool#pool_name CcMediaPipelineKinesisVideoStreamPool#pool_name}
     */
     readonly poolName: string;
     /**
     * The configuration settings for the Kinesis video stream.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/chime_media_pipeline_kinesis_video_stream_pool#stream_configuration CcMediaPipelineKinesisVideoStreamPool#stream_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/chime_media_pipeline_kinesis_video_stream_pool#stream_configuration CcMediaPipelineKinesisVideoStreamPool#stream_configuration}
     */
     readonly streamConfiguration: CcMediaPipelineKinesisVideoStreamPool.StreamConfigurationProperty;
     /**
     * The tags associated with the Kinesis Video Stream Pool.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/chime_media_pipeline_kinesis_video_stream_pool#tags CcMediaPipelineKinesisVideoStreamPool#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/chime_media_pipeline_kinesis_video_stream_pool#tags CcMediaPipelineKinesisVideoStreamPool#tags}
     */
     readonly tags?: CcMediaPipelineKinesisVideoStreamPool.TagsItemsProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/chime_media_pipeline_kinesis_video_stream_pool awscc_chime_media_pipeline_kinesis_video_stream_pool}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/chime_media_pipeline_kinesis_video_stream_pool awscc_chime_media_pipeline_kinesis_video_stream_pool}
 */
 export class CcMediaPipelineKinesisVideoStreamPool extends cdktn.TerraformResource {
 
@@ -44,7 +44,7 @@ export class CcMediaPipelineKinesisVideoStreamPool extends cdktn.TerraformResour
     * Generates CDKTN code for importing a CcMediaPipelineKinesisVideoStreamPool resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcMediaPipelineKinesisVideoStreamPool to import
-    * @param importFromId The id of the existing CcMediaPipelineKinesisVideoStreamPool that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/chime_media_pipeline_kinesis_video_stream_pool#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcMediaPipelineKinesisVideoStreamPool that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/chime_media_pipeline_kinesis_video_stream_pool#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcMediaPipelineKinesisVideoStreamPool to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -65,7 +65,7 @@ export class CcMediaPipelineKinesisVideoStreamPool extends cdktn.TerraformResour
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/chime_media_pipeline_kinesis_video_stream_pool awscc_chime_media_pipeline_kinesis_video_stream_pool} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/chime_media_pipeline_kinesis_video_stream_pool awscc_chime_media_pipeline_kinesis_video_stream_pool} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -76,7 +76,7 @@ export class CcMediaPipelineKinesisVideoStreamPool extends cdktn.TerraformResour
             terraformResourceType: 'awscc_chime_media_pipeline_kinesis_video_stream_pool',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.112.0'
+                providerVersion: '1.112.1'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -293,13 +293,13 @@ export interface StreamConfigurationProperty {
     /**
     * The amount of time that data is retained, in hours.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/chime_media_pipeline_kinesis_video_stream_pool#data_retention_in_hours CcMediaPipelineKinesisVideoStreamPool#data_retention_in_hours}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/chime_media_pipeline_kinesis_video_stream_pool#data_retention_in_hours CcMediaPipelineKinesisVideoStreamPool#data_retention_in_hours}
     */
     readonly dataRetentionInHours?: number;
     /**
     * The AWS Region of the video stream.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/chime_media_pipeline_kinesis_video_stream_pool#region CcMediaPipelineKinesisVideoStreamPool#region}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/chime_media_pipeline_kinesis_video_stream_pool#region CcMediaPipelineKinesisVideoStreamPool#region}
     */
     readonly region: string;
 }
@@ -382,11 +382,11 @@ export class StreamConfigurationPropertyOutputReference extends cdktn.ComplexObj
 }
 export interface TagsItemsProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/chime_media_pipeline_kinesis_video_stream_pool#key CcMediaPipelineKinesisVideoStreamPool#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/chime_media_pipeline_kinesis_video_stream_pool#key CcMediaPipelineKinesisVideoStreamPool#key}
     */
     readonly key?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/chime_media_pipeline_kinesis_video_stream_pool#value CcMediaPipelineKinesisVideoStreamPool#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/chime_media_pipeline_kinesis_video_stream_pool#value CcMediaPipelineKinesisVideoStreamPool#value}
     */
     readonly value?: string;
 }

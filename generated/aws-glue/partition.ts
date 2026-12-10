@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/glue_partition
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/glue_partition
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,31 +10,31 @@ export interface CcPartitionProps extends cdktn.TerraformMetaArguments {
     /**
     * The name of the catalog database in which to create the partition.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/glue_partition#catalog_id CcPartition#catalog_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/glue_partition#catalog_id CcPartition#catalog_id}
     */
     readonly catalogId: string;
     /**
     * The AWS account ID of the catalog in which the partion is to be created.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/glue_partition#database_name CcPartition#database_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/glue_partition#database_name CcPartition#database_name}
     */
     readonly databaseName: string;
     /**
     * The structure used to create and update a partition.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/glue_partition#partition_input CcPartition#partition_input}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/glue_partition#partition_input CcPartition#partition_input}
     */
     readonly partitionInput: CcPartition.PartitionInputProperty;
     /**
     * The name of the metadata table in which the partition is to be created.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/glue_partition#table_name CcPartition#table_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/glue_partition#table_name CcPartition#table_name}
     */
     readonly tableName: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/glue_partition awscc_glue_partition}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/glue_partition awscc_glue_partition}
 */
 export class CcPartition extends cdktn.TerraformResource {
 
@@ -50,7 +50,7 @@ export class CcPartition extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcPartition resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcPartition to import
-    * @param importFromId The id of the existing CcPartition that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/glue_partition#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcPartition that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/glue_partition#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcPartition to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -77,7 +77,7 @@ export class CcPartition extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/glue_partition awscc_glue_partition} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/glue_partition awscc_glue_partition} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -88,7 +88,7 @@ export class CcPartition extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_glue_partition',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.112.0'
+                providerVersion: '1.112.1'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -644,19 +644,19 @@ export interface ColumnProperty {
     /**
     * A free-form text comment.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/glue_partition#comment CcPartition#comment}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/glue_partition#comment CcPartition#comment}
     */
     readonly comment?: string;
     /**
     * The name of the Column.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/glue_partition#name CcPartition#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/glue_partition#name CcPartition#name}
     */
     readonly name?: string;
     /**
     * The data type of the Column.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/glue_partition#type CcPartition#type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/glue_partition#type CcPartition#type}
     */
     readonly type?: string;
 }
@@ -788,19 +788,19 @@ export interface SchemaIdProperty {
     /**
     * The name of the schema registry that contains the schema.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/glue_partition#registry_name CcPartition#registry_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/glue_partition#registry_name CcPartition#registry_name}
     */
     readonly registryName?: string;
     /**
     * The Amazon Resource Name (ARN) of the schema. One of SchemaArn or SchemaName has to be provided.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/glue_partition#schema_arn CcPartition#schema_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/glue_partition#schema_arn CcPartition#schema_arn}
     */
     readonly schemaArn?: string;
     /**
     * The name of the schema. One of SchemaArn or SchemaName has to be provided.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/glue_partition#schema_name CcPartition#schema_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/glue_partition#schema_name CcPartition#schema_name}
     */
     readonly schemaName?: string;
 }
@@ -910,19 +910,19 @@ export interface SchemaReferenceProperty {
     /**
     * A structure that contains schema identity fields. Either this or the SchemaVersionId has to be provided.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/glue_partition#schema_id CcPartition#schema_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/glue_partition#schema_id CcPartition#schema_id}
     */
     readonly schemaId?: SchemaIdProperty;
     /**
     * The unique ID assigned to a version of the schema. Either this or the SchemaId has to be provided.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/glue_partition#schema_version_id CcPartition#schema_version_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/glue_partition#schema_version_id CcPartition#schema_version_id}
     */
     readonly schemaVersionId?: string;
     /**
     * The version number of the schema.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/glue_partition#schema_version_number CcPartition#schema_version_number}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/glue_partition#schema_version_number CcPartition#schema_version_number}
     */
     readonly schemaVersionNumber?: number;
 }
@@ -1032,19 +1032,19 @@ export interface SerdeInfoProperty {
     /**
     * Name of the SerDe.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/glue_partition#name CcPartition#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/glue_partition#name CcPartition#name}
     */
     readonly name?: string;
     /**
     * These key-value pairs define initialization parameters for the SerDe.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/glue_partition#parameters CcPartition#parameters}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/glue_partition#parameters CcPartition#parameters}
     */
     readonly parameters?: string;
     /**
     * Usually the class that implements the SerDe. An example is org.apache.hadoop.hive.serde2.columnar.ColumnarSerDe.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/glue_partition#serialization_library CcPartition#serialization_library}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/glue_partition#serialization_library CcPartition#serialization_library}
     */
     readonly serializationLibrary?: string;
 }
@@ -1154,19 +1154,19 @@ export interface SkewedInfoProperty {
     /**
     * A list of values that appear so frequently as to be considered skewed.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/glue_partition#skewed_column_names CcPartition#skewed_column_names}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/glue_partition#skewed_column_names CcPartition#skewed_column_names}
     */
     readonly skewedColumnNames?: string[];
     /**
     * A mapping of skewed values to the columns that contain them.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/glue_partition#skewed_column_value_location_maps CcPartition#skewed_column_value_location_maps}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/glue_partition#skewed_column_value_location_maps CcPartition#skewed_column_value_location_maps}
     */
     readonly skewedColumnValueLocationMaps?: string;
     /**
     * A list of names of columns that contain skewed values.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/glue_partition#skewed_column_values CcPartition#skewed_column_values}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/glue_partition#skewed_column_values CcPartition#skewed_column_values}
     */
     readonly skewedColumnValues?: string[];
 }
@@ -1276,13 +1276,13 @@ export interface OrderProperty {
     /**
     * The name of the column.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/glue_partition#column CcPartition#column}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/glue_partition#column CcPartition#column}
     */
     readonly column?: string;
     /**
     * Indicates that the column is sorted in ascending order (== 1), or in descending order (==0).
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/glue_partition#sort_order CcPartition#sort_order}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/glue_partition#sort_order CcPartition#sort_order}
     */
     readonly sortOrder?: number;
 }
@@ -1392,79 +1392,79 @@ export interface StorageDescriptorProperty {
     /**
     * A list of reducer grouping columns, clustering columns, and bucketing columns in the table.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/glue_partition#bucket_columns CcPartition#bucket_columns}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/glue_partition#bucket_columns CcPartition#bucket_columns}
     */
     readonly bucketColumns?: string[];
     /**
     * A list of the Columns in the table.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/glue_partition#columns CcPartition#columns}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/glue_partition#columns CcPartition#columns}
     */
     readonly columns?: ColumnProperty[] | cdktn.IResolvable;
     /**
     * True if the data in the table is compressed, or False if not.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/glue_partition#compressed CcPartition#compressed}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/glue_partition#compressed CcPartition#compressed}
     */
     readonly compressed?: boolean | cdktn.IResolvable;
     /**
     * The input format: SequenceFileInputFormat (binary), or TextInputFormat, or a custom format.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/glue_partition#input_format CcPartition#input_format}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/glue_partition#input_format CcPartition#input_format}
     */
     readonly inputFormat?: string;
     /**
     * The physical location of the table. By default, this takes the form of the warehouse location, followed by the database location in the warehouse, followed by the table name.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/glue_partition#location CcPartition#location}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/glue_partition#location CcPartition#location}
     */
     readonly location?: string;
     /**
     * The number of buckets. You must specify this property if the partition contains any dimension columns.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/glue_partition#number_of_buckets CcPartition#number_of_buckets}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/glue_partition#number_of_buckets CcPartition#number_of_buckets}
     */
     readonly numberOfBuckets?: number;
     /**
     * The output format: SequenceFileOutputFormat (binary), or IgnoreKeyTextOutputFormat, or a custom format.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/glue_partition#output_format CcPartition#output_format}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/glue_partition#output_format CcPartition#output_format}
     */
     readonly outputFormat?: string;
     /**
     * The user-supplied properties in key-value form.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/glue_partition#parameters CcPartition#parameters}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/glue_partition#parameters CcPartition#parameters}
     */
     readonly parameters?: string;
     /**
     * An object that references a schema stored in the AWS Glue Schema Registry.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/glue_partition#schema_reference CcPartition#schema_reference}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/glue_partition#schema_reference CcPartition#schema_reference}
     */
     readonly schemaReference?: SchemaReferenceProperty;
     /**
     * The serialization/deserialization (SerDe) information.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/glue_partition#serde_info CcPartition#serde_info}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/glue_partition#serde_info CcPartition#serde_info}
     */
     readonly serdeInfo?: SerdeInfoProperty;
     /**
     * The information about values that appear frequently in a column (skewed values).
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/glue_partition#skewed_info CcPartition#skewed_info}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/glue_partition#skewed_info CcPartition#skewed_info}
     */
     readonly skewedInfo?: SkewedInfoProperty;
     /**
     * A list specifying the sort order of each bucket in the table.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/glue_partition#sort_columns CcPartition#sort_columns}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/glue_partition#sort_columns CcPartition#sort_columns}
     */
     readonly sortColumns?: OrderProperty[] | cdktn.IResolvable;
     /**
     * True if the table data is stored in subdirectories, or False if not.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/glue_partition#stored_as_sub_directories CcPartition#stored_as_sub_directories}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/glue_partition#stored_as_sub_directories CcPartition#stored_as_sub_directories}
     */
     readonly storedAsSubDirectories?: boolean | cdktn.IResolvable;
 }
@@ -1794,19 +1794,19 @@ export interface PartitionInputProperty {
     /**
     * Key-value pairs defining partition parameters.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/glue_partition#parameters CcPartition#parameters}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/glue_partition#parameters CcPartition#parameters}
     */
     readonly parameters?: string;
     /**
     * Provides information about the physical location where the partition is stored.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/glue_partition#storage_descriptor CcPartition#storage_descriptor}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/glue_partition#storage_descriptor CcPartition#storage_descriptor}
     */
     readonly storageDescriptor?: StorageDescriptorProperty;
     /**
     * The values of the partition. Although this parameter is not required by the SDK, you must specify this parameter for a valid input. The values for the keys for the new partition must be passed as an array of String objects that must be ordered in the same order as the partition keys appearing in the Amazon S3 prefix. Otherwise AWS Glue will add the values to the wrong keys.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/glue_partition#values CcPartition#values}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/glue_partition#values CcPartition#values}
     */
     readonly values: string[];
 }

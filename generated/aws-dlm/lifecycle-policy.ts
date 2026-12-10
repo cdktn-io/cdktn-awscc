@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/dlm_lifecycle_policy
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/dlm_lifecycle_policy
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,79 +10,79 @@ export interface CcLifecyclePolicyProps extends cdktn.TerraformMetaArguments {
     /**
     * **[Default policies only]** Indicates whether the policy should copy tags from the source resource to the snapshot or AMI. If you do not specify a value, the default is false.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/dlm_lifecycle_policy#copy_tags CcLifecyclePolicy#copy_tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/dlm_lifecycle_policy#copy_tags CcLifecyclePolicy#copy_tags}
     */
     readonly copyTags?: boolean | cdktn.IResolvable;
     /**
     * **[Default policies only]** Specifies how often the policy should run and create snapshots or AMIs. The creation frequency can range from 1 to 7 days.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/dlm_lifecycle_policy#create_interval CcLifecyclePolicy#create_interval}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/dlm_lifecycle_policy#create_interval CcLifecyclePolicy#create_interval}
     */
     readonly createInterval?: number;
     /**
     * **[Default policies only]** Specifies destination Regions for snapshot or AMI copies. You can specify up to 3 destination Regions. If you do not want to create cross-Region copies, omit this parameter.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/dlm_lifecycle_policy#cross_region_copy_targets CcLifecyclePolicy#cross_region_copy_targets}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/dlm_lifecycle_policy#cross_region_copy_targets CcLifecyclePolicy#cross_region_copy_targets}
     */
     readonly crossRegionCopyTargets?: CcLifecyclePolicy.CrossRegionCopyTargetProperty[] | cdktn.IResolvable;
     /**
     * **[Default policies only]** Specify the type of default policy to create.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/dlm_lifecycle_policy#default_policy CcLifecyclePolicy#default_policy}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/dlm_lifecycle_policy#default_policy CcLifecyclePolicy#default_policy}
     */
     readonly defaultPolicy?: string;
     /**
     * A description of the lifecycle policy. The characters ^[0-9A-Za-z _-]+$ are supported.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/dlm_lifecycle_policy#description CcLifecyclePolicy#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/dlm_lifecycle_policy#description CcLifecyclePolicy#description}
     */
     readonly description?: string;
     /**
     * **[Default policies only]** Specifies exclusion parameters for volumes or instances for which you do not want to create snapshots or AMIs. The policy will not create snapshots or AMIs for target resources that match any of the specified exclusion parameters.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/dlm_lifecycle_policy#exclusions CcLifecyclePolicy#exclusions}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/dlm_lifecycle_policy#exclusions CcLifecyclePolicy#exclusions}
     */
     readonly exclusions?: CcLifecyclePolicy.ExclusionsProperty;
     /**
     * The Amazon Resource Name (ARN) of the IAM role used to run the operations specified by the lifecycle policy.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/dlm_lifecycle_policy#execution_role_arn CcLifecyclePolicy#execution_role_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/dlm_lifecycle_policy#execution_role_arn CcLifecyclePolicy#execution_role_arn}
     */
     readonly executionRoleArn?: string;
     /**
     * **[Default policies only]** Defines the snapshot or AMI retention behavior for the policy if the source volume or instance is deleted, or if the policy enters the error, disabled, or deleted state.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/dlm_lifecycle_policy#extend_deletion CcLifecyclePolicy#extend_deletion}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/dlm_lifecycle_policy#extend_deletion CcLifecyclePolicy#extend_deletion}
     */
     readonly extendDeletion?: boolean | cdktn.IResolvable;
     /**
     * The configuration details of the lifecycle policy.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/dlm_lifecycle_policy#policy_details CcLifecyclePolicy#policy_details}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/dlm_lifecycle_policy#policy_details CcLifecyclePolicy#policy_details}
     */
     readonly policyDetails?: CcLifecyclePolicy.PolicyDetailsProperty;
     /**
     * **[Default policies only]** Specifies how long the policy should retain snapshots or AMIs before deleting them. The retention period can range from 2 to 14 days, but it must be greater than the creation frequency to ensure that the policy retains at least 1 snapshot or AMI at any given time.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/dlm_lifecycle_policy#retain_interval CcLifecyclePolicy#retain_interval}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/dlm_lifecycle_policy#retain_interval CcLifecyclePolicy#retain_interval}
     */
     readonly retainInterval?: number;
     /**
     * The activation state of the lifecycle policy.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/dlm_lifecycle_policy#state CcLifecyclePolicy#state}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/dlm_lifecycle_policy#state CcLifecyclePolicy#state}
     */
     readonly state?: string;
     /**
     * The tags to apply to the lifecycle policy during creation.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/dlm_lifecycle_policy#tags CcLifecyclePolicy#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/dlm_lifecycle_policy#tags CcLifecyclePolicy#tags}
     */
     readonly tags?: CcLifecyclePolicy.TagsProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/dlm_lifecycle_policy awscc_dlm_lifecycle_policy}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/dlm_lifecycle_policy awscc_dlm_lifecycle_policy}
 */
 export class CcLifecyclePolicy extends cdktn.TerraformResource {
 
@@ -98,7 +98,7 @@ export class CcLifecyclePolicy extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcLifecyclePolicy resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcLifecyclePolicy to import
-    * @param importFromId The id of the existing CcLifecyclePolicy that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/dlm_lifecycle_policy#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcLifecyclePolicy that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/dlm_lifecycle_policy#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcLifecyclePolicy to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -137,7 +137,7 @@ export class CcLifecyclePolicy extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/dlm_lifecycle_policy awscc_dlm_lifecycle_policy} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/dlm_lifecycle_policy awscc_dlm_lifecycle_policy} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -148,7 +148,7 @@ export class CcLifecyclePolicy extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_dlm_lifecycle_policy',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.112.0'
+                providerVersion: '1.112.1'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -1990,7 +1990,7 @@ export interface CrossRegionCopyTargetProperty {
     /**
     * The target Region, for example `us-east-1`.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/dlm_lifecycle_policy#target_region CcLifecyclePolicy#target_region}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/dlm_lifecycle_policy#target_region CcLifecyclePolicy#target_region}
     */
     readonly targetRegion?: string;
 }
@@ -2078,13 +2078,13 @@ export interface TagProperty {
     /**
     * The tag key.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/dlm_lifecycle_policy#key CcLifecyclePolicy#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/dlm_lifecycle_policy#key CcLifecyclePolicy#key}
     */
     readonly key?: string;
     /**
     * The tag value.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/dlm_lifecycle_policy#value CcLifecyclePolicy#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/dlm_lifecycle_policy#value CcLifecyclePolicy#value}
     */
     readonly value?: string;
 }
@@ -2194,19 +2194,19 @@ export interface ExclusionsProperty {
     /**
     * **[Default policies for EBS snapshots only]** Indicates whether to exclude volumes that are attached to instances as the boot volume. If you exclude boot volumes, only volumes attached as data (non-boot) volumes will be backed up by the policy. To exclude boot volumes, specify `true`.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/dlm_lifecycle_policy#exclude_boot_volumes CcLifecyclePolicy#exclude_boot_volumes}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/dlm_lifecycle_policy#exclude_boot_volumes CcLifecyclePolicy#exclude_boot_volumes}
     */
     readonly excludeBootVolumes?: boolean | cdktn.IResolvable;
     /**
     * **[Default policies for EBS-backed AMIs only]** Specifies whether to exclude volumes that have specific tags.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/dlm_lifecycle_policy#exclude_tags CcLifecyclePolicy#exclude_tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/dlm_lifecycle_policy#exclude_tags CcLifecyclePolicy#exclude_tags}
     */
     readonly excludeTags?: TagProperty[] | cdktn.IResolvable;
     /**
     * **[Default policies for EBS snapshots only]** Specifies the volume types to exclude. Volumes of the specified types will not be targeted by the policy.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/dlm_lifecycle_policy#exclude_volume_types CcLifecyclePolicy#exclude_volume_types}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/dlm_lifecycle_policy#exclude_volume_types CcLifecyclePolicy#exclude_volume_types}
     */
     readonly excludeVolumeTypes?: string[];
 }
@@ -2316,13 +2316,13 @@ export interface EncryptionConfigurationProperty {
     /**
     * The Amazon Resource Name (ARN) of the AWS KMS key to use for EBS encryption. If this parameter is not specified, the default KMS key for the account is used.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/dlm_lifecycle_policy#cmk_arn CcLifecyclePolicy#cmk_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/dlm_lifecycle_policy#cmk_arn CcLifecyclePolicy#cmk_arn}
     */
     readonly cmkArn?: string;
     /**
     * To encrypt a copy of an unencrypted snapshot when encryption by default is not enabled, enable encryption using this parameter. Copies of encrypted snapshots are encrypted, even if this parameter is `false` or when encryption by default is not enabled.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/dlm_lifecycle_policy#encrypted CcLifecyclePolicy#encrypted}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/dlm_lifecycle_policy#encrypted CcLifecyclePolicy#encrypted}
     */
     readonly encrypted?: boolean | cdktn.IResolvable;
 }
@@ -2410,13 +2410,13 @@ export interface CrossRegionCopyRetainRuleProperty {
     /**
     * The amount of time to retain a cross-Region snapshot or AMI copy. The maximum is 100 years. This is equivalent to 1200 months, 5200 weeks, or 36500 days.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/dlm_lifecycle_policy#interval CcLifecyclePolicy#interval}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/dlm_lifecycle_policy#interval CcLifecyclePolicy#interval}
     */
     readonly interval?: number;
     /**
     * The unit of time for time-based retention. For example, to retain a cross-Region copy for 3 months, specify `Interval=3` and `IntervalUnit=MONTHS`.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/dlm_lifecycle_policy#interval_unit CcLifecyclePolicy#interval_unit}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/dlm_lifecycle_policy#interval_unit CcLifecyclePolicy#interval_unit}
     */
     readonly intervalUnit?: string;
 }
@@ -2504,19 +2504,19 @@ export interface CrossRegionCopyActionProperty {
     /**
     * The encryption settings for the copied snapshot.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/dlm_lifecycle_policy#encryption_configuration CcLifecyclePolicy#encryption_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/dlm_lifecycle_policy#encryption_configuration CcLifecyclePolicy#encryption_configuration}
     */
     readonly encryptionConfiguration?: EncryptionConfigurationProperty;
     /**
     * The retention rule that indicates how long the cross-Region snapshot or AMI copies are to be retained in the destination Region.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/dlm_lifecycle_policy#retain_rule CcLifecyclePolicy#retain_rule}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/dlm_lifecycle_policy#retain_rule CcLifecyclePolicy#retain_rule}
     */
     readonly retainRule?: CrossRegionCopyRetainRuleProperty;
     /**
     * The target Region.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/dlm_lifecycle_policy#target CcLifecyclePolicy#target}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/dlm_lifecycle_policy#target CcLifecyclePolicy#target}
     */
     readonly target?: string;
 }
@@ -2648,13 +2648,13 @@ export interface ActionProperty {
     /**
     * The rule for copying shared snapshots across Regions.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/dlm_lifecycle_policy#cross_region_copy CcLifecyclePolicy#cross_region_copy}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/dlm_lifecycle_policy#cross_region_copy CcLifecyclePolicy#cross_region_copy}
     */
     readonly crossRegionCopy?: CrossRegionCopyActionProperty[] | cdktn.IResolvable;
     /**
     * A descriptive name for the action.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/dlm_lifecycle_policy#name CcLifecyclePolicy#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/dlm_lifecycle_policy#name CcLifecyclePolicy#name}
     */
     readonly name?: string;
 }
@@ -2764,7 +2764,7 @@ export interface CrossRegionCopyTargetsProperty {
     /**
     * The target Region, for example `us-east-1`.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/dlm_lifecycle_policy#target_region CcLifecyclePolicy#target_region}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/dlm_lifecycle_policy#target_region CcLifecyclePolicy#target_region}
     */
     readonly targetRegion?: string;
 }
@@ -2852,19 +2852,19 @@ export interface EventParametersProperty {
     /**
     * The snapshot description that can trigger the policy. The description pattern is specified using a regular expression. The policy runs only if a snapshot with a description that matches the specified pattern is shared with your account.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/dlm_lifecycle_policy#description_regex CcLifecyclePolicy#description_regex}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/dlm_lifecycle_policy#description_regex CcLifecyclePolicy#description_regex}
     */
     readonly descriptionRegex?: string;
     /**
     * The type of event. Currently, only snapshot sharing events are supported.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/dlm_lifecycle_policy#event_type CcLifecyclePolicy#event_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/dlm_lifecycle_policy#event_type CcLifecyclePolicy#event_type}
     */
     readonly eventType?: string;
     /**
     * The IDs of the AWS accounts that can trigger policy by sharing snapshots with your account. The policy only runs if one of the specified AWS accounts shares a snapshot with your account.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/dlm_lifecycle_policy#snapshot_owner CcLifecyclePolicy#snapshot_owner}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/dlm_lifecycle_policy#snapshot_owner CcLifecyclePolicy#snapshot_owner}
     */
     readonly snapshotOwner?: string[];
 }
@@ -2974,13 +2974,13 @@ export interface EventSourceProperty {
     /**
     * Information about the event.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/dlm_lifecycle_policy#parameters CcLifecyclePolicy#parameters}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/dlm_lifecycle_policy#parameters CcLifecyclePolicy#parameters}
     */
     readonly parameters?: EventParametersProperty;
     /**
     * The source of the event. Currently only managed Amazon EventBridge events are supported.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/dlm_lifecycle_policy#type CcLifecyclePolicy#type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/dlm_lifecycle_policy#type CcLifecyclePolicy#type}
     */
     readonly type?: string;
 }
@@ -3068,13 +3068,13 @@ export interface ExcludeTagsProperty {
     /**
     * The tag key.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/dlm_lifecycle_policy#key CcLifecyclePolicy#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/dlm_lifecycle_policy#key CcLifecyclePolicy#key}
     */
     readonly key?: string;
     /**
     * The tag value.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/dlm_lifecycle_policy#value CcLifecyclePolicy#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/dlm_lifecycle_policy#value CcLifecyclePolicy#value}
     */
     readonly value?: string;
 }
@@ -3184,19 +3184,19 @@ export interface PolicyDetailsExclusionsProperty {
     /**
     * **[Default policies for EBS snapshots only]** Indicates whether to exclude volumes that are attached to instances as the boot volume. If you exclude boot volumes, only volumes attached as data (non-boot) volumes will be backed up by the policy. To exclude boot volumes, specify `true`.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/dlm_lifecycle_policy#exclude_boot_volumes CcLifecyclePolicy#exclude_boot_volumes}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/dlm_lifecycle_policy#exclude_boot_volumes CcLifecyclePolicy#exclude_boot_volumes}
     */
     readonly excludeBootVolumes?: boolean | cdktn.IResolvable;
     /**
     * **[Default policies for EBS-backed AMIs only]** Specifies whether to exclude volumes that have specific tags.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/dlm_lifecycle_policy#exclude_tags CcLifecyclePolicy#exclude_tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/dlm_lifecycle_policy#exclude_tags CcLifecyclePolicy#exclude_tags}
     */
     readonly excludeTags?: ExcludeTagsProperty[] | cdktn.IResolvable;
     /**
     * **[Default policies for EBS snapshots only]** Specifies the volume types to exclude. Volumes of the specified types will not be targeted by the policy.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/dlm_lifecycle_policy#exclude_volume_types CcLifecyclePolicy#exclude_volume_types}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/dlm_lifecycle_policy#exclude_volume_types CcLifecyclePolicy#exclude_volume_types}
     */
     readonly excludeVolumeTypes?: string[];
 }
@@ -3306,13 +3306,13 @@ export interface ExcludeDataVolumeTagsProperty {
     /**
     * The tag key.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/dlm_lifecycle_policy#key CcLifecyclePolicy#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/dlm_lifecycle_policy#key CcLifecyclePolicy#key}
     */
     readonly key?: string;
     /**
     * The tag value.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/dlm_lifecycle_policy#value CcLifecyclePolicy#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/dlm_lifecycle_policy#value CcLifecyclePolicy#value}
     */
     readonly value?: string;
 }
@@ -3422,13 +3422,13 @@ export interface ParametersProperty {
     /**
     * **[Custom snapshot policies that target instances only]** Indicates whether to exclude the root volume from multi-volume snapshot sets. The default is `false`. If you specify `true`, then the root volumes attached to targeted instances will be excluded from the multi-volume snapshot sets created by the policy.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/dlm_lifecycle_policy#exclude_boot_volume CcLifecyclePolicy#exclude_boot_volume}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/dlm_lifecycle_policy#exclude_boot_volume CcLifecyclePolicy#exclude_boot_volume}
     */
     readonly excludeBootVolume?: boolean | cdktn.IResolvable;
     /**
     * **[Custom snapshot policies that target instances only]** The tags used to identify data (non-root) volumes to exclude from multi-volume snapshot sets. If you create a snapshot lifecycle policy that targets instances and you specify tags for this parameter, then data volumes with the specified tags that are attached to targeted instances will be excluded from the multi-volume snapshot sets created by the policy.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/dlm_lifecycle_policy#exclude_data_volume_tags CcLifecyclePolicy#exclude_data_volume_tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/dlm_lifecycle_policy#exclude_data_volume_tags CcLifecyclePolicy#exclude_data_volume_tags}
     */
     readonly excludeDataVolumeTags?: ExcludeDataVolumeTagsProperty[] | cdktn.IResolvable;
     /**
@@ -3436,7 +3436,7 @@ export interface ParametersProperty {
     * 
     * The default is `true` (instances are not rebooted).
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/dlm_lifecycle_policy#no_reboot CcLifecyclePolicy#no_reboot}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/dlm_lifecycle_policy#no_reboot CcLifecyclePolicy#no_reboot}
     */
     readonly noReboot?: boolean | cdktn.IResolvable;
 }
@@ -3546,19 +3546,19 @@ export interface RetentionArchiveTierProperty {
     /**
     * The maximum number of snapshots to retain in the archive storage tier for each volume. The count must ensure that each snapshot remains in the archive tier for at least 90 days.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/dlm_lifecycle_policy#count CcLifecyclePolicy#count}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/dlm_lifecycle_policy#count CcLifecyclePolicy#count}
     */
     readonly count?: number;
     /**
     * Specifies the period of time to retain snapshots in the archive tier. After this period expires, the snapshot is permanently deleted.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/dlm_lifecycle_policy#interval CcLifecyclePolicy#interval}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/dlm_lifecycle_policy#interval CcLifecyclePolicy#interval}
     */
     readonly interval?: number;
     /**
     * The unit of time in which to measure the **Interval**. For example, to retain snapshots in the archive tier for 6 months, specify `Interval=6` and `IntervalUnit=MONTHS`.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/dlm_lifecycle_policy#interval_unit CcLifecyclePolicy#interval_unit}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/dlm_lifecycle_policy#interval_unit CcLifecyclePolicy#interval_unit}
     */
     readonly intervalUnit?: string;
 }
@@ -3668,7 +3668,7 @@ export interface ArchiveRetainRuleProperty {
     /**
     * Information about retention period in the Amazon EBS Snapshots Archive.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/dlm_lifecycle_policy#retention_archive_tier CcLifecyclePolicy#retention_archive_tier}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/dlm_lifecycle_policy#retention_archive_tier CcLifecyclePolicy#retention_archive_tier}
     */
     readonly retentionArchiveTier?: RetentionArchiveTierProperty;
 }
@@ -3734,7 +3734,7 @@ export interface ArchiveRuleProperty {
     /**
     * Information about the retention period for the snapshot archiving rule.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/dlm_lifecycle_policy#retain_rule CcLifecyclePolicy#retain_rule}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/dlm_lifecycle_policy#retain_rule CcLifecyclePolicy#retain_rule}
     */
     readonly retainRule?: ArchiveRetainRuleProperty;
 }
@@ -3807,7 +3807,7 @@ export interface ScriptProperty {
     * 
     * Default: `true`
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/dlm_lifecycle_policy#execute_operation_on_script_failure CcLifecyclePolicy#execute_operation_on_script_failure}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/dlm_lifecycle_policy#execute_operation_on_script_failure CcLifecyclePolicy#execute_operation_on_script_failure}
     */
     readonly executeOperationOnScriptFailure?: boolean | cdktn.IResolvable;
     /**
@@ -3817,7 +3817,7 @@ export interface ScriptProperty {
     * 
     * If you are using a custom SSM document that you own, specify either the name or ARN of the SSM document. If you are using a custom SSM document that is shared with you, specify the ARN of the SSM document.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/dlm_lifecycle_policy#execution_handler CcLifecyclePolicy#execution_handler}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/dlm_lifecycle_policy#execution_handler CcLifecyclePolicy#execution_handler}
     */
     readonly executionHandler?: string;
     /**
@@ -3825,7 +3825,7 @@ export interface ScriptProperty {
     * 
     * Default: `AWS_SYSTEMS_MANAGER`
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/dlm_lifecycle_policy#execution_handler_service CcLifecyclePolicy#execution_handler_service}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/dlm_lifecycle_policy#execution_handler_service CcLifecyclePolicy#execution_handler_service}
     */
     readonly executionHandlerService?: string;
     /**
@@ -3833,7 +3833,7 @@ export interface ScriptProperty {
     * 
     * Default: 10
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/dlm_lifecycle_policy#execution_timeout CcLifecyclePolicy#execution_timeout}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/dlm_lifecycle_policy#execution_timeout CcLifecyclePolicy#execution_timeout}
     */
     readonly executionTimeout?: number;
     /**
@@ -3847,7 +3847,7 @@ export interface ScriptProperty {
     * 
     * Default: 0
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/dlm_lifecycle_policy#maximum_retry_count CcLifecyclePolicy#maximum_retry_count}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/dlm_lifecycle_policy#maximum_retry_count CcLifecyclePolicy#maximum_retry_count}
     */
     readonly maximumRetryCount?: number;
     /**
@@ -3859,7 +3859,7 @@ export interface ScriptProperty {
     * 
     * Default: PRE and POST
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/dlm_lifecycle_policy#stages CcLifecyclePolicy#stages}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/dlm_lifecycle_policy#stages CcLifecyclePolicy#stages}
     */
     readonly stages?: string[];
 }
@@ -4057,19 +4057,19 @@ export interface CreateRuleProperty {
     /**
     * The schedule, as a Cron expression. The schedule interval must be between 1 hour and 1 year.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/dlm_lifecycle_policy#cron_expression CcLifecyclePolicy#cron_expression}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/dlm_lifecycle_policy#cron_expression CcLifecyclePolicy#cron_expression}
     */
     readonly cronExpression?: string;
     /**
     * The interval between snapshots. The supported values are 1, 2, 3, 4, 6, 8, 12, and 24.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/dlm_lifecycle_policy#interval CcLifecyclePolicy#interval}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/dlm_lifecycle_policy#interval CcLifecyclePolicy#interval}
     */
     readonly interval?: number;
     /**
     * The interval unit.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/dlm_lifecycle_policy#interval_unit CcLifecyclePolicy#interval_unit}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/dlm_lifecycle_policy#interval_unit CcLifecyclePolicy#interval_unit}
     */
     readonly intervalUnit?: string;
     /**
@@ -4081,13 +4081,13 @@ export interface CreateRuleProperty {
     * 
     * Default: `CLOUD`
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/dlm_lifecycle_policy#location CcLifecyclePolicy#location}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/dlm_lifecycle_policy#location CcLifecyclePolicy#location}
     */
     readonly location?: string;
     /**
     * **[Custom snapshot policies that target instances only]** Specifies pre and/or post scripts for a snapshot lifecycle policy that targets instances. This is useful for creating application-consistent snapshots, or for performing specific administrative tasks before or after Amazon Data Lifecycle Manager initiates snapshot creation.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/dlm_lifecycle_policy#scripts CcLifecyclePolicy#scripts}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/dlm_lifecycle_policy#scripts CcLifecyclePolicy#scripts}
     */
     readonly scripts?: ScriptProperty[] | cdktn.IResolvable;
     /**
@@ -4095,7 +4095,7 @@ export interface CreateRuleProperty {
     * 
     * The operation occurs within a one-hour window following the specified time. If you do not specify a time, Amazon Data Lifecycle Manager selects a time within the next 24 hours.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/dlm_lifecycle_policy#times CcLifecyclePolicy#times}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/dlm_lifecycle_policy#times CcLifecyclePolicy#times}
     */
     readonly times?: string[];
 }
@@ -4271,13 +4271,13 @@ export interface CrossRegionCopyDeprecateRuleProperty {
     /**
     * The period after which to deprecate the cross-Region AMI copies. The period must be less than or equal to the cross-Region AMI copy retention period, and it can't be greater than 10 years. This is equivalent to 120 months, 520 weeks, or 3650 days.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/dlm_lifecycle_policy#interval CcLifecyclePolicy#interval}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/dlm_lifecycle_policy#interval CcLifecyclePolicy#interval}
     */
     readonly interval?: number;
     /**
     * The unit of time in which to measure the **Interval**. For example, to deprecate a cross-Region AMI copy after 3 months, specify `Interval=3` and `IntervalUnit=MONTHS`.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/dlm_lifecycle_policy#interval_unit CcLifecyclePolicy#interval_unit}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/dlm_lifecycle_policy#interval_unit CcLifecyclePolicy#interval_unit}
     */
     readonly intervalUnit?: string;
 }
@@ -4365,13 +4365,13 @@ export interface PolicyDetailsSchedulesCrossRegionCopyRulesRetainRuleProperty {
     /**
     * The amount of time to retain a cross-Region snapshot or AMI copy. The maximum is 100 years. This is equivalent to 1200 months, 5200 weeks, or 36500 days.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/dlm_lifecycle_policy#interval CcLifecyclePolicy#interval}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/dlm_lifecycle_policy#interval CcLifecyclePolicy#interval}
     */
     readonly interval?: number;
     /**
     * The unit of time for time-based retention. For example, to retain a cross-Region copy for 3 months, specify `Interval=3` and `IntervalUnit=MONTHS`.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/dlm_lifecycle_policy#interval_unit CcLifecyclePolicy#interval_unit}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/dlm_lifecycle_policy#interval_unit CcLifecyclePolicy#interval_unit}
     */
     readonly intervalUnit?: string;
 }
@@ -4459,43 +4459,43 @@ export interface CrossRegionCopyRuleProperty {
     /**
     * The Amazon Resource Name (ARN) of the AWS KMS key to use for EBS encryption. If this parameter is not specified, the default KMS key for the account is used.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/dlm_lifecycle_policy#cmk_arn CcLifecyclePolicy#cmk_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/dlm_lifecycle_policy#cmk_arn CcLifecyclePolicy#cmk_arn}
     */
     readonly cmkArn?: string;
     /**
     * Indicates whether to copy all user-defined tags from the source snapshot or AMI to the cross-Region copy.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/dlm_lifecycle_policy#copy_tags CcLifecyclePolicy#copy_tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/dlm_lifecycle_policy#copy_tags CcLifecyclePolicy#copy_tags}
     */
     readonly copyTags?: boolean | cdktn.IResolvable;
     /**
     * **[Custom AMI policies only]** The AMI deprecation rule for cross-Region AMI copies created by the rule.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/dlm_lifecycle_policy#deprecate_rule CcLifecyclePolicy#deprecate_rule}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/dlm_lifecycle_policy#deprecate_rule CcLifecyclePolicy#deprecate_rule}
     */
     readonly deprecateRule?: CrossRegionCopyDeprecateRuleProperty;
     /**
     * To encrypt a copy of an unencrypted snapshot if encryption by default is not enabled, enable encryption using this parameter. Copies of encrypted snapshots are encrypted, even if this parameter is `false` or if encryption by default is not enabled.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/dlm_lifecycle_policy#encrypted CcLifecyclePolicy#encrypted}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/dlm_lifecycle_policy#encrypted CcLifecyclePolicy#encrypted}
     */
     readonly encrypted?: boolean | cdktn.IResolvable;
     /**
     * The retention rule that indicates how long the cross-Region snapshot or AMI copies are to be retained in the destination Region.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/dlm_lifecycle_policy#retain_rule CcLifecyclePolicy#retain_rule}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/dlm_lifecycle_policy#retain_rule CcLifecyclePolicy#retain_rule}
     */
     readonly retainRule?: PolicyDetailsSchedulesCrossRegionCopyRulesRetainRuleProperty;
     /**
     * **[Custom snapshot policies only]** The target Region or the Amazon Resource Name (ARN) of the target Outpost for the snapshot copies.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/dlm_lifecycle_policy#target CcLifecyclePolicy#target}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/dlm_lifecycle_policy#target CcLifecyclePolicy#target}
     */
     readonly target?: string;
     /**
     * **[Custom AMI policies only]** The target Region or the Amazon Resource Name (ARN) of the target Outpost for the AMI copies.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/dlm_lifecycle_policy#target_region CcLifecyclePolicy#target_region}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/dlm_lifecycle_policy#target_region CcLifecyclePolicy#target_region}
     */
     readonly targetRegion?: string;
 }
@@ -4715,19 +4715,19 @@ export interface DeprecateRuleProperty {
     /**
     * If the schedule has a count-based retention rule, this parameter specifies the number of oldest AMIs to deprecate. The count must be less than or equal to the schedule's retention count, and it can't be greater than 1000.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/dlm_lifecycle_policy#count CcLifecyclePolicy#count}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/dlm_lifecycle_policy#count CcLifecyclePolicy#count}
     */
     readonly count?: number;
     /**
     * If the schedule has an age-based retention rule, this parameter specifies the period after which to deprecate AMIs created by the schedule. The period must be less than or equal to the schedule's retention period, and it can't be greater than 10 years. This is equivalent to 120 months, 520 weeks, or 3650 days.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/dlm_lifecycle_policy#interval CcLifecyclePolicy#interval}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/dlm_lifecycle_policy#interval CcLifecyclePolicy#interval}
     */
     readonly interval?: number;
     /**
     * The unit of time in which to measure the **Interval**.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/dlm_lifecycle_policy#interval_unit CcLifecyclePolicy#interval_unit}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/dlm_lifecycle_policy#interval_unit CcLifecyclePolicy#interval_unit}
     */
     readonly intervalUnit?: string;
 }
@@ -4837,31 +4837,31 @@ export interface FastRestoreRuleProperty {
     /**
     * The Availability Zone IDs in which to enable fast snapshot restore.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/dlm_lifecycle_policy#availability_zone_ids CcLifecyclePolicy#availability_zone_ids}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/dlm_lifecycle_policy#availability_zone_ids CcLifecyclePolicy#availability_zone_ids}
     */
     readonly availabilityZoneIds?: string[];
     /**
     * The Availability Zones in which to enable fast snapshot restore.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/dlm_lifecycle_policy#availability_zones CcLifecyclePolicy#availability_zones}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/dlm_lifecycle_policy#availability_zones CcLifecyclePolicy#availability_zones}
     */
     readonly availabilityZones?: string[];
     /**
     * The number of snapshots to be enabled with fast snapshot restore.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/dlm_lifecycle_policy#count CcLifecyclePolicy#count}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/dlm_lifecycle_policy#count CcLifecyclePolicy#count}
     */
     readonly count?: number;
     /**
     * The amount of time to enable fast snapshot restore. The maximum is 100 years. This is equivalent to 1200 months, 5200 weeks, or 36500 days.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/dlm_lifecycle_policy#interval CcLifecyclePolicy#interval}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/dlm_lifecycle_policy#interval CcLifecyclePolicy#interval}
     */
     readonly interval?: number;
     /**
     * The unit of time for enabling fast snapshot restore.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/dlm_lifecycle_policy#interval_unit CcLifecyclePolicy#interval_unit}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/dlm_lifecycle_policy#interval_unit CcLifecyclePolicy#interval_unit}
     */
     readonly intervalUnit?: string;
 }
@@ -5015,19 +5015,19 @@ export interface RetainRuleProperty {
     /**
     * The number of snapshots to retain for each volume, up to a maximum of 1000. For example if you want to retain a maximum of three snapshots, specify `3`. When the fourth snapshot is created, the oldest retained snapshot is deleted, or it is moved to the archive tier if you have specified an `ArchiveRule`.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/dlm_lifecycle_policy#count CcLifecyclePolicy#count}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/dlm_lifecycle_policy#count CcLifecyclePolicy#count}
     */
     readonly count?: number;
     /**
     * The amount of time to retain each snapshot. The maximum is 100 years. This is equivalent to 1200 months, 5200 weeks, or 36500 days.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/dlm_lifecycle_policy#interval CcLifecyclePolicy#interval}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/dlm_lifecycle_policy#interval CcLifecyclePolicy#interval}
     */
     readonly interval?: number;
     /**
     * The unit of time for time-based retention. For example, to retain snapshots for 3 months, specify `Interval=3` and `IntervalUnit=MONTHS`. Once the snapshot has been retained for 3 months, it is deleted, or it is moved to the archive tier if you have specified an `ArchiveRule`.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/dlm_lifecycle_policy#interval_unit CcLifecyclePolicy#interval_unit}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/dlm_lifecycle_policy#interval_unit CcLifecyclePolicy#interval_unit}
     */
     readonly intervalUnit?: string;
 }
@@ -5137,19 +5137,19 @@ export interface ShareRuleProperty {
     /**
     * The IDs of the AWS accounts with which to share the snapshots.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/dlm_lifecycle_policy#target_accounts CcLifecyclePolicy#target_accounts}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/dlm_lifecycle_policy#target_accounts CcLifecyclePolicy#target_accounts}
     */
     readonly targetAccounts?: string[];
     /**
     * The period after which snapshots that are shared with other AWS accounts are automatically unshared.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/dlm_lifecycle_policy#unshare_interval CcLifecyclePolicy#unshare_interval}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/dlm_lifecycle_policy#unshare_interval CcLifecyclePolicy#unshare_interval}
     */
     readonly unshareInterval?: number;
     /**
     * The unit of time for the automatic unsharing interval.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/dlm_lifecycle_policy#unshare_interval_unit CcLifecyclePolicy#unshare_interval_unit}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/dlm_lifecycle_policy#unshare_interval_unit CcLifecyclePolicy#unshare_interval_unit}
     */
     readonly unshareIntervalUnit?: string;
 }
@@ -5281,13 +5281,13 @@ export interface TagsToAddProperty {
     /**
     * The tag key.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/dlm_lifecycle_policy#key CcLifecyclePolicy#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/dlm_lifecycle_policy#key CcLifecyclePolicy#key}
     */
     readonly key?: string;
     /**
     * The tag value.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/dlm_lifecycle_policy#value CcLifecyclePolicy#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/dlm_lifecycle_policy#value CcLifecyclePolicy#value}
     */
     readonly value?: string;
 }
@@ -5397,13 +5397,13 @@ export interface VariableTagsProperty {
     /**
     * The tag key.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/dlm_lifecycle_policy#key CcLifecyclePolicy#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/dlm_lifecycle_policy#key CcLifecyclePolicy#key}
     */
     readonly key?: string;
     /**
     * The tag value.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/dlm_lifecycle_policy#value CcLifecyclePolicy#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/dlm_lifecycle_policy#value CcLifecyclePolicy#value}
     */
     readonly value?: string;
 }
@@ -5513,67 +5513,67 @@ export interface ScheduleProperty {
     /**
     * **[Custom snapshot policies that target volumes only]** The snapshot archiving rule for the schedule. When you specify an archiving rule, snapshots are automatically moved from the standard tier to the archive tier once the schedule's retention threshold is met. Snapshots are then retained in the archive tier for the archive retention period that you specify.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/dlm_lifecycle_policy#archive_rule CcLifecyclePolicy#archive_rule}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/dlm_lifecycle_policy#archive_rule CcLifecyclePolicy#archive_rule}
     */
     readonly archiveRule?: ArchiveRuleProperty;
     /**
     * Copy all user-defined tags on a source volume to snapshots of the volume created by this policy.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/dlm_lifecycle_policy#copy_tags CcLifecyclePolicy#copy_tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/dlm_lifecycle_policy#copy_tags CcLifecyclePolicy#copy_tags}
     */
     readonly copyTags?: boolean | cdktn.IResolvable;
     /**
     * The creation rule.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/dlm_lifecycle_policy#create_rule CcLifecyclePolicy#create_rule}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/dlm_lifecycle_policy#create_rule CcLifecyclePolicy#create_rule}
     */
     readonly createRule?: CreateRuleProperty;
     /**
     * Specifies a rule for copying snapshots or AMIs across Regions.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/dlm_lifecycle_policy#cross_region_copy_rules CcLifecyclePolicy#cross_region_copy_rules}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/dlm_lifecycle_policy#cross_region_copy_rules CcLifecyclePolicy#cross_region_copy_rules}
     */
     readonly crossRegionCopyRules?: CrossRegionCopyRuleProperty[] | cdktn.IResolvable;
     /**
     * **[Custom AMI policies only]** The AMI deprecation rule for the schedule.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/dlm_lifecycle_policy#deprecate_rule CcLifecyclePolicy#deprecate_rule}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/dlm_lifecycle_policy#deprecate_rule CcLifecyclePolicy#deprecate_rule}
     */
     readonly deprecateRule?: DeprecateRuleProperty;
     /**
     * **[Custom snapshot policies only]** The rule for enabling fast snapshot restore.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/dlm_lifecycle_policy#fast_restore_rule CcLifecyclePolicy#fast_restore_rule}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/dlm_lifecycle_policy#fast_restore_rule CcLifecyclePolicy#fast_restore_rule}
     */
     readonly fastRestoreRule?: FastRestoreRuleProperty;
     /**
     * The name of the schedule.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/dlm_lifecycle_policy#name CcLifecyclePolicy#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/dlm_lifecycle_policy#name CcLifecyclePolicy#name}
     */
     readonly name?: string;
     /**
     * The retention rule for snapshots or AMIs created by the policy.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/dlm_lifecycle_policy#retain_rule CcLifecyclePolicy#retain_rule}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/dlm_lifecycle_policy#retain_rule CcLifecyclePolicy#retain_rule}
     */
     readonly retainRule?: RetainRuleProperty;
     /**
     * **[Custom snapshot policies only]** The rule for sharing snapshots with other AWS accounts.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/dlm_lifecycle_policy#share_rules CcLifecyclePolicy#share_rules}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/dlm_lifecycle_policy#share_rules CcLifecyclePolicy#share_rules}
     */
     readonly shareRules?: ShareRuleProperty[] | cdktn.IResolvable;
     /**
     * The tags to apply to policy-created resources. These user-defined tags are in addition to the AWS-added lifecycle tags.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/dlm_lifecycle_policy#tags_to_add CcLifecyclePolicy#tags_to_add}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/dlm_lifecycle_policy#tags_to_add CcLifecyclePolicy#tags_to_add}
     */
     readonly tagsToAdd?: TagsToAddProperty[] | cdktn.IResolvable;
     /**
     * **[AMI policies and snapshot policies that target instances only]** A collection of key/value pairs with values determined dynamically when the policy is executed. Keys may be any valid Amazon EC2 tag key. Values must be in one of the two following formats: `$(instance-id)` or `$(timestamp)`. Variable tags are only valid for EBS Snapshot Management -- Instance policies.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/dlm_lifecycle_policy#variable_tags CcLifecyclePolicy#variable_tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/dlm_lifecycle_policy#variable_tags CcLifecyclePolicy#variable_tags}
     */
     readonly variableTags?: VariableTagsProperty[] | cdktn.IResolvable;
 }
@@ -5881,13 +5881,13 @@ export interface TargetTagsProperty {
     /**
     * The tag key.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/dlm_lifecycle_policy#key CcLifecyclePolicy#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/dlm_lifecycle_policy#key CcLifecyclePolicy#key}
     */
     readonly key?: string;
     /**
     * The tag value.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/dlm_lifecycle_policy#value CcLifecyclePolicy#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/dlm_lifecycle_policy#value CcLifecyclePolicy#value}
     */
     readonly value?: string;
 }
@@ -5997,7 +5997,7 @@ export interface PolicyDetailsProperty {
     /**
     * **[Event-based policies only]** The actions to be performed when the event-based policy is activated. You can specify only one action per policy.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/dlm_lifecycle_policy#actions CcLifecyclePolicy#actions}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/dlm_lifecycle_policy#actions CcLifecyclePolicy#actions}
     */
     readonly actions?: ActionProperty[] | cdktn.IResolvable;
     /**
@@ -6005,7 +6005,7 @@ export interface PolicyDetailsProperty {
     * 
     * Default: `false`
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/dlm_lifecycle_policy#copy_tags CcLifecyclePolicy#copy_tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/dlm_lifecycle_policy#copy_tags CcLifecyclePolicy#copy_tags}
     */
     readonly copyTags?: boolean | cdktn.IResolvable;
     /**
@@ -6013,25 +6013,25 @@ export interface PolicyDetailsProperty {
     * 
     * Default: 1
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/dlm_lifecycle_policy#create_interval CcLifecyclePolicy#create_interval}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/dlm_lifecycle_policy#create_interval CcLifecyclePolicy#create_interval}
     */
     readonly createInterval?: number;
     /**
     * **[Default policies only]** Specifies destination Regions for snapshot or AMI copies. You can specify up to 3 destination Regions. If you do not want to create cross-Region copies, omit this parameter.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/dlm_lifecycle_policy#cross_region_copy_targets CcLifecyclePolicy#cross_region_copy_targets}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/dlm_lifecycle_policy#cross_region_copy_targets CcLifecyclePolicy#cross_region_copy_targets}
     */
     readonly crossRegionCopyTargets?: CrossRegionCopyTargetsProperty[] | cdktn.IResolvable;
     /**
     * **[Event-based policies only]** The event that activates the event-based policy.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/dlm_lifecycle_policy#event_source CcLifecyclePolicy#event_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/dlm_lifecycle_policy#event_source CcLifecyclePolicy#event_source}
     */
     readonly eventSource?: EventSourceProperty;
     /**
     * **[Default policies only]** Specifies exclusion parameters for volumes or instances for which you do not want to create snapshots or AMIs. The policy will not create snapshots or AMIs for target resources that match any of the specified exclusion parameters.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/dlm_lifecycle_policy#exclusions CcLifecyclePolicy#exclusions}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/dlm_lifecycle_policy#exclusions CcLifecyclePolicy#exclusions}
     */
     readonly exclusions?: PolicyDetailsExclusionsProperty;
     /**
@@ -6039,13 +6039,13 @@ export interface PolicyDetailsProperty {
     * 
     * Default: `false`
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/dlm_lifecycle_policy#extend_deletion CcLifecyclePolicy#extend_deletion}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/dlm_lifecycle_policy#extend_deletion CcLifecyclePolicy#extend_deletion}
     */
     readonly extendDeletion?: boolean | cdktn.IResolvable;
     /**
     * **[Custom snapshot and AMI policies only]** A set of optional parameters for snapshot and AMI lifecycle policies.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/dlm_lifecycle_policy#parameters CcLifecyclePolicy#parameters}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/dlm_lifecycle_policy#parameters CcLifecyclePolicy#parameters}
     */
     readonly parameters?: ParametersProperty;
     /**
@@ -6054,7 +6054,7 @@ export interface PolicyDetailsProperty {
     * - `SIMPLIFIED` -- To create a default policy.
     * - `STANDARD` -- To create a custom policy.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/dlm_lifecycle_policy#policy_language CcLifecyclePolicy#policy_language}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/dlm_lifecycle_policy#policy_language CcLifecyclePolicy#policy_language}
     */
     readonly policyLanguage?: string;
     /**
@@ -6062,13 +6062,13 @@ export interface PolicyDetailsProperty {
     * 
     * The default is `EBS_SNAPSHOT_MANAGEMENT`.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/dlm_lifecycle_policy#policy_type CcLifecyclePolicy#policy_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/dlm_lifecycle_policy#policy_type CcLifecyclePolicy#policy_type}
     */
     readonly policyType?: string;
     /**
     * **[Custom snapshot and AMI policies only]** The location of the resources to backup. If the source resources are located in a Region, specify `CLOUD`.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/dlm_lifecycle_policy#resource_locations CcLifecyclePolicy#resource_locations}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/dlm_lifecycle_policy#resource_locations CcLifecyclePolicy#resource_locations}
     */
     readonly resourceLocations?: string[];
     /**
@@ -6077,13 +6077,13 @@ export interface PolicyDetailsProperty {
     * - To create a default policy for EBS snapshots, that creates snapshots of all volumes in the Region that do not have recent backups, specify `VOLUME`.
     * - To create a default policy for EBS-backed AMIs, that creates EBS-backed AMIs from all instances in the Region that do not have recent backups, specify `INSTANCE`.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/dlm_lifecycle_policy#resource_type CcLifecyclePolicy#resource_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/dlm_lifecycle_policy#resource_type CcLifecyclePolicy#resource_type}
     */
     readonly resourceType?: string;
     /**
     * **[Custom snapshot policies only]** The target resource type for snapshot and AMI lifecycle policies. Use `VOLUME` to create snapshots of individual volumes or use `INSTANCE` to create multi-volume snapshots from the volumes for an instance.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/dlm_lifecycle_policy#resource_types CcLifecyclePolicy#resource_types}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/dlm_lifecycle_policy#resource_types CcLifecyclePolicy#resource_types}
     */
     readonly resourceTypes?: string[];
     /**
@@ -6091,19 +6091,19 @@ export interface PolicyDetailsProperty {
     * 
     * Default: 7
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/dlm_lifecycle_policy#retain_interval CcLifecyclePolicy#retain_interval}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/dlm_lifecycle_policy#retain_interval CcLifecyclePolicy#retain_interval}
     */
     readonly retainInterval?: number;
     /**
     * **[Custom snapshot and AMI policies only]** The schedules of policy-defined actions for snapshot and AMI lifecycle policies. A policy can have up to four schedules -- one mandatory schedule and up to three optional schedules.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/dlm_lifecycle_policy#schedules CcLifecyclePolicy#schedules}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/dlm_lifecycle_policy#schedules CcLifecyclePolicy#schedules}
     */
     readonly schedules?: ScheduleProperty[] | cdktn.IResolvable;
     /**
     * **[Custom snapshot and AMI policies only]** The single tag that identifies targeted resources for this policy.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/dlm_lifecycle_policy#target_tags CcLifecyclePolicy#target_tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/dlm_lifecycle_policy#target_tags CcLifecyclePolicy#target_tags}
     */
     readonly targetTags?: TargetTagsProperty[] | cdktn.IResolvable;
 }
@@ -6499,13 +6499,13 @@ export interface TagsProperty {
     /**
     * The tag key.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/dlm_lifecycle_policy#key CcLifecyclePolicy#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/dlm_lifecycle_policy#key CcLifecyclePolicy#key}
     */
     readonly key?: string;
     /**
     * The tag value.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/dlm_lifecycle_policy#value CcLifecyclePolicy#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/dlm_lifecycle_policy#value CcLifecyclePolicy#value}
     */
     readonly value?: string;
 }

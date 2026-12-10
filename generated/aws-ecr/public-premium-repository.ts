@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ecr_public_premium_repository
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ecr_public_premium_repository
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,43 +10,43 @@ export interface CcPublicPremiumRepositoryProps extends cdktn.TerraformMetaArgum
     /**
     * The IDs of the AWS Marketplace products that grant access to the premium repository. Buyers entitled to any of these products can pull from the repository. You must own each product as an AWS Marketplace seller.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ecr_public_premium_repository#marketplace_products CcPublicPremiumRepository#marketplace_products}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ecr_public_premium_repository#marketplace_products CcPublicPremiumRepository#marketplace_products}
     */
     readonly marketplaceProducts: string[];
     /**
     * The details about the premium repository that are displayed in the Amazon ECR Public Gallery.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ecr_public_premium_repository#repository_catalog_data CcPublicPremiumRepository#repository_catalog_data}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ecr_public_premium_repository#repository_catalog_data CcPublicPremiumRepository#repository_catalog_data}
     */
     readonly repositoryCatalogData?: CcPublicPremiumRepository.RepositoryCatalogDataProperty;
     /**
     * The name to use for the premium repository. The repository name may be specified on its own (such as nginx-web-app) or it can be prepended with a namespace to group the repository into a category (such as project-a/nginx-web-app). You can't change the name after the repository is created.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ecr_public_premium_repository#repository_name CcPublicPremiumRepository#repository_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ecr_public_premium_repository#repository_name CcPublicPremiumRepository#repository_name}
     */
     readonly repositoryName: string;
     /**
     * The JSON repository policy text to apply to the premium repository. The policy controls access for the publisher's principals. It doesn't control which buyers can pull images; their AWS Marketplace entitlements do. For more information, see https://docs.aws.amazon.com/AmazonECR/latest/public/public-repository-policy-examples.html in the Amazon ECR Public User Guide.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ecr_public_premium_repository#repository_policy_text CcPublicPremiumRepository#repository_policy_text}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ecr_public_premium_repository#repository_policy_text CcPublicPremiumRepository#repository_policy_text}
     */
     readonly repositoryPolicyText?: string;
     /**
     * The state of the premium repository. In DRAFT, only the publisher can access the repository. In AVAILABLE, entitled buyers can pull from the repository and it can appear in the Amazon ECR Public Gallery. In HIDDEN, entitled buyers can still pull but the repository doesn't appear in the Gallery. You can create a repository in DRAFT or AVAILABLE, but not HIDDEN. If you don't specify a state, the repository is created in DRAFT. You can change DRAFT to AVAILABLE, and AVAILABLE to or from HIDDEN. You can't change the state back to DRAFT.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ecr_public_premium_repository#state CcPublicPremiumRepository#state}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ecr_public_premium_repository#state CcPublicPremiumRepository#state}
     */
     readonly state?: string;
     /**
     * An array of key-value pairs to apply to this resource.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ecr_public_premium_repository#tags CcPublicPremiumRepository#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ecr_public_premium_repository#tags CcPublicPremiumRepository#tags}
     */
     readonly tags?: CcPublicPremiumRepository.TagsProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ecr_public_premium_repository awscc_ecr_public_premium_repository}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ecr_public_premium_repository awscc_ecr_public_premium_repository}
 */
 export class CcPublicPremiumRepository extends cdktn.TerraformResource {
 
@@ -62,7 +62,7 @@ export class CcPublicPremiumRepository extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcPublicPremiumRepository resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcPublicPremiumRepository to import
-    * @param importFromId The id of the existing CcPublicPremiumRepository that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ecr_public_premium_repository#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcPublicPremiumRepository that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ecr_public_premium_repository#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcPublicPremiumRepository to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -81,7 +81,7 @@ export class CcPublicPremiumRepository extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ecr_public_premium_repository awscc_ecr_public_premium_repository} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ecr_public_premium_repository awscc_ecr_public_premium_repository} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -92,7 +92,7 @@ export class CcPublicPremiumRepository extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_ecr_public_premium_repository',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.112.0'
+                providerVersion: '1.112.1'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -394,37 +394,37 @@ export interface RepositoryCatalogDataProperty {
     /**
     * Provide a detailed description of the repository. Identify what is included in the repository, any licensing details, or other relevant information.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ecr_public_premium_repository#about_text CcPublicPremiumRepository#about_text}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ecr_public_premium_repository#about_text CcPublicPremiumRepository#about_text}
     */
     readonly aboutText?: string;
     /**
     * Select the system architectures that the images in your repository are compatible with.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ecr_public_premium_repository#architectures CcPublicPremiumRepository#architectures}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ecr_public_premium_repository#architectures CcPublicPremiumRepository#architectures}
     */
     readonly architectures?: string[];
     /**
     * Select up to three categories that describe the images in your repository. Categories help buyers find the repository in the Amazon ECR Public Gallery.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ecr_public_premium_repository#categories CcPublicPremiumRepository#categories}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ecr_public_premium_repository#categories CcPublicPremiumRepository#categories}
     */
     readonly categories?: string[];
     /**
     * Select the operating systems that the images in your repository are compatible with.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ecr_public_premium_repository#operating_systems CcPublicPremiumRepository#operating_systems}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ecr_public_premium_repository#operating_systems CcPublicPremiumRepository#operating_systems}
     */
     readonly operatingSystems?: string[];
     /**
     * The description of the premium repository.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ecr_public_premium_repository#repository_description CcPublicPremiumRepository#repository_description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ecr_public_premium_repository#repository_description CcPublicPremiumRepository#repository_description}
     */
     readonly repositoryDescription?: string;
     /**
     * Provide detailed information about how to use the images in the repository. This provides context, support information, and additional usage details for users of the repository.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ecr_public_premium_repository#usage_text CcPublicPremiumRepository#usage_text}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ecr_public_premium_repository#usage_text CcPublicPremiumRepository#usage_text}
     */
     readonly usageText?: string;
 }
@@ -600,13 +600,13 @@ export interface TagsProperty {
     /**
     * The key name of the tag. You can specify a value that is 1 to 127 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -. 
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ecr_public_premium_repository#key CcPublicPremiumRepository#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ecr_public_premium_repository#key CcPublicPremiumRepository#key}
     */
     readonly key?: string;
     /**
     * The value for the tag. You can specify a value that is 1 to 255 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -. 
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ecr_public_premium_repository#value CcPublicPremiumRepository#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ecr_public_premium_repository#value CcPublicPremiumRepository#value}
     */
     readonly value?: string;
 }

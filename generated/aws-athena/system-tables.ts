@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/athena_system_tables
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/athena_system_tables
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,25 +10,25 @@ export interface CcSystemTablesProps extends cdktn.TerraformMetaArguments {
     /**
     * The ARN of the customer managed AWS KMS key used to encrypt the system table data. Specify a key ARN (not an alias); the key must be in the same account and Region. The encryption choice is permanent for the account and Region: it cannot be changed or removed after creation, and it persists after this resource is deleted.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/athena_system_tables#kms_key_arn CcSystemTables#kms_key_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/athena_system_tables#kms_key_arn CcSystemTables#kms_key_arn}
     */
     readonly kmsKeyArn?: string;
     /**
     * The reserved keyword identifying the account-level System Tables configuration. The only accepted value is ALL, which enables all system tables for the account. This is the resource's primary identifier.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/athena_system_tables#table_name CcSystemTables#table_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/athena_system_tables#table_name CcSystemTables#table_name}
     */
     readonly tableName: string;
     /**
     * An array of key-value pairs to apply to the system tables configuration.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/athena_system_tables#tags CcSystemTables#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/athena_system_tables#tags CcSystemTables#tags}
     */
     readonly tags?: CcSystemTables.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/athena_system_tables awscc_athena_system_tables}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/athena_system_tables awscc_athena_system_tables}
 */
 export class CcSystemTables extends cdktn.TerraformResource {
 
@@ -44,7 +44,7 @@ export class CcSystemTables extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcSystemTables resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcSystemTables to import
-    * @param importFromId The id of the existing CcSystemTables that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/athena_system_tables#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcSystemTables that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/athena_system_tables#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcSystemTables to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -64,7 +64,7 @@ export class CcSystemTables extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/athena_system_tables awscc_athena_system_tables} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/athena_system_tables awscc_athena_system_tables} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -75,7 +75,7 @@ export class CcSystemTables extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_athena_system_tables',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.112.0'
+                providerVersion: '1.112.1'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -243,13 +243,13 @@ export interface TagProperty {
     /**
     * The tag key.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/athena_system_tables#key CcSystemTables#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/athena_system_tables#key CcSystemTables#key}
     */
     readonly key?: string;
     /**
     * The tag value.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/athena_system_tables#value CcSystemTables#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/athena_system_tables#value CcSystemTables#value}
     */
     readonly value?: string;
 }

@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/wisdom_content_association
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/wisdom_content_association
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,37 +10,37 @@ export interface CcContentAssociationProps extends cdktn.TerraformMetaArguments 
     /**
     * The identifier of the associated resource.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/wisdom_content_association#association CcContentAssociation#association}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/wisdom_content_association#association CcContentAssociation#association}
     */
     readonly association: CcContentAssociation.ContentAssociationContentsProperty;
     /**
     * The type of association.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/wisdom_content_association#association_type CcContentAssociation#association_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/wisdom_content_association#association_type CcContentAssociation#association_type}
     */
     readonly associationType: string;
     /**
     * The identifier of the content.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/wisdom_content_association#content_id CcContentAssociation#content_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/wisdom_content_association#content_id CcContentAssociation#content_id}
     */
     readonly contentId: string;
     /**
     * The identifier of the knowledge base.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/wisdom_content_association#knowledge_base_id CcContentAssociation#knowledge_base_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/wisdom_content_association#knowledge_base_id CcContentAssociation#knowledge_base_id}
     */
     readonly knowledgeBaseId: string;
     /**
     * The tags used to organize, track, or control access for this resource.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/wisdom_content_association#tags CcContentAssociation#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/wisdom_content_association#tags CcContentAssociation#tags}
     */
     readonly tags?: CcContentAssociation.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/wisdom_content_association awscc_wisdom_content_association}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/wisdom_content_association awscc_wisdom_content_association}
 */
 export class CcContentAssociation extends cdktn.TerraformResource {
 
@@ -56,7 +56,7 @@ export class CcContentAssociation extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcContentAssociation resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcContentAssociation to import
-    * @param importFromId The id of the existing CcContentAssociation that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/wisdom_content_association#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcContentAssociation that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/wisdom_content_association#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcContentAssociation to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -78,7 +78,7 @@ export class CcContentAssociation extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/wisdom_content_association awscc_wisdom_content_association} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/wisdom_content_association awscc_wisdom_content_association} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -89,7 +89,7 @@ export class CcContentAssociation extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_wisdom_content_association',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.112.0'
+                providerVersion: '1.112.1'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -364,7 +364,7 @@ export function ccContentAssociationTagPropertyToHclTerraform(struct?: CcContent
 export namespace CcContentAssociation {
 export interface AmazonConnectGuideAssociationDataProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/wisdom_content_association#flow_id CcContentAssociation#flow_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/wisdom_content_association#flow_id CcContentAssociation#flow_id}
     */
     readonly flowId?: string;
 }
@@ -428,7 +428,7 @@ export class AmazonConnectGuideAssociationDataPropertyOutputReference extends cd
 }
 export interface ContentAssociationContentsProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/wisdom_content_association#amazon_connect_guide_association CcContentAssociation#amazon_connect_guide_association}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/wisdom_content_association#amazon_connect_guide_association CcContentAssociation#amazon_connect_guide_association}
     */
     readonly amazonConnectGuideAssociation: AmazonConnectGuideAssociationDataProperty;
 }
@@ -489,11 +489,11 @@ export class ContentAssociationContentsPropertyOutputReference extends cdktn.Com
 }
 export interface TagProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/wisdom_content_association#key CcContentAssociation#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/wisdom_content_association#key CcContentAssociation#key}
     */
     readonly key?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/wisdom_content_association#value CcContentAssociation#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/wisdom_content_association#value CcContentAssociation#value}
     */
     readonly value?: string;
 }

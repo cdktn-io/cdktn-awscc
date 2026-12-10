@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/fsx_storage_virtual_machine
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/fsx_storage_virtual_machine
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,43 +10,43 @@ export interface CcStorageVirtualMachineProps extends cdktn.TerraformMetaArgumen
     /**
     * Describes the Microsoft Active Directory configuration to which the SVM is joined, if applicable.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/fsx_storage_virtual_machine#active_directory_configuration CcStorageVirtualMachine#active_directory_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/fsx_storage_virtual_machine#active_directory_configuration CcStorageVirtualMachine#active_directory_configuration}
     */
     readonly activeDirectoryConfiguration?: CcStorageVirtualMachine.ActiveDirectoryConfigurationProperty;
     /**
     * Specifies the FSx for ONTAP file system on which to create the SVM.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/fsx_storage_virtual_machine#file_system_id CcStorageVirtualMachine#file_system_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/fsx_storage_virtual_machine#file_system_id CcStorageVirtualMachine#file_system_id}
     */
     readonly fileSystemId: string;
     /**
     * The name of the SVM. Pattern: `^[^\u0000\u0085\u2028\u2029\r\n]{1,47}$`
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/fsx_storage_virtual_machine#name CcStorageVirtualMachine#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/fsx_storage_virtual_machine#name CcStorageVirtualMachine#name}
     */
     readonly name: string;
     /**
     * The security style of the root volume of the SVM. Allowed values: UNIX | NTFS | MIXED.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/fsx_storage_virtual_machine#root_volume_security_style CcStorageVirtualMachine#root_volume_security_style}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/fsx_storage_virtual_machine#root_volume_security_style CcStorageVirtualMachine#root_volume_security_style}
     */
     readonly rootVolumeSecurityStyle?: string;
     /**
     * Specifies the password to use when logging on to the SVM using a secure shell (SSH) connection to the SVM's management endpoint.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/fsx_storage_virtual_machine#svm_admin_password CcStorageVirtualMachine#svm_admin_password}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/fsx_storage_virtual_machine#svm_admin_password CcStorageVirtualMachine#svm_admin_password}
     */
     readonly svmAdminPassword?: string;
     /**
     * A list of Tag values, with a maximum of 50 elements.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/fsx_storage_virtual_machine#tags CcStorageVirtualMachine#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/fsx_storage_virtual_machine#tags CcStorageVirtualMachine#tags}
     */
     readonly tags?: CcStorageVirtualMachine.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/fsx_storage_virtual_machine awscc_fsx_storage_virtual_machine}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/fsx_storage_virtual_machine awscc_fsx_storage_virtual_machine}
 */
 export class CcStorageVirtualMachine extends cdktn.TerraformResource {
 
@@ -62,7 +62,7 @@ export class CcStorageVirtualMachine extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcStorageVirtualMachine resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcStorageVirtualMachine to import
-    * @param importFromId The id of the existing CcStorageVirtualMachine that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/fsx_storage_virtual_machine#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcStorageVirtualMachine that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/fsx_storage_virtual_machine#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcStorageVirtualMachine to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -84,7 +84,7 @@ export class CcStorageVirtualMachine extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/fsx_storage_virtual_machine awscc_fsx_storage_virtual_machine} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/fsx_storage_virtual_machine awscc_fsx_storage_virtual_machine} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -95,7 +95,7 @@ export class CcStorageVirtualMachine extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_fsx_storage_virtual_machine',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.112.0'
+                providerVersion: '1.112.1'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -446,43 +446,43 @@ export interface SelfManagedActiveDirectoryConfigurationProperty {
     /**
     * A list of IP addresses of DNS servers or domain controllers in the self-managed AD directory. Minimum: 1. Maximum: 3.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/fsx_storage_virtual_machine#dns_ips CcStorageVirtualMachine#dns_ips}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/fsx_storage_virtual_machine#dns_ips CcStorageVirtualMachine#dns_ips}
     */
     readonly dnsIps?: string[];
     /**
     * The Amazon Resource Name (ARN) of the AWS Secrets Manager secret containing the self-managed Active Directory domain join service account credentials. Minimum: 64. Maximum: 1024.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/fsx_storage_virtual_machine#domain_join_service_account_secret CcStorageVirtualMachine#domain_join_service_account_secret}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/fsx_storage_virtual_machine#domain_join_service_account_secret CcStorageVirtualMachine#domain_join_service_account_secret}
     */
     readonly domainJoinServiceAccountSecret?: string;
     /**
     * The fully qualified domain name of the self-managed AD directory, such as corp.example.com. Minimum: 1. Maximum: 255. Pattern: `^[^\u0000\u0085\u2028\u2029\r\n]{1,255}$`
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/fsx_storage_virtual_machine#domain_name CcStorageVirtualMachine#domain_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/fsx_storage_virtual_machine#domain_name CcStorageVirtualMachine#domain_name}
     */
     readonly domainName?: string;
     /**
     * The name of the domain group whose members are granted administrative privileges for the file system. Minimum: 1. Maximum: 256. Pattern: `^[^\u0000\u0085\u2028\u2029\r\n]{1,256}$`
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/fsx_storage_virtual_machine#file_system_administrators_group CcStorageVirtualMachine#file_system_administrators_group}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/fsx_storage_virtual_machine#file_system_administrators_group CcStorageVirtualMachine#file_system_administrators_group}
     */
     readonly fileSystemAdministratorsGroup?: string;
     /**
     * The fully qualified distinguished name of the organizational unit within your self-managed AD directory. Minimum: 1. Maximum: 2000. Pattern: `^[^\u0000\u0085\u2028\u2029\r\n]{1,2000}$`
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/fsx_storage_virtual_machine#organizational_unit_distinguished_name CcStorageVirtualMachine#organizational_unit_distinguished_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/fsx_storage_virtual_machine#organizational_unit_distinguished_name CcStorageVirtualMachine#organizational_unit_distinguished_name}
     */
     readonly organizationalUnitDistinguishedName?: string;
     /**
     * The password for the service account on your self-managed AD domain that Amazon FSx will use to join to your AD domain. Minimum: 1. Maximum: 256. Pattern: `^.{1,256}$`
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/fsx_storage_virtual_machine#password CcStorageVirtualMachine#password}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/fsx_storage_virtual_machine#password CcStorageVirtualMachine#password}
     */
     readonly password?: string;
     /**
     * The user name for the service account on your self-managed AD domain that Amazon FSx will use to join to your AD domain. Minimum: 1. Maximum: 256. Pattern: `^[^\u0000\u0085\u2028\u2029\r\n]{1,256}$`
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/fsx_storage_virtual_machine#user_name CcStorageVirtualMachine#user_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/fsx_storage_virtual_machine#user_name CcStorageVirtualMachine#user_name}
     */
     readonly userName?: string;
 }
@@ -680,13 +680,13 @@ export interface ActiveDirectoryConfigurationProperty {
     /**
     * The NetBIOS name of the Active Directory computer object that will be created for your SVM. Minimum values: 1. Maximum values: 15. Pattern: `^[^\u0000\u0085\u2028\u2029\r\n]{1,255}$`
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/fsx_storage_virtual_machine#net_bios_name CcStorageVirtualMachine#net_bios_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/fsx_storage_virtual_machine#net_bios_name CcStorageVirtualMachine#net_bios_name}
     */
     readonly netBiosName?: string;
     /**
     * The configuration that Amazon FSx uses to join the ONTAP storage virtual machine (SVM) to your self-managed (including on-premises) Microsoft Active Directory directory.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/fsx_storage_virtual_machine#self_managed_active_directory_configuration CcStorageVirtualMachine#self_managed_active_directory_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/fsx_storage_virtual_machine#self_managed_active_directory_configuration CcStorageVirtualMachine#self_managed_active_directory_configuration}
     */
     readonly selfManagedActiveDirectoryConfiguration?: SelfManagedActiveDirectoryConfigurationProperty;
 }
@@ -772,11 +772,11 @@ export class ActiveDirectoryConfigurationPropertyOutputReference extends cdktn.C
 }
 export interface TagProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/fsx_storage_virtual_machine#key CcStorageVirtualMachine#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/fsx_storage_virtual_machine#key CcStorageVirtualMachine#key}
     */
     readonly key?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/fsx_storage_virtual_machine#value CcStorageVirtualMachine#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/fsx_storage_virtual_machine#value CcStorageVirtualMachine#value}
     */
     readonly value?: string;
 }

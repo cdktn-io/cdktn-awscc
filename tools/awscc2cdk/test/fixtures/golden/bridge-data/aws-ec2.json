@@ -1,5 +1,5 @@
 {
-  "awsccProviderVersion": "1.112.0",
+  "awsccProviderVersion": "1.112.1",
   "formatVersion": 1,
   "module": "aws-ec2",
   "overrides": {},

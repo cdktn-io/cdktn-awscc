@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/customerprofiles_recommender_filter
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/customerprofiles_recommender_filter
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,43 +10,43 @@ export interface CcRecommenderFilterProps extends cdktn.TerraformMetaArguments {
     /**
     * The description of the recommender filter.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/customerprofiles_recommender_filter#description CcRecommenderFilter#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/customerprofiles_recommender_filter#description CcRecommenderFilter#description}
     */
     readonly description?: string;
     /**
     * The unique name of the domain.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/customerprofiles_recommender_filter#domain_name CcRecommenderFilter#domain_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/customerprofiles_recommender_filter#domain_name CcRecommenderFilter#domain_name}
     */
     readonly domainName: string;
     /**
     * The filter expression that defines which items to include or exclude from recommendations.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/customerprofiles_recommender_filter#recommender_filter_expression CcRecommenderFilter#recommender_filter_expression}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/customerprofiles_recommender_filter#recommender_filter_expression CcRecommenderFilter#recommender_filter_expression}
     */
     readonly recommenderFilterExpression: string;
     /**
     * The name of the recommender filter.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/customerprofiles_recommender_filter#recommender_filter_name CcRecommenderFilter#recommender_filter_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/customerprofiles_recommender_filter#recommender_filter_name CcRecommenderFilter#recommender_filter_name}
     */
     readonly recommenderFilterName: string;
     /**
     * The name of the recommender schema to use for this recommender filter. If not specified, the default schema is used.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/customerprofiles_recommender_filter#recommender_schema_name CcRecommenderFilter#recommender_schema_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/customerprofiles_recommender_filter#recommender_schema_name CcRecommenderFilter#recommender_schema_name}
     */
     readonly recommenderSchemaName?: string;
     /**
     * The tags used to organize, track, or control access for this resource.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/customerprofiles_recommender_filter#tags CcRecommenderFilter#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/customerprofiles_recommender_filter#tags CcRecommenderFilter#tags}
     */
     readonly tags?: CcRecommenderFilter.TagsItemsProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/customerprofiles_recommender_filter awscc_customerprofiles_recommender_filter}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/customerprofiles_recommender_filter awscc_customerprofiles_recommender_filter}
 */
 export class CcRecommenderFilter extends cdktn.TerraformResource {
 
@@ -62,7 +62,7 @@ export class CcRecommenderFilter extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcRecommenderFilter resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcRecommenderFilter to import
-    * @param importFromId The id of the existing CcRecommenderFilter that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/customerprofiles_recommender_filter#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcRecommenderFilter that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/customerprofiles_recommender_filter#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcRecommenderFilter to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -82,7 +82,7 @@ export class CcRecommenderFilter extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/customerprofiles_recommender_filter awscc_customerprofiles_recommender_filter} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/customerprofiles_recommender_filter awscc_customerprofiles_recommender_filter} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -93,7 +93,7 @@ export class CcRecommenderFilter extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_customerprofiles_recommender_filter',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.112.0'
+                providerVersion: '1.112.1'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -330,11 +330,11 @@ export function ccRecommenderFilterTagsItemsPropertyToHclTerraform(struct?: CcRe
 export namespace CcRecommenderFilter {
 export interface TagsItemsProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/customerprofiles_recommender_filter#key CcRecommenderFilter#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/customerprofiles_recommender_filter#key CcRecommenderFilter#key}
     */
     readonly key?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/customerprofiles_recommender_filter#value CcRecommenderFilter#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/customerprofiles_recommender_filter#value CcRecommenderFilter#value}
     */
     readonly value?: string;
 }

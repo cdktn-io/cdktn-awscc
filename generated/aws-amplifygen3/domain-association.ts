@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/amplifygen3_domain_association
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/amplifygen3_domain_association
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,37 +10,37 @@ export interface CcDomainAssociationProps extends cdktn.TerraformMetaArguments {
     /**
     * The name of the app.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/amplifygen3_domain_association#app_name CcDomainAssociation#app_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/amplifygen3_domain_association#app_name CcDomainAssociation#app_name}
     */
     readonly appName: string;
     /**
     * Who manages the domain's DNS records. ROUTE_53: the service creates them in a Route 53 hosted zone of the account. MANUAL: the customer creates the records. NS_DELEGATION: the service creates a hosted zone and the customer delegates the domain to its name servers.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/amplifygen3_domain_association#dns_management_type CcDomainAssociation#dns_management_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/amplifygen3_domain_association#dns_management_type CcDomainAssociation#dns_management_type}
     */
     readonly dnsManagementType: string;
     /**
     * The custom domain name.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/amplifygen3_domain_association#domain_name CcDomainAssociation#domain_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/amplifygen3_domain_association#domain_name CcDomainAssociation#domain_name}
     */
     readonly domainName: string;
     /**
     * Where requests for the domain go. Specify exactly one of Alias and Redirect.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/amplifygen3_domain_association#routing CcDomainAssociation#routing}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/amplifygen3_domain_association#routing CcDomainAssociation#routing}
     */
     readonly routing: CcDomainAssociation.RoutingProperty;
     /**
     * Tags to apply to the resource.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/amplifygen3_domain_association#tags CcDomainAssociation#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/amplifygen3_domain_association#tags CcDomainAssociation#tags}
     */
     readonly tags?: CcDomainAssociation.TagsProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/amplifygen3_domain_association awscc_amplifygen3_domain_association}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/amplifygen3_domain_association awscc_amplifygen3_domain_association}
 */
 export class CcDomainAssociation extends cdktn.TerraformResource {
 
@@ -56,7 +56,7 @@ export class CcDomainAssociation extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcDomainAssociation resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcDomainAssociation to import
-    * @param importFromId The id of the existing CcDomainAssociation that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/amplifygen3_domain_association#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcDomainAssociation that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/amplifygen3_domain_association#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcDomainAssociation to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -75,7 +75,7 @@ export class CcDomainAssociation extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/amplifygen3_domain_association awscc_amplifygen3_domain_association} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/amplifygen3_domain_association awscc_amplifygen3_domain_association} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -86,7 +86,7 @@ export class CcDomainAssociation extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_amplifygen3_domain_association',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.112.0'
+                providerVersion: '1.112.1'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -397,7 +397,7 @@ export interface AliasProperty {
     /**
     * The ARN of the alias.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/amplifygen3_domain_association#alias_arn CcDomainAssociation#alias_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/amplifygen3_domain_association#alias_arn CcDomainAssociation#alias_arn}
     */
     readonly aliasArn?: string;
 }
@@ -463,13 +463,13 @@ export interface RedirectProperty {
     /**
     * The HTTP status code of the redirect.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/amplifygen3_domain_association#status_code CcDomainAssociation#status_code}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/amplifygen3_domain_association#status_code CcDomainAssociation#status_code}
     */
     readonly statusCode?: string;
     /**
     * The URL to redirect to.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/amplifygen3_domain_association#target_url CcDomainAssociation#target_url}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/amplifygen3_domain_association#target_url CcDomainAssociation#target_url}
     */
     readonly targetUrl?: string;
 }
@@ -557,13 +557,13 @@ export interface RoutingProperty {
     /**
     * Routes the domain to an alias of an environment.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/amplifygen3_domain_association#alias CcDomainAssociation#alias}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/amplifygen3_domain_association#alias CcDomainAssociation#alias}
     */
     readonly alias?: AliasProperty;
     /**
     * Redirects requests for the domain to a URL.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/amplifygen3_domain_association#redirect CcDomainAssociation#redirect}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/amplifygen3_domain_association#redirect CcDomainAssociation#redirect}
     */
     readonly redirect?: RedirectProperty;
 }
@@ -651,13 +651,13 @@ export interface TagsProperty {
     /**
     * The tag key.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/amplifygen3_domain_association#key CcDomainAssociation#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/amplifygen3_domain_association#key CcDomainAssociation#key}
     */
     readonly key?: string;
     /**
     * The tag value.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/amplifygen3_domain_association#value CcDomainAssociation#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/amplifygen3_domain_association#value CcDomainAssociation#value}
     */
     readonly value?: string;
 }

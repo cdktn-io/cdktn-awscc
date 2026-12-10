@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/apiportal_product_display_order
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/apiportal_product_display_order
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,31 +10,31 @@ export interface CcProductDisplayOrderProps extends cdktn.TerraformMetaArguments
     /**
     * Sectioned arrangement of ProductApiPage ARNs.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/apiportal_product_display_order#contents CcProductDisplayOrder#contents}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/apiportal_product_display_order#contents CcProductDisplayOrder#contents}
     */
     readonly contents?: CcProductDisplayOrder.ContentsProperty[] | cdktn.IResolvable;
     /**
     * ARN of the ProductPage rendered as the overview/landing page.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/apiportal_product_display_order#overview_page_arn CcProductDisplayOrder#overview_page_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/apiportal_product_display_order#overview_page_arn CcProductDisplayOrder#overview_page_arn}
     */
     readonly overviewPageArn?: string;
     /**
     * The identifier of the parent Product. Singleton key for this CFN type.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/apiportal_product_display_order#product_id CcProductDisplayOrder#product_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/apiportal_product_display_order#product_id CcProductDisplayOrder#product_id}
     */
     readonly productId: string;
     /**
     * Top-level ProductPage ARNs in display order.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/apiportal_product_display_order#product_page_arns CcProductDisplayOrder#product_page_arns}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/apiportal_product_display_order#product_page_arns CcProductDisplayOrder#product_page_arns}
     */
     readonly productPageArns?: string[];
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/apiportal_product_display_order awscc_apiportal_product_display_order}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/apiportal_product_display_order awscc_apiportal_product_display_order}
 */
 export class CcProductDisplayOrder extends cdktn.TerraformResource {
 
@@ -50,7 +50,7 @@ export class CcProductDisplayOrder extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcProductDisplayOrder resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcProductDisplayOrder to import
-    * @param importFromId The id of the existing CcProductDisplayOrder that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/apiportal_product_display_order#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcProductDisplayOrder that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/apiportal_product_display_order#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcProductDisplayOrder to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -69,7 +69,7 @@ export class CcProductDisplayOrder extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/apiportal_product_display_order awscc_apiportal_product_display_order} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/apiportal_product_display_order awscc_apiportal_product_display_order} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -80,7 +80,7 @@ export class CcProductDisplayOrder extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_apiportal_product_display_order',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.112.0'
+                providerVersion: '1.112.1'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -262,11 +262,11 @@ export interface ContentsProperty {
     /**
     * Ordered ProductApiPage ARNs shown under this section. Required; use an empty list for a placeholder section.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/apiportal_product_display_order#product_api_page_arns CcProductDisplayOrder#product_api_page_arns}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/apiportal_product_display_order#product_api_page_arns CcProductDisplayOrder#product_api_page_arns}
     */
     readonly productApiPageArns?: string[];
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/apiportal_product_display_order#section_name CcProductDisplayOrder#section_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/apiportal_product_display_order#section_name CcProductDisplayOrder#section_name}
     */
     readonly sectionName?: string;
 }

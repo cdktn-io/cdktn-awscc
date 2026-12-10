@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/personalize_campaign
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/personalize_campaign
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,37 +10,37 @@ export interface CcCampaignProps extends cdktn.TerraformMetaArguments {
     /**
     * The configuration details of a campaign.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/personalize_campaign#campaign_config CcCampaign#campaign_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/personalize_campaign#campaign_config CcCampaign#campaign_config}
     */
     readonly campaignConfig?: CcCampaign.CampaignConfigProperty;
     /**
     * Specifies the requested minimum provisioned transactions per second.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/personalize_campaign#min_provisioned_tps CcCampaign#min_provisioned_tps}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/personalize_campaign#min_provisioned_tps CcCampaign#min_provisioned_tps}
     */
     readonly minProvisionedTps?: number;
     /**
     * The name of the campaign.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/personalize_campaign#name CcCampaign#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/personalize_campaign#name CcCampaign#name}
     */
     readonly name: string;
     /**
     * The ARN of the solution version to deploy.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/personalize_campaign#solution_version_arn CcCampaign#solution_version_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/personalize_campaign#solution_version_arn CcCampaign#solution_version_arn}
     */
     readonly solutionVersionArn: string;
     /**
     * Tags to associate with the campaign.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/personalize_campaign#tags CcCampaign#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/personalize_campaign#tags CcCampaign#tags}
     */
     readonly tags?: CcCampaign.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/personalize_campaign awscc_personalize_campaign}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/personalize_campaign awscc_personalize_campaign}
 */
 export class CcCampaign extends cdktn.TerraformResource {
 
@@ -56,7 +56,7 @@ export class CcCampaign extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcCampaign resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcCampaign to import
-    * @param importFromId The id of the existing CcCampaign that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/personalize_campaign#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcCampaign that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/personalize_campaign#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcCampaign to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -77,7 +77,7 @@ export class CcCampaign extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/personalize_campaign awscc_personalize_campaign} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/personalize_campaign awscc_personalize_campaign} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -88,7 +88,7 @@ export class CcCampaign extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_personalize_campaign',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.112.0'
+                providerVersion: '1.112.1'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -362,25 +362,25 @@ export interface CampaignConfigProperty {
     /**
     * Whether metadata with recommendations is enabled for the campaign.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/personalize_campaign#enable_metadata_with_recommendations CcCampaign#enable_metadata_with_recommendations}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/personalize_campaign#enable_metadata_with_recommendations CcCampaign#enable_metadata_with_recommendations}
     */
     readonly enableMetadataWithRecommendations?: boolean | cdktn.IResolvable;
     /**
     * Specifies the exploration configuration hyperparameters.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/personalize_campaign#item_exploration_config CcCampaign#item_exploration_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/personalize_campaign#item_exploration_config CcCampaign#item_exploration_config}
     */
     readonly itemExplorationConfig?: { [key: string]: string };
     /**
     * A map of ranking influence values for POPULARITY and FRESHNESS.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/personalize_campaign#ranking_influence CcCampaign#ranking_influence}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/personalize_campaign#ranking_influence CcCampaign#ranking_influence}
     */
     readonly rankingInfluence?: { [key: string]: number };
     /**
     * Whether the campaign automatically updates to use the latest solution version.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/personalize_campaign#sync_with_latest_solution_version CcCampaign#sync_with_latest_solution_version}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/personalize_campaign#sync_with_latest_solution_version CcCampaign#sync_with_latest_solution_version}
     */
     readonly syncWithLatestSolutionVersion?: boolean | cdktn.IResolvable;
 }
@@ -512,13 +512,13 @@ export interface TagProperty {
     /**
     * The key name of the tag.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/personalize_campaign#key CcCampaign#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/personalize_campaign#key CcCampaign#key}
     */
     readonly key?: string;
     /**
     * The value for the tag.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/personalize_campaign#value CcCampaign#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/personalize_campaign#value CcCampaign#value}
     */
     readonly value?: string;
 }

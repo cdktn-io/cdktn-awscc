@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/comprehend_entity_recognizer_endpoint
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/comprehend_entity_recognizer_endpoint
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,43 +10,43 @@ export interface CcEntityRecognizerEndpointProps extends cdktn.TerraformMetaArgu
     /**
     * The Amazon Resource Name (ARN) of the IAM role that grants Amazon Comprehend read access to trained custom models encrypted with a customer managed key (ModelKmsKeyId).
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/comprehend_entity_recognizer_endpoint#data_access_role_arn CcEntityRecognizerEndpoint#data_access_role_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/comprehend_entity_recognizer_endpoint#data_access_role_arn CcEntityRecognizerEndpoint#data_access_role_arn}
     */
     readonly dataAccessRoleArn?: string;
     /**
     * The desired number of inference units to be used by the model. Each inference unit represents throughput of 100 characters per second.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/comprehend_entity_recognizer_endpoint#desired_inference_units CcEntityRecognizerEndpoint#desired_inference_units}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/comprehend_entity_recognizer_endpoint#desired_inference_units CcEntityRecognizerEndpoint#desired_inference_units}
     */
     readonly desiredInferenceUnits: number;
     /**
     * The name of the endpoint. The name must be unique within the AWS Region and account.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/comprehend_entity_recognizer_endpoint#endpoint_name CcEntityRecognizerEndpoint#endpoint_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/comprehend_entity_recognizer_endpoint#endpoint_name CcEntityRecognizerEndpoint#endpoint_name}
     */
     readonly endpointName: string;
     /**
     * The Amazon Resource Name (ARN) of the flywheel to which the endpoint is attached.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/comprehend_entity_recognizer_endpoint#flywheel_arn CcEntityRecognizerEndpoint#flywheel_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/comprehend_entity_recognizer_endpoint#flywheel_arn CcEntityRecognizerEndpoint#flywheel_arn}
     */
     readonly flywheelArn?: string;
     /**
     * The Amazon Resource Name (ARN) of the entity recognizer model to which the endpoint is attached.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/comprehend_entity_recognizer_endpoint#model_arn CcEntityRecognizerEndpoint#model_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/comprehend_entity_recognizer_endpoint#model_arn CcEntityRecognizerEndpoint#model_arn}
     */
     readonly modelArn?: string;
     /**
     * Tags associated with the endpoint being created.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/comprehend_entity_recognizer_endpoint#tags CcEntityRecognizerEndpoint#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/comprehend_entity_recognizer_endpoint#tags CcEntityRecognizerEndpoint#tags}
     */
     readonly tags?: CcEntityRecognizerEndpoint.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/comprehend_entity_recognizer_endpoint awscc_comprehend_entity_recognizer_endpoint}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/comprehend_entity_recognizer_endpoint awscc_comprehend_entity_recognizer_endpoint}
 */
 export class CcEntityRecognizerEndpoint extends cdktn.TerraformResource {
 
@@ -62,7 +62,7 @@ export class CcEntityRecognizerEndpoint extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcEntityRecognizerEndpoint resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcEntityRecognizerEndpoint to import
-    * @param importFromId The id of the existing CcEntityRecognizerEndpoint that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/comprehend_entity_recognizer_endpoint#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcEntityRecognizerEndpoint that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/comprehend_entity_recognizer_endpoint#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcEntityRecognizerEndpoint to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -82,7 +82,7 @@ export class CcEntityRecognizerEndpoint extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/comprehend_entity_recognizer_endpoint awscc_comprehend_entity_recognizer_endpoint} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/comprehend_entity_recognizer_endpoint awscc_comprehend_entity_recognizer_endpoint} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -93,7 +93,7 @@ export class CcEntityRecognizerEndpoint extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_comprehend_entity_recognizer_endpoint',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.112.0'
+                providerVersion: '1.112.1'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -345,13 +345,13 @@ export interface TagProperty {
     /**
     * The initial part of a key-value pair that forms a tag associated with a given resource.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/comprehend_entity_recognizer_endpoint#key CcEntityRecognizerEndpoint#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/comprehend_entity_recognizer_endpoint#key CcEntityRecognizerEndpoint#key}
     */
     readonly key?: string;
     /**
     * The second part of a key-value pair that forms a tag associated with a given resource.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/comprehend_entity_recognizer_endpoint#value CcEntityRecognizerEndpoint#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/comprehend_entity_recognizer_endpoint#value CcEntityRecognizerEndpoint#value}
     */
     readonly value?: string;
 }

@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_endpoint_policy
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/sagemaker_endpoint_policy
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,19 +10,19 @@ export interface CcEndpointPolicyProps extends cdktn.TerraformMetaArguments {
     /**
     * The Amazon Resource Name (ARN) of the endpoint the policy is attached to. The endpoint must be in the same account and Region as the stack.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_endpoint_policy#endpoint_arn CcEndpointPolicy#endpoint_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/sagemaker_endpoint_policy#endpoint_arn CcEndpointPolicy#endpoint_arn}
     */
     readonly endpointArn: string;
     /**
     * The resource policy document, as a JSON object. The service returns the document in its canonical form, so specify principals as full ARNs (for example arn:aws:iam::111122223333:root) and keep the form the service returns, to avoid drift.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_endpoint_policy#policy_document CcEndpointPolicy#policy_document}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/sagemaker_endpoint_policy#policy_document CcEndpointPolicy#policy_document}
     */
     readonly policyDocument: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_endpoint_policy awscc_sagemaker_endpoint_policy}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/sagemaker_endpoint_policy awscc_sagemaker_endpoint_policy}
 */
 export class CcEndpointPolicy extends cdktn.TerraformResource {
 
@@ -38,7 +38,7 @@ export class CcEndpointPolicy extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcEndpointPolicy resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcEndpointPolicy to import
-    * @param importFromId The id of the existing CcEndpointPolicy that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_endpoint_policy#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcEndpointPolicy that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/sagemaker_endpoint_policy#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcEndpointPolicy to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -57,7 +57,7 @@ export class CcEndpointPolicy extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_endpoint_policy awscc_sagemaker_endpoint_policy} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/sagemaker_endpoint_policy awscc_sagemaker_endpoint_policy} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -68,7 +68,7 @@ export class CcEndpointPolicy extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_sagemaker_endpoint_policy',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.112.0'
+                providerVersion: '1.112.1'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,

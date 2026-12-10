@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/osis_pipeline_endpoint
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/osis_pipeline_endpoint
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,19 +10,19 @@ export interface CcPipelineEndpointProps extends cdktn.TerraformMetaArguments {
     /**
     * The Amazon Resource Name (ARN) of the pipeline to create the endpoint for.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/osis_pipeline_endpoint#pipeline_arn CcPipelineEndpoint#pipeline_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/osis_pipeline_endpoint#pipeline_arn CcPipelineEndpoint#pipeline_arn}
     */
     readonly pipelineArn: string;
     /**
     * Configuration settings for the VPC endpoint.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/osis_pipeline_endpoint#vpc_options CcPipelineEndpoint#vpc_options}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/osis_pipeline_endpoint#vpc_options CcPipelineEndpoint#vpc_options}
     */
     readonly vpcOptions: CcPipelineEndpoint.VpcOptionsProperty;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/osis_pipeline_endpoint awscc_osis_pipeline_endpoint}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/osis_pipeline_endpoint awscc_osis_pipeline_endpoint}
 */
 export class CcPipelineEndpoint extends cdktn.TerraformResource {
 
@@ -38,7 +38,7 @@ export class CcPipelineEndpoint extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcPipelineEndpoint resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcPipelineEndpoint to import
-    * @param importFromId The id of the existing CcPipelineEndpoint that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/osis_pipeline_endpoint#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcPipelineEndpoint that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/osis_pipeline_endpoint#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcPipelineEndpoint to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -58,7 +58,7 @@ export class CcPipelineEndpoint extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/osis_pipeline_endpoint awscc_osis_pipeline_endpoint} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/osis_pipeline_endpoint awscc_osis_pipeline_endpoint} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -69,7 +69,7 @@ export class CcPipelineEndpoint extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_osis_pipeline_endpoint',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.112.0'
+                providerVersion: '1.112.1'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -225,13 +225,13 @@ export interface VpcOptionsProperty {
     /**
     * A list of security group IDs that control network access to the pipeline endpoint.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/osis_pipeline_endpoint#security_group_ids CcPipelineEndpoint#security_group_ids}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/osis_pipeline_endpoint#security_group_ids CcPipelineEndpoint#security_group_ids}
     */
     readonly securityGroupIds?: string[];
     /**
     * A list of subnet IDs where the pipeline endpoint network interfaces are created.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/osis_pipeline_endpoint#subnet_ids CcPipelineEndpoint#subnet_ids}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/osis_pipeline_endpoint#subnet_ids CcPipelineEndpoint#subnet_ids}
     */
     readonly subnetIds?: string[];
 }

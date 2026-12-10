@@ -122,7 +122,7 @@ describe("auto-extend: an unmapped CFN namespace gets modulePartsFromNamespace(n
 });
 
 describe("generated/scope-map.effective.json", () => {
-  it("is committed and equals the vendored map: awscc 1.112.0 needs no auto-extended entry", () => {
+  it("is committed and equals the vendored map: awscc 1.112.1 needs no auto-extended entry", () => {
     expect(fs.existsSync(effectiveScopeMapPath)).toBe(true);
     const eff = JSON.parse(fs.readFileSync(effectiveScopeMapPath, "utf8"));
     const extended = Object.entries(eff).filter(([, v]: any) => v?.autoExtended === true);

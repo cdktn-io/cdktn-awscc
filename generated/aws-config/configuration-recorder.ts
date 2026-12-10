@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/config_configuration_recorder
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/config_configuration_recorder
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,37 +10,37 @@ export interface CcConfigurationRecorderProps extends cdktn.TerraformMetaArgumen
     /**
     * The name of the configuration recorder. By default, AWS Config assigns the name "default" when creating the configuration recorder. To change the configuration recorder name, you must use the DeleteConfigurationRecorder action to delete your current configuration recorder, and then you must use the PutConfigurationRecorder command to create a configuration recorder that has the desired name.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/config_configuration_recorder#name CcConfigurationRecorder#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/config_configuration_recorder#name CcConfigurationRecorder#name}
     */
     readonly name?: string;
     /**
     * Specifies which resource types are in scope for the configuration recorder to record.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/config_configuration_recorder#recording_group CcConfigurationRecorder#recording_group}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/config_configuration_recorder#recording_group CcConfigurationRecorder#recording_group}
     */
     readonly recordingGroup?: CcConfigurationRecorder.RecordingGroupProperty;
     /**
     * Specifies the default recording frequency for the configuration recorder.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/config_configuration_recorder#recording_mode CcConfigurationRecorder#recording_mode}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/config_configuration_recorder#recording_mode CcConfigurationRecorder#recording_mode}
     */
     readonly recordingMode?: CcConfigurationRecorder.RecordingModeProperty;
     /**
     * The Amazon Resource Name (ARN) of the role that allows AWS Config to read S3 objects.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/config_configuration_recorder#role_arn CcConfigurationRecorder#role_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/config_configuration_recorder#role_arn CcConfigurationRecorder#role_arn}
     */
     readonly roleArn: string;
     /**
     * Defaults to 'true'. Controls whether the recorder starts recording after the create operation. Set this to 'false' for development and testing purposes.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/config_configuration_recorder#started_on_create CcConfigurationRecorder#started_on_create}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/config_configuration_recorder#started_on_create CcConfigurationRecorder#started_on_create}
     */
     readonly startedOnCreate?: boolean | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/config_configuration_recorder awscc_config_configuration_recorder}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/config_configuration_recorder awscc_config_configuration_recorder}
 */
 export class CcConfigurationRecorder extends cdktn.TerraformResource {
 
@@ -56,7 +56,7 @@ export class CcConfigurationRecorder extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcConfigurationRecorder resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcConfigurationRecorder to import
-    * @param importFromId The id of the existing CcConfigurationRecorder that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/config_configuration_recorder#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcConfigurationRecorder that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/config_configuration_recorder#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcConfigurationRecorder to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -80,7 +80,7 @@ export class CcConfigurationRecorder extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/config_configuration_recorder awscc_config_configuration_recorder} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/config_configuration_recorder awscc_config_configuration_recorder} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -91,7 +91,7 @@ export class CcConfigurationRecorder extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_config_configuration_recorder',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.112.0'
+                providerVersion: '1.112.1'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -464,7 +464,7 @@ export interface ExclusionByResourceTypesProperty {
     /**
     * A comma-separated list of resource types to exclude from recording by the configuration recorder.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/config_configuration_recorder#resource_types CcConfigurationRecorder#resource_types}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/config_configuration_recorder#resource_types CcConfigurationRecorder#resource_types}
     */
     readonly resourceTypes?: string[];
 }
@@ -528,7 +528,7 @@ export class ExclusionByResourceTypesPropertyOutputReference extends cdktn.Compl
 }
 export interface RecordingStrategyProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/config_configuration_recorder#use_only CcConfigurationRecorder#use_only}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/config_configuration_recorder#use_only CcConfigurationRecorder#use_only}
     */
     readonly useOnly?: string;
 }
@@ -594,31 +594,31 @@ export interface RecordingGroupProperty {
     /**
     * Specifies whether AWS Config records configuration changes for all supported resource types, excluding the global IAM resource types.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/config_configuration_recorder#all_supported CcConfigurationRecorder#all_supported}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/config_configuration_recorder#all_supported CcConfigurationRecorder#all_supported}
     */
     readonly allSupported?: boolean | cdktn.IResolvable;
     /**
     * An object that specifies how AWS Config excludes resource types from being recorded by the configuration recorder.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/config_configuration_recorder#exclusion_by_resource_types CcConfigurationRecorder#exclusion_by_resource_types}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/config_configuration_recorder#exclusion_by_resource_types CcConfigurationRecorder#exclusion_by_resource_types}
     */
     readonly exclusionByResourceTypes?: ExclusionByResourceTypesProperty;
     /**
     * This option is a bundle which only applies to the global IAM resource types: IAM users, groups, roles, and customer managed policies. 
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/config_configuration_recorder#include_global_resource_types CcConfigurationRecorder#include_global_resource_types}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/config_configuration_recorder#include_global_resource_types CcConfigurationRecorder#include_global_resource_types}
     */
     readonly includeGlobalResourceTypes?: boolean | cdktn.IResolvable;
     /**
     * An object that specifies the recording strategy for the configuration recorder.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/config_configuration_recorder#recording_strategy CcConfigurationRecorder#recording_strategy}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/config_configuration_recorder#recording_strategy CcConfigurationRecorder#recording_strategy}
     */
     readonly recordingStrategy?: RecordingStrategyProperty;
     /**
     * A comma-separated list that specifies which resource types AWS Config records.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/config_configuration_recorder#resource_types CcConfigurationRecorder#resource_types}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/config_configuration_recorder#resource_types CcConfigurationRecorder#resource_types}
     */
     readonly resourceTypes?: string[];
 }
@@ -772,19 +772,19 @@ export interface RecordingModeOverrideProperty {
     /**
     * A description that you provide for the override.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/config_configuration_recorder#description CcConfigurationRecorder#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/config_configuration_recorder#description CcConfigurationRecorder#description}
     */
     readonly description?: string;
     /**
     * The recording frequency that will be applied to all the resource types specified in the override.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/config_configuration_recorder#recording_frequency CcConfigurationRecorder#recording_frequency}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/config_configuration_recorder#recording_frequency CcConfigurationRecorder#recording_frequency}
     */
     readonly recordingFrequency?: string;
     /**
     * A comma-separated list that specifies which resource types AWS Config includes in the override.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/config_configuration_recorder#resource_types CcConfigurationRecorder#resource_types}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/config_configuration_recorder#resource_types CcConfigurationRecorder#resource_types}
     */
     readonly resourceTypes?: string[];
 }
@@ -916,13 +916,13 @@ export interface RecordingModeProperty {
     /**
     * The default recording frequency that AWS Config uses to record configuration changes.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/config_configuration_recorder#recording_frequency CcConfigurationRecorder#recording_frequency}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/config_configuration_recorder#recording_frequency CcConfigurationRecorder#recording_frequency}
     */
     readonly recordingFrequency?: string;
     /**
     * An array of 'RecordingModeOverride' objects for you to specify your overrides for the recording mode. 
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/config_configuration_recorder#recording_mode_overrides CcConfigurationRecorder#recording_mode_overrides}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/config_configuration_recorder#recording_mode_overrides CcConfigurationRecorder#recording_mode_overrides}
     */
     readonly recordingModeOverrides?: RecordingModeOverrideProperty[] | cdktn.IResolvable;
 }

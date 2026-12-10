@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/devopsagent_agent_space
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/devopsagent_agent_space
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,47 +10,47 @@ export interface CcAgentSpaceProps extends cdktn.TerraformMetaArguments {
     /**
     * The description of the AgentSpace.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/devopsagent_agent_space#description CcAgentSpace#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/devopsagent_agent_space#description CcAgentSpace#description}
     */
     readonly description?: string;
     /**
     * The ARN of the KMS key to use for encryption.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/devopsagent_agent_space#kms_key_arn CcAgentSpace#kms_key_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/devopsagent_agent_space#kms_key_arn CcAgentSpace#kms_key_arn}
     */
     readonly kmsKeyArn?: string;
     /**
     * The locale for the AgentSpace, which determines the language used in agent responses.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/devopsagent_agent_space#locale CcAgentSpace#locale}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/devopsagent_agent_space#locale CcAgentSpace#locale}
     */
     readonly locale?: string;
     /**
     * The name of the AgentSpace.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/devopsagent_agent_space#name CcAgentSpace#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/devopsagent_agent_space#name CcAgentSpace#name}
     */
     readonly name: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/devopsagent_agent_space#operator_app CcAgentSpace#operator_app}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/devopsagent_agent_space#operator_app CcAgentSpace#operator_app}
     */
     readonly operatorApp?: CcAgentSpace.OperatorAppProperty;
     /**
     * Preferences that configure behavior of this AgentSpace. This container fully owns the AgentSpace preferences: the properties supplied here replace the stored preferences in their entirety, and omitting the Preferences container reverts all preferences to their service defaults.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/devopsagent_agent_space#preferences CcAgentSpace#preferences}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/devopsagent_agent_space#preferences CcAgentSpace#preferences}
     */
     readonly preferences?: CcAgentSpace.PreferencesProperty;
     /**
     * An array of key-value pairs to apply to this resource.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/devopsagent_agent_space#tags CcAgentSpace#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/devopsagent_agent_space#tags CcAgentSpace#tags}
     */
     readonly tags?: CcAgentSpace.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/devopsagent_agent_space awscc_devopsagent_agent_space}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/devopsagent_agent_space awscc_devopsagent_agent_space}
 */
 export class CcAgentSpace extends cdktn.TerraformResource {
 
@@ -66,7 +66,7 @@ export class CcAgentSpace extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcAgentSpace resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcAgentSpace to import
-    * @param importFromId The id of the existing CcAgentSpace that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/devopsagent_agent_space#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcAgentSpace that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/devopsagent_agent_space#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcAgentSpace to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -91,7 +91,7 @@ export class CcAgentSpace extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/devopsagent_agent_space awscc_devopsagent_agent_space} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/devopsagent_agent_space awscc_devopsagent_agent_space} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -102,7 +102,7 @@ export class CcAgentSpace extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_devopsagent_agent_space',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.112.0'
+                providerVersion: '1.112.1'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -573,7 +573,7 @@ export function ccAgentSpaceTagPropertyToHclTerraform(struct?: CcAgentSpace.TagP
 export namespace CcAgentSpace {
 export interface IamAuthConfigurationProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/devopsagent_agent_space#operator_app_role_arn CcAgentSpace#operator_app_role_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/devopsagent_agent_space#operator_app_role_arn CcAgentSpace#operator_app_role_arn}
     */
     readonly operatorAppRoleArn?: string;
 }
@@ -647,11 +647,11 @@ export class IamAuthConfigurationPropertyOutputReference extends cdktn.ComplexOb
 }
 export interface IdcAuthConfigurationProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/devopsagent_agent_space#idc_instance_arn CcAgentSpace#idc_instance_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/devopsagent_agent_space#idc_instance_arn CcAgentSpace#idc_instance_arn}
     */
     readonly idcInstanceArn?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/devopsagent_agent_space#operator_app_role_arn CcAgentSpace#operator_app_role_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/devopsagent_agent_space#operator_app_role_arn CcAgentSpace#operator_app_role_arn}
     */
     readonly operatorAppRoleArn?: string;
 }
@@ -754,31 +754,31 @@ export interface IdpAuthConfigurationProperty {
     /**
     * The OIDC client identifier for the external identity provider application.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/devopsagent_agent_space#client_id CcAgentSpace#client_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/devopsagent_agent_space#client_id CcAgentSpace#client_id}
     */
     readonly clientId?: string;
     /**
     * The OIDC client secret for the external identity provider application. Use a Secrets Manager dynamic reference to avoid storing the secret in the template.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/devopsagent_agent_space#client_secret CcAgentSpace#client_secret}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/devopsagent_agent_space#client_secret CcAgentSpace#client_secret}
     */
     readonly clientSecret?: string;
     /**
     * The OIDC issuer URL for the external identity provider.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/devopsagent_agent_space#issuer_url CcAgentSpace#issuer_url}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/devopsagent_agent_space#issuer_url CcAgentSpace#issuer_url}
     */
     readonly issuerUrl?: string;
     /**
     * The IAM role that Operator App users assume to access DevOps Agent APIs.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/devopsagent_agent_space#operator_app_role_arn CcAgentSpace#operator_app_role_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/devopsagent_agent_space#operator_app_role_arn CcAgentSpace#operator_app_role_arn}
     */
     readonly operatorAppRoleArn?: string;
     /**
     * The external identity provider type.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/devopsagent_agent_space#provider CcAgentSpace#provider}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/devopsagent_agent_space#provider CcAgentSpace#provider}
     */
     readonly provider?: string;
 }
@@ -945,17 +945,17 @@ export class IdpAuthConfigurationPropertyOutputReference extends cdktn.ComplexOb
 }
 export interface OperatorAppProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/devopsagent_agent_space#iam CcAgentSpace#iam}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/devopsagent_agent_space#iam CcAgentSpace#iam}
     */
     readonly iam?: IamAuthConfigurationProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/devopsagent_agent_space#idc CcAgentSpace#idc}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/devopsagent_agent_space#idc CcAgentSpace#idc}
     */
     readonly idc?: IdcAuthConfigurationProperty;
     /**
     * External identity provider configuration for the Operator App.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/devopsagent_agent_space#idp CcAgentSpace#idp}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/devopsagent_agent_space#idp CcAgentSpace#idp}
     */
     readonly idp?: IdpAuthConfigurationProperty;
 }
@@ -1065,7 +1065,7 @@ export interface PreferencesProperty {
     /**
     * Indicates whether elevated directed actions are permitted in this AgentSpace. Defaults to false when not set.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/devopsagent_agent_space#elevated_actions_enabled CcAgentSpace#elevated_actions_enabled}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/devopsagent_agent_space#elevated_actions_enabled CcAgentSpace#elevated_actions_enabled}
     */
     readonly elevatedActionsEnabled?: boolean | cdktn.IResolvable;
 }
@@ -1131,13 +1131,13 @@ export interface TagProperty {
     /**
     * The key name of the tag.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/devopsagent_agent_space#key CcAgentSpace#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/devopsagent_agent_space#key CcAgentSpace#key}
     */
     readonly key?: string;
     /**
     * The value for the tag.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/devopsagent_agent_space#value CcAgentSpace#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/devopsagent_agent_space#value CcAgentSpace#value}
     */
     readonly value?: string;
 }

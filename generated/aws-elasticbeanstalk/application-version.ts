@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/elasticbeanstalk_application_version
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/elasticbeanstalk_application_version
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,43 +10,43 @@ export interface CcApplicationVersionProps extends cdktn.TerraformMetaArguments 
     /**
     * The name of the Elastic Beanstalk application that is associated with this application version. 
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/elasticbeanstalk_application_version#application_name CcApplicationVersion#application_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/elasticbeanstalk_application_version#application_name CcApplicationVersion#application_name}
     */
     readonly applicationName: string;
     /**
     * Settings for an AWS CodeBuild build that packages and builds an application version from source code.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/elasticbeanstalk_application_version#build_configuration CcApplicationVersion#build_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/elasticbeanstalk_application_version#build_configuration CcApplicationVersion#build_configuration}
     */
     readonly buildConfiguration?: CcApplicationVersion.BuildConfigurationProperty;
     /**
     * A description of this application version.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/elasticbeanstalk_application_version#description CcApplicationVersion#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/elasticbeanstalk_application_version#description CcApplicationVersion#description}
     */
     readonly description?: string;
     /**
     * Configuration for image-based application versions.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/elasticbeanstalk_application_version#image_configuration CcApplicationVersion#image_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/elasticbeanstalk_application_version#image_configuration CcApplicationVersion#image_configuration}
     */
     readonly imageConfiguration?: CcApplicationVersion.ImageConfigurationProperty;
     /**
     * Pre-process and validate the environment manifest (`env.yaml`) and configuration files in the source bundle. Leave unset for the service default.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/elasticbeanstalk_application_version#process CcApplicationVersion#process}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/elasticbeanstalk_application_version#process CcApplicationVersion#process}
     */
     readonly process?: boolean | cdktn.IResolvable;
     /**
     * The Amazon S3 bucket and key that identify the location of the source bundle for this version. 
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/elasticbeanstalk_application_version#source_bundle CcApplicationVersion#source_bundle}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/elasticbeanstalk_application_version#source_bundle CcApplicationVersion#source_bundle}
     */
     readonly sourceBundle?: CcApplicationVersion.SourceBundleProperty;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/elasticbeanstalk_application_version awscc_elasticbeanstalk_application_version}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/elasticbeanstalk_application_version awscc_elasticbeanstalk_application_version}
 */
 export class CcApplicationVersion extends cdktn.TerraformResource {
 
@@ -62,7 +62,7 @@ export class CcApplicationVersion extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcApplicationVersion resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcApplicationVersion to import
-    * @param importFromId The id of the existing CcApplicationVersion that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/elasticbeanstalk_application_version#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcApplicationVersion that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/elasticbeanstalk_application_version#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcApplicationVersion to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -86,7 +86,7 @@ export class CcApplicationVersion extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/elasticbeanstalk_application_version awscc_elasticbeanstalk_application_version} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/elasticbeanstalk_application_version awscc_elasticbeanstalk_application_version} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -97,7 +97,7 @@ export class CcApplicationVersion extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_elasticbeanstalk_application_version',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.112.0'
+                providerVersion: '1.112.1'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -529,31 +529,31 @@ export interface BuildConfigurationProperty {
     /**
     * The name of the build artifact.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/elasticbeanstalk_application_version#artifact_name CcApplicationVersion#artifact_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/elasticbeanstalk_application_version#artifact_name CcApplicationVersion#artifact_name}
     */
     readonly artifactName?: string;
     /**
     * The ARN of the IAM role that AWS CodeBuild assumes to build the application version.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/elasticbeanstalk_application_version#code_build_service_role CcApplicationVersion#code_build_service_role}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/elasticbeanstalk_application_version#code_build_service_role CcApplicationVersion#code_build_service_role}
     */
     readonly codeBuildServiceRole?: string;
     /**
     * The compute type for the CodeBuild build environment.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/elasticbeanstalk_application_version#compute_type CcApplicationVersion#compute_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/elasticbeanstalk_application_version#compute_type CcApplicationVersion#compute_type}
     */
     readonly computeType?: string;
     /**
     * The CodeBuild image used for the build environment.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/elasticbeanstalk_application_version#image CcApplicationVersion#image}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/elasticbeanstalk_application_version#image CcApplicationVersion#image}
     */
     readonly image?: string;
     /**
     * The timeout for the CodeBuild build, in minutes.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/elasticbeanstalk_application_version#timeout_in_minutes CcApplicationVersion#timeout_in_minutes}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/elasticbeanstalk_application_version#timeout_in_minutes CcApplicationVersion#timeout_in_minutes}
     */
     readonly timeoutInMinutes?: number;
 }
@@ -707,43 +707,43 @@ export interface ImageBuildConfigurationProperty {
     /**
     * The target architecture for the built container image.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/elasticbeanstalk_application_version#architecture CcApplicationVersion#architecture}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/elasticbeanstalk_application_version#architecture CcApplicationVersion#architecture}
     */
     readonly architecture?: string;
     /**
     * The buildpack to use for building the image.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/elasticbeanstalk_application_version#buildpack CcApplicationVersion#buildpack}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/elasticbeanstalk_application_version#buildpack CcApplicationVersion#buildpack}
     */
     readonly buildpack?: string;
     /**
     * The ARN of the IAM role that AWS CodeBuild assumes to build the application version.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/elasticbeanstalk_application_version#code_build_service_role CcApplicationVersion#code_build_service_role}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/elasticbeanstalk_application_version#code_build_service_role CcApplicationVersion#code_build_service_role}
     */
     readonly codeBuildServiceRole?: string;
     /**
     * The compute type for the CodeBuild build environment.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/elasticbeanstalk_application_version#compute_type CcApplicationVersion#compute_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/elasticbeanstalk_application_version#compute_type CcApplicationVersion#compute_type}
     */
     readonly computeType?: string;
     /**
     * The path to the Dockerfile, relative to the source root.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/elasticbeanstalk_application_version#dockerfile_location CcApplicationVersion#dockerfile_location}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/elasticbeanstalk_application_version#dockerfile_location CcApplicationVersion#dockerfile_location}
     */
     readonly dockerfileLocation?: string;
     /**
     * The timeout for the CodeBuild build, in minutes.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/elasticbeanstalk_application_version#timeout_in_minutes CcApplicationVersion#timeout_in_minutes}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/elasticbeanstalk_application_version#timeout_in_minutes CcApplicationVersion#timeout_in_minutes}
     */
     readonly timeoutInMinutes?: number;
     /**
     * The type of image build: docker or buildpack.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/elasticbeanstalk_application_version#type CcApplicationVersion#type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/elasticbeanstalk_application_version#type CcApplicationVersion#type}
     */
     readonly type?: string;
 }
@@ -941,7 +941,7 @@ export interface ImageSourceProperty {
     /**
     * The URI of the container image, e.g. an ECR image URI.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/elasticbeanstalk_application_version#uri CcApplicationVersion#uri}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/elasticbeanstalk_application_version#uri CcApplicationVersion#uri}
     */
     readonly uri?: string;
 }
@@ -1007,13 +1007,13 @@ export interface ImageConfigurationProperty {
     /**
     * Configuration for building a container image from source code.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/elasticbeanstalk_application_version#build CcApplicationVersion#build}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/elasticbeanstalk_application_version#build CcApplicationVersion#build}
     */
     readonly buildAttribute?: ImageBuildConfigurationProperty;
     /**
     * The container image source for this version, as an ECR image URI.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/elasticbeanstalk_application_version#source CcApplicationVersion#source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/elasticbeanstalk_application_version#source CcApplicationVersion#source}
     */
     readonly source?: ImageSourceProperty;
 }
@@ -1101,13 +1101,13 @@ export interface SourceBundleProperty {
     /**
     * The Amazon S3 bucket where the data is located.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/elasticbeanstalk_application_version#s3_bucket CcApplicationVersion#s3_bucket}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/elasticbeanstalk_application_version#s3_bucket CcApplicationVersion#s3_bucket}
     */
     readonly s3Bucket?: string;
     /**
     * The Amazon S3 key where the data is located.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/elasticbeanstalk_application_version#s3_key CcApplicationVersion#s3_key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/elasticbeanstalk_application_version#s3_key CcApplicationVersion#s3_key}
     */
     readonly s3Key?: string;
 }

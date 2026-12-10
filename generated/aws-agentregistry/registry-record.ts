@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/agentregistry_registry_record
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/agentregistry_registry_record
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,61 +10,61 @@ export interface CcRegistryRecordProps extends cdktn.TerraformMetaArguments {
     /**
     * The custom metadata to attach to the registry record. Each key must match a property defined in the registry's custom metadata schema. Values can be strings (maximum 128 characters) or native JSON booleans (true or false).
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/agentregistry_registry_record#custom_metadata CcRegistryRecord#custom_metadata}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/agentregistry_registry_record#custom_metadata CcRegistryRecord#custom_metadata}
     */
     readonly customMetadata?: string;
     /**
     * The description of the registry record.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/agentregistry_registry_record#description CcRegistryRecord#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/agentregistry_registry_record#description CcRegistryRecord#description}
     */
     readonly description?: string;
     /**
     * The typed set of descriptors for a registry record. Exactly one descriptor field is populated based on the record type.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/agentregistry_registry_record#descriptors CcRegistryRecord#descriptors}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/agentregistry_registry_record#descriptors CcRegistryRecord#descriptors}
     */
     readonly descriptors: CcRegistryRecord.DescriptorsProperty;
     /**
     * The human-readable display name of the registry record.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/agentregistry_registry_record#display_name CcRegistryRecord#display_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/agentregistry_registry_record#display_name CcRegistryRecord#display_name}
     */
     readonly displayName?: string;
     /**
     * The name of the registry record.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/agentregistry_registry_record#name CcRegistryRecord#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/agentregistry_registry_record#name CcRegistryRecord#name}
     */
     readonly name: string;
     /**
     * The type of the registry record.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/agentregistry_registry_record#record_type CcRegistryRecord#record_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/agentregistry_registry_record#record_type CcRegistryRecord#record_type}
     */
     readonly recordType: string;
     /**
     * The version of the registry record.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/agentregistry_registry_record#record_version CcRegistryRecord#record_version}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/agentregistry_registry_record#record_version CcRegistryRecord#record_version}
     */
     readonly recordVersion?: string;
     /**
     * The identifier of the registry in which to create the record. You can specify either the registry ID or the registry Amazon Resource Name (ARN). Use the ARN form to reference a registry shared from another account via AWS Resource Access Manager (RAM).
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/agentregistry_registry_record#registry_id CcRegistryRecord#registry_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/agentregistry_registry_record#registry_id CcRegistryRecord#registry_id}
     */
     readonly registryId?: string;
     /**
     * Tags to assign to the registry record.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/agentregistry_registry_record#tags CcRegistryRecord#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/agentregistry_registry_record#tags CcRegistryRecord#tags}
     */
     readonly tags?: CcRegistryRecord.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/agentregistry_registry_record awscc_agentregistry_registry_record}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/agentregistry_registry_record awscc_agentregistry_registry_record}
 */
 export class CcRegistryRecord extends cdktn.TerraformResource {
 
@@ -80,7 +80,7 @@ export class CcRegistryRecord extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcRegistryRecord resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcRegistryRecord to import
-    * @param importFromId The id of the existing CcRegistryRecord that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/agentregistry_registry_record#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcRegistryRecord that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/agentregistry_registry_record#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcRegistryRecord to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -118,7 +118,7 @@ export class CcRegistryRecord extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/agentregistry_registry_record awscc_agentregistry_registry_record} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/agentregistry_registry_record awscc_agentregistry_registry_record} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -129,7 +129,7 @@ export class CcRegistryRecord extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_agentregistry_registry_record',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.112.0'
+                providerVersion: '1.112.1'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -2055,19 +2055,19 @@ export interface RegistryRecordIamCredentialProviderProperty {
     /**
     * The SigV4 signing region.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/agentregistry_registry_record#region CcRegistryRecord#region}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/agentregistry_registry_record#region CcRegistryRecord#region}
     */
     readonly region?: string;
     /**
     * The ARN of the IAM role.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/agentregistry_registry_record#role_arn CcRegistryRecord#role_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/agentregistry_registry_record#role_arn CcRegistryRecord#role_arn}
     */
     readonly roleArn?: string;
     /**
     * The SigV4 signing service name.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/agentregistry_registry_record#service CcRegistryRecord#service}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/agentregistry_registry_record#service CcRegistryRecord#service}
     */
     readonly service?: string;
 }
@@ -2177,23 +2177,23 @@ export interface RegistryRecordOAuthCredentialProviderProperty {
     /**
     * Additional custom parameters for the OAuth flow.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/agentregistry_registry_record#custom_parameters CcRegistryRecord#custom_parameters}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/agentregistry_registry_record#custom_parameters CcRegistryRecord#custom_parameters}
     */
     readonly customParameters?: { [key: string]: string };
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/agentregistry_registry_record#grant_type CcRegistryRecord#grant_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/agentregistry_registry_record#grant_type CcRegistryRecord#grant_type}
     */
     readonly grantType?: string;
     /**
     * The ARN of the OAuth credential provider.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/agentregistry_registry_record#provider_arn CcRegistryRecord#provider_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/agentregistry_registry_record#provider_arn CcRegistryRecord#provider_arn}
     */
     readonly providerArn?: string;
     /**
     * OAuth scopes to request.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/agentregistry_registry_record#scopes CcRegistryRecord#scopes}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/agentregistry_registry_record#scopes CcRegistryRecord#scopes}
     */
     readonly scopes?: string[];
 }
@@ -2325,13 +2325,13 @@ export interface RegistryRecordCredentialProviderUnionProperty {
     /**
     * IAM credential provider configuration.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/agentregistry_registry_record#iam_credential_provider CcRegistryRecord#iam_credential_provider}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/agentregistry_registry_record#iam_credential_provider CcRegistryRecord#iam_credential_provider}
     */
     readonly iamCredentialProvider?: RegistryRecordIamCredentialProviderProperty;
     /**
     * OAuth credential provider configuration.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/agentregistry_registry_record#oauth_credential_provider CcRegistryRecord#oauth_credential_provider}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/agentregistry_registry_record#oauth_credential_provider CcRegistryRecord#oauth_credential_provider}
     */
     readonly oauthCredentialProvider?: RegistryRecordOAuthCredentialProviderProperty;
 }
@@ -2419,11 +2419,11 @@ export interface RegistryRecordCredentialProviderConfigurationProperty {
     /**
     * The credential provider details. Specify exactly one member.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/agentregistry_registry_record#credential_provider CcRegistryRecord#credential_provider}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/agentregistry_registry_record#credential_provider CcRegistryRecord#credential_provider}
     */
     readonly credentialProvider?: RegistryRecordCredentialProviderUnionProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/agentregistry_registry_record#credential_provider_type CcRegistryRecord#credential_provider_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/agentregistry_registry_record#credential_provider_type CcRegistryRecord#credential_provider_type}
     */
     readonly credentialProviderType?: string;
 }
@@ -2533,13 +2533,13 @@ export interface DescriptorSourceFromUrlProperty {
     /**
     * The credential providers used to authenticate when fetching descriptor content from the source URL.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/agentregistry_registry_record#credential_provider_configurations CcRegistryRecord#credential_provider_configurations}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/agentregistry_registry_record#credential_provider_configurations CcRegistryRecord#credential_provider_configurations}
     */
     readonly credentialProviderConfigurations?: RegistryRecordCredentialProviderConfigurationProperty[] | cdktn.IResolvable;
     /**
     * URL source for descriptor content.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/agentregistry_registry_record#url CcRegistryRecord#url}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/agentregistry_registry_record#url CcRegistryRecord#url}
     */
     readonly url?: string;
 }
@@ -2627,7 +2627,7 @@ export interface DescriptorSourceProperty {
     /**
     * URL-based descriptor source configuration, with credential provider configurations for authenticated URL retrieval.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/agentregistry_registry_record#from_url CcRegistryRecord#from_url}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/agentregistry_registry_record#from_url CcRegistryRecord#from_url}
     */
     readonly fromUrl?: DescriptorSourceFromUrlProperty;
 }
@@ -2693,19 +2693,19 @@ export interface A2aAgentCardDescriptorProperty {
     /**
     * Descriptor payload data.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/agentregistry_registry_record#data CcRegistryRecord#data}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/agentregistry_registry_record#data CcRegistryRecord#data}
     */
     readonly data?: string;
     /**
     * Version of the descriptor type schema.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/agentregistry_registry_record#data_schema_version CcRegistryRecord#data_schema_version}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/agentregistry_registry_record#data_schema_version CcRegistryRecord#data_schema_version}
     */
     readonly dataSchemaVersion?: string;
     /**
     * The source configuration that defines where descriptor content is retrieved from.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/agentregistry_registry_record#source CcRegistryRecord#source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/agentregistry_registry_record#source CcRegistryRecord#source}
     */
     readonly source?: DescriptorSourceProperty;
 }
@@ -2815,19 +2815,19 @@ export interface DescriptorsAgentSkillsDefinitionAdditionalDataSkillMdSourceFrom
     /**
     * The SigV4 signing region.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/agentregistry_registry_record#region CcRegistryRecord#region}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/agentregistry_registry_record#region CcRegistryRecord#region}
     */
     readonly region?: string;
     /**
     * The ARN of the IAM role.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/agentregistry_registry_record#role_arn CcRegistryRecord#role_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/agentregistry_registry_record#role_arn CcRegistryRecord#role_arn}
     */
     readonly roleArn?: string;
     /**
     * The SigV4 signing service name.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/agentregistry_registry_record#service CcRegistryRecord#service}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/agentregistry_registry_record#service CcRegistryRecord#service}
     */
     readonly service?: string;
 }
@@ -2937,7 +2937,7 @@ export interface DescriptorsAgentSkillsDefinitionAdditionalDataSkillMdSourceFrom
     /**
     * The IAM role that the registry assumes to read the source. For an Amazon S3 source, omit Service or set it to s3, and omit Region or set it to the registry's Region.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/agentregistry_registry_record#iam_credential_provider CcRegistryRecord#iam_credential_provider}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/agentregistry_registry_record#iam_credential_provider CcRegistryRecord#iam_credential_provider}
     */
     readonly iamCredentialProvider?: DescriptorsAgentSkillsDefinitionAdditionalDataSkillMdSourceFromUrlCredentialProviderConfigurationsCredentialProviderIamCredentialProviderProperty;
 }
@@ -3003,13 +3003,13 @@ export interface DescriptorsAgentSkillsDefinitionAdditionalDataSkillMdSourceFrom
     /**
     * The credential provider details.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/agentregistry_registry_record#credential_provider CcRegistryRecord#credential_provider}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/agentregistry_registry_record#credential_provider CcRegistryRecord#credential_provider}
     */
     readonly credentialProvider?: DescriptorsAgentSkillsDefinitionAdditionalDataSkillMdSourceFromUrlCredentialProviderConfigurationsCredentialProviderProperty;
     /**
     * The type of the credential provider.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/agentregistry_registry_record#credential_provider_type CcRegistryRecord#credential_provider_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/agentregistry_registry_record#credential_provider_type CcRegistryRecord#credential_provider_type}
     */
     readonly credentialProviderType?: string;
 }
@@ -3119,13 +3119,13 @@ export interface SkillMdSourceFromUrlProperty {
     /**
     * The credential provider that the registry uses to read the source. For an Amazon S3 source, specify an IAM role in your account that the agent-registry.amazonaws.com service principal can assume and that can read the object. Omit it to read a public object, and set SourceConfiguration.S3.BucketOwnerAccountId instead.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/agentregistry_registry_record#credential_provider_configurations CcRegistryRecord#credential_provider_configurations}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/agentregistry_registry_record#credential_provider_configurations CcRegistryRecord#credential_provider_configurations}
     */
     readonly credentialProviderConfigurations?: DescriptorsAgentSkillsDefinitionAdditionalDataSkillMdSourceFromUrlCredentialProviderConfigurationsProperty[] | cdktn.IResolvable;
     /**
     * The URL of the source. For synchronization, specify an s3://<bucket>/<key> URL that names one object in a bucket in the same AWS Region as the registry: a SKILL.md object for SkillMd, or a skill package ZIP object for SkillPackage.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/agentregistry_registry_record#url CcRegistryRecord#url}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/agentregistry_registry_record#url CcRegistryRecord#url}
     */
     readonly url?: string;
 }
@@ -3213,7 +3213,7 @@ export interface SkillMdSourceProperty {
     /**
     * URL-based source of agent skills content. With an s3:// URL, the registry reads the Amazon S3 object when the record is created, and again whenever the URL, the credential provider or the bucket owner changes. Each read replaces the SKILL.md Data and sets the record's Name and Description from the name and description in the SKILL.md frontmatter, so set Name and Description to the same values and don't set SkillMd Data. An https:// URL is a reference URL that the registry doesn't synchronize from: where Amazon S3 skill synchronization is available, the registry accepts an https:// URL only on a record that already stores it, with the content provided inline in SkillMd Data.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/agentregistry_registry_record#from_url CcRegistryRecord#from_url}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/agentregistry_registry_record#from_url CcRegistryRecord#from_url}
     */
     readonly fromUrl?: SkillMdSourceFromUrlProperty;
 }
@@ -3279,19 +3279,19 @@ export interface AgentSkillsMdDescriptorProperty {
     /**
     * Descriptor payload data.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/agentregistry_registry_record#data CcRegistryRecord#data}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/agentregistry_registry_record#data CcRegistryRecord#data}
     */
     readonly data?: string;
     /**
     * Version of the descriptor type schema.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/agentregistry_registry_record#data_schema_version CcRegistryRecord#data_schema_version}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/agentregistry_registry_record#data_schema_version CcRegistryRecord#data_schema_version}
     */
     readonly dataSchemaVersion?: string;
     /**
     * The source that the registry synchronizes agent skills content from: a SKILL.md document in SkillMd.Source, or a skill package in SkillPackage.Source.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/agentregistry_registry_record#source CcRegistryRecord#source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/agentregistry_registry_record#source CcRegistryRecord#source}
     */
     readonly source?: SkillMdSourceProperty;
 }
@@ -3401,19 +3401,19 @@ export interface DescriptorsAgentSkillsDefinitionAdditionalDataSkillPackageSourc
     /**
     * The SigV4 signing region.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/agentregistry_registry_record#region CcRegistryRecord#region}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/agentregistry_registry_record#region CcRegistryRecord#region}
     */
     readonly region?: string;
     /**
     * The ARN of the IAM role.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/agentregistry_registry_record#role_arn CcRegistryRecord#role_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/agentregistry_registry_record#role_arn CcRegistryRecord#role_arn}
     */
     readonly roleArn?: string;
     /**
     * The SigV4 signing service name.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/agentregistry_registry_record#service CcRegistryRecord#service}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/agentregistry_registry_record#service CcRegistryRecord#service}
     */
     readonly service?: string;
 }
@@ -3523,7 +3523,7 @@ export interface DescriptorsAgentSkillsDefinitionAdditionalDataSkillPackageSourc
     /**
     * The IAM role that the registry assumes to read the source. For an Amazon S3 source, omit Service or set it to s3, and omit Region or set it to the registry's Region.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/agentregistry_registry_record#iam_credential_provider CcRegistryRecord#iam_credential_provider}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/agentregistry_registry_record#iam_credential_provider CcRegistryRecord#iam_credential_provider}
     */
     readonly iamCredentialProvider?: DescriptorsAgentSkillsDefinitionAdditionalDataSkillPackageSourceFromUrlCredentialProviderConfigurationsCredentialProviderIamCredentialProviderProperty;
 }
@@ -3589,13 +3589,13 @@ export interface DescriptorsAgentSkillsDefinitionAdditionalDataSkillPackageSourc
     /**
     * The credential provider details.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/agentregistry_registry_record#credential_provider CcRegistryRecord#credential_provider}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/agentregistry_registry_record#credential_provider CcRegistryRecord#credential_provider}
     */
     readonly credentialProvider?: DescriptorsAgentSkillsDefinitionAdditionalDataSkillPackageSourceFromUrlCredentialProviderConfigurationsCredentialProviderProperty;
     /**
     * The type of the credential provider.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/agentregistry_registry_record#credential_provider_type CcRegistryRecord#credential_provider_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/agentregistry_registry_record#credential_provider_type CcRegistryRecord#credential_provider_type}
     */
     readonly credentialProviderType?: string;
 }
@@ -3705,13 +3705,13 @@ export interface DescriptorsAgentSkillsDefinitionAdditionalDataSkillPackageSourc
     /**
     * The credential provider that the registry uses to read the source. For an Amazon S3 source, specify an IAM role in your account that the agent-registry.amazonaws.com service principal can assume and that can read the object. Omit it to read a public object, and set SourceConfiguration.S3.BucketOwnerAccountId instead.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/agentregistry_registry_record#credential_provider_configurations CcRegistryRecord#credential_provider_configurations}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/agentregistry_registry_record#credential_provider_configurations CcRegistryRecord#credential_provider_configurations}
     */
     readonly credentialProviderConfigurations?: DescriptorsAgentSkillsDefinitionAdditionalDataSkillPackageSourceFromUrlCredentialProviderConfigurationsProperty[] | cdktn.IResolvable;
     /**
     * The URL of the source. For synchronization, specify an s3://<bucket>/<key> URL that names one object in a bucket in the same AWS Region as the registry: a SKILL.md object for SkillMd, or a skill package ZIP object for SkillPackage.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/agentregistry_registry_record#url CcRegistryRecord#url}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/agentregistry_registry_record#url CcRegistryRecord#url}
     */
     readonly url?: string;
 }
@@ -3799,7 +3799,7 @@ export interface DescriptorsAgentSkillsDefinitionAdditionalDataSkillPackageSourc
     /**
     * URL-based source of agent skills content. With an s3:// URL, the registry reads the Amazon S3 object when the record is created, and again whenever the URL, the credential provider or the bucket owner changes. Each read replaces the SKILL.md Data and sets the record's Name and Description from the name and description in the SKILL.md frontmatter, so set Name and Description to the same values and don't set SkillMd Data. An https:// URL is a reference URL that the registry doesn't synchronize from: where Amazon S3 skill synchronization is available, the registry accepts an https:// URL only on a record that already stores it, with the content provided inline in SkillMd Data.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/agentregistry_registry_record#from_url CcRegistryRecord#from_url}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/agentregistry_registry_record#from_url CcRegistryRecord#from_url}
     */
     readonly fromUrl?: DescriptorsAgentSkillsDefinitionAdditionalDataSkillPackageSourceFromUrlProperty;
 }
@@ -3865,7 +3865,7 @@ export interface SkillPackageProperty {
     /**
     * The source of the skill package, as an s3:// URL of a ZIP object.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/agentregistry_registry_record#source CcRegistryRecord#source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/agentregistry_registry_record#source CcRegistryRecord#source}
     */
     readonly source?: DescriptorsAgentSkillsDefinitionAdditionalDataSkillPackageSourceProperty;
 }
@@ -3931,7 +3931,7 @@ export interface DescriptorsAgentSkillsDefinitionAdditionalDataSourceConfigurati
     /**
     * The ID of the AWS account that owns the source bucket. The registry checks that the bucket belongs to this account each time it reads the source. If you omit it for a source that uses an IAM role, the registry expects the bucket in the role's account. A source without a credential provider, which the registry reads as a public object, requires it.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/agentregistry_registry_record#bucket_owner_account_id CcRegistryRecord#bucket_owner_account_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/agentregistry_registry_record#bucket_owner_account_id CcRegistryRecord#bucket_owner_account_id}
     */
     readonly bucketOwnerAccountId?: string;
 }
@@ -3997,7 +3997,7 @@ export interface SourceConfigurationProperty {
     /**
     * The settings of an Amazon S3 source.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/agentregistry_registry_record#s3 CcRegistryRecord#s3}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/agentregistry_registry_record#s3 CcRegistryRecord#s3}
     */
     readonly s3?: DescriptorsAgentSkillsDefinitionAdditionalDataSourceConfigurationS3Property;
 }
@@ -4063,19 +4063,19 @@ export interface AgentSkillsAdditionalDataProperty {
     /**
     * Markdown-format descriptor containing an agent skills document.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/agentregistry_registry_record#skill_md CcRegistryRecord#skill_md}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/agentregistry_registry_record#skill_md CcRegistryRecord#skill_md}
     */
     readonly skillMd?: AgentSkillsMdDescriptorProperty;
     /**
     * The source that the registry synchronizes the full skill package from. You can't set it together with SkillMd.Source or SkillMd Data.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/agentregistry_registry_record#skill_package CcRegistryRecord#skill_package}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/agentregistry_registry_record#skill_package CcRegistryRecord#skill_package}
     */
     readonly skillPackage?: SkillPackageProperty;
     /**
     * The provider-specific settings of the record's skill source.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/agentregistry_registry_record#source_configuration CcRegistryRecord#source_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/agentregistry_registry_record#source_configuration CcRegistryRecord#source_configuration}
     */
     readonly sourceConfiguration?: SourceConfigurationProperty;
 }
@@ -4185,19 +4185,19 @@ export interface AgentSkillsDefinitionDescriptorProperty {
     /**
     * Additional data associated with an agent skills definition descriptor.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/agentregistry_registry_record#additional_data CcRegistryRecord#additional_data}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/agentregistry_registry_record#additional_data CcRegistryRecord#additional_data}
     */
     readonly additionalData?: AgentSkillsAdditionalDataProperty;
     /**
     * Descriptor payload data.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/agentregistry_registry_record#data CcRegistryRecord#data}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/agentregistry_registry_record#data CcRegistryRecord#data}
     */
     readonly data?: string;
     /**
     * Version of the descriptor type schema.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/agentregistry_registry_record#data_schema_version CcRegistryRecord#data_schema_version}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/agentregistry_registry_record#data_schema_version CcRegistryRecord#data_schema_version}
     */
     readonly dataSchemaVersion?: string;
 }
@@ -4307,7 +4307,7 @@ export interface SourceOnlyDescriptorSourceFromUrlProperty {
     /**
     * URL source for descriptor content.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/agentregistry_registry_record#url CcRegistryRecord#url}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/agentregistry_registry_record#url CcRegistryRecord#url}
     */
     readonly url?: string;
 }
@@ -4373,7 +4373,7 @@ export interface SourceOnlyDescriptorSourceProperty {
     /**
     * URL-based source configuration for a source-only descriptor.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/agentregistry_registry_record#from_url CcRegistryRecord#from_url}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/agentregistry_registry_record#from_url CcRegistryRecord#from_url}
     */
     readonly fromUrl?: SourceOnlyDescriptorSourceFromUrlProperty;
 }
@@ -4439,7 +4439,7 @@ export interface AgUiDescriptorProperty {
     /**
     * Source configuration for a source-only descriptor. Unlike mcpServer/a2aAgentCard sources, source-only descriptors do not support credential providers.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/agentregistry_registry_record#source CcRegistryRecord#source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/agentregistry_registry_record#source CcRegistryRecord#source}
     */
     readonly source?: SourceOnlyDescriptorSourceProperty;
 }
@@ -4505,7 +4505,7 @@ export interface CustomDescriptorProperty {
     /**
     * Descriptor payload data.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/agentregistry_registry_record#data CcRegistryRecord#data}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/agentregistry_registry_record#data CcRegistryRecord#data}
     */
     readonly data?: string;
 }
@@ -4571,7 +4571,7 @@ export interface DescriptorsHttpSourceFromUrlProperty {
     /**
     * URL source for descriptor content.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/agentregistry_registry_record#url CcRegistryRecord#url}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/agentregistry_registry_record#url CcRegistryRecord#url}
     */
     readonly url?: string;
 }
@@ -4637,7 +4637,7 @@ export interface DescriptorsHttpSourceProperty {
     /**
     * URL-based source configuration for a source-only descriptor.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/agentregistry_registry_record#from_url CcRegistryRecord#from_url}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/agentregistry_registry_record#from_url CcRegistryRecord#from_url}
     */
     readonly fromUrl?: DescriptorsHttpSourceFromUrlProperty;
 }
@@ -4703,7 +4703,7 @@ export interface HttpDescriptorProperty {
     /**
     * Source configuration for a source-only descriptor. Unlike mcpServer/a2aAgentCard sources, source-only descriptors do not support credential providers.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/agentregistry_registry_record#source CcRegistryRecord#source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/agentregistry_registry_record#source CcRegistryRecord#source}
     */
     readonly source?: DescriptorsHttpSourceProperty;
 }
@@ -4769,13 +4769,13 @@ export interface McpToolsDescriptorProperty {
     /**
     * Descriptor payload data.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/agentregistry_registry_record#data CcRegistryRecord#data}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/agentregistry_registry_record#data CcRegistryRecord#data}
     */
     readonly data?: string;
     /**
     * Version of the tools descriptor schema.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/agentregistry_registry_record#data_schema_version CcRegistryRecord#data_schema_version}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/agentregistry_registry_record#data_schema_version CcRegistryRecord#data_schema_version}
     */
     readonly dataSchemaVersion?: string;
 }
@@ -4863,7 +4863,7 @@ export interface McpServerAdditionalDataProperty {
     /**
     * The MCP tools descriptor.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/agentregistry_registry_record#tools CcRegistryRecord#tools}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/agentregistry_registry_record#tools CcRegistryRecord#tools}
     */
     readonly tools?: McpToolsDescriptorProperty;
 }
@@ -4929,19 +4929,19 @@ export interface DescriptorsMcpServerSourceFromUrlCredentialProviderConfiguratio
     /**
     * The SigV4 signing region.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/agentregistry_registry_record#region CcRegistryRecord#region}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/agentregistry_registry_record#region CcRegistryRecord#region}
     */
     readonly region?: string;
     /**
     * The ARN of the IAM role.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/agentregistry_registry_record#role_arn CcRegistryRecord#role_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/agentregistry_registry_record#role_arn CcRegistryRecord#role_arn}
     */
     readonly roleArn?: string;
     /**
     * The SigV4 signing service name.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/agentregistry_registry_record#service CcRegistryRecord#service}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/agentregistry_registry_record#service CcRegistryRecord#service}
     */
     readonly service?: string;
 }
@@ -5051,23 +5051,23 @@ export interface OauthCredentialProviderProperty {
     /**
     * Additional custom parameters for the OAuth flow.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/agentregistry_registry_record#custom_parameters CcRegistryRecord#custom_parameters}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/agentregistry_registry_record#custom_parameters CcRegistryRecord#custom_parameters}
     */
     readonly customParameters?: { [key: string]: string };
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/agentregistry_registry_record#grant_type CcRegistryRecord#grant_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/agentregistry_registry_record#grant_type CcRegistryRecord#grant_type}
     */
     readonly grantType?: string;
     /**
     * The ARN of the OAuth credential provider.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/agentregistry_registry_record#provider_arn CcRegistryRecord#provider_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/agentregistry_registry_record#provider_arn CcRegistryRecord#provider_arn}
     */
     readonly providerArn?: string;
     /**
     * OAuth scopes to request.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/agentregistry_registry_record#scopes CcRegistryRecord#scopes}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/agentregistry_registry_record#scopes CcRegistryRecord#scopes}
     */
     readonly scopes?: string[];
 }
@@ -5199,13 +5199,13 @@ export interface DescriptorsMcpServerSourceFromUrlCredentialProviderConfiguratio
     /**
     * IAM credential provider configuration.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/agentregistry_registry_record#iam_credential_provider CcRegistryRecord#iam_credential_provider}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/agentregistry_registry_record#iam_credential_provider CcRegistryRecord#iam_credential_provider}
     */
     readonly iamCredentialProvider?: DescriptorsMcpServerSourceFromUrlCredentialProviderConfigurationsCredentialProviderIamCredentialProviderProperty;
     /**
     * OAuth credential provider configuration.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/agentregistry_registry_record#oauth_credential_provider CcRegistryRecord#oauth_credential_provider}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/agentregistry_registry_record#oauth_credential_provider CcRegistryRecord#oauth_credential_provider}
     */
     readonly oauthCredentialProvider?: OauthCredentialProviderProperty;
 }
@@ -5293,11 +5293,11 @@ export interface DescriptorsMcpServerSourceFromUrlCredentialProviderConfiguratio
     /**
     * The credential provider details. Specify exactly one member.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/agentregistry_registry_record#credential_provider CcRegistryRecord#credential_provider}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/agentregistry_registry_record#credential_provider CcRegistryRecord#credential_provider}
     */
     readonly credentialProvider?: DescriptorsMcpServerSourceFromUrlCredentialProviderConfigurationsCredentialProviderProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/agentregistry_registry_record#credential_provider_type CcRegistryRecord#credential_provider_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/agentregistry_registry_record#credential_provider_type CcRegistryRecord#credential_provider_type}
     */
     readonly credentialProviderType?: string;
 }
@@ -5407,13 +5407,13 @@ export interface DescriptorsMcpServerSourceFromUrlProperty {
     /**
     * The credential providers used to authenticate when fetching descriptor content from the source URL.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/agentregistry_registry_record#credential_provider_configurations CcRegistryRecord#credential_provider_configurations}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/agentregistry_registry_record#credential_provider_configurations CcRegistryRecord#credential_provider_configurations}
     */
     readonly credentialProviderConfigurations?: DescriptorsMcpServerSourceFromUrlCredentialProviderConfigurationsProperty[] | cdktn.IResolvable;
     /**
     * URL source for descriptor content.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/agentregistry_registry_record#url CcRegistryRecord#url}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/agentregistry_registry_record#url CcRegistryRecord#url}
     */
     readonly url?: string;
 }
@@ -5501,7 +5501,7 @@ export interface DescriptorsMcpServerSourceProperty {
     /**
     * URL-based descriptor source configuration, with credential provider configurations for authenticated URL retrieval.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/agentregistry_registry_record#from_url CcRegistryRecord#from_url}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/agentregistry_registry_record#from_url CcRegistryRecord#from_url}
     */
     readonly fromUrl?: DescriptorsMcpServerSourceFromUrlProperty;
 }
@@ -5567,25 +5567,25 @@ export interface McpServerDescriptorProperty {
     /**
     * Additional data associated with an MCP server descriptor.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/agentregistry_registry_record#additional_data CcRegistryRecord#additional_data}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/agentregistry_registry_record#additional_data CcRegistryRecord#additional_data}
     */
     readonly additionalData?: McpServerAdditionalDataProperty;
     /**
     * Descriptor payload data.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/agentregistry_registry_record#data CcRegistryRecord#data}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/agentregistry_registry_record#data CcRegistryRecord#data}
     */
     readonly data?: string;
     /**
     * Version of the descriptor type schema.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/agentregistry_registry_record#data_schema_version CcRegistryRecord#data_schema_version}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/agentregistry_registry_record#data_schema_version CcRegistryRecord#data_schema_version}
     */
     readonly dataSchemaVersion?: string;
     /**
     * The source configuration that defines where descriptor content is retrieved from.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/agentregistry_registry_record#source CcRegistryRecord#source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/agentregistry_registry_record#source CcRegistryRecord#source}
     */
     readonly source?: DescriptorsMcpServerSourceProperty;
 }
@@ -5717,37 +5717,37 @@ export interface DescriptorsProperty {
     /**
     * The A2A agent card descriptor, populated when the record type is AGENT.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/agentregistry_registry_record#a2_a_agent_card CcRegistryRecord#a2_a_agent_card}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/agentregistry_registry_record#a2_a_agent_card CcRegistryRecord#a2_a_agent_card}
     */
     readonly a2AAgentCard?: A2aAgentCardDescriptorProperty;
     /**
     * The agent skills definition descriptor, populated when the record type is SKILL.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/agentregistry_registry_record#agent_skills_definition CcRegistryRecord#agent_skills_definition}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/agentregistry_registry_record#agent_skills_definition CcRegistryRecord#agent_skills_definition}
     */
     readonly agentSkillsDefinition?: AgentSkillsDefinitionDescriptorProperty;
     /**
     * The AG-UI (Agent-User Interaction) descriptor, populated for records detected from an AG-UI protocol source. This descriptor is source-only: its content is synchronized from the configured source URL rather than supplied inline.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/agentregistry_registry_record#agui CcRegistryRecord#agui}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/agentregistry_registry_record#agui CcRegistryRecord#agui}
     */
     readonly agui?: AgUiDescriptorProperty;
     /**
     * The custom descriptor, populated when the record type is CUSTOM.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/agentregistry_registry_record#custom CcRegistryRecord#custom}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/agentregistry_registry_record#custom CcRegistryRecord#custom}
     */
     readonly custom?: CustomDescriptorProperty;
     /**
     * The HTTP descriptor, populated for records detected from an HTTP protocol source. This descriptor is source-only: its content is synchronized from the configured source URL rather than supplied inline.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/agentregistry_registry_record#http CcRegistryRecord#http}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/agentregistry_registry_record#http CcRegistryRecord#http}
     */
     readonly http?: HttpDescriptorProperty;
     /**
     * The MCP server descriptor, populated when the record type is MCP.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/agentregistry_registry_record#mcp_server CcRegistryRecord#mcp_server}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/agentregistry_registry_record#mcp_server CcRegistryRecord#mcp_server}
     */
     readonly mcpServer?: McpServerDescriptorProperty;
 }
@@ -6000,13 +6000,13 @@ export interface TagProperty {
     /**
     * The key of the tag.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/agentregistry_registry_record#key CcRegistryRecord#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/agentregistry_registry_record#key CcRegistryRecord#key}
     */
     readonly key?: string;
     /**
     * The value of the tag.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/agentregistry_registry_record#value CcRegistryRecord#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/agentregistry_registry_record#value CcRegistryRecord#value}
     */
     readonly value?: string;
 }

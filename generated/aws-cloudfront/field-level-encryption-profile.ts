@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_field_level_encryption_profile
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cloudfront_field_level_encryption_profile
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,13 +10,13 @@ export interface CcFieldLevelEncryptionProfileProps extends cdktn.TerraformMetaA
     /**
     * The configuration of a field-level encryption profile.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_field_level_encryption_profile#field_level_encryption_profile_config CcFieldLevelEncryptionProfile#field_level_encryption_profile_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cloudfront_field_level_encryption_profile#field_level_encryption_profile_config CcFieldLevelEncryptionProfile#field_level_encryption_profile_config}
     */
     readonly fieldLevelEncryptionProfileConfig: CcFieldLevelEncryptionProfile.FieldLevelEncryptionProfileConfigProperty;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_field_level_encryption_profile awscc_cloudfront_field_level_encryption_profile}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cloudfront_field_level_encryption_profile awscc_cloudfront_field_level_encryption_profile}
 */
 export class CcFieldLevelEncryptionProfile extends cdktn.TerraformResource {
 
@@ -32,7 +32,7 @@ export class CcFieldLevelEncryptionProfile extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcFieldLevelEncryptionProfile resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcFieldLevelEncryptionProfile to import
-    * @param importFromId The id of the existing CcFieldLevelEncryptionProfile that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_field_level_encryption_profile#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcFieldLevelEncryptionProfile that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cloudfront_field_level_encryption_profile#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcFieldLevelEncryptionProfile to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -53,7 +53,7 @@ export class CcFieldLevelEncryptionProfile extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_field_level_encryption_profile awscc_cloudfront_field_level_encryption_profile} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cloudfront_field_level_encryption_profile awscc_cloudfront_field_level_encryption_profile} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -64,7 +64,7 @@ export class CcFieldLevelEncryptionProfile extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_cloudfront_field_level_encryption_profile',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.112.0'
+                providerVersion: '1.112.1'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -247,19 +247,19 @@ export interface EncryptionEntityProperty {
     /**
     * The request-body field names to encrypt. A pattern is either a full field name or leading characters followed by a wildcard (*). Patterns are case-sensitive and must not overlap.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_field_level_encryption_profile#field_patterns CcFieldLevelEncryptionProfile#field_patterns}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cloudfront_field_level_encryption_profile#field_patterns CcFieldLevelEncryptionProfile#field_patterns}
     */
     readonly fieldPatterns: string[];
     /**
     * The provider associated with the public key. The same value must be supplied with the private key for an application to decrypt the data.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_field_level_encryption_profile#provider_id CcFieldLevelEncryptionProfile#provider_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cloudfront_field_level_encryption_profile#provider_id CcFieldLevelEncryptionProfile#provider_id}
     */
     readonly providerId: string;
     /**
     * The identifier of the CloudFront public key used to encrypt the fields that match the patterns.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_field_level_encryption_profile#public_key_id CcFieldLevelEncryptionProfile#public_key_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cloudfront_field_level_encryption_profile#public_key_id CcFieldLevelEncryptionProfile#public_key_id}
     */
     readonly publicKeyId: string;
 }
@@ -382,25 +382,25 @@ export interface FieldLevelEncryptionProfileConfigProperty {
     /**
     * A unique value that identifies the creation request. Caller references are unique within an AWS account and cannot be changed after creation.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_field_level_encryption_profile#caller_reference CcFieldLevelEncryptionProfile#caller_reference}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cloudfront_field_level_encryption_profile#caller_reference CcFieldLevelEncryptionProfile#caller_reference}
     */
     readonly callerReference: string;
     /**
     * An optional comment describing the field-level encryption profile.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_field_level_encryption_profile#comment CcFieldLevelEncryptionProfile#comment}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cloudfront_field_level_encryption_profile#comment CcFieldLevelEncryptionProfile#comment}
     */
     readonly comment?: string;
     /**
     * The encryption entities of the field-level encryption profile. At least one entity is required.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_field_level_encryption_profile#encryption_entities CcFieldLevelEncryptionProfile#encryption_entities}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cloudfront_field_level_encryption_profile#encryption_entities CcFieldLevelEncryptionProfile#encryption_entities}
     */
     readonly encryptionEntities: EncryptionEntityProperty[] | cdktn.IResolvable;
     /**
     * The name of the field-level encryption profile. Names are unique within an AWS account.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_field_level_encryption_profile#name CcFieldLevelEncryptionProfile#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/cloudfront_field_level_encryption_profile#name CcFieldLevelEncryptionProfile#name}
     */
     readonly name: string;
 }

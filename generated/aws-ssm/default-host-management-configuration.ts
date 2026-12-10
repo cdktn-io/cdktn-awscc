@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ssm_default_host_management_configuration
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ssm_default_host_management_configuration
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,19 +10,19 @@ export interface CcDefaultHostManagementConfigurationProps extends cdktn.Terrafo
     /**
     * The ARN of the customer-provided IAM role to register for DHMC. Required when PermissionModel is SELF_MANAGED and must not be set when PermissionModel is SERVICE_MANAGED.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ssm_default_host_management_configuration#customer_managed_role_arn CcDefaultHostManagementConfiguration#customer_managed_role_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ssm_default_host_management_configuration#customer_managed_role_arn CcDefaultHostManagementConfiguration#customer_managed_role_arn}
     */
     readonly customerManagedRoleArn?: string;
     /**
     * The permission model used to enable DHMC. SERVICE_MANAGED lets SSM create and manage the DHMC IAM role on your behalf. SELF_MANAGED registers an IAM role that you provide.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ssm_default_host_management_configuration#permission_model CcDefaultHostManagementConfiguration#permission_model}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ssm_default_host_management_configuration#permission_model CcDefaultHostManagementConfiguration#permission_model}
     */
     readonly permissionModel: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ssm_default_host_management_configuration awscc_ssm_default_host_management_configuration}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ssm_default_host_management_configuration awscc_ssm_default_host_management_configuration}
 */
 export class CcDefaultHostManagementConfiguration extends cdktn.TerraformResource {
 
@@ -38,7 +38,7 @@ export class CcDefaultHostManagementConfiguration extends cdktn.TerraformResourc
     * Generates CDKTN code for importing a CcDefaultHostManagementConfiguration resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcDefaultHostManagementConfiguration to import
-    * @param importFromId The id of the existing CcDefaultHostManagementConfiguration that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ssm_default_host_management_configuration#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcDefaultHostManagementConfiguration that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ssm_default_host_management_configuration#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcDefaultHostManagementConfiguration to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -57,7 +57,7 @@ export class CcDefaultHostManagementConfiguration extends cdktn.TerraformResourc
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ssm_default_host_management_configuration awscc_ssm_default_host_management_configuration} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/ssm_default_host_management_configuration awscc_ssm_default_host_management_configuration} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -68,7 +68,7 @@ export class CcDefaultHostManagementConfiguration extends cdktn.TerraformResourc
             terraformResourceType: 'awscc_ssm_default_host_management_configuration',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.112.0'
+                providerVersion: '1.112.1'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,

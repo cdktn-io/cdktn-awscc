@@ -342,6 +342,33 @@ describe("unknown keys are errors naming the type and the full path", () => {
     expect(failure(() => CcQueue()._fromCfn(newStack(), "Q", { Tags: [{ "Fn::If": [] }] })).path).toBe("Tags[0].Fn::If");
   });
 
+  it("Lambda Function: KmsKeyArn and DurableConfig.KMSKeyArn share the tf name kms_key_arn, each at its own level", () => {
+    // cdktn-io/awscc 1.112.1 un-froze awscc_lambda_function; both CFN names snake to kms_key_arn.
+    const body = render(
+      CcFunction(),
+      {
+        Role: "r",
+        KmsKeyArn: "arn:top",
+        DurableConfig: { ExecutionTimeout: 60, KMSKeyArn: "arn:durable" },
+        AcceleratorConfig: { AcceleratorMemorySize: 12 },
+        RuntimeConfig: { RuntimeAlias: "stable" },
+        FileSystemConfigs: [{ Arn: "arn:ap", LocalMountPath: "/mnt/s3", S3FilesConfig: { DirectS3Read: "ENABLED" } }],
+      },
+      "awscc_lambda_function",
+    );
+    expect(body).toMatchObject({
+      role: "r",
+      kms_key_arn: "arn:top",
+      durable_config: { execution_timeout: 60, kms_key_arn: "arn:durable" },
+      accelerator_config: { accelerator_memory_size: 12 },
+      runtime_config: { runtime_alias: "stable" },
+      file_system_configs: [{ arn: "arn:ap", local_mount_path: "/mnt/s3", s3_files_config: { direct_s3_read: "ENABLED" } }],
+    });
+    // the CFN spelling is per level: the top-level name is unknown under DurableConfig, and vice versa
+    expect(failure(() => CcFunction()._fromCfn(newStack(), "F", { DurableConfig: { KmsKeyArn: "x" } })).path).toBe("DurableConfig.KmsKeyArn");
+    expect(failure(() => CcFunction()._fromCfn(newStack(), "F", { KMSKeyArn: "x" })).path).toBe("KMSKeyArn");
+  });
+
   it("a CloudFormation property awscc cannot set says so (top level), distinct from a typo", () => {
     const e = failure(() => CcStateMachine()._fromCfn(newStack(), "S", { EncryptionConfiguration: { Type: "x" } }));
     expect(e).toMatchObject({ resourceType: "AWS::StepFunctions::StateMachine", path: "EncryptionConfiguration" });

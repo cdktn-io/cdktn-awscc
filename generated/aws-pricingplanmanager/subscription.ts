@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/pricingplanmanager_subscription
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/pricingplanmanager_subscription
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,29 +10,29 @@ export interface CcSubscriptionProps extends cdktn.TerraformMetaArguments {
     /**
     * The name of the pricing plan family.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/pricingplanmanager_subscription#plan_family CcSubscription#plan_family}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/pricingplanmanager_subscription#plan_family CcSubscription#plan_family}
     */
     readonly planFamily: string;
     /**
     * The tier of the pricing plan. CloudFormation does not change the tier of an existing subscription; a stack update that changes the tier, upgrading or downgrading it, is rejected.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/pricingplanmanager_subscription#plan_tier CcSubscription#plan_tier}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/pricingplanmanager_subscription#plan_tier CcSubscription#plan_tier}
     */
     readonly planTier: string;
     /**
     * The ARNs of resources associated with the subscription.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/pricingplanmanager_subscription#resource_arns CcSubscription#resource_arns}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/pricingplanmanager_subscription#resource_arns CcSubscription#resource_arns}
     */
     readonly resourceArns: string[];
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/pricingplanmanager_subscription#usage_level CcSubscription#usage_level}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/pricingplanmanager_subscription#usage_level CcSubscription#usage_level}
     */
     readonly usageLevel?: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/pricingplanmanager_subscription awscc_pricingplanmanager_subscription}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/pricingplanmanager_subscription awscc_pricingplanmanager_subscription}
 */
 export class CcSubscription extends cdktn.TerraformResource {
 
@@ -48,7 +48,7 @@ export class CcSubscription extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcSubscription resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcSubscription to import
-    * @param importFromId The id of the existing CcSubscription that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/pricingplanmanager_subscription#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcSubscription that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/pricingplanmanager_subscription#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcSubscription to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -67,7 +67,7 @@ export class CcSubscription extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/pricingplanmanager_subscription awscc_pricingplanmanager_subscription} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/pricingplanmanager_subscription awscc_pricingplanmanager_subscription} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -78,7 +78,7 @@ export class CcSubscription extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_pricingplanmanager_subscription',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.112.0'
+                providerVersion: '1.112.1'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,

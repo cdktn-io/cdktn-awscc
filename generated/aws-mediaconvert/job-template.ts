@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediaconvert_job_template
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediaconvert_job_template
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,67 +10,67 @@ export interface CcJobTemplateProps extends cdktn.TerraformMetaArguments {
     /**
     * Accelerated transcoding can significantly speed up jobs with long, visually complex content. Outputs that use this feature incur pro-tier pricing.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediaconvert_job_template#acceleration_settings CcJobTemplate#acceleration_settings}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediaconvert_job_template#acceleration_settings CcJobTemplate#acceleration_settings}
     */
     readonly accelerationSettings?: CcJobTemplate.AccelerationSettingsProperty;
     /**
     * Optional. A category for the job template you are creating.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediaconvert_job_template#category CcJobTemplate#category}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediaconvert_job_template#category CcJobTemplate#category}
     */
     readonly category?: string;
     /**
     * Optional. A description of the job template you are creating.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediaconvert_job_template#description CcJobTemplate#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediaconvert_job_template#description CcJobTemplate#description}
     */
     readonly description?: string;
     /**
     * Optional. Configuration for a destination queue to which the job can hop once a customer-defined minimum wait time has passed.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediaconvert_job_template#hop_destinations CcJobTemplate#hop_destinations}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediaconvert_job_template#hop_destinations CcJobTemplate#hop_destinations}
     */
     readonly hopDestinations?: CcJobTemplate.HopDestinationProperty[] | cdktn.IResolvable;
     /**
     * The name of the job template you are creating.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediaconvert_job_template#name CcJobTemplate#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediaconvert_job_template#name CcJobTemplate#name}
     */
     readonly name?: string;
     /**
     * Specify the relative priority for this job. In any given queue, the service begins processing the job with the highest value first. When more than one job has the same priority, the service begins processing the job that you submitted first.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediaconvert_job_template#priority CcJobTemplate#priority}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediaconvert_job_template#priority CcJobTemplate#priority}
     */
     readonly priority?: number;
     /**
     * Optional. The queue that jobs created from this template are assigned to. Specify the Amazon Resource Name (ARN) of the queue.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediaconvert_job_template#queue CcJobTemplate#queue}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediaconvert_job_template#queue CcJobTemplate#queue}
     */
     readonly queue?: string;
     /**
     * Specify, in JSON format, the transcoding job settings for this job template. This specification must conform to the AWS Elemental MediaConvert job validation.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediaconvert_job_template#settings_json CcJobTemplate#settings_json}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediaconvert_job_template#settings_json CcJobTemplate#settings_json}
     */
     readonly settingsJson: string;
     /**
     * Specify how often MediaConvert sends STATUS_UPDATE events to Amazon CloudWatch Events. Set the interval, in seconds, between status updates.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediaconvert_job_template#status_update_interval CcJobTemplate#status_update_interval}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediaconvert_job_template#status_update_interval CcJobTemplate#status_update_interval}
     */
     readonly statusUpdateInterval?: string;
     /**
     * An array of key-value pairs to apply to this resource.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediaconvert_job_template#tags CcJobTemplate#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediaconvert_job_template#tags CcJobTemplate#tags}
     */
     readonly tags?: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediaconvert_job_template awscc_mediaconvert_job_template}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediaconvert_job_template awscc_mediaconvert_job_template}
 */
 export class CcJobTemplate extends cdktn.TerraformResource {
 
@@ -86,7 +86,7 @@ export class CcJobTemplate extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcJobTemplate resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcJobTemplate to import
-    * @param importFromId The id of the existing CcJobTemplate that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediaconvert_job_template#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcJobTemplate that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediaconvert_job_template#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcJobTemplate to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -107,7 +107,7 @@ export class CcJobTemplate extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediaconvert_job_template awscc_mediaconvert_job_template} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediaconvert_job_template awscc_mediaconvert_job_template} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -118,7 +118,7 @@ export class CcJobTemplate extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_mediaconvert_job_template',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.112.0'
+                providerVersion: '1.112.1'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -486,7 +486,7 @@ export interface AccelerationSettingsProperty {
     /**
     * Specify the conditions when the service will run your job with accelerated transcoding.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediaconvert_job_template#mode CcJobTemplate#mode}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediaconvert_job_template#mode CcJobTemplate#mode}
     */
     readonly mode?: string;
 }
@@ -552,19 +552,19 @@ export interface HopDestinationProperty {
     /**
     * Optional. A different relative priority for the job in the destination queue.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediaconvert_job_template#priority CcJobTemplate#priority}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediaconvert_job_template#priority CcJobTemplate#priority}
     */
     readonly priority?: number;
     /**
     * Optional. The destination queue for queue hopping.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediaconvert_job_template#queue CcJobTemplate#queue}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediaconvert_job_template#queue CcJobTemplate#queue}
     */
     readonly queue?: string;
     /**
     * Required for queue hopping. Minimum wait time in minutes until the job can hop to the destination queue.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mediaconvert_job_template#wait_minutes CcJobTemplate#wait_minutes}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.1/docs/resources/mediaconvert_job_template#wait_minutes CcJobTemplate#wait_minutes}
     */
     readonly waitMinutes?: number;
 }
