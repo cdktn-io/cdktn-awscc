@@ -94,6 +94,8 @@ emit into generated/<module>/<resource>.ts   (tools/awscc2cdk/src/grouped-genera
 4. The (adapted) `cdk-terrain` / `spec2cdk` generator emits one file per resource, plus a
    `.jsiirc.json` and `index.ts` per module and a root barrel.
 
+How this generator differs from cdk-terrain core's provider generator, and what to upstream or drop: [docs/generator-journal/](docs/generator-journal/README.md).
+
 ### Regenerating
 
 ```
