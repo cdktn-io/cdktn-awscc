@@ -16,11 +16,12 @@ import * as fs from "node:fs";
 import * as path from "node:path";
 import { CodeMaker, toPascalCase } from "codemaker";
 import type { SpecDatabase } from "@aws-cdk/service-spec-types";
+import { ConstructsMakerProviderTarget, Language, TerraformProviderConstraint } from "@cdktn/commons";
 import type { ProviderSchema, Schema } from "@cdktn/commons";
 import { parseFQPN, type FQPN } from "@cdktn/provider-schema";
 import { cfnTypeFor } from "./cfn-map";
 import * as naming from "./naming";
-import { parseProviderAttributes, parseResourceAttributes } from "./grouped/resource-parser";
+import { parseResourceAttributes } from "./grouped/resource-parser";
 import { resolveDefinitionName } from "./grouped/cfn-recovery";
 import { buildResourceCfnPropertyMap } from "./grouped/cfn-property-map";
 import { buildResourceCfnAttributeMap } from "./grouped/cfn-attribute-map";
@@ -30,10 +31,10 @@ import { effectiveScopeMap } from "./scope-map";
 import { ResourceModel } from "./grouped/models";
 import { ResourceEmitter } from "./grouped/emitter/resource-emitter";
 import { StructEmitter } from "./grouped/emitter/struct-emitter";
-import { ProviderEmitter } from "./grouped/emitter/provider-emitter";
 import { withQualifier, withResourcePrefix } from "./grouped/namespace-context";
 import { downcaseFirst } from "./grouped/util";
-import { AWSCC_FQPN as DEFAULT_FQPN, AWSCC_SOURCE } from "./provider-address";
+import { AWSCC_FQPN as DEFAULT_FQPN, AWSCC_SOURCE, AWSCC_VERSION_CONSTRAINT } from "./provider-address";
+import { TerraformProviderGenerator } from "./vendored/cdktn/provider-generator";
 
 /**
  * Licence header stamped on every `.ts` file this module writes to `generated/` (resource files
@@ -324,65 +325,33 @@ function emitResourceFile(
 }
 
 /**
- * Emits `provider/provider.ts` (the provider class, its config and nested structs, all top level: the shape of
- * cdktn's prebuilt provider bindings), `provider/index.ts` and `provider/.jsiirc.json`. Returns the emitted paths
- * relative to `outDir`, or none when the schema has no provider block.
+ * Emits `provider/provider.ts` with core's provider generator (the vendored `TerraformProviderGenerator`, the
+ * `cdktn get` code path), run over the schema's provider block alone, so `AwsccProvider` is the class every prebuilt
+ * binding has. Also `provider/index.ts` and `provider/.jsiirc.json`. Returns the emitted paths, none without a block.
  */
 function emitProviderModule(schemaJson: ProviderSchema, fqpn: string, outDir: string, providerVersion: string | undefined): string[] {
-  const providerSchema = (schemaJson as any).provider_schemas[fqpn].provider as Schema | undefined;
-  if (!providerSchema) return [];
+  const providerBlock = (schemaJson as any).provider_schemas[fqpn].provider as Schema | undefined;
+  if (!providerBlock) return [];
 
-  const { attributes, structs } = parseProviderAttributes(providerSchema);
-  const providerName = parseFQPN(fqpn as FQPN).name;
-  const className = toPascalCase(`${providerName}_provider`);
-  const seen = new Set<string>();
-  for (const s of structs) {
-    s.name = `${className}${toPascalCase(s.path.join("_"))}`;
-    if (seen.has(s.name)) throw new Error(`grouped-generate: provider struct name ${s.name} is not unique`);
-    seen.add(s.name);
-  }
-  const model = new ResourceModel({
-    terraformType: providerName,
-    className,
-    configStructName: `${className}Config`,
-    attributes,
-    structs,
-    fqpn: fqpn as FQPN,
-    schema: providerSchema,
-    providerVersion,
-    isProvider: true,
-  });
-
+  const providerOnly = {
+    format_version: (schemaJson as any).format_version,
+    provider_schemas: { [fqpn]: { provider: providerBlock, resource_schemas: {}, data_source_schemas: {} } },
+    ...(providerVersion ? { provider_versions: { [fqpn]: providerVersion } } : {}),
+  } as ProviderSchema;
+  const { namespace, name } = parseFQPN(fqpn as FQPN);
   const code = new CodeMaker();
-  const file = "provider.ts";
-  const structEmitter = new StructEmitter(code);
-  const providerEmitter = new ProviderEmitter(code);
-  code.openFile(file);
-  // struct names already carry the class name: no mapper prefix, no namespace qualifier
-  withResourcePrefix("", () =>
-    withQualifier(undefined, () => {
-      structEmitter.emitStructInterface(model, model.configStruct, () => providerEmitter.emitVersionConstraintMember(model));
-      for (const struct of model.structs) {
-        structEmitter.emitStructInterface(model, struct);
-        structEmitter.emitStructMappers(struct, undefined);
-      }
-      providerEmitter.emit(model, AWSCC_SOURCE);
-    }),
+  new TerraformProviderGenerator(code, providerOnly).generate(
+    new ConstructsMakerProviderTarget(
+      new TerraformProviderConstraint(`${namespace}/${name}@${AWSCC_VERSION_CONSTRAINT}`),
+      Language.TYPESCRIPT,
+    ),
   );
-  code.closeFile(file);
+  const coreFile = renderVirtualFile(code, `providers/${name}/provider/index.ts`);
 
-  const header = [
-    ...GENERATED_LICENSE_HEADER,
-    `// generated from terraform provider schema (awscc provider) — do not edit by hand`,
-    `// ${model.linkToDocs}`,
-    ``,
-    `import { Construct } from 'constructs';`,
-    `import * as cdktn from 'cdktn';`,
-    ``,
-  ].join("\n");
+  const file = "provider.ts";
   const dir = path.join(outDir, PROVIDER_MODULE);
   fs.mkdirSync(dir, { recursive: true });
-  fs.writeFileSync(path.join(dir, file), `${header}${renderVirtualFile(code, file)}`);
+  fs.writeFileSync(path.join(dir, file), `${GENERATED_LICENSE_HEADER.join("\n")}\n${coreFile}`);
   fs.writeFileSync(path.join(dir, "index.ts"), `${GENERATED_LICENSE_HEADER.join("\n")}\nexport * from './provider';\n`);
   const jsiirc = {
     targets: {

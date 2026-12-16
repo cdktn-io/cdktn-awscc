@@ -57,7 +57,8 @@ above was re-applied to `models/attribute-type-model.ts` and `emitter/struct-emi
 files are byte-identical at both commits. The upstream changes are: the docs registry now comes from
 `targetVersions` (with none declared it is still the Terraform Registry), a `provider_functions` name
 guard, a `Scope.baseName` refactor, one AWS custom default, and pruning bookkeeping. Only
-`legacy-generate.ts` (the golden check) runs this tree. `src/grouped/` keeps its own adapted copies,
+`legacy-generate.ts` (the golden check) runs this tree. (Since 2026-12-16 `grouped-generate.ts` also runs
+`provider-generator.ts` unchanged, over the provider block only, to emit `generated/provider/provider.ts`.) `src/grouped/` keeps its own adapted copies,
 which are unchanged, except `src/grouped/models/scope.ts`. That file was a verbatim copy of
 `models/scope.ts`, so it now takes the same `baseName` refactor (same names; `licensing.test.ts`
 requires a copy without a modification note to stay byte-identical). The spec2cdk rows below still

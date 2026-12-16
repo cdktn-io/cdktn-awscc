@@ -17,13 +17,15 @@ rename. See `docs/awscdk-compat-plan.md` for the plan this package implements an
   itself exposes. Phase 2 (an actual `aws-cdk-lib` substitution) is out of scope for this package.
 * The provider class: `AwsccProvider` and its `AwsccProviderConfig` in the `provider` submodule
   (`import { provider } from '@cdktn/awscc'`, or `@cdktn/awscc/provider`), generated from the schema's provider
-  block in the shape of cdktn's prebuilt provider bindings. It declares `cdktn-io/awscc` in `required_providers`
-  with `version = ">= X.Y.Z, < (X+1).0.0"`, X.Y.Z being `schemas/PROVIDER_VERSION`: the classes may use attributes
-  an older release lacks, and any later release of that major serves them. `versionConstraint` replaces the default.
+  block by CDK Terrain's own provider generator (the `cdktn get` code path, vendored under
+  `tools/awscc2cdk/src/vendored/cdktn/`), so it is the class every prebuilt provider binding has. Like them it
+  declares `cdktn-io/awscc` in `required_providers` pinned to the exact version the bindings were generated from
+  (`schemas/PROVIDER_VERSION`). To accept other versions, override it as with any provider binding:
 
   ```ts
   import { provider, aws_s3 } from '@cdktn/awscc';
-  new provider.AwsccProvider(stack, 'awscc', { region: 'us-east-1' }); // versionConstraint: '~> 1.112' to pin closer
+  new provider.AwsccProvider(stack, 'awscc', { region: 'us-east-1' });
+  stack.addOverride('terraform.required_providers.awscc.version', '~> 1.112'); // optional
   new aws_s3.CcBucket(stack, 'bucket', {});
   ```
 * 304 modules, 1,794 resources (`cdktn-io/awscc` 1.112.1), generated in one pass from `schemas/schema.json` (a

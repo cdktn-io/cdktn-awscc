@@ -164,6 +164,8 @@ jsiiRun("jsii + jsii-pacmak over the whole provider (RUN_FULL_JSII=1)", () => {
     expect(submodules.length).toBe(SUBMODULES);
     expect(submodules).toContain("@cdktn/awscc.aws_ec2");
     expect(assembly.types["@cdktn/awscc.aws_ec2.CcVPC"]).toBeDefined();
+    expect(submodules).toContain("@cdktn/awscc.provider");
+    expect(assembly.types["@cdktn/awscc.provider.AwsccProvider"]).toBeDefined();
     expect(Object.keys(assembly.types).length).toBeGreaterThan(RESOURCE_FILES);
 
     metrics.jsii = {

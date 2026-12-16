@@ -48,9 +48,8 @@ export class StructEmitter {
   }
 
   /** The struct's `interface` (and, for the resource's own Props struct, nothing else — no
-   * mapper functions: see the `ConfigStruct` guard in the vendored original). `extra` emits further members
-   * (the provider config's `versionConstraint`). */
-  public emitStructInterface(resource: ResourceModel, struct: Struct, extra?: () => void) {
+   * mapper functions: see the `ConfigStruct` guard in the vendored original). */
+  public emitStructInterface(resource: ResourceModel, struct: Struct) {
     this.code.openBlock(`export interface ${struct.name}${struct.extends}`);
 
     for (const att of struct.assignableAttributes) {
@@ -66,26 +65,24 @@ export class StructEmitter {
       comment.end();
       this.code.line(`readonly ${att.typeDefinition};`);
     }
-    extra?.();
     this.code.closeBlock();
   }
 
   /** The two top-level mapper functions for a nested struct (never called for a `ConfigStruct` —
    * the resource's own attributes are synthesized directly in the resource class body instead). */
-  public emitStructMappers(struct: Struct, qualifyName: string | undefined) {
+  public emitStructMappers(struct: Struct, qualifyName: string) {
     this.emitMapperFunction(struct, qualifyName, false);
     this.emitMapperFunction(struct, qualifyName, true);
   }
 
-  private emitMapperFunction(struct: Struct, qualifyName: string | undefined, hcl: boolean) {
-    const qualify = (name: string) => (qualifyName ? `${qualifyName}.${name}` : name);
-    const qualified = qualify(struct.name);
+  private emitMapperFunction(struct: Struct, qualifyName: string, hcl: boolean) {
+    const qualified = `${qualifyName}.${struct.name}`;
     // Prefixed with namespace-context.ts's `resourcePrefix()` (the owning class name, unless the
     // module needed a disambiguated one), matching `StructAttributeTypeModel#toTerraformFunction`
     // exactly — a bare `tagsPropertyToTerraform` from two resources in one module would collide.
-    const fnName = downcaseFirst(`${resourcePrefix()}${struct.name}${hcl ? "ToHclTerraform" : "ToTerraform"}`);
-    // provider structs have no output reference class (see the vendored original)
-    const outputRefType = struct.isSingleItem && !struct.isProvider ? `${qualify(struct.outputReferenceName)} | ` : "";
+    const namePrefix = downcaseFirst(resourcePrefix());
+    const fnName = hcl ? `${namePrefix}${struct.name}ToHclTerraform` : `${namePrefix}${struct.name}ToTerraform`;
+    const outputRefType = struct.isSingleItem ? `${qualifyName}.${struct.outputReferenceName} | ` : "";
 
     this.code.line();
     this.code.openBlock(

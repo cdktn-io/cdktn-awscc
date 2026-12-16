@@ -1,56 +1,46 @@
 /**
  * The generated provider class (`provider` module: `AwsccProvider`, `AwsccProviderConfig`), emitted from the
- * schema's provider block by whole-tree runs. The runtime half synthesizes the committed `generated/provider`
- * through cdktn and pins the `provider` and `required_providers` blocks it renders.
+ * schema's provider block by whole-tree runs with core's provider generator. Every case asserts observable output:
+ * the Terraform JSON a stack synthesizes, and the files and barrel a generator run writes.
  */
 import * as fs from "node:fs";
 import * as path from "node:path";
-import { listFiles, miniSchema, specDb, tmpDir } from "./helpers/emit";
-import { AWSCC_FQPN, generatedDir, packageRoot, toolRoot } from "./helpers/paths";
+import { listFiles, miniSchema, specDb } from "./helpers/emit";
+import { AWSCC_FQPN, generatedDir, outDir, packageRoot, toolRoot } from "./helpers/paths";
 
 // eslint-disable-next-line @typescript-eslint/no-var-requires
-const { Testing, TerraformStack, App } = require("cdktn");
+const { Testing, TerraformStack } = require("cdktn");
 const { AwsccProvider } = require(path.join(generatedDir, "provider"));
 const { CcBucket } = require(path.join(generatedDir, "aws-s3"));
 
-const VERSION = fs.readFileSync(path.join(packageRoot, "schemas", "PROVIDER_VERSION"), "utf8").trim();
-const MAJOR = Number(VERSION.split(".")[0]);
-const DEFAULT_CONSTRAINT = `>= ${VERSION}, < ${MAJOR + 1}.0.0`;
+/** the awscc version the committed generated/ tree was built from */
+const PINNED_VERSION = fs.readFileSync(path.join(packageRoot, "schemas", "PROVIDER_VERSION"), "utf8").trim();
 
-function synth(build: (stack: any) => void): any {
+function synth(providerClass: any, build: (stack: any, provider: any) => void = () => {}): any {
   const stack = new TerraformStack(Testing.app(), "test");
-  build(stack);
+  build(stack, providerClass);
   return JSON.parse(Testing.synth(stack));
 }
 
 describe("AwsccProvider (committed generated/provider)", () => {
-  it("renders the provider block and required_providers with the default constraint", () => {
-    const out = synth((stack) => new AwsccProvider(stack, "awscc", { region: "us-east-1" }));
+  it("renders the provider block and pins the exact version the tree was generated from", () => {
+    const out = synth(AwsccProvider, (stack, P) => new P(stack, "awscc", { region: "us-east-1" }));
     expect(out.provider).toEqual({ awscc: [{ region: "us-east-1" }] });
-    expect(out.terraform.required_providers).toEqual({ awscc: { version: DEFAULT_CONSTRAINT, source: "cdktn-io/awscc" } });
+    expect(out.terraform.required_providers).toEqual({ awscc: { version: PINNED_VERSION, source: "cdktn-io/awscc" } });
   });
 
-  it("defaults to at least the version the resource classes were generated from, any release of that major", () => {
-    const out = synth((stack) => {
-      new AwsccProvider(stack, "awscc");
-      new CcBucket(stack, "bucket", {});
+  it("takes a caller's version constraint through an override", () => {
+    const out = synth(AwsccProvider, (stack, P) => {
+      new P(stack, "awscc", { region: "eu-west-1" });
+      stack.addOverride("terraform.required_providers.awscc.version", "~> 1.112");
     });
-    const bucket = new CcBucket(new TerraformStack(new App(), "meta"), "b", {});
-    expect(bucket.terraformGeneratorMetadata.providerVersion).toBe(VERSION);
-    expect(out.terraform.required_providers.awscc.version).toBe(DEFAULT_CONSTRAINT);
-    expect(out.provider).toEqual({ awscc: [{}] });
-  });
-
-  it("takes a caller's version constraint", () => {
-    const out = synth((stack) => new AwsccProvider(stack, "awscc", { region: "eu-west-1", versionConstraint: "~> 1.112" }));
     expect(out.terraform.required_providers.awscc).toEqual({ version: "~> 1.112", source: "cdktn-io/awscc" });
-    expect(out.provider.awscc).toEqual([{ region: "eu-west-1" }]);
   });
 
   it("renders an aliased provider and lets a resource select it", () => {
-    const out = synth((stack) => {
-      new AwsccProvider(stack, "awscc", { region: "us-east-1" });
-      const west = new AwsccProvider(stack, "west", { region: "us-west-2", alias: "west" });
+    const out = synth(AwsccProvider, (stack, P) => {
+      new P(stack, "awscc", { region: "us-east-1" });
+      const west = new P(stack, "west", { region: "us-west-2", alias: "west" });
       new CcBucket(stack, "bucket", { provider: west });
     });
     expect(out.provider.awscc).toEqual([{ region: "us-east-1" }, { alias: "west", region: "us-west-2" }]);
@@ -59,8 +49,9 @@ describe("AwsccProvider (committed generated/provider)", () => {
 
   it("snake-cases nested object attributes", () => {
     const out = synth(
-      (stack) =>
-        new AwsccProvider(stack, "awscc", {
+      AwsccProvider,
+      (stack, P) =>
+        new P(stack, "awscc", {
           region: "us-east-1",
           assumeRole: { roleArn: "arn:aws:iam::123456789012:role/x", sessionName: "s", policyArns: ["arn:p"] },
           endpoints: { cloudcontrolapi: "http://localhost:4566" },
@@ -82,37 +73,49 @@ describe("AwsccProvider (committed generated/provider)", () => {
   });
 });
 
-describe("provider emission (generator)", () => {
+describe("provider emission (generator, mini fixture)", () => {
   let gen: any;
+  // under test/out (gitignored) so the emitted .ts resolves cdktn and constructs from this package
+  const runDir = path.join(outDir, "provider-emission");
   beforeAll(async () => {
     gen = await import(path.join(toolRoot, "src", "grouped-generate"));
+    fs.rmSync(runDir, { recursive: true, force: true });
+  });
+  afterAll(() => fs.rmSync(runDir, { recursive: true, force: true }));
+
+  async function emit(name: string, schema: any, provider: boolean): Promise<{ dir: string; files: string[] }> {
+    const dir = path.join(runDir, name);
+    fs.mkdirSync(dir, { recursive: true });
+    const files: string[] = await gen.generateGrouped(schema, specDb(), dir, { fqpn: AWSCC_FQPN, modules: ["aws-s3"], provider });
+    return { dir, files };
+  }
+
+  it("is off for a filtered run", async () => {
+    const { dir, files } = await emit("off", miniSchema(), false);
+    expect(files.filter((f) => f.startsWith("provider/"))).toEqual([]);
+    expect(fs.readFileSync(path.join(dir, "index.ts"), "utf8")).not.toContain("provider");
   });
 
-  it("is off for a filtered run and on for a whole-tree run, exported from the root barrel", async () => {
-    const filtered = tmpDir("awscc2cdk-provider-off-");
-    const off: string[] = await gen.generateGrouped(miniSchema(), specDb(), filtered, { fqpn: AWSCC_FQPN, modules: ["aws-s3"] });
-    expect(off.filter((f) => f.startsWith("provider/"))).toEqual([]);
-    expect(fs.readFileSync(path.join(filtered, "index.ts"), "utf8")).not.toContain("provider");
-
-    const whole = tmpDir("awscc2cdk-provider-on-");
-    const on: string[] = await gen.generateGrouped(miniSchema(), specDb(), whole, { fqpn: AWSCC_FQPN, modules: ["aws-s3"], provider: true });
-    expect(on.filter((f) => f.startsWith("provider/"))).toEqual(["provider/.jsiirc.json", "provider/index.ts", "provider/provider.ts"]);
-    expect(listFiles(path.join(whole, "provider")).sort()).toEqual([".jsiirc.json", "index.ts", "provider.ts"]);
-    const barrel = fs.readFileSync(path.join(whole, "index.ts"), "utf8");
+  it("writes the provider module, exports it from the root barrel, and pins the schema's version", async () => {
+    const schema = miniSchema();
+    const { dir, files } = await emit("on", schema, true);
+    expect(files.filter((f) => f.startsWith("provider/"))).toEqual(["provider/.jsiirc.json", "provider/index.ts", "provider/provider.ts"]);
+    expect(listFiles(path.join(dir, "provider")).sort()).toEqual([".jsiirc.json", "index.ts", "provider.ts"]);
+    const barrel = fs.readFileSync(path.join(dir, "index.ts"), "utf8");
     expect(barrel.trim().split("\n").slice(-2)).toEqual(["export * as aws_s3 from './aws-s3';", "export * as provider from './provider';"]);
-    const src = fs.readFileSync(path.join(whole, "provider", "provider.ts"), "utf8");
-    expect(src).toMatch(/^export interface AwsccProviderConfig \{/m);
-    expect(src).toMatch(/^export class AwsccProvider extends cdktn\.TerraformProvider \{/m);
-    expect(src).toContain(`providerVersionConstraint: config.versionConstraint ?? '>= 1.112.1, < 2.0.0'`);
-    expect(src).toContain(`terraformProviderSource: 'cdktn-io/awscc'`);
-    // provider structs are plain interfaces: no output reference classes, no namespace
-    expect(src).not.toMatch(/OutputReference|export namespace/);
-    for (const d of [filtered, whole]) fs.rmSync(d, { recursive: true, force: true });
+
+    const provider = require(path.join(dir, "provider"));
+    expect(typeof provider.AwsccProvider).toBe("function");
+    const out = synth(provider.AwsccProvider, (stack, P) => new P(stack, "awscc"));
+    expect(out.terraform.required_providers.awscc).toEqual({ version: schema.provider_versions[AWSCC_FQPN], source: "cdktn-io/awscc" });
   });
 
-  it("derives the default constraint from the provider version", async () => {
-    const { defaultVersionConstraint } = await import(path.join(toolRoot, "src", "grouped", "emitter", "provider-emitter"));
-    expect(defaultVersionConstraint("1.112.1")).toBe(">= 1.112.1, < 2.0.0");
-    expect(defaultVersionConstraint("2.0.0")).toBe(">= 2.0.0, < 3.0.0");
+  it("falls back to the declared constraint for a schema without a provider version", async () => {
+    const schema = miniSchema();
+    delete schema.provider_versions;
+    const { dir } = await emit("unversioned", schema, true);
+    const { AWSCC_VERSION_CONSTRAINT } = await import(path.join(toolRoot, "src", "provider-address"));
+    const out = synth(require(path.join(dir, "provider")).AwsccProvider, (stack, P) => new P(stack, "awscc"));
+    expect(out.terraform.required_providers.awscc).toEqual({ version: AWSCC_VERSION_CONSTRAINT, source: "cdktn-io/awscc" });
   });
 });

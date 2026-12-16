@@ -54,6 +54,7 @@ jsiiRun("pnpm package --targets js (RUN_FULL_JSII=1)", () => {
     expect(fs.existsSync(path.join(extracted, pkg.types))).toBe(true);
     expect(pkg.exports["."]).toBeDefined();
     expect(pkg.exports["./aws-ec2"]).toBeDefined();
+    expect(pkg.exports["./provider"]).toBeDefined();
 
     // Nest the extracted tarball under node_modules so resolution behaves like a real install —
     // the same shape iteration 3b's finding 3 test proves on the unpacked staged tree.
@@ -72,6 +73,7 @@ jsiiRun("pnpm package --targets js (RUN_FULL_JSII=1)", () => {
       [
         "-e",
         "if (typeof require('@cdktn/awscc/aws-ec2').CcVPC !== 'function') process.exit(3); require('@cdktn/awscc');" +
+          "if (typeof require('@cdktn/awscc/provider').AwsccProvider !== 'function') process.exit(5);" +
           // the bridge data ships with the classes: index.json at the bare subpath, module files next to it
           "const idx = require('@cdktn/awscc/bridge-data'); if (idx.types['AWS::EC2::VPC'].module !== 'aws-ec2') process.exit(4);" +
           "require.resolve('@cdktn/awscc/bridge-data/' + idx.modules['aws-ec2']);",

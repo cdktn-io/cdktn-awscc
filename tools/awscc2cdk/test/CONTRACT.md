@@ -1811,5 +1811,13 @@ before. The provider module holds no resource, so these read-only tests were adj
   is unchanged: it counts only the `aws_*` root getters.)
 
 `provider.test.ts` (new) synthesizes the committed `generated/provider` through cdktn: the `provider` block,
-`required_providers.awscc` (`source = "cdktn-io/awscc"`, `version = ">= <PROVIDER_VERSION>, < <major+1>.0.0"`),
-`versionConstraint`, an alias selected by a resource, nested objects; and that a filtered run emits no provider.
+`required_providers.awscc` (`source = "cdktn-io/awscc"`, `version = "<PROVIDER_VERSION>"`), a version override,
+an alias selected by a resource, nested objects; and, over the mini fixture, that a filtered run emits no provider,
+a whole-tree run writes the module and its class pins the fixture's `provider_versions`, and a schema without one
+falls back to `AWSCC_VERSION_CONSTRAINT`.
+
+2026-12-16: `provider.ts` is now emitted by core's provider generator (the vendored `TerraformProviderGenerator`,
+run unchanged over the provider block) instead of an own emitter, so the class bakes `providerVersion` (exact) and
+`providerVersionConstraint` (`~> 1.0`) like every prebuilt binding, and has no `versionConstraint` member.
+`step6.full-jsii.test.ts` and `package.test.ts` (both `RUN_FULL_JSII=1`) also check `AwsccProvider` is in the
+assembly and loads from `@cdktn/awscc/provider`.
