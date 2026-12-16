@@ -102,3 +102,26 @@ Files: `test/provider.test.ts` (new), `test/step6.full-emit.test.ts`, `test/step
 Blunt summary: the five synth tests are the real coverage and test observable Terraform JSON. The generator
 half mostly pins source text and one helper, which would be dropped if core's emitter produced the class.
 Nothing checks the HCL output, or that `AwsccProvider` appears in the jsii assembly by name (only the count).
+
+## Rework (2026-12-16)
+
+PR #17 commit `39e97762` replaces the own emitter with core's (see the experiment above). `emitProviderModule`
+builds a schema holding only the provider block and, when present, `provider_versions`, runs the vendored
+`TerraformProviderGenerator` with constraint `cdktn-io/awscc@~> 1.0`, and keeps core's provider file. Regenerated
+with `pnpm generate`: the `generated/` diff is `provider/provider.ts` and its `MANIFEST.sha256` line only.
+
+Rendered `required_providers.awscc`:
+
+| caller | `version` |
+| --- | --- |
+| `new AwsccProvider(stack, 'awscc', { region })` | `"1.112.1"` (exact, from the schema) |
+| plus `stack.addOverride('terraform.required_providers.awscc.version', '~> 1.112')` | `"~> 1.112"` |
+| schema without `provider_versions` (mini fixture with the key removed) | `"~> 1.0"` |
+
+Tests after the rework (`test/provider.test.ts`): four synth tests on the committed class (exact pin read against
+`schemas/PROVIDER_VERSION`, override, alias, nested snake_case) and three generator runs over the mini fixture that
+load and synthesize the emitted class (filtered run emits nothing; whole-tree run pins the fixture's own
+`provider_versions`; no version falls back to `AWSCC_VERSION_CONSTRAINT`). The `defaultVersionConstraint` test, the
+source-text matches, the hard-coded `1.112.1` and the metadata comparison are gone. `step6.full-jsii.test.ts` and
+`package.test.ts` (`RUN_FULL_JSII=1`) now check `@cdktn/awscc.provider.AwsccProvider` in the assembly and
+`require('@cdktn/awscc/provider').AwsccProvider`.

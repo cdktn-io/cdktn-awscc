@@ -44,3 +44,10 @@ moves that range into generated code (D30).
 | `pinCfncompat` ranked pin | stays in the bridge | It encodes which bridge feature needs which cfncompat release; not generator knowledge. |
 | awscc `versionConstraint` use | nothing left to move | Already generated (PR #17). If D31 is dropped instead of upstreamed, the bridge needs an `addOverride` line like cfncompat's. |
 | `loadAwsccModule` / bridge-data lookup with env overrides (`bridge/src/awscc.ts`) | stays in the bridge | Development wiring (`CDKTN_AWSCC_*` paths), not binding code. |
+
+## Update 2026-12-16
+
+Bridge PR #13 commit `653f060`: the bridge constructs `AwsccProvider` with `{ region }` and, only when
+`awsccVersion` is set, calls `tf.addOverride('terraform.required_providers.awscc.version', awsccVersion)`, like
+`cfncompatVersion`. Default output is now the exact pin (`version = "1.112.1"`). The "awscc `versionConstraint` use"
+row above is resolved by this one-liner instead of a generated member (D31 dropped).

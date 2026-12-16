@@ -21,6 +21,7 @@ Facts only, each with a file path and symbol. Write "reason not recorded" when n
 | date | entry | differences |
 | --- | --- | --- |
 | 2026-12-16 | Initial inventory, against cdktn-awscc `main` `6c0e18b0` (awscc 1.112.1), cdk-terrain `origin/main` `644cac649` (`v0.26.0-pre.47`), and PR #17 (`feat/provider-class`, `087b1a7d`, not merged) | D01 to D31 added; D29 to D31 are pending in PR #17 |
+| 2026-12-16 | Decision on PR #17: the generated provider class acts like every generated binding. PR #17 commit `39e97762` emits `AwsccProvider` with core's provider generator (the vendored copy, run unchanged); bridge PR #13 commit `653f060` sets `awsccVersion` through `addOverride`. Details: [differences.md](differences.md) "Status at 2026-12-16 (PR #17 rework)", [provider-class.md](provider-class.md) "Rework" | D29 done (dropped), D30 dropped, D31 dropped, D26 verdict changed to keep |
 
 ## Pages
 
