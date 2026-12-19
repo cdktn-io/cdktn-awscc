@@ -1218,5 +1218,9 @@
   "./aws-xray": {
     "types": "./generated/aws-xray/index.d.ts",
     "default": "./generated/aws-xray/index.js"
+  },
+  "./provider": {
+    "types": "./generated/provider/index.d.ts",
+    "default": "./generated/provider/index.js"
   }
 }

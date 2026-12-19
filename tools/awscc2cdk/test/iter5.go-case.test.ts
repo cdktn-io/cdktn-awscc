@@ -103,7 +103,8 @@ describe("Go target — case-insensitive type-name uniqueness", () => {
       naming.NAME_GRAMMAR.propertyMap,
     ];
     const offenders: string[] = [];
-    for (const mod of modules) {
+    // the provider module holds the provider class (`AwsccProvider*`, the prebuilt bindings' names), not resources
+    for (const mod of modules.filter((m) => m !== "provider")) {
       for (const { name, file } of goTypeBaseNames(path.join(generatedDir, mod))) {
         // `<Namespace>_<Type>` for a nested type — the grammar governs each half on its own.
         for (const part of name.split("_")) {

@@ -143,6 +143,11 @@ The header is emitted by `tools/awscc2cdk/src/grouped-generate.ts` (the only cod
 to `generated/`; `src/legacy-generate.ts` — the unmodified-vendored-generator path used only by the
 step1 golden/parity test — is unchanged and untouched by this audit).
 
+One file differs in origin: `generated/provider/provider.ts` (the `AwsccProvider` class) is the output of
+cdk-terrain's generator itself, the vendored `tools/awscc2cdk/src/vendored/cdktn/provider-generator.ts` run
+unchanged over the schema's provider block by `grouped-generate.ts`. It gets the same header: that generator
+emits no copyright line, and its output is generated from public schema data, not copied source text.
+
 ## Modification-note convention
 
 Per Apache-2.0 §4(b) and MPL-2.0 §3.4(a), every adapted (not byte-identical) vendored file states

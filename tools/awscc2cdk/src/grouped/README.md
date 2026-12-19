@@ -48,6 +48,9 @@ What changed from the vendored originals, and why:
   namespace sharding to step 5; see CONTRACT.md "Exclusions".
 * **`emitter/resource-emitter.ts`** — same trim as `resource-model.ts` (managed resources only, no
   provider-defined-functions getter).
+* **The provider class** (`generated/provider/provider.ts`) is not emitted by this directory:
+  `grouped-generate.ts` `emitProviderModule` runs the vendored `TerraformProviderGenerator` unchanged over the
+  schema's provider block, with `provider-address.ts` `AWSCC_VERSION_CONSTRAINT`, and keeps its provider file.
 * **`emitter/attributes-emitter.ts`** — unchanged logic, copied only so it resolves its sibling
   imports against this directory's `models/` (which carries the qualification behaviour above).
 

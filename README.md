@@ -15,6 +15,19 @@ rename. See `docs/awscdk-compat-plan.md` for the plan this package implements an
   namespace (e.g. `AWS::KinesisAnalytics` + `AWS::KinesisAnalyticsV2`) lands in one module here too.
 * Every resource is an **L1** construct only — no L2s, no escape hatches beyond what Cloud Control
   itself exposes. Phase 2 (an actual `aws-cdk-lib` substitution) is out of scope for this package.
+* The provider class: `AwsccProvider` and its `AwsccProviderConfig` in the `provider` submodule
+  (`import { provider } from '@cdktn/awscc'`, or `@cdktn/awscc/provider`), generated from the schema's provider
+  block by CDK Terrain's own provider generator (the `cdktn get` code path, vendored under
+  `tools/awscc2cdk/src/vendored/cdktn/`), so it is the class every prebuilt provider binding has. Like them it
+  declares `cdktn-io/awscc` in `required_providers` pinned to the exact version the bindings were generated from
+  (`schemas/PROVIDER_VERSION`). To accept other versions, override it as with any provider binding:
+
+  ```ts
+  import { provider, aws_s3 } from '@cdktn/awscc';
+  new provider.AwsccProvider(stack, 'awscc', { region: 'us-east-1' });
+  stack.addOverride('terraform.required_providers.awscc.version', '~> 1.112'); // optional
+  new aws_s3.CcBucket(stack, 'bucket', {});
+  ```
 * 304 modules, 1,794 resources (`cdktn-io/awscc` 1.112.1), generated in one pass from `schemas/schema.json` (a
   `cdktn-io/awscc` `terraform providers schema -json` dump) against the pinned
   `@aws-cdk/aws-service-spec` database (0.1.234, the one aws-cdk-lib v2.278.0 pins; 1,753 resources map
